@@ -6,14 +6,27 @@ external BLAS, LAPACK, or PETSc. Every command below solves a real PDE on a
 generated mesh, prints diagnostics, and writes a publication-quality SVG.
 
 Every solve also reports an **energy receipt**: the exact floating-point
-operation count of the linear solve, plus an estimated energy cost. The FLOP
-count is exact; the joules are an estimate at a documented per-FLOP rate. This is
-the JoulesPerBit idea made routine, so the cost of a computation is visible next
-to its result.
+operation count of the linear solve, alongside what that work cost in joules.
+This is the JoulesPerBit idea made routine, so the cost of a computation is
+visible next to its result.
+
+The FLOP count is always exact. It is the real operation count of the
+algorithm, counted rather than sampled. The joules are modelled by default and
+say so:
 
 ```
-energy (est.)     : ≈ 96.8 MFLOP, ~5.8 mJ (est.)
+energy            : ≈ 96.8 MFLOP, ~5.8 mJ (est.)
 ```
+
+Pass `--measure-energy` and the joules are read from the machine's own energy
+counters instead, and the tag changes to match:
+
+```
+energy            : ≈ 7.5 GFLOP, 38.8 J (measured)
+```
+
+See [Measuring energy](#measuring-energy) for what that flag does and does not
+promise.
 
 ## Solid mechanics
 
@@ -105,7 +118,7 @@ jmax inverse-design --n 24 --inclusion 3 --excitations 4 --iters 300 --out recov
 | Command | Reports |
 |---|---|
 | `jmax bench` | 3D Poisson solver scaling: DOFs, iterations, time, throughput |
-| `jmax energy` | energy-receipt scaling table: FLOPs and estimated joules per solve |
+| `jmax energy` | energy-receipt scaling table: FLOPs and joules per solve |
 
 ```bash
 jmax bench --max-n 48
@@ -115,6 +128,52 @@ jmax energy --max-n 64
 The sparse matrix-vector product is parallel across CPU cores and stays
 bit-deterministic. A GPU-resident conjugate gradient (wgpu compute) is available
 for the heterogeneous-compute path.
+
+## Measuring energy
+
+`--measure-energy` works on every command that prints a receipt. It reads the
+hardware energy counters across the solve (IOReport on Apple Silicon, RAPL on
+x86_64 Linux) and subtracts an idle baseline first, so the figure is the energy
+the solve *caused*, not the energy of the machine being switched on.
+
+```bash
+jmax heat --nx 700 --ny 700 --left 100 --right 0 --measure-energy
+```
+
+Three things it deliberately will not do:
+
+**It is off by default.** Opening the telemetry backend and sampling a baseline
+costs about a second. A solve fast enough to mind that delay is also too short to
+measure, so paying it on every command would be a bad trade.
+
+**A run too short to resolve reports no measurement at all.** The counters
+advance on a coarse internal cadence, so a sub-second window captures a fixed
+quantum rather than the true integral, over-reporting by orders of magnitude.
+Below one second the receipt keeps its modelled figure and its `(est.)` tag. A
+wrong number presented as a measurement would be worse than an honest estimate.
+
+**The reported solve time excludes the metering.** Timing the measurement
+apparatus along with the work would report a 47 ms solve as nearly two seconds.
+
+### Joules per FLOP is not a constant
+
+It is tempting to measure once, divide by the FLOP count, and reuse the result
+as a per-FLOP rate. That does not work, and the receipts do not do it. Measured
+on the same machine:
+
+| Workload | Roughly |
+|---|---|
+| Dense GEMM (compute-bound) | ~180 pJ/FLOP |
+| Sparse CG (memory-bound) | ~5,000–85,000 pJ/FLOP |
+
+Two orders of magnitude apart, because energy tracks the memory traffic around
+the arithmetic rather than the arithmetic itself. A single modelled constant
+cannot be right for both, which is the whole reason measuring is worth doing.
+
+Receipts therefore carry three separate things: the exact FLOP count, the
+modelled estimate, and the measurement when one was actually taken. They are
+never collapsed into each other. Summing a measured receipt with an unmeasured one yields an unmeasured
+total rather than a partial figure dressed up as a complete one.
 
 ## From the language
 
