@@ -1,0 +1,13 @@
+# %% Receiver power in mW. Each column holds three bands at one time.
+# Four times per station, two stations. Use zero-based axis numbers.
+let samples = [2,4,8,3,6,9,4,8,12,5,10,15,1,3,5,2,4,6,3,5,7,4,6,8]
+let power = reshape(samples,[3,4,2])
+# %% One calibration factor per band. Missing axes expand over time and station.
+let gain = [1.0,0.5,2.0]
+let calibrated = power .* gain
+let station_first = permute(calibrated,[2,0,1])
+let band_average = mean(calibrated,[1])
+let selected = mask_axis(calibrated,0,[1,0,1])
+let above = mask(calibrated,broadcast(">",calibrated,15))
+let last_station = calibrated[:,:,-1]
+calibrated

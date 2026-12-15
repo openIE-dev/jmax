@@ -1,5 +1,7 @@
 # Numerics
 
+See [multidimensional arrays](./arrays.md) for axis order, broadcasting and reductions. As of 0.1.18, `linspace` preserves integer coordinates when its two integer endpoints lie within ±2⁵³ and the interval divides evenly. Recompute equality masks or generated indices that depended on earlier floating-point interpolation.
+
 JMax includes special functions, interpolation, polynomials, matrix decompositions, regression and signal processing. See the [numerical checks](./parity.md) for current results and differences between interactive and script execution.
 
 ```bash

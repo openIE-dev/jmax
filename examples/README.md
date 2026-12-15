@@ -1,5 +1,7 @@
 # jmax examples
 
+[Receiver array](arrays/) covers reshaping, permutation, masking, broadcasting, slicing and reductions with a Julia reference.
+
 Runnable example programs for jmax. Each subdirectory is an independent example
 with its own README explaining what it shows and how to run it.
 

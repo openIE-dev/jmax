@@ -2,6 +2,13 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.18, 2026-12-15
+
+- Added first-axis broadcasting, shape-preserving reductions, permutation, masks, negative indices, slices and rank-zero arrays through rank 16 in scripts and Studio.
+- Added a receiver example, slice controls, full coordinate CSV export and complete JSON records.
+- Corrected roundoff on integral linspace grids. Rerun equality masks and indexing studies generated with earlier versions.
+- Added Julia reference values and cross-platform replay checks in [examples/arrays](examples/arrays/).
+
 ## 0.1.17, 2026-12-15
 
 [Inspect sparse systems and dense factors](examples/matrix/) in Studio and scripts. The solver reports the recomputed residual and stopping reason. The browser now supports QR and Cholesky, including the `chol` alias, and checks the 2-norm condition number.

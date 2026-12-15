@@ -1,5 +1,7 @@
 # Built-in functions
 
+[Array operations](./arrays.md) include `reshape`, `permute`, `shape`, `ndims`, `mask`, `mask_axis`, `broadcast`, `reduce_axes`, `flatten` and `to_matrix`.
+
 JMax has several evaluation paths. A function can be available in native
 `jmax eval` before scripts, the [browser](https://charlot-lang.dev/studio/)
 or the Rust library expose the same operation. See [measured coverage](./parity.md)
