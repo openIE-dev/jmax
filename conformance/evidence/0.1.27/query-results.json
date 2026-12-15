@@ -1,0 +1,112 @@
+{
+  "binary": "bbf6a840f780b7231a23e2ffaee9a86a36b79004071f5579b156b92db425a9d6",
+  "version": "0.1.27",
+  "platform": "Linux x86_64",
+  "limit_bytes": 134217728,
+  "inputs": {
+    "small": {
+      "bytes": 8814910,
+      "rows": 8192,
+      "sqlite": "3.53.1",
+      "queries": {
+        "selected": {
+          "count": 1240,
+          "sha256": "b093f783f0ca69c0c1f7d46fc505da92bf207e63c54315c0fc3e36c399e7f0e7",
+          "peak_rss_kib": 13852,
+          "columns": [
+            "station",
+            "seq",
+            "mw"
+          ]
+        },
+        "nulls": {
+          "count": 628,
+          "sha256": "bf0fe59c874f1d215c9f0aafe391a3eaa912efae2c516b2cd7b26e135d8b90a5",
+          "peak_rss_kib": 13872,
+          "columns": [
+            "seq",
+            "station"
+          ]
+        },
+        "boundary": {
+          "count": 16,
+          "sha256": "7698601d570705f3e05998988a4f17c2b089267984638b4155f1460e38539c27",
+          "peak_rss_kib": 13872,
+          "columns": [
+            "mw",
+            "seq"
+          ]
+        },
+        "identifier": {
+          "count": 344,
+          "sha256": "f568846547f4886892130cbcf5232d2bd5f56774176972f5d24919eaf44a3880",
+          "peak_rss_kib": 13880,
+          "columns": [
+            "station",
+            "mw"
+          ]
+        },
+        "empty": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "peak_rss_kib": 13884,
+          "columns": [
+            "station"
+          ]
+        }
+      }
+    },
+    "full": {
+      "bytes": 565160097,
+      "rows": 524288,
+      "sqlite": "3.53.1",
+      "queries": {
+        "selected": {
+          "count": 79867,
+          "sha256": "5d16f5f1d9a656c9879543793eacc80cc0fe505a18f9a4a493985d767048195e",
+          "peak_rss_kib": 16032,
+          "columns": [
+            "station",
+            "seq",
+            "mw"
+          ]
+        },
+        "nulls": {
+          "count": 40088,
+          "sha256": "5029e35c4e9f39a81fea8386c9e6b1543703c5310ee3d542ce62206650124309",
+          "peak_rss_kib": 16052,
+          "columns": [
+            "seq",
+            "station"
+          ]
+        },
+        "boundary": {
+          "count": 219184,
+          "sha256": "5c59a723daf0f9f08d83be23a1cc4263ad1172e61c42a35804e29d0e12298aeb",
+          "peak_rss_kib": 16052,
+          "columns": [
+            "mw",
+            "seq"
+          ]
+        },
+        "identifier": {
+          "count": 22010,
+          "sha256": "77afddc8633467ac15b7c261ae56f5ca5d18154fb9071fde0d058a4219228525",
+          "peak_rss_kib": 16052,
+          "columns": [
+            "station",
+            "mw"
+          ]
+        },
+        "empty": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "peak_rss_kib": 16052,
+          "columns": [
+            "station"
+          ]
+        }
+      }
+    }
+  }
+}

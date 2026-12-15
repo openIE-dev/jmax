@@ -1,0 +1,13 @@
+f6a65793cf497679dc8e8d97c2fe954ff0041082aac64bcecaa35dcc2ec78217  examples/inference_027/README.md
+c2a3922bdafe94d384742530566636e0d9a7daf35e5e109745f460bb3b84d8d9  examples/inference_027/paired.json
+9ed253e9b37cee205dafbc68327cbb7b2fdcbf4e336bfa091263b68b6f16d2b3  examples/inference_027/reference.R
+da755ba5e974d115d24e093676c1ddc9264f0085c8170085ba8a7c2d70ebae83  examples/inference_027/reference.txt
+01fe95ed596483ef8894c511aee005ee18dbe9cb2f283eaa861d478d910e7930  examples/inference_027/replicates.R
+3724100308498056e348a009fb86af59620753a937d9e1659bc6d5758c1537d6  examples/inference_027/resample.py
+65399b225543240cc56d25263262e1840e19f75f44c657f1b8f6d0b4322872ef  examples/inference_027/verify_inference.py
+x86_64-unknown-linux-gnu PASS 20 R controls, 98304 draws, 12 rejections and MCP isolation bbf6a840f780b7231a23e2ffaee9a86a36b79004071f5579b156b92db425a9d6
+aarch64-unknown-linux-gnu PASS 20 R controls, 98304 draws, 12 rejections and MCP isolation 1f585245d6f53f897ce7447ae9151c1d1e1cdf13a3eb8ccd8a142cc3df0e9896
+aarch64-apple-darwin PASS 20 R controls, 98304 draws, 12 rejections and MCP isolation 48f8c418661813df87d0fc5d5dba873d4b603d0ef689b08a257823f16a7971b1
+x86_64-apple-darwin PASS 20 R controls, 98304 draws, 12 rejections and MCP isolation c3f503505509cee7bbf9146197eec9e017baa3933b886b194a20d18d5c1c09ea
+x86_64-pc-windows-msvc PASS 20 R controls, 98304 draws, 12 rejections and MCP isolation 8873ea86deeceea08ce4d16b3b68deb6815d2d583c9f7bf40e3a71931f5109a4
+PASS base R 8192 replicate means bf295b18b8734e516900c14b8dfbbae257f7214c8d541c787809fe416e5b2a3c

@@ -1,0 +1,19 @@
+ac6ebb7c290f76ddf1f56d0ec6641e391ffde8c44ec79f735a1f2e2ae13a7d18  examples/seasonal/README.md
+fff09168418525ef1ab2b32e32fc57c96d7ea445c46b82db2cbdf5f7ac97bdb1  examples/seasonal/receiver.csv
+6649f449cd7471290460cb3dc5ad4f875b444faf6dc61cedc4b77f4bc51c38dc  examples/seasonal/reference.R
+5eacec926a1761f0f57e7f8e1eedf426ca41a27637f49f9323ea85193f019c2c  examples/seasonal/reference.txt
+a0a65136aac61f07a13737412842e5321199c8137f5dff0679c9e168aef7997e  examples/seasonal/simulate.R
+55c270f6219219260b5e66d014238ad7717ce023dc6e06b04598fafef2947e5b  examples/seasonal/verify_seasonal.py
+13d146c0ae5b55481880c976d1b2a2b80d0f92a3d64092be00051dcd1f6f32a7  examples/seasonal/window.json
+x86_64-unknown-linux-gnu PASS 3 seasonal windows, 103 R values, SVG, 16 rejections and 3 legacy models bbf6a840f780b7231a23e2ffaee9a86a36b79004071f5579b156b92db425a9d6
+aarch64-unknown-linux-gnu PASS 3 seasonal windows, 103 R values, SVG, 16 rejections and 3 legacy models 1f585245d6f53f897ce7447ae9151c1d1e1cdf13a3eb8ccd8a142cc3df0e9896
+aarch64-apple-darwin PASS 3 seasonal windows, 103 R values, SVG, 16 rejections and 3 legacy models 48f8c418661813df87d0fc5d5dba873d4b603d0ef689b08a257823f16a7971b1
+x86_64-apple-darwin PASS 3 seasonal windows, 103 R values, SVG, 16 rejections and 3 legacy models c3f503505509cee7bbf9146197eec9e017baa3933b886b194a20d18d5c1c09ea
+x86_64-pc-windows-msvc PASS 3 seasonal windows, 103 R values, SVG, 16 rejections and 3 legacy models 8873ea86deeceea08ce4d16b3b68deb6815d2d583c9f7bf40e3a71931f5109a4
+6649f449cd7471290460cb3dc5ad4f875b444faf6dc61cedc4b77f4bc51c38dc  reference.R
+a0a65136aac61f07a13737412842e5321199c8137f5dff0679c9e168aef7997e  simulate.R
+fff09168418525ef1ab2b32e32fc57c96d7ea445c46b82db2cbdf5f7ac97bdb1  receiver.csv
+5eacec926a1761f0f57e7f8e1eedf426ca41a27637f49f9323ea85193f019c2c  reference.txt
+PASS nlme 3.1-168 regenerated 3 forecast windows
+PASS offline SVG 390 73 observations, 6 forecasts 563c143262ccf5b2a6a9e4068fa6a04d28b58f0fd9ce5c428c656992fd1be18c
+PASS offline SVG 1280 73 observations, 6 forecasts 563c143262ccf5b2a6a9e4068fa6a04d28b58f0fd9ce5c428c656992fd1be18c
