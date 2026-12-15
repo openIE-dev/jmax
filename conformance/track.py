@@ -93,6 +93,26 @@ def validate_linux(evidence, version):
         require(len(set(hashes)) == 1, "Build, download and installed package disagree")
 
 
+def validate_solver(evidence, binary, key):
+    log = evidence["ivp.log" if key == "D02" else "constrained.log"]
+    require(log[0] == "JMax SHA256 " + binary, "Wrong solver executable")
+    if key == "D02":
+        for name, rate, count in (("rk45",1,21),("rosenbrock",1000,22)):
+            for rtol in (1e-5, 1e-8):
+                prefix = f"PASS {name} rate={rate} rtol={rtol} dense={count} max_abs="
+                rows = [line[len(prefix):] for line in log if line.startswith(prefix)]
+                require(len(rows) == 1 and 0 <= float(rows[0]) < 25*rtol, "Dense replay out of tolerance")
+    else:
+        for seed in (13, 29, 101, 502):
+            for point in ("(3,4)", "(0.2,0.3)"):
+                prefix = f"PASS seed={seed} target={point} residual="
+                rows = [line[len(prefix):] for line in log if line.startswith(prefix)]
+                require(len(rows) == 1, "Missing or duplicate projection")
+                violation, stationarity = map(float, rows[0].split(" stationarity="))
+                require(0 <= violation <= 1e-8 and 0 <= stationarity <= 1e-5,
+                        "Projection residual out of tolerance")
+
+
 def validate_replay(evidence, meta, key):
     """Match the tested Linux executable to the downloaded archive and receipt."""
     rows = evidence["payload.log"]
@@ -101,6 +121,8 @@ def validate_replay(evidence, meta, key):
     require(len(binary) == 64 and rows[0] == binary + "  jmax"
             and rows[1].endswith("  " + archive)
             and rows[1] in evidence["download-revision.log"], "Wrong release payload")
+    if key in ("D02", "D04"):
+        return validate_solver(evidence, binary, key)
     if key == "C03":
         log = evidence["complex.log"]
         require(log[0] == "JMax SHA256 " + binary, "Wrong matrix executable")
@@ -158,7 +180,7 @@ def score(base=BASE, snapshot=None):
                         require(n is not None, f"{key} missing {line}")
                         positions.append(n)
                     links.append(f'{REPO}/blob/main/conformance/evidence/{meta["version"]}/{file}#L{min(positions)}')
-                if key in ("C03", "I05"):
+                if key in ("C03", "I05", "D02", "D04"):
                     validate_replay(evidence, meta, key)
                 if key == "I02":
                     require("proof.json" in required, "Missing Lean receipts")

@@ -142,6 +142,25 @@ class Coverage(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate_replay({**records, name:altered}, meta, key)
 
+    def test_solver_references_and_residuals(self):
+        from track import validate_solver
+        path = self.base/'evidence/0.1.12'
+        binary = (path/'payload.log').read_text().split()[0]
+        for key, name, marker in [
+            ("D02", "ivp.log", " max_abs="),
+            ("D04", "constrained.log", " stationarity="),
+        ]:
+            with self.subTest(key=key):
+                lines = (path/name).read_text().splitlines()
+                validate_solver({name:lines}, binary, key)
+                with self.assertRaisesRegex(ValueError, "executable"):
+                    validate_solver({name:lines}, "other", key)
+                with self.assertRaisesRegex(ValueError, "tolerance"):
+                    validate_solver({name:[line.split(marker)[0]+marker+"nan" if marker in line else line
+                                           for line in lines]}, binary, key)
+                with self.assertRaises(ValueError):
+                    validate_solver({name:lines+lines}, binary, key)
+
     def test_scope_change(self):
         (self.base/'scope-v1.json').write_text("[]")
         with self.assertRaises(ValueError):score(self.base)

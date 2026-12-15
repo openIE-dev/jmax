@@ -137,6 +137,39 @@
       "adjoint_gradient_matches_finite_differences"
     ]
   },
+  "D02": {
+    "native.txt": [
+      "test analytic_stiff_fast_and_slow_modes_dense_output ... ok",
+      "test terminal_event_stops_work_and_preserves_the_last_partial_segment ... ok",
+      "test invalid_event_tolerances_and_nonfinite_states_are_errors ... ok",
+      "test exact_endpoint_and_plateau_are_recorded_once ... ok"
+    ],
+    "ivp.log": [
+      "PASS 8 analytic integrations and 20 rejected requests",
+      "PASS rk45 9 invalid requests failed without a result",
+      "PASS rk45 terminal 0 to 3 at 0.3",
+      "PASS rk45 terminal 1 to -2 at 0.7",
+      "PASS rosenbrock 9 invalid requests failed without a result",
+      "PASS rosenbrock terminal 0 to 3 at 0.3",
+      "PASS rosenbrock terminal 1 to -2 at 0.7"
+    ],
+    "payload.log": [
+      "  jmax"
+    ]
+  },
+  "D04": {
+    "native.txt": [
+      "feasibility_cannot_mask_failed_optimization_or_invalid_callbacks ... ok",
+      "inequality_active_projection_onto_disk ... ok"
+    ],
+    "constrained.log": [
+      "PASS 8 seeded projections with gradients, multiplier checks and exact repeats, 4 invalid requests",
+      "PASS mixed constraints and infeasible bounds with nonzero exit"
+    ],
+    "payload.log": [
+      "  jmax"
+    ]
+  },
   "E01": {
     "live-browser.txt": [
       "Table workflow PASS 390",
@@ -220,7 +253,7 @@
   "I05": {
     "offline.log": [
       "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
-      "jmax 0.1.11",
+      "jmax 0.1.12",
       "PASS missing verifier returned unverified and exit 2",
       "PASS counterexample returned without verifier and exit 1",
       "PASS deadline returned unverified and released temporary files",
@@ -231,7 +264,7 @@
       "test process_checks::excessive_diagnostics_cannot_earn_a_receipt ... ok"
     ],
     "proof.json": [
-      "\"jmax\": \"jmax 0.1.11\"",
+      "\"jmax\": \"jmax 0.1.12\"",
       "\"binary_sha256\":"
     ],
     "payload.log": [
@@ -334,15 +367,15 @@
   },
   "V01": {
     "checksums.log": [
-      "jmax-0.1.11-aarch64-apple-darwin.tar.gz: OK",
-      "jmax-0.1.11-aarch64-unknown-linux-gnu.tar.gz: OK",
-      "jmax-0.1.11-universal-macos.pkg: OK",
-      "jmax-0.1.11-x86_64-apple-darwin.tar.gz: OK",
-      "jmax-0.1.11-x86_64-pc-windows-msvc.msi: OK",
-      "jmax-0.1.11-x86_64-pc-windows-msvc.zip: OK",
-      "jmax-0.1.11-x86_64-unknown-linux-gnu.tar.gz: OK",
-      "jmax_0.1.11_amd64.deb: OK",
-      "jmax_0.1.11_arm64.deb: OK"
+      "jmax-0.1.12-aarch64-apple-darwin.tar.gz: OK",
+      "jmax-0.1.12-aarch64-unknown-linux-gnu.tar.gz: OK",
+      "jmax-0.1.12-universal-macos.pkg: OK",
+      "jmax-0.1.12-x86_64-apple-darwin.tar.gz: OK",
+      "jmax-0.1.12-x86_64-pc-windows-msvc.msi: OK",
+      "jmax-0.1.12-x86_64-pc-windows-msvc.zip: OK",
+      "jmax-0.1.12-x86_64-unknown-linux-gnu.tar.gz: OK",
+      "jmax_0.1.12_amd64.deb: OK",
+      "jmax_0.1.12_arm64.deb: OK"
     ],
     "docs-check.log": [
       "HTML byte matches 24 / 24"
@@ -352,10 +385,10 @@
     ],
     "tap-check.log": [
       "Syntax OK",
-      "Verified jmax-0.1.11-aarch64-apple-darwin.tar.gz",
-      "Verified jmax-0.1.11-x86_64-apple-darwin.tar.gz",
-      "Verified jmax-0.1.11-aarch64-unknown-linux-gnu.tar.gz",
-      "Verified jmax-0.1.11-x86_64-unknown-linux-gnu.tar.gz"
+      "Verified jmax-0.1.12-aarch64-apple-darwin.tar.gz",
+      "Verified jmax-0.1.12-x86_64-apple-darwin.tar.gz",
+      "Verified jmax-0.1.12-aarch64-unknown-linux-gnu.tar.gz",
+      "Verified jmax-0.1.12-x86_64-unknown-linux-gnu.tar.gz"
     ]
   },
   "V04": {
@@ -368,7 +401,7 @@
       "PASS amd64 debian:trixie new replay and purge",
       "PASS amd64 debian:trixie upgrade replay and purge",
       "PASS amd64 debian:bookworm rejected unmet libc6 dependency",
-      "PASS notices installed and 0.1.11 executable matches archive",
+      "PASS notices installed and 0.1.12 executable matches archive",
       "PASS proportional rows have rank 1"
     ],
     "deb-arm64.log": [
@@ -377,16 +410,16 @@
       "PASS arm64 debian:trixie new replay and purge",
       "PASS arm64 debian:trixie upgrade replay and purge",
       "PASS arm64 debian:bookworm rejected unmet libc6 dependency",
-      "PASS notices installed and 0.1.11 executable matches archive",
+      "PASS notices installed and 0.1.12 executable matches archive",
       "PASS proportional rows have rank 1"
     ],
     "rev-arm.log": [
-      "69eec6fcc42c6912630400e43701e55f92e7116f77bf27692a609bac60a40699  jmax_0.1.11_amd64.deb",
-      "af1e94bb9351d123aa962988d1adaec0d4f42fd64c8cac46a723cc17c2645654  jmax_0.1.11_arm64.deb"
+      "a97bab308001d4702396c98611d6e094ed6c5d0ea6502c2c7649db73fe28e020  jmax_0.1.12_amd64.deb",
+      "e447fb019dec3d6122ba2c253e5c05f9a4779a6c58f90a0775127c9080444e7d  jmax_0.1.12_arm64.deb"
     ],
     "rev-fw1.log": [
-      "69eec6fcc42c6912630400e43701e55f92e7116f77bf27692a609bac60a40699  jmax_0.1.11_amd64.deb",
-      "af1e94bb9351d123aa962988d1adaec0d4f42fd64c8cac46a723cc17c2645654  jmax_0.1.11_arm64.deb"
+      "a97bab308001d4702396c98611d6e094ed6c5d0ea6502c2c7649db73fe28e020  jmax_0.1.12_amd64.deb",
+      "e447fb019dec3d6122ba2c253e5c05f9a4779a6c58f90a0775127c9080444e7d  jmax_0.1.12_arm64.deb"
     ]
   },
   "W01": {
