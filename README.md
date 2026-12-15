@@ -1,5 +1,7 @@
 # JMax
 
+> **Check canceled denominators in JMax 0.1.29.** Ordinary CLI evaluation reports all values for `solve(x/x-1,x)`. Zero is undefined. Exclude every zero of the original denominator and recheck affected results. [Reproduce the issue](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/domains).
+
 > **Recompute results that used indexed writes inside functions.** JMax 0.1.18 could ignore an assignment such as `x[0] = 9` and return the old value. Version 0.1.19 rejects this operation. Upgrade to 0.1.29 and rerun the original script. [Reproduce the issue and verify the fix](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
 
 Keep fractions exact, request up to 200 significant digits and check polynomial roots, series, transforms and limits. [Explore the precision study](https://openie-dev.github.io/jmax/reference/precision.html).
