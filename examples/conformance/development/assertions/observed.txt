@@ -1,0 +1,21 @@
+2026-12-15
+Rust 9b59e0038ded3d02e9c92bbd8a1f42c4ea24ea8e
+Studio f9a113f6177623259656fb2ce43301dcb5b52f4a
+2408 passed, 0 failed, 1 ignored
+Ignored · crates/flowg-ingest-gguf/src/lib.rs - (line 14)
+Linux command line compiled from source
+error: unsupported operation: assert: Assertion failed in ratio at 2:3 · positive
+Negative exit 1, stdout empty
+  4.0
+PASS fresh CLI
+WASM 4ada01817a6390d5b4b5cc22192df879d99caba259e038e24ffb5d0a71bbd9a6
+PASS assertions, discarded results, diagnostic locations, loops and recovery
+candidate · 157 passing checks
+Assertions, discarded calls, locations and recovery PASS 1350
+Assertions, discarded calls, locations and recovery PASS 390
+live · 157 passing checks
+Assertions, discarded calls, locations and recovery PASS 1350
+Assertions, discarded calls, locations and recovery PASS 390
+PASS Studio upload, diagnostic, no rejected value and next run 390
+PASS Studio upload, diagnostic, no rejected value and next run 1350
+Production assets · 66 of 66 matched
