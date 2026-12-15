@@ -2,6 +2,16 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16), 2026-12-15
+
+JMax 0.1.16 fixes `convolve` on literal and generated vectors in the native runtime and browser. Try `convolve([1,2,3],[2,-1])`. The complete result is `[2,3,4,-3]`. Each pair of input elements costs one step from the shared two-million-step budget. Reusing the same saved result incurs no additional convolution charge. The output is capped at one million samples.
+
+The [editable filter notebook](https://github.com/openIE-dev/jmax/tree/v0.1.16/examples/signal-processing) compares FIR and IIR filters, phase, group delay, spectral density and 64 to 96 Hz resampling with SciPy. Empty inputs, nonfinite samples, invalid shapes and overflows produce errors. Existing scripts that use the explicit sum still work.
+
+[Installation and checksum instructions](https://openie-dev.github.io/jmax/install.html) · [Verification tracker](https://openie-dev.github.io/jmax/reference/dashboard.html)
+
+The Mac package has a Developer ID signature and no notarization ticket. The Intel slice was cross-compiled. Windows files are unsigned. Linux requires glibc 2.39 or newer.
+
 ## [0.1.15](https://github.com/openIE-dev/jmax/releases/tag/v0.1.15), 2026-12-15
 
 JMax 0.1.15 fixes repeated work when a saved user function result feeds multiple expressions. A stored sum over 700,000 terms can now be used three times without spending the iteration budget three times. Independent calls still count separately, and each comprehension item recomputes its own result.

@@ -1,0 +1,16 @@
+JMax 0.1.15
+jmax 0.1.15
+eff2bbae2bed5d83c8bf326420c9b186e74576801d4f91efcff5ee6d9fcc907f  jmax
+1 unsupported operation: Custom("convolve") on lists 9
+JMax 0.1.16
+d5bbde76f271f16d4e18d5a8f11aa6888a9624503efe85df11c0cd01c8469676 jmax
+8594fdf09a4e77dccb552c4d2487a14344fc5543e76edd69ec76c434443ea08d filters.jmnb
+cd3915dd560bcc25c71fcdd7a2033219ec57a1472f036d2cf744a5c1f2617f80 explicit.jmnb
+PASS 207 samples, largest absolute difference 2.220446049250313e-16
+PASS 104 samples, largest absolute difference 2.220446049250313e-16
+PASS 11 samples, largest absolute difference 2.220446049250313e-16
+PASS 104 samples, largest absolute difference 2.220446049250313e-16
+mac96 Convolution replay PASS
+fw1 Convolution replay PASS
+arm-final Convolution replay PASS
+msi Convolution replay PASS

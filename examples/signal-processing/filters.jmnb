@@ -35,7 +35,7 @@
     },
     {
       "type": "code",
-      "source": "fn main():\n  let pi = 3.141592653589793\n  let fc = 28.8/192.0\n  let win = [0.54-0.46*cos(2.0*pi*n/17.0) for n in 0..18]\n  let raw = [win[n]*sin(2.0*pi*fc*(n-8.5))/(pi*(n-8.5)) for n in 0..18]\n  let gain = sum(raw)\n  let taps = [x/gain for x in raw]\n  let samples = [0.25+sin(2.0*pi*6.25*n/64.0)+0.3*cos(2.0*pi*23.0*n/64.0) for n in 0..64]\n  let up = [samples[floor(i/3.0)]*(1.0-floor(((i%3)+2.0)/3.0)) for i in 0..190]\n  let interp = [3.0*x for x in taps]\n  let filtered = [sum(up[i-j]*interp[j] for j in 0..18 if i-j>=0 and i-j<190) for i in 0..207]\n  let output = [filtered[i] for i in 0..207 step 2]\n  let seconds = [i/96.0 for i in 0..104]\n  plot line seconds, output, title=\"Resampled voltage\", xlabel=\"Time (s)\", ylabel=\"Voltage (V)\"\n  [output[i] for i in 0..104 step 10]"
+      "source": "fn main():\n  let pi = 3.141592653589793\n  let fc = 28.8/192.0\n  let win = [0.54-0.46*cos(2.0*pi*n/17.0) for n in 0..18]\n  let raw = [win[n]*sin(2.0*pi*fc*(n-8.5))/(pi*(n-8.5)) for n in 0..18]\n  let gain = sum(raw)\n  let taps = [x/gain for x in raw]\n  let samples = [0.25+sin(2.0*pi*6.25*n/64.0)+0.3*cos(2.0*pi*23.0*n/64.0) for n in 0..64]\n  let up = [samples[floor(i/3.0)]*(1.0-floor(((i%3)+2.0)/3.0)) for i in 0..190]\n  let interp = [3.0*x for x in taps]\n  let filtered = convolve(up,interp)\n  let output = [filtered[i] for i in 0..207 step 2]\n  let seconds = [i/96.0 for i in 0..104]\n  plot line seconds, output, title=\"Resampled voltage\", xlabel=\"Time (s)\", ylabel=\"Voltage (V)\"\n  [output[i] for i in 0..104 step 10]"
     }
   ]
 }

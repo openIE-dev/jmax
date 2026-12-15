@@ -50,12 +50,26 @@ the CLI, and the Rust library. This page mirrors
 |---|---|
 | `fft(signal)` | Fast Fourier Transform (Cooley-Tukey). Returns magnitude spectrum. |
 | `ifft(spectrum)` | Inverse FFT. |
-| `convolve(a, b)` | Linear convolution. Version 0.1.15 rejects generated vector pairs. See the [explicit summation example](https://github.com/openIE-dev/jmax/tree/main/examples/signal-processing). |
+| `convolve(a, b)` | Full linear convolution of two nonempty, finite numeric vectors. See the [resampling notebook](https://github.com/openIE-dev/jmax/tree/main/examples/signal-processing). |
 | `fir_filter(signal, coeffs)` | FIR filter. |
 | `spectrogram(signal, win, hop)` | STFT magnitude spectrogram. |
 | `hann(n)` | Hann window of length n. |
 | `hamming(n)` | Hamming window of length n. |
 | `blackman(n)` | Blackman window of length n. |
+
+### Linear convolution
+
+In 0.1.16 or later, try this in a notebook or the Playground.
+
+```text
+let x = [i for i in 1..4]
+let h = [2.0,-1.0]
+convolve(x,h)
+```
+
+The result is `[2,3,4,-3]`. Samples beyond each end are zero. Inputs of lengths N and M produce N + M − 1 samples, including the tail. The direct kernel consumes N × M steps from the same two-million-step budget as loops. The limit for the output is one million samples. Save a result before reading it repeatedly in the same evaluation. Separate calls are charged individually.
+
+An empty vector, nested matrix, scalar operand, nonfinite sample or nonfinite result raises a diagnostic. Check the lengths, magnitudes and shapes before retrying. Version 0.1.15 rejected generated lists. The example README links to the comparison and provides the older explicit sum.
 
 ## Machine Learning
 

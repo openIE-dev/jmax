@@ -1,0 +1,1 @@
+PASS 75 spectra, ranks and pseudoinverses vs Julia 1.11.9 including four Penrose identities, worst normalized residual 3.716e-14

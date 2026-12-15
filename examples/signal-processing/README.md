@@ -1,6 +1,6 @@
 # Filter a sensor stream
 
-Open [filters.jmnb](./filters.jmnb) in [JMax Notebook](https://charlot-lang.dev/notebook/) and choose **Run fresh**. The four editable experiments also run from this directory with [JMax 0.1.15](https://github.com/openIE-dev/jmax/releases/tag/v0.1.15).
+Open [filters.jmnb](./filters.jmnb) in [JMax Notebook](https://charlot-lang.dev/notebook/) and choose **Run fresh**. The four editable experiments also run from this directory with [JMax 0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16).
 
 ```sh
 jmax notebook filters.jmnb --fresh --json
@@ -23,8 +23,14 @@ From this directory with JMax on PATH and uv installed, run the following comman
 uv run --with scipy==1.18.1 --with numpy==2.5.5 python check.py "$(command -v jmax)"
 ```
 
-[check.py](./check.py) calls SciPy independently of the JMax code. It compares 22 vectors with 1,443 entries per run, the plotted coordinates, and four cell results. Fresh and incremental runs each use a strict absolute error bound of 1e-8 in the stated units. The checker also modifies every vector in turn and requires rejection. Each VECTOR record in the [raw log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/filters.log) lists the measured values followed by the reference values.
+[check.py](./check.py) calls SciPy independently of the JMax code. It compares 22 vectors with 1,443 entries per run, the plotted coordinates, and four cell results. Fresh and incremental runs each use a strict absolute error bound of 1e-8 in the stated units. The checker also modifies every vector in turn and requires rejection. Each VECTOR record in the [raw log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/filters.log) lists the measured values followed by the reference values.
 
-JMax 0.1.15 rejects `convolve(up,interp)` on these generated lists. The last cell uses an explicit finite sum so the sample indices and zero padding can be audited. The comparison covers that calculation. No MATLAB or Octave filter toolbox was used.
+The last cell uses `convolve(up,interp)`. JMax 0.1.15 rejected this pair of generated vectors. To compare the new result with the older workaround, replace that assignment with the finite sum below. This form includes the same zero padding.
+
+```text
+let filtered = [sum(up[i-j]*interp[j] for j in 0..18 if i-j>=0 and i-j<190) for i in 0..207]
+```
+
+The notebook checks the built-in against an independently calculated full-rate convolution and the downsampled output. No MATLAB or Octave filter toolbox was used.
 
 For a short FFT example, run `jmax run fft.jm`. Bins 2 and 6 have magnitude 4.

@@ -1,0 +1,9 @@
+id,assembly,primary,spare,total
+chassis_main,Corridor Marker Housing (CNC 6061-T6 Anodized Aluminum),1.0,1.0,2.0
+carrier_4l,4L Rail-Gate Carrier PCB (JLC04161H),1.0,1.0,2.0
+te_core,TE-Core C3 Pro Mezzanine Module,1.0,1.0,2.0
+solar_harvest,Monocrystalline Solar & dT Harvester,1.0,1.0,2.0
+rf_bulkhead,50-Ohm RF Bulkhead (Dual 12 dBi Road-Axis Yagi + Omni),1.0,1.0,2.0
+heatsink_fins,Passive Conduction / Radiative Fins,1.0,1.0,2.0
+pod_wx,Modular TE-Pod: pod_wx,1.0,1.0,2.0
+pod_radar,Modular TE-Pod: pod_radar,1.0,1.0,2.0
