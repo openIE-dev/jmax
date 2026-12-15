@@ -4,9 +4,33 @@
 
 Use `jmax --help` to list commands and `jmax <command> --help` for their options.
 
+## Streaming SQL queries
+
+Download [power.csv](https://github.com/openIE-dev/jmax/blob/v0.1.24/examples/streaming/power.csv) and [power.schema.json](https://github.com/openIE-dev/jmax/blob/v0.1.24/examples/streaming/power.schema.json) to the same directory. Find readings of at least 8.25 mW from stations other than 003.
+
+```sh
+jmax query power.csv selected.csv --sql "SELECT seq, station, mw AS power FROM power WHERE mw >= 8.25 AND station <> '003'"
+jmax transcode selected.csv sample.json
+```
+
+The query streams five rows and keeps two in source order. The output schema keeps the unit on the renamed column. The station code is text. An unknown measurement passes a filter only if the predicate evaluates to true, for example `mw IS NULL`.
+
+| seq | station | power (mW) |
+|---:|---|---:|
+| 1 | 001 | 9.25 |
+| 4 | 001 | 8.25 |
+
+Use `query` for a single [typed CSV](#typed-table-conversion) with its companion schema. For small outputs, `transcode` can export other formats within its own limits. Large outputs can feed another query directly.
+
+- Specify the input filename without its extension after `FROM`. Bare names use ASCII case-insensitive lookup. Double quotes select an exact identifier. Single quotes mark strings. Double an embedded quote to escape it.
+- Select `*` or a list of different columns. Use `AS` to rename a column. Filter with comparisons, `AND`, `OR`, `NOT`, parentheses, inclusive `BETWEEN`, `IN`, `IS NULL` or `IS NOT NULL`. Comparisons require compatible types. Use null tests for lists and records.
+- The command performs one forward scan. It cannot join, sort, aggregate, run multiple statements or execute database commands. It validates every field, including fields omitted from the output.
+- Schema and individual record limits are 256 KiB each. A schema allows 256 fields in total and at most 12 levels of nesting. SQL allows 8,192 bytes, 512 tokens and 32 levels of predicate nesting. There is no whole-file input size or row-count limit on the scan.
+- Both destination paths must be new. JMax stages the output in the destination directory, so leave enough disk space for all matching rows. A malformed tail record cancels the write. The command is local to the native CLI and excluded from MCP.
+
 ## Scientific datasets
 
-Keep the axes of a receiver sweep intact while moving it between tools. Download [receiver.json](https://github.com/openIE-dev/jmax/blob/v0.1.23/examples/datasets/receiver.json). Each of the three frequencies has a power reading for two receivers and one time slot.
+Keep the axes of a receiver sweep intact while moving it between tools. Download [receiver.json](https://github.com/openIE-dev/jmax/blob/v0.1.24/examples/datasets_024/receiver.json). Each of the three frequencies has a power reading for two receivers and one time slot.
 
 ```sh
 jmax dataset receiver.json sweep.mat
@@ -36,7 +60,7 @@ Only array names, logical dimensions and finite binary64 values travel between f
 
 Move a typed table between CSV, JSON, Arrow IPC and Parquet with `jmax transcode`. Keep units, nested records and missing measurements together.
 
-Download [readings.json](https://github.com/openIE-dev/jmax/blob/v0.1.23/examples/exchange_023/readings.json) and run these commands in a new directory.
+Download [readings.json](https://github.com/openIE-dev/jmax/blob/v0.1.24/examples/exchange_024/readings.json) and run these commands in a new directory.
 
 ```sh
 jmax transcode readings.json sample.parquet
@@ -64,7 +88,7 @@ The native command accepts regular files up to 32 MiB, 100,000 rows, 256 fields 
 
 Unsupported inputs include Arrow streams, dictionary-typed Arrow fields, timestamps, decimals, maps, unsigned integers and nonfinite numbers. Use `jmax convert` for unit arithmetic. Transcoding preserves the unit label and leaves the measurement unchanged.
 
-[Reproduce the comparison with PyArrow](https://github.com/openIE-dev/jmax/tree/v0.1.23/examples/exchange_023).
+[Reproduce the comparison with PyArrow](https://github.com/openIE-dev/jmax/tree/v0.1.24/examples/exchange_024).
 
 ## Studio and notebooks
 

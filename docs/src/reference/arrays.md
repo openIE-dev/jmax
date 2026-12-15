@@ -1,6 +1,6 @@
 # Inspect multidimensional arrays
 
-> **Recompute results that used indexed writes inside functions.** JMax 0.1.18 could ignore an assignment such as `x[0] = 9` and return the old value. Version 0.1.19 rejects this operation. Upgrade to 0.1.23 and rerun the original script. [Reproduce the issue and verify the fix](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
+> **Recompute results that used indexed writes inside functions.** JMax 0.1.18 could ignore an assignment such as `x[0] = 9` and return the old value. Version 0.1.19 rejects this operation. Upgrade to 0.1.24 and rerun the original script. [Reproduce the issue and verify the fix](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
 
 Open [Receiver array in Studio](https://charlot-lang.dev/studio/?example=bands), or select **Files → Receiver array**. The input contains 24 simulated power readings in milliwatts. The axes represent three frequency bands, four times and two stations.
 
@@ -48,9 +48,9 @@ Use `+`, `-`, `.*` and `./` for elementwise operations with shaped arrays. The f
 
 ## Limits and verification
 
-JMax 0.1.23 supports real arrays up to 16 axes. The product of extents, counting each zero as 1 for resource checks, may be at most 262,144. Shape and broadcast limits apply before result allocation. A rank-zero shape `[]` holds one value. A zero-length axis holds no elements. Empty sums return zero and empty products return one. Mean and extrema reject an empty reduced axis. Duplicate axes, nonfinite outputs and nonbinary masks are errors.
+JMax 0.1.24 supports real arrays up to 16 axes. The product of extents, counting each zero as 1 for resource checks, may be at most 262,144. Shape and broadcast limits apply before result allocation. A rank-zero shape `[]` holds one value. A zero-length axis holds no elements. Empty sums return zero and empty products return one. Mean and extrema reject an empty reduced axis. Duplicate axes, nonfinite outputs and nonbinary masks are errors.
 
-The [replay kit](https://github.com/openIE-dev/jmax/tree/v0.1.23/examples/arrays) compares shapes and values against Julia 1.11.9. These checks cover value operations.
+The [replay kit](https://github.com/openIE-dev/jmax/tree/v0.1.24/examples/arrays) compares shapes and values against Julia 1.11.9. These checks cover value operations.
 
 ## Repair readings without losing the original
 
@@ -102,4 +102,4 @@ seen
 | `for x in a:` | `[1,2,3]` | `[1,8,3]` | GNU Octave 11.1.0 row vector |
 | `for x in live(a):` | `[1,8,3]` | `[1,8,3]` | Julia 1.11.9 vector |
 
-Use a named, fixed-length vector with `live`. The [replay files](https://github.com/openIE-dev/jmax/tree/v0.1.23/examples/arrays) contain both reference programs, captured values and the executable checks. The comparisons cover these specific behaviors. No MATLAB run is claimed.
+Use a named, fixed-length vector with `live`. The [replay files](https://github.com/openIE-dev/jmax/tree/v0.1.24/examples/arrays) contain both reference programs, captured values and the executable checks. The comparisons cover these specific behaviors. No MATLAB run is claimed.

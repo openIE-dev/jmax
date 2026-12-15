@@ -2,6 +2,11 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.24, 2026-12-15
+
+- [Filter and project typed CSV data](examples/streaming/) in a single pass. Rename fields, preserve units and use SQL null semantics.
+- Reject malformed rows, invalid projections and existing output paths. Keep file queries outside MCP.
+
 ## 0.1.23, 2026-12-15
 
 - [Inspect and convert scientific arrays](examples/datasets/) across MAT, HDF5, NetCDF, RDS and RData. Export a selected array as a JMax script.

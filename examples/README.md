@@ -1,5 +1,7 @@
 # jmax examples
 
+[Streaming queries](streaming/) filters a receiver log and compares bounded scans against SQLite.
+
 [Scientific datasets](datasets/) shows how to preserve array dimensions in five binary formats.
 
 [Typed file exchange](exchange/) covers nested JSON values, CSV with a companion schema, Arrow IPC and Parquet.
