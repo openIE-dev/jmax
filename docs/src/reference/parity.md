@@ -78,6 +78,12 @@ The result is `[-4, 13]` dB. The worst site needs another 4 dB to meet the reser
 
 The [production replay](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/browser-extrema.log) checks both widths and verifies that a failed calculation disables export until a valid result replaces it. Native support for this reduction starts in 0.1.14.
 
+## Solar power and tracking loss
+
+Open the [solar study](https://github.com/openIE-dev/jmax/tree/main/examples/solar) in [Notebook](https://charlot-lang.dev/notebook/). Compare the three curves at 400 W/m². The modeled peak drops from 89.20 W at 25 °C to 75.98 W at 55 °C. The final cell separates shade, a five-minute maximum-power tracking delay and converter clipping. Raising the 150 W cap changes only the clipping and delivered terms.
+
+The six conditions come from the [pvlib module example](https://pvlib-python.readthedocs.io/en/stable/gallery/iv-modeling/plot_singlediode.html). The [verification record](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/solar.log) compares 606 points and six peaks against pvlib, then checks twelve modeled intervals. Shade acts uniformly on one module. The sequence is synthetic and excludes substring bypass and storage. Field validation remains open.
+
 ## Numerical boundaries
 
 Use the native 0.1.14 CLI for these examples. Each command accepts `--json`. Successful evaluations return `ok: true`. A numerical error returns a diagnostic, exits with code 2 and omits the result. CLI usage errors may print help on standard error.

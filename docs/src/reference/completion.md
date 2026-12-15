@@ -1,6 +1,6 @@
 # JMax completion tracker
 
-**39.2% verified** · 47 of 120 criteria · 73 remaining · JMax 0.1.14 · 2026-12-15
+**40% verified** · 48 of 120 criteria · 72 remaining · JMax 0.1.14 · 2026-12-15
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
@@ -19,7 +19,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [0.1.13](https://github.com/openIE-dev/jmax/releases/tag/v0.1.13) · web 2ab45d54 | 39/120 | 32.5% | [F02](#track-f), [F03](#track-f) | — |
 | [0.1.13](https://github.com/openIE-dev/jmax/releases/tag/v0.1.13) · web 16ac86c5 | 40/120 | 33.3% | [M02](#track-m) | — |
 | [0.1.13](https://github.com/openIE-dev/jmax/releases/tag/v0.1.13) | 45/120 | 37.5% | [L03](#track-l), [L04](#track-l), [Q03](#track-q), [Q04](#track-q), [Q05](#track-q) | — |
-| [0.1.14](https://github.com/openIE-dev/jmax/releases/tag/v0.1.14) | 47/120 | 39.2% | [D03](#track-d), [D05](#track-d) | — |
+| [0.1.14](https://github.com/openIE-dev/jmax/releases/tag/v0.1.14) | 48/120 | 40% | [D03](#track-d), [D05](#track-d), [P02](#track-p) | — |
 
 [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
@@ -29,7 +29,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 |---|---:|---:|
 | 1 · Foundations | 13/25 | 52% |
 | 2 · Scientific workflows | 26/50 | 52% |
-| 3 · Extension and scale | 4/30 | 13.3% |
+| 3 · Extension and scale | 5/30 | 16.7% |
 | 4 · Customer studies | 4/10 | 40% |
 | 5 · Independent acceptance | 0/5 | 0% |
 
@@ -52,7 +52,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [M · Visualization](#track-m) | Makie · MATLAB · ggplot2 | 2/5 | 40% |
 | [N · Signals and communications](#track-n) | MATLAB · Octave | 1/5 | 20% |
 | [O · RF networks and instruments](#track-o) | MATLAB RF Toolbox · ThermoEdge | 3/5 | 60% |
-| [P · Energy and harvesting](#track-p) | ThermoEdge · MATLAB | 1/5 | 20% |
+| [P · Energy and harvesting](#track-p) | ThermoEdge · MATLAB | 2/5 | 40% |
 | [Q · Engineering delivery](#track-q) | ThermoEdge · GIS | 3/5 | 60% |
 | [R · Graphical modeling](#track-r) | MathWorks Simulink | 0/5 | 0% |
 | [S · Packages and interoperation](#track-s) | Julia Pkg · R · Python | 0/5 | 0% |
@@ -247,12 +247,12 @@ Phase 2 · Inputs from [N](#track-n), [M](#track-m) · [All workstreams](#workst
 
 <a id="track-p"></a>
 
-### P · Energy and harvesting — 20%
+### P · Energy and harvesting — 40%
 
 Phase 3 · Inputs from [D](#track-d), [E](#track-e) · [All workstreams](#workstreams)
 
 - **P01 · Verified · 100%** — Check SI energy, 1,001-point derivative estimates and invalid edit rollback on the native solar fixture.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L2296)
-- **P02 · Open · 0%** — Verify solar I-V curves, temperature, shading, MPPT losses and irradiance time series against published or measured curves.
+- **P02 · Verified · 100%** — Verify solar I-V curves, temperature, shading, MPPT losses and irradiance time series against published or measured curves.  [solar](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/solar.log#L5) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/payload.log#L1) [solar](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/solar.jmnb#L6)
 - **P03 · Open · 0%** — Compare thermal, vibration, optical and RF harvester models with conversion efficiency, startup thresholds and uncertainty bounds.
 - **P04 · Open · 0%** — Run a stateful storage and duty-cycle simulation including leakage, degradation, brownouts, outages and seasonal sensitivity.
 - **P05 · Open · 0%** — Optimize cost, autonomy and delivered bits per joule with clear labels for modeled, estimated and measured power.

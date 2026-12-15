@@ -227,6 +227,25 @@ def validate_replay(evidence, meta, key):
     if key == "D03":
         validate_boundaries(evidence["boundary.log"], binary)
         return
+    if key == "P02":
+        log = evidence["solar.log"]
+        require(log[0] == "JMax SHA256 " + binary and "Web revision " + meta["web"] in log,
+                "Solar replay revision mismatch")
+        for label, name in [("Notebook","solar.jmnb"),("Reference","solar-check.py"),
+                            ("Generator","solar-generate.py")]:
+            require(label + " SHA256 " + meta["files"][name] in log, "Solar input mismatch")
+        for mode in ("fresh","incremental"):
+            errors = [list(map(float,line.split()[3:])) for line in log
+                      if line.startswith("PASS solar " + mode + " ")]
+            bounds = (1e-8,1e-5,5.1e-7,1e-5,1e-5)
+            require(len(errors)==1 and len(errors[0])==len(bounds) and
+                    all(0 <= err < limit for err,limit in zip(errors[0],bounds)),
+                    "Solar reference outside tolerance")
+        budgets = [list(map(float,line.split()[2:])) for line in log if line.startswith("Energy Wh ")]
+        require(len(budgets)==2 and budgets[0]==budgets[1] and len(budgets[0])==5 and
+                all(0 < term < 200 for term in budgets[0]) and
+                abs(budgets[0][0]-sum(budgets[0][1:]))<1e-10, "Solar energy imbalance")
+        return
     if key == "Q05":
         log = evidence["city.log"]
         require(log[0] == "JMax SHA256 " + binary and "Web revision " + meta["web"] in log,
@@ -400,7 +419,7 @@ def score(base=BASE, snapshot=None):
                         require(n is not None, f"{key} missing {line}")
                         positions.append(n)
                     links.append(f'{REPO}/blob/main/conformance/evidence/{meta["version"]}/{file}#L{min(positions)}')
-                if key in ("C03", "I05", "D02", "D03", "D04", "D05", "F02", "F03", "Q03", "Q04", "Q05"):
+                if key in ("C03", "I05", "D02", "D03", "D04", "D05", "F02", "F03", "P02", "Q03", "Q04", "Q05"):
                     validate_replay(evidence, meta, key)
                 if key == "I02":
                     require("proof.json" in required, "Missing Lean receipts")

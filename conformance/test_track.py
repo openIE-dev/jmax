@@ -282,6 +282,22 @@ class Coverage(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "order"):
                 validate_mesh(lines, meta, binary)
 
+    def test_solar_replay(self):
+        from track import validate_replay
+        _, meta, _ = score(self.base)
+        files = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
+                 for f in meta['files']}
+        original = files["solar.log"]
+        for prefix, replacement, reason in [
+            ("PASS solar fresh ", "PASS solar fresh 0 0 0 0 nan", "tolerance"),
+            ("PASS solar incremental ", "PASS solar incremental 0 0 0 0", "tolerance"),
+            ("Energy Wh ", "Energy Wh 132 2 2 2 129", "imbalance"),
+            ("Notebook SHA256 ", "Notebook SHA256 invalid", "input mismatch")
+        ]:
+            files["solar.log"] = [replacement if s.startswith(prefix) else s for s in original]
+            with self.assertRaisesRegex(ValueError, reason):
+                validate_replay(files, meta, "P02")
+
     def test_scope_change(self):
         (self.base/'scope-v1.json').write_text("[]")
         with self.assertRaises(ValueError):score(self.base)

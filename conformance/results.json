@@ -619,6 +619,28 @@
       ]
     }
   },
+  "P02": {
+    "version": "0.1.14",
+    "evidence": {
+      "solar.log": [
+        "pvlib 0.15.2 Lambert W",
+        "PASS fresh 606 currents, 6 peaks, 12 intervals and 2 rejected alterations",
+        "PASS incremental 606 currents, 6 peaks, 12 intervals and 2 rejected alterations",
+        "PASS solar 35 results and 7 plots with PDF 390",
+        "PASS solar 35 results and 7 plots with PDF 1350",
+        "PASS verified 10 cells, 7 plots and source 390 12 pages e8213c0c02815831bf8f644ca06685ce778dc943764c10daa46df415675c92df",
+        "PASS verified 10 cells, 7 plots and source 1350 10 pages c41ab02d4cbf35abe190ec1cf5e93bd6b678153345d1baab31fc5b6f3c25bc2e"
+      ],
+      "payload.log": [
+        "  jmax"
+      ],
+      "solar.jmnb": [
+        "Solar module under changing light",
+        "One hour under moving shade",
+        "No field measurements"
+      ]
+    }
+  },
   "Q03": {
     "version": "0.1.14",
     "evidence": {
