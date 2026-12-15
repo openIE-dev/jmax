@@ -15,7 +15,7 @@ the CLI, and the Rust library. This page mirrors
 | `svd(A)` | Singular values via eigendecomposition of A'A. |
 | `qr(A)` | QR decomposition via Gram-Schmidt. |
 | `cholesky(A)` | Cholesky decomposition. A must be symmetric positive definite. |
-| `inv(A)` | Matrix inverse via Gauss-Jordan elimination. |
+| `inv(A)` | Matrix inverse. Singular or rectangular inputs produce an error. |
 | `det(A)` | Determinant via LU decomposition. |
 | `trace(A)` | Sum of diagonal elements. |
 | `rank(A)` | Matrix rank via SVD. |
@@ -29,7 +29,9 @@ the CLI, and the Rust library. This page mirrors
 
 | Signature | Description |
 |---|---|
-| `mean(data)` | Arithmetic mean. |
+| `sum(data)` | Compensated sum of the entries. |
+| `prod(data)` | Product of the entries. |
+| `mean(data)` | Arithmetic mean with compensated summation. |
 | `std(data)` | Standard deviation (sample). |
 | `var(data)` | Variance (sample). |
 | `median(data)` | Median value. |
@@ -144,7 +146,7 @@ the CLI, and the Rust library. This page mirrors
 | `integrate(f, x)` | Rule-based symbolic integration (linearity, power rule, standard functions). |
 | `expand(e)` | Distribute products and expand integer powers of sums. |
 | `simplify(e)` | Canonical simplification via equality-saturation (e-graph). |
-| `solve(expr, x)` | Solve polynomial equations exactly (linear, quadratic). |
+| `solve(expr, x)` | Linear and quadratic polynomials. See [real versus symbolic results](./parity.md). |
 | `grad(f, point)` | Gradient by reverse-mode automatic differentiation. |
 | `hessian(f, point)` | Full Hessian by second-order AD. |
 

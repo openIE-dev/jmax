@@ -7,7 +7,7 @@
 [![Docs](https://github.com/openIE-dev/jmax/actions/workflows/docs.yml/badge.svg)](https://openie-dev.github.io/jmax)
 
 
-JMax is what you'd build if you started from "I want MATLAB / Julia / R / Mathematica, but as a single self-contained tool with no install dance and 2,500 functions built in." It's a complete data-science surface, linear algebra, signal processing, plotting, statistics, ML primitives, projected onto [flowG](https://github.com/openIE-dev/flow-g) so the same code runs on CPU, Apple-silicon Metal, or WebGPU.
+JMax combines Rust numerical kernels, symbolic mathematics, plotting and engineering notebooks. See [scientific computing coverage](docs/src/reference/parity.md) for measured results and outstanding comparisons.
 
 Use [Studio](https://charlot-lang.dev/studio/) to explore designs in the browser. Export a notebook to run the same cells with the native CLI. The [Playground](https://charlot-lang.dev/playground/) runs single expressions.
 
@@ -23,7 +23,7 @@ Use [Studio](https://charlot-lang.dev/studio/) to explore designs in the browser
 
 ## Install
 
-Download [JMax 0.1.6](https://github.com/openIE-dev/jmax/releases/tag/v0.1.6) for macOS (Apple silicon or Intel), Linux (x86-64 or ARM64) or Windows (x86-64). The [installation guide](https://openie-dev.github.io/jmax/install.html) covers checksum verification and setup.
+Download [JMax 0.1.7](https://github.com/openIE-dev/jmax/releases/tag/v0.1.7) for macOS (Apple silicon or Intel), Linux (x86-64 or ARM64) or Windows (x86-64). The [installation guide](https://openie-dev.github.io/jmax/install.html) covers checksum verification and setup.
 
 ```sh
 brew install openie-dev/jmax/jmax

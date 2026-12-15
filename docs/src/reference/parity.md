@@ -1,0 +1,48 @@
+# Scientific computing coverage
+
+JMax 0.1.7 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
+
+## Numerical checks
+
+| Acceptance set | Passed | Coverage |
+|---|---:|---:|
+| Julia 1.11.9 comparison of matrix inverses | 60 / 60 | 100% |
+| Julia 1.11.9 comparison of linear solves | 60 / 60 | 100% |
+| R 4.5.2 summary statistics | 30 / 30 | 100% |
+| GNU Octave 11.1.0 statistics, FFT magnitudes and solves | 39 / 39 | 100% |
+| CLI and workspace regression groups | 4 / 4 | 100% |
+
+The Julia comparison uses a fixed random seed, real matrices of orders 2, 3, 5 and 8, three row rotations per order and five scales from 10⁻¹⁰⁰ to 10¹⁰⁰. It compares the entries against Julia, checks output dimensions and verifies both residuals. The largest error across those checks was 1.776 × 10⁻¹⁵ with a tolerance of 10⁻¹⁰. The sample does not establish accuracy on arbitrary ill-conditioned inputs.
+
+The [reproduction scripts](https://github.com/openIE-dev/jmax/tree/main/examples/conformance) run directly against a JMax executable. R and Octave each supplied 30 reference values for the mean, median, sum, sample standard deviation and sample variance across six datasets. Octave supplied five FFT magnitude spectra and four linear solves. Relative and absolute tolerances were both 10⁻¹⁰. Maximum absolute error divided by the larger of one and the absolute reference value was 6.521 × 10⁻¹⁶ for R and 5.246 × 10⁻¹⁵ for Octave.
+
+The regression groups cover scaled inverse shape, rejection of singular and rectangular inverses, polynomial versus matrix solve dispatch, and numerical reductions. Script, workspace, session and notebook cases exercise the same Rust interpreter. The interactive evaluator also has a separate numerical backend.
+
+## Try the regression cases
+
+Run each expression separately in the [Playground](https://charlot-lang.dev/playground/).
+
+| Expression | Expected result |
+|---|---|
+| `inv([[1e-15,0.0],[0.0,1e-15]])` | A 2 × 2 diagonal matrix with entries near 10¹⁵ |
+| `inv([[1,2],[2,4]])` | An error because the matrix is singular |
+| `solve(x^2-4,x)` | Two real roots, −2 and 2 |
+| `sum([1e16,1.0,-1e16])` | 1 |
+| `mean([1e16,1.0,-1e16])` | ⅓ within floating-point precision |
+
+Scripts return a sorted vector of distinct real roots for supported constant-coefficient linear and quadratic expressions. A negative discriminant yields an empty real vector. An identity has infinitely many solutions and produces a diagnostic. In the terminal, `jmax eval 'solve(x^2-4,x)'` formats symbolic roots as equations. A bound right-hand side in `solve(A,b)` requests a linear system solve.
+
+If you previously used JMax 0.1.6 to invert a matrix, repeat the calculation. A failed inverse could return scalar zero in a script. Check the output shape and residual before reusing old results.
+
+## Remaining comparisons
+
+| Reference | Evidence needed for the next milestone | Status |
+|---|---|---|
+| GNU Octave | Compare indexing, slicing, broadcasting and sparse or complex systems | Open |
+| R | Reproduce a formula model with missing data, intervals and residuals | Open |
+| MATLAB | Compare an instrument file through complex transforms, matching and bandwidth reporting | Open |
+| MathWorks Simulink | Reproduce a feedback model with multiple sample rates and timed events | Open |
+| Mathematica | Check domains, conditional roots, exclusions and assumptions | Open |
+| Julia | Replay a package project with a user-defined numeric type and benchmark allocations | Open |
+
+Equivalent results, source compatibility, package support and interactive tooling are tracked separately. A successful numerical comparison alone establishes none of the other three.

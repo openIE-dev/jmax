@@ -1,11 +1,6 @@
 # Numerics
 
-Beyond core linear algebra, JMax carries a deep numerical library: special
-functions, interpolation, polynomials, matrix decompositions, regression, and
-signal processing. The pieces that take and return numbers, vectors, or matrices
-are callable directly from `jmax eval` and `jmax run`; all of them are pure Rust,
-with no BLAS, LAPACK, or SciPy underneath, and each is verified against analytic
-or tabulated results.
+JMax includes special functions, interpolation, polynomials, matrix decompositions, regression and signal processing. See the [numerical checks](./parity.md) for current results and differences between interactive and script execution.
 
 ```bash
 jmax eval "gamma(0.5)"              # 1.7724538509  (sqrt(pi))

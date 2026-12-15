@@ -2,6 +2,14 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.7](https://github.com/openIE-dev/jmax/releases/tag/v0.1.7), 2026-12-14
+
+- Reject singular inverses and preserve matrix shape across small and large scales. Recompute results from 0.1.6 if a matrix inverse returned scalar zero.
+- Return a nonzero process status on evaluation errors.
+- Distinguish real polynomial roots in scripts from matrix solves and symbolic CLI output.
+- Use compensated sums and means and support vector and matrix products with `prod`.
+- Publish [scientific computing checks](docs/src/reference/parity.md) and their limits.
+
 ## [0.1.6], 2026-12-14
 
 ### Added
