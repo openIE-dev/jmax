@@ -14,6 +14,8 @@ Two-sided half-power brackets, asymmetric peak, clipping and overlap PASS
 Multiple resonances with distinct half-power levels PASS
 Resonance mode choice, inclusive bounds, unresolved peaks and filtered Pareto costs PASS
 Crossing bounds, inverse Q, boundary decisions, target distances and nontransitive overlaps PASS
+Hybrid crossings, multirate events, algebraic solve and diagnostic recovery PASS 390
+Hybrid crossings, multirate events, algebraic solve and diagnostic recovery PASS 1350
 Typed block diagram, unit errors, scope traces, file and layout recovery PASS 390
 Typed block diagram, unit errors, scope traces, file and layout recovery PASS 1350
 I/Q serial acquisition, calibration, gap, replay, spectrum and capture recovery PASS 390
@@ -25,7 +27,7 @@ Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 1350
 Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 390
 Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 1350
 Studio initial controls PASS
-Kernel URL revision PASS f4d83c9afdd600b00ae5
+Kernel URL revision PASS fa88f70fb836bfcb9178
 Units, derivative, mismatch and recovery PASS 1350
 Units, derivative, mismatch and recovery PASS 390
 RF plane, sphere rotation, marker, match, solve, CSV and SVG PASS 1350
@@ -33,9 +35,9 @@ RF plane, sphere rotation, marker, match, solve, CSV and SVG PASS 390
 Network notebook, DB angles, 12_21 order, marker and replay PASS 1350
 Circuit notebook fixture removal and overlay PASS 1350
 Network notebook, DB angles, 12_21 order, marker and replay PASS 390
+Circuit notebook fixture removal and overlay PASS 390
 Line notebook, marker and tolerance CSV PASS 1350
 Notebook edits, fresh run, reorder, stop, export and reload PASS 1350
-Circuit notebook fixture removal and overlay PASS 390
 Line notebook, marker and tolerance CSV PASS 390
 Notebook edits, fresh run, reorder, stop, export and reload PASS 390
 21-point sweep PASS 1350 max absolute error 2.498001805406602e-16
@@ -52,8 +54,8 @@ Sweep project replay PASS 390
 Station example PASS 390
 Studio unit sweep, CSV and report PASS 1350
 Studio RF report and power chart PASS 1350
-Network example, S12 vs S21, matrix export, ideal L match and invalid import PASS 1350
 Studio unit sweep, CSV and report PASS 390
+Network example, S12 vs S21, matrix export, ideal L match and invalid import PASS 1350
 Studio RF report and power chart PASS 390
 Network example, S12 vs S21, matrix export, ideal L match and invalid import PASS 390
 Circuit overlay, Gram matrix CSV, Touchstone roundtrip, unequal grids, cascade and fixture removal PASS 1350
@@ -69,8 +71,8 @@ Joint sweep, refinement, atomic apply and project replay PASS 390 72.5 56.7 92.3
 Operating band optimization and restoration PASS 390
 Operating band optimization and restoration PASS 1350
 Unpinned band minimum and atomic apply PASS 390
-Dense grid, sparse ties, pin alignment, refinement and replay PASS 390
 Unpinned band minimum and atomic apply PASS 1350
+Dense grid, sparse ties, pin alignment, refinement and replay PASS 390
 Dense grid, sparse ties, pin alignment, refinement and replay PASS 1350
 Two-sided bandwidth export and restoration PASS adaptive 390
 Adaptive resonance, comparison and history PASS 390 1092
@@ -92,11 +94,11 @@ Cost curve, selection, export and replay PASS 390
 Required margins, both directions, refinement and replay PASS 390
 Tradeoff constraints, Pareto set, refinement and replay PASS 390 63 12
 Resonance objectives, simultaneous constraints, pins, history and reset PASS 1350
+Line power, tolerance search, CSV, tune rollback, Smith sphere and one-port SOL PASS 390
+Studio PASS 390
 Held baseline, signed cost, release and replay PASS 1350
 Pinned designs, current rules, replacement and replay PASS 1350
 Frequency comparison, selection refresh and eight figures PASS 1350
-Line power, tolerance search, CSV, tune rollback, Smith sphere and one-port SOL PASS 390
-Studio PASS 390
 Operating range, summary, invalid selections and replay PASS 1350
 Loss cap, inverse search, refinement and replay PASS 1350
 Cost curve, selection, export and replay PASS 1350
@@ -109,16 +111,16 @@ Wide matrix rank, scaled singular values and pseudoinverse PASS 390
 Extrema, invalid vector and recovery PASS 390
 Captured comprehensions reuse each loop PASS 390
 Call reuse, distinct calls and per-iteration values PASS 390
-Convolution, limits and recovery PASS 390
-Typed methods and missing signature recovery PASS 390
 Array slicing and bounds recovery PASS 1350
+Convolution, limits and recovery PASS 390
 Wide matrix rank, scaled singular values and pseudoinverse PASS 1350
-Loop state and million-term generator PASS 390
-Scientific result and failure recovery PASS 390
+Typed methods and missing signature recovery PASS 390
 Extrema, invalid vector and recovery PASS 1350
 Captured comprehensions reuse each loop PASS 1350
-Notebook and playground transfer PASS 390
+Loop state and million-term generator PASS 390
+Scientific result and failure recovery PASS 390
 Call reuse, distinct calls and per-iteration values PASS 1350
+Notebook and playground transfer PASS 390
 Convolution, limits and recovery PASS 1350
 Typed methods and missing signature recovery PASS 1350
 Loop state and million-term generator PASS 1350

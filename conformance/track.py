@@ -604,7 +604,51 @@ def validate_diagram(evidence, meta):
                                     for y,ref in zip(row[1:],target)), f"Incorrect {case} trace")
 
 
+def validate_hybrid(evidence, meta):
+    """Recompute both hybrid trajectories including intermediate transitions."""
+    import hashlib
+    import re
+    from hybrid_reference import validate
+
+    tag = meta["web"][:12]
+    name = f"hybrid-{tag}.json"
+    require(name in evidence, "Missing hybrid receipt")
+    item = json.loads("\n".join(evidence[name]))
+    rust = meta.get("hybrid_rust", "")
+    require(re.fullmatch("[a-f0-9]{40}", rust) and item["rust"] == rust == meta["diagram_rust"]
+            and item["web"] == meta["web"], "Wrong hybrid revision")
+    logs = evidence.get(f"hybrid-{tag}.log", [])
+    require(logs[:2] == ["Rust " + rust, "Web revision " + meta["web"]], "Wrong hybrid build")
+    require(f'PASS {item["wasm"]} https://charlot-lang.dev/wasm/jmax_wasm_bg.wasm'
+            in evidence[f"site-{tag}.log"] and item["wasm"] + "  public/wasm/jmax_wasm_bg.wasm" in logs,
+            "Different hybrid kernel")
+    runs = item["runs"]
+    require(set(runs) == {"web", "live"} and runs["web"] == runs["live"], "Hybrid runs differ")
+    require(set(runs["live"]) == {"390", "1350"}, "Missing hybrid viewport")
+    for width, run in runs["live"].items():
+        require(set(run) == {"hybrid", "sampled", "coarse", "diagnostics"} and run["coarse"],
+                "Missing coarse events")
+        require(run["diagnostics"] == [
+            "Algebraic loop: singular or ill-conditioned. Cycle blocks b2, b3. Change a gain or add a state.",
+            "Relay chatter at b4 near 0 s. Check instantaneous feedback.",
+            "b4: lower threshold must be below upper threshold in SI.",
+            "Event budget exceeded (8192). Increase the sample period or reduce stop time.",
+        ], "Missing diagnostic")
+        require(re.fullmatch(r"Completed · 161 samples · 2 scope\(s\) · RK4 · 3 simultaneous equations · "
+                             r"up to ([1-9]|[1-4][0-9]|5[0-6]) bisections", run["hybrid"]["result"])
+                and run["sampled"]["result"] == "Completed · 49 samples · 2 scope(s) · RK4",
+                "Missing solver statistics")
+        for case in ("hybrid", "sampled"):
+            data = run[case]
+            require(logs.count(f"PASS hybrid export {width} {case}") == 1, "Missing hybrid export")
+            validate(case, data["csv"], data["events"], run["coarse"] if case == "hybrid" else None)
+            for key, suffix in (("csv", ".csv"), ("events", "-events.csv")):
+                sha = hashlib.sha256(data[key].encode()).hexdigest()
+                require(f"{sha}  examples/hybrid/{case}{suffix}" in logs, "Different example CSV")
+
+
 WEB_TESTS = {
+    "R03": "Hybrid crossings, multirate events, algebraic solve and diagnostic recovery PASS",
     "R01": "Typed block diagram, unit errors, scope traces, file and layout recovery PASS",
     "N04": "I/Q serial acquisition, calibration, gap, replay, spectrum and capture recovery PASS",
     "L03": "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS",
@@ -707,6 +751,8 @@ def score(base=BASE, snapshot=None):
                     validate_iq(evidence, meta)
                 if key == "R01":
                     validate_diagram(evidence, meta)
+                if key == "R03":
+                    validate_hybrid(evidence, meta)
                 if key == "T02":
                     validate_performance(evidence, meta)
                 if key == "V04":

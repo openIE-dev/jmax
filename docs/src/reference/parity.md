@@ -406,16 +406,16 @@ A capture holds up to 512 frames. Files are limited to 9 MiB, lines to 16 KiB of
 
 Keep the tab visible. The target is a nearest-rank 95th percentile of at most 120 ms per mode. Timing CSV measures from receipt of the complete line in the browser, or dispatch of a generated or replayed frame, through two animation-frame callbacks around the updated display. This includes browser processing and queueing. Receiver acquisition, line transmission and physical screen latency are outside the measurement. The automated check uses a simulated serial port with split lines in Chromium and exercises the actual decoder, Rust WebAssembly kernel, plots, export and replay.
 
-### I/Q measurements for Studio e3a94f8b4802
+### I/Q measurements for Studio 731ce78bfbff
 
 | Build | Width | Generated p95 | Simulated port p95 | Replay p95 |
 |---|---:|---:|---:|---:|
-| Candidate | 390 px | 37.8 ms | 34.1 ms | 38.4 ms |
-| Candidate | 1350 px | 45.3 ms | 37.4 ms | 46.8 ms |
-| Production | 390 px | 39.0 ms | 39.5 ms | 35.2 ms |
-| Production | 1350 px | 45.1 ms | 50.5 ms | 36.6 ms |
+| Candidate | 390 px | 32.3 ms | 34.7 ms | 37.8 ms |
+| Candidate | 1350 px | 35.1 ms | 36.0 ms | 36.7 ms |
+| Production | 390 px | 36.1 ms | 33.4 ms | 41.9 ms |
+| Production | 1350 px | 40.4 ms | 33.4 ms | 41.1 ms |
 
-[Raw timings and all 256 spectral bins](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/iq-e3a94f8b4802.json) cover 48 generated frames, 24 simulated port frames and 24 replay frames in each row. The reference is a direct transform of two ideal complex tones. Each calibrated bin must agree within 0.00001 dB.
+[Raw timings and all 256 spectral bins](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/iq-731ce78bfbff.json) cover 48 generated frames, 24 simulated port frames and 24 replay frames in each row. The reference is a direct transform of two ideal complex tones. Each calibrated bin must agree within 0.00001 dB.
 
 ## Simulate a block model
 
@@ -430,16 +430,30 @@ Each wire carries a real scalar. Select the two ports in either order. You can f
 | Gain | Multiply the input by a number and a unit, such as 0.8 Hz for a response rate. Use 1 for a dimensionless multiplier. |
 | Difference | Subtract input B from input A. Both must match the output dimension. |
 | Integrator | Accumulate the input over seconds, starting at the specified initial state in output units. |
+| Hold | Sample the input on a clock. Keep the initial value until the first tick, then hold the last sample. |
+| Relay | Start off. Switch on at or below the lower threshold and off at or above the upper threshold. Between them retain the last state. |
 | Scope | Display and export a converted signal. This block has no output port. |
 
 The Rust engine converts to SI before evaluating the graph. A power input can integrate to energy, so W into J is valid. An energy signal can display in Wh. An attempt to display that signal in V identifies the conflicting ports and suppresses export. Edits invalidate old traces. Keep the tab open to use Undo or Redo. Save a separate `.jmdg` file to transfer a diagram.
 
 ### Solver and file format
 
-The engine orders blocks by their dependencies. Integrators supply state at each stage, allowing continuous feedback. Purely algebraic cycles produce an error. Classical fourth-order Runge–Kutta updates all states together. The engine splits steps at source discontinuities, applies the old source value up to the boundary and reports the new value there. The CSV samples the uniform output grid, including both endpoints. For a fast transient, increase the step count and check convergence. This fixed-step implementation has no adaptive error estimate, multirate scheduler or general zero-crossing detector.
+The engine orders blocks by their dependencies. Integrators supply state at each stage, allowing continuous feedback. A linear algebraic loop with constant gains is solved at each stage using scaled pivoting and a residual check. Singular or poorly conditioned systems can stop the run. Inspect the reported cycle blocks and correct their gains or introduce a physical state. Classical fourth-order Runge–Kutta updates all states together. The engine splits steps at source discontinuities, applies the old source value up to the boundary and reports the new value there. The CSV samples the uniform output grid, including both endpoints. For a fast transient, increase the step count and check convergence. The fixed-step solver has no adaptive error estimate.
 
-The JSON schema identifier is `jmax.diagram.v1`. The root contains `schema`, `name`, `duration` in seconds, `steps`, `blocks` and `wires`. Blocks have an ID such as `b1`, a label, integer coordinates `x` and `y`, a lowercase kind, unit and numeric value. Steps add `at` in seconds and gains add `factor` for the multiplier unit. A wire names its source and destination by ID in `from` and `to` with destination `port` set to `a` or, for subtraction, `b`. Each non-scope block has one output. A bad schema, duplicate driver or missing block reference leaves the current diagram intact.
+### Inspect hybrid events
+
+Select **New** → **Charge regulator**. The net power changes when the store crosses 3 J or 1 J. Open **Events** and select **Events CSV** for every old and new value, with both scope readings after the change. The first cut happens at 5/6 s between uniform samples. Change the step count to 1 to see the same ten events across just two output points.
+
+Select **Two clock loop** to follow a command through holds with different periods. The command changes at 0.37 s, the first clock captures it at 0.64 s and the controller reacts at 0.8 s. At coincident clock ticks the holds sample a common snapshot after source steps and before hold updates. Relays then settle. The [models, exports and analytic comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/hybrid) include instructions for repeating the run. The separate Simulink comparison is pending.
+
+At each bracketed relay crossing, the solver bisects the interval up to 56 times and restarts from the crossing. A tangency or multiple crossings with the same endpoint sign can go undetected. Reduce the step size and compare results. The run stops if it cannot settle within 32 relay rounds or exceeds 8,192 events or 65,536 crossing probes.
+
+### Save and restore
+
+The JSON schema identifier is `jmax.diagram.v1`. The root contains `schema`, `name`, `duration` in seconds, `steps`, `blocks` and `wires`. Blocks have an ID such as `b1`, a label, integer coordinates `x` and `y`, a lowercase kind, unit and numeric value. Steps add `at` in seconds and gains add `factor` for the multiplier unit. Holds add the first tick `at` and `period` in seconds. The minimum period is 1 ns. Relays add `low` and `high` in the input unit `sense`. Their output is `value` when on and zero when off. A wire names its source and destination by ID in `from` and `to` with destination `port` set to `a` or, for subtraction, `b`. Each non-scope block has one output. A bad schema, duplicate driver or missing block reference leaves the current diagram intact.
 
 Limits are 128 KiB per file, 64 blocks, 128 wires, 16 scopes, 1–4096 steps and a duration from 1 ns through 10⁹ s. Layout coordinates span 0–3000 horizontally and 0–2000 vertically. Inputs may be disconnected in a draft. Connect them before running. The browser check covers saving, local restoration, reopening the file, moving blocks, correcting a unit error and comparing all 523 sample times across the three models. Independent cross-tool and hardware qualification remain open.
 
-[Candidate and production traces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-e3a94f8b4802.json) · [Graph build and file replays](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-e3a94f8b4802.log)
+[Candidate and production traces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-731ce78bfbff.json) · [Graph build and file replays](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-731ce78bfbff.log)
+
+[Hybrid event traces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/hybrid-731ce78bfbff.json) · [Solver build and example checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/hybrid-731ce78bfbff.log)

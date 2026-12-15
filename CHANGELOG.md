@@ -2,6 +2,10 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## Studio web update, 2026-12-15
+
+The [block editor](https://charlot-lang.dev/studio/) now supports independent sample clocks, hysteretic relays and linear algebraic feedback. Inspect and export switch times between plotted samples. [Two editable models](examples/hybrid/) include reference traces and an analytic checker. The independent Simulink comparison remains open. Native installers remain at 0.1.16.
+
 ## [0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16), 2026-12-15
 
 JMax 0.1.16 fixes `convolve` on literal and generated vectors in the native runtime and browser. Try `convolve([1,2,3],[2,-1])`. The complete result is `[2,3,4,-3]`. Each pair of input elements costs one step from the shared two-million-step budget. Reusing the same saved result incurs no additional convolution charge. The output is capped at one million samples.

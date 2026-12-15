@@ -20,6 +20,69 @@ class Coverage(unittest.TestCase):
     def change(self, **changes):
         self.results.write_text(json.dumps({**json.loads(self.results.read_text()), **changes}))
 
+    def test_multirate_reference_import(self):
+        # These are synthetic parser fixtures. They cannot certify an external run.
+        import contextlib
+        from hybrid_reference import compare_simulink, sampled
+        samples, events = sampled()
+        def encode(values):
+            return ','.join(str(float(v)) if not isinstance(v, str) else v for v in values)+'\n'
+        trace = 'time_s,b7,b8\n'+''.join(map(encode, samples))
+        transitions = 'time_s,block,event,before,after,b7,b8\n'+''.join(map(encode, events))
+        lines = ['time_s,voltage_V,action_V_per_s\n']
+        for i in range(241):
+            t, voltage, action = map(float, samples[i//5])
+            lines.append(encode([i/100, voltage+(i/100-t)*action, action]))
+        path = self.base/'synthetic.csv'
+        path.write_text(''.join(lines))
+        with contextlib.redirect_stdout(io.StringIO()):
+            compare_simulink(path, trace, transitions)
+        for idx, replacement in [(0, 'time,voltage,control\n'), (241, ''), (24, '0.24,0,0\n'),
+                                 (38, '0.37,100,0\n'), (65, '0.64,0,nan\n'), (81, '0.8,2,1\n')]:
+            changed = lines.copy()
+            changed[idx] = replacement
+            path.write_text(''.join(changed))
+            with self.subTest(row=idx), self.assertRaises(ValueError):
+                compare_simulink(path, trace, transitions)
+
+    def test_hybrid_replay(self):
+        from track import validate_hybrid
+        meta = json.loads((self.base/'baseline.json').read_text())
+        tag = meta['web'][:12]
+        name = f'hybrid-{tag}.json'
+        files = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
+                 for f in (name, f'site-{tag}.log', f'hybrid-{tag}.log')}
+        validate_hybrid(files, meta)
+        for failure in ('time', 'kind', 'sample', 'coarse', 'diagnostic', 'kernel', 'revision',
+                        'viewport', 'statistics', 'nonfinite', 'mismatch'):
+            data = json.loads('\n'.join(files[name]))
+            for stage in data['runs'].values():
+                run = stage['390']
+                if failure == 'time':
+                    run['hybrid']['events'] = run['hybrid']['events'].replace('0,b4,on', '0.01,b4,on', 1)
+                elif failure == 'kind':
+                    run['sampled']['events'] = run['sampled']['events'].replace('sample', 'step', 1)
+                elif failure == 'sample':
+                    run['sampled']['csv'] = run['sampled']['csv'].replace('0,2,-1.6', '0,1,-1.6', 1)
+                elif failure == 'coarse':
+                    del run['coarse']
+                elif failure == 'diagnostic':
+                    run['diagnostics'].pop()
+                elif failure == 'kernel':
+                    data['wasm'] = '0'*64
+                elif failure == 'revision':
+                    data['rust'] = 'f'*40
+                elif failure == 'viewport':
+                    del stage['1350']
+                elif failure == 'statistics':
+                    run['hybrid']['result'] = 'Completed'
+                elif failure == 'nonfinite':
+                    run['coarse'] = run['coarse'].replace('0,b4,on', 'nan,b4,on', 1)
+                else:
+                    data['runs']['live']['1350']['coarse'] = ''
+            with self.subTest(failure=failure), self.assertRaises(ValueError):
+                validate_hybrid({**files, name: [json.dumps(data)]}, meta)
+
     def test_diagram_replay(self):
         from track import validate_diagram
         meta = json.loads((self.base/'baseline.json').read_text())
@@ -293,7 +356,7 @@ class Coverage(unittest.TestCase):
         evidence = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
                     for f in meta['files']}
         tag = meta['web'][:12]
-        for key in ("M02", "L04", "L03", "N04", "R01"):
+        for key in ("M02", "L04", "L03", "N04", "R01", "R03"):
             if key not in json.loads(self.results.read_text()):
                 continue
             with self.subTest(key=key):

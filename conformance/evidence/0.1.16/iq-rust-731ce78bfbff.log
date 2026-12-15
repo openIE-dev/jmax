@@ -1,0 +1,196 @@
+Rust 9683a6aeb2037b2cbe1eb2d3bf0e48d5af7b0eff
+Web revision 731ce78bfbfff51c489d096471408d4ae703273b
+6c9f6948e6eb0ef971367a4550697ba26ec97030882c3095c6b475bd91aa6adc  crates/jmax-dsp/src/iq.rs
+3ccb8f99f91b4dbe17789de5d7edc9102b30ff357ce7ce0e958078993e325393  crates/jmax-wasm/src/lib.rs
+2e3bdc125ce018fd390385e303ad79552e06125c7952e7ec6b70aaab7983cb37  crates/jmax-wasm/Cargo.toml
+0bc24d73d6e198a559acf2371eccdd16155fd5926f9a9cec46ff504c6e42564c  public/wasm/jmax_wasm_bg.wasm
+0af39e0bdaf8d19d06ba5d4179c8d28596577b64f1d0fb94f0e524a136b0d656  public/wasm/jmax_wasm.js
+8525b660ceb4b99cfb3ad6be56e8b5cb7686cedce378382708c8a91bfdd7a7e6  public/wasm/jmax_wasm.d.ts
+15762751927e5c42f3eb1636787ec3882f2ce886aab896ecf654a4e2495d43a4  public/wasm/jmax_wasm_bg.wasm.d.ts
+9286da730db2ebecfa90338a56781a1916cbe8c7edac25544e74b1da109ef6b8  examples/iq/simulate.py
+cf4b21aed57a37226f241677878de09ed0364cb9400f9d8509a27248cf1b9c9b  examples/iq/check.mjs
+23869b7abc0841b88342eb9c7a9df7a1e01d98d46ba6c0f8edd4fd7c0e989a8d  examples/iq/two-tone.jsonl
+test extras::tests::bartlett_is_triangular_and_symmetric ... ok
+test extras::tests::convolve_hand_example_and_length ... ok
+test extras::tests::convolve_with_unit_is_identity ... ok
+test extras::tests::correlate_peaks_at_alignment ... ok
+test extras::tests::butterworth_lowpass_dc_and_attenuation ... ok
+test extras::tests::filtfilt_is_zero_phase ... ok
+test extras::tests::next_pow2_rounds_up ... ok
+test extras::tests::hann_hamming_endpoints_match_spec ... ok
+test extras::tests::periodogram_concentrates_tone_energy ... ok
+test extras::tests::rectangular_is_all_ones ... ok
+test extras::tests::power_spectral_density_alias_matches_periodogram ... ok
+test extras::tests::zero_pad_extends_and_truncates ... ok
+test tests::biquad_lowpass_passes_dc_blocks_high ... ok
+test tests::convolution_is_polynomial_product ... ok
+test iq::tests::iq_floor_and_invalid_frames ... ok
+test extras::tests::spectrogram_windowed_dimensions_and_tone_bin ... ok
+test tests::dft_matches_fft ... ok
+test tests::fft_finds_sinusoid_frequency ... ok
+test tests::fft_of_constant_is_dc_spike ... ok
+test tests::fir_impulse_response_is_the_taps ... ok
+test tests::lowpass_passes_dc_blocks_nyquist ... ok
+test tests::moving_average_smooths_constant ... ok
+test tests::ifft_inverts_fft ... ok
+test tests::parseval_holds ... ok
+test tests::windows_have_expected_shape ... ok
+test tests::spectrogram_dimensions ... ok
+test wavelet::tests::haar_level_one_matches_hand_computation ... ok
+test extras::tests::fir_highpass_blocks_dc_passes_high ... ok
+test wavelet::tests::energy_is_preserved ... ok
+test wavelet::tests::denoising_reduces_error_to_the_clean_signal ... ok
+test extras::tests::fir_lowpass_unity_dc_and_separation ... ok
+test wavelet::tests::perfect_reconstruction_all_wavelets ... ok
+test iq::tests::iq_signed_bins_recover_level_dc_and_phase_skew ... ok
+test tests::fft_of_delta_is_flat ... ok
+test extras::tests::fir_bandpass_passes_mid_only ... ok
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test autodiff::tests::hessian_of_cube ... ok
+test autodiff::tests::agrees_with_finite_differences ... ok
+test autodiff::tests::gradient_matches_analytic ... ok
+test autodiff::tests::hessian_matches_analytic_and_is_symmetric ... ok
+test cad_bridge::tests::test_create_box ... ok
+test cad_bridge::tests::test_boolean_subtract ... ok
+test autodiff::tests::ad_matches_symbolic_diff ... ok
+test autodiff::tests::derivative_of_cube ... ok
+test autodiff::tests::hvp_agrees_with_finite_difference_of_gradient ... ok
+test autodiff::tests::value_refuses_open_effect_gate ... ok
+test cad_bridge::tests::test_dispatch ... ok
+test cad_bridge::tests::test_translate ... ok
+test intelligence_dispatch::tests::test_attractor_name_aliases ... ok
+test intelligence_dispatch::tests::test_coverage_report ... ok
+test intelligence_dispatch::tests::test_resolve_deep_structural_template ... ok
+test intelligence_dispatch::tests::test_resolve_metacognition ... ok
+test intelligence_dispatch::tests::test_route_deep_structural_template ... ok
+test intelligence_dispatch::tests::test_resolve_softmax ... ok
+test intelligence_dispatch::tests::test_route_metacognition_needs_silicon ... ok
+test intelligence_dispatch::tests::test_route_threshold_crossing ... ok
+test intelligence_dispatch::tests::test_unknown_name_returns_none ... ok
+test intelligence_dispatch::tests::test_unknown_primitive_errors ... ok
+test modules::tests::all_modules_valid ... ok
+test modules::tests::build_map_basic ... ok
+test modules::tests::total_functions ... ok
+test modules::tests::build_map_with_alias ... ok
+test diagram::tests::event_inside_step_preserves_energy_and_layout ... ok
+test ode::tests::backward_euler_is_stable_on_stiff ... ok
+test ode::tests::rk45_solves_exponential_growth ... ok
+test ode::tests::rk45_solves_harmonic_oscillator ... ok
+test intelligence_dispatch::tests::test_attractor_from_name_all_37 ... ok
+test ode::tests::graph_rhs_time_dependent ... ok
+test diagram::tests::coincident_clocks_sample_atomically_and_have_a_bounded_schedule ... ok
+test optimize::tests::newton_finds_sqrt_two ... ok
+test tests::compile_refuses_open_effect_gate ... ok
+test optimize::tests::fits_line ... ok
+test diagram::tests::singular_loop_units_thresholds_and_chatter_are_diagnosed ... ok
+test optimize::tests::newton_reports_no_convergence_on_flat_derivative ... ok
+test optimize::tests::minimizes_shifted_quadratic ... ok
+test diagram::tests::rejects_bad_units_ports_and_drivers ... ok
+test optimize::tests::fits_exponential_decay ... ok
+test optimize::tests::newton_minimize_solves_rosenbrock ... ok
+test diagram::tests::simultaneous_feedback_uses_state_and_dimensional_gain ... ok
+test intelligence_dispatch::tests::test_resolve_deep_self_model_error ... ok
+test intelligence_dispatch::tests::test_resolve_threshold_crossing ... ok
+test ode::tests::graph_rhs_decays_with_ad_jacobian ... ok
+test optimize::tests::minimizes_with_a_transcendental_term ... ok
+test diagram::tests::hysteresis_finds_multiple_crossings_within_one_step ... ok
+test result: ok. 48 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test complex_literal ... ok
+test element_wise_multiply ... ok
+test determinant_call ... ok
+test fft_call ... ok
+test derivative_lowers_and_evaluates_numerically ... ok
+test full_pipeline_persist_and_interpret ... ok
+test if_statement ... ok
+test interpret_add ... ok
+test interpret_function_call ... ok
+test interpret_conditional ... ok
+test match_statement ... ok
+test interpret_multiply ... ok
+test matrix_literal ... ok
+test pipeline ... ok
+test matrix_multiply ... ok
+test plot_statement ... ok
+test scalar_multiply ... ok
+test power_operator ... ok
+test solve ... ok
+test sin_call ... ok
+test standalone_symbolic_expression_evaluates ... ok
+test statistical_functions ... ok
+test toplevel_statements_share_scope ... ok
+test svd_call ... ok
+test vector_norm ... ok
+test transpose ... ok
+test two_functions ... ok
+test scalar_add ... ok
+test toplevel_does_not_clobber_user_main ... ok
+test vector_literal ... ok
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test tests::derived_em_units_are_consistent ... ok
+test engineering_units::bad_atoms_and_ranges ... ok
+test tests::compound_units_and_dimensions ... ok
+test engineering_units::electrical_scales ... ok
+test tests::imperial_conversions ... ok
+test tests::energy_is_force_times_distance ... ok
+test tests::incompatible_dimensions_error ... ok
+test tests::metric_conversions ... ok
+test tests::quantity_arithmetic_tracks_dimension ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test frame_tests::outer_join_preserves_quoted_labels_and_blanks ... ok
+test geometry_tests::projected_rows_and_poles ... ok
+test frame_tests::join_rejects_large_duplicates_before_materializing ... ok
+test iteration_reuse_tests::convolution_handles_different_lengths_and_rejects_invalid_samples ... ok
+test notebook::tests::invalid_documents_are_rejected ... ok
+test frame_tests::malformed_tables_and_ambiguous_results_fail_cleanly ... ok
+test frame_tests::table_pipeline_preserves_ids_and_missing_values ... ok
+test session::tests::budget_never_wraps_or_admits_an_excess ... ok
+test notebook::tests::moves_edits_and_failures_never_return_stale_answers ... ok
+test script_tests::script_results_reach_the_browser ... ok
+test session::tests::changed_functions_and_their_dependents_are_never_substituted ... ok
+test session::tests::failed_edits_leave_previous_snapshot_intact ... ok
+test units::rf_checks::circuit_analysis ... ok
+test script_tests::invalid_shapes_return_an_error ... ok
+test notebook::tests::prefix_reuse_and_independent_main ... ok
+test notebook::tests::figures_belong_to_the_defining_cell ... ok
+test iteration_reuse_tests::many_small_comprehensions_share_captured_results ... ok
+test session::tests::independent_branches_match_clean_runs ... ok
+test network::tests::replay_and_termination ... ok
+test session::tests::least_recent_file_is_evicted ... ok
+test units::rf_checks::dimensions_and_shapes ... ok
+test units::rf_checks::fixture_roundtrip_and_rejections ... ok
+test units::rf_checks::dense_complex ... ok
+test units::rf_checks::lossless_resonance_flanks_conserve_power ... ok
+test units::rf_checks::complex_calculus ... ok
+test session::tests::data_and_operand_order_are_part_of_the_key ... ok
+test units::rf_checks::mixed_system_and_adjoint ... ok
+test units::tests::differentiate_in_si ... ok
+test units::tests::reject_bad_units_before_execution ... ok
+test units::rf_checks::generated_frequency_bands ... ok
+test units::tests::unrelated_scripts_skip_units ... ok
+test units::rf_checks::smith_coordinates ... ok
+test workspace_tests::extrema_reduce_vectors_and_rectangular_matrices ... ok
+test workspace_tests::main_and_vector_functions ... ok
+test workspace_tests::malformed_data_never_commits_a_partial_workspace ... ok
+test workspace_tests::extrema_require_nonempty_finite_numeric_data ... ok
+test workspace_tests::variables_and_figures_share_values ... ok
+test units::rf_checks::reject_invalid_domains ... ok
+test units::tests::mixed_scales ... ok
+test units::rf_checks::sol_standards ... ok
+test units::rf_checks::matched_attenuation ... ok
+test units::tests::display_conversion_keeps_si_for_following_arithmetic ... ok
+test network::tests::matching_and_bypass ... ok
+test units::rf_checks::line_power_and_scale ... ok
+test units::rf_checks::phase_steps_cover_hidden_resonances ... ok
+test iteration_reuse_tests::convolution_charges_each_kernel_once_within_shared_budget ... ok
+test iteration_reuse_tests::generator_results_are_charged_once_but_distinct_loops_keep_the_budget ... ok
+test iteration_reuse_tests::captured_user_call_runs_once_per_evaluation_frame ... ok
+test result: ok. 48 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.45s
+test crates/jmax-dsp/src/wavelet.rs - wavelet (line 21) ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+PASS capture 390 two-tone.jsonl 23869b7abc0841b88342eb9c7a9df7a1e01d98d46ba6c0f8edd4fd7c0e989a8d -6.0205959670997355 -21.938046113563257
+PASS capture 390 serial.jsonl 04d52d60f792e787ba7019371e265ef9459a2e36e911298a14a440e4fd8d0038 -6.022157475955473 -22.001942032563008
+PASS capture 1350 two-tone.jsonl 23869b7abc0841b88342eb9c7a9df7a1e01d98d46ba6c0f8edd4fd7c0e989a8d -6.0205959670997355 -21.938046113563257
+PASS capture 1350 serial.jsonl 04d52d60f792e787ba7019371e265ef9459a2e36e911298a14a440e4fd8d0038 -6.022157475955473 -22.001942032563008

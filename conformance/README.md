@@ -33,3 +33,7 @@ N04 requires a simulated serial transport, gap and calibration recovery, candida
 ### Typed block diagrams
 
 R01 binds the graph engine to `diagram_rust`, the Studio commit and the deployed WebAssembly digest. Each candidate and production run constructs a model from a blank canvas and exercises two more examples. The checker validates block IDs, layout, scales, wiring, the two scope columns for solar power and charge, the analytic feedback response and an independent unit conversion. Run [the comparison script](../examples/diagram/) against downloaded scope data to repeat the numerical checks. The [R02–R05 criteria](../docs/src/reference/completion.md#track-r) separately require multirate behavior, hybrid events, hierarchy and controller deployment.
+
+### Hybrid simulation
+
+R03 uses the same Rust revision and deployed kernel as R01. The [two hybrid examples](../examples/hybrid/) include the exported traces and event lists. The tracker recomputes both trajectories with rational time and state updates. It checks every sample and transition to absolute tolerance 1e−10, repeats the relay check on one output interval, checks the algebraic solve and bisection counts and requires four diagnostics. Both widths must pass in candidate and production runs, including a separate replay of the published files. R02 remains active with zero credit until an independent Simulink reference agrees at the sample and event times.

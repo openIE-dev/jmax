@@ -1,0 +1,131 @@
+{
+  "schema": "jmax.diagram.v1",
+  "name": "Charge regulator",
+  "duration": 8,
+  "steps": 160,
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "source",
+      "label": "Rated load",
+      "x": 26,
+      "y": 192,
+      "unit": "W",
+      "value": 3
+    },
+    {
+      "id": "b2",
+      "kind": "difference",
+      "label": "Load",
+      "x": 228,
+      "y": 192,
+      "unit": "W",
+      "value": 0
+    },
+    {
+      "id": "b3",
+      "kind": "gain",
+      "label": "Correction",
+      "x": 430,
+      "y": 192,
+      "unit": "W",
+      "value": 0.5,
+      "factor": "1"
+    },
+    {
+      "id": "b4",
+      "kind": "relay",
+      "label": "Charger",
+      "x": 26,
+      "y": 36,
+      "unit": "W",
+      "value": 5,
+      "sense": "J",
+      "low": 1,
+      "high": 3
+    },
+    {
+      "id": "b5",
+      "kind": "difference",
+      "label": "Net power",
+      "x": 228,
+      "y": 36,
+      "unit": "W",
+      "value": 0
+    },
+    {
+      "id": "b6",
+      "kind": "integrator",
+      "label": "Store",
+      "x": 430,
+      "y": 36,
+      "unit": "J",
+      "value": 0.5
+    },
+    {
+      "id": "b7",
+      "kind": "scope",
+      "label": "Energy",
+      "x": 632,
+      "y": 36,
+      "unit": "J",
+      "value": 0
+    },
+    {
+      "id": "b8",
+      "kind": "scope",
+      "label": "Correction",
+      "x": 632,
+      "y": 192,
+      "unit": "W",
+      "value": 0
+    }
+  ],
+  "wires": [
+    {
+      "from": "b1",
+      "to": "b2",
+      "port": "a"
+    },
+    {
+      "from": "b3",
+      "to": "b2",
+      "port": "b"
+    },
+    {
+      "from": "b2",
+      "to": "b3",
+      "port": "a"
+    },
+    {
+      "from": "b6",
+      "to": "b4",
+      "port": "a"
+    },
+    {
+      "from": "b4",
+      "to": "b5",
+      "port": "a"
+    },
+    {
+      "from": "b2",
+      "to": "b5",
+      "port": "b"
+    },
+    {
+      "from": "b5",
+      "to": "b6",
+      "port": "a"
+    },
+    {
+      "from": "b6",
+      "to": "b7",
+      "port": "a"
+    },
+    {
+      "from": "b3",
+      "to": "b8",
+      "port": "a"
+    }
+  ]
+}

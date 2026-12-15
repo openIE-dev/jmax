@@ -1,5 +1,7 @@
 # JMax
 
+[Inspect a switching charger or a two-clock controller](examples/hybrid/) in [Studio](https://charlot-lang.dev/studio/). Download the model, scope traces and event list to check the result independently.
+
 [Check an integral, root, special function or interpolation boundary](https://openie-dev.github.io/jmax/reference/parity.html#numerical-boundaries).
 
 [Fit a linear, binary or count model](https://openie-dev.github.io/jmax/reference/parity.html#regression-models) from a JSON file using `jmax lm` or `jmax glm`.
