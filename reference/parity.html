@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-88ccba6e.js";
+            window.path_to_searchindex_js = "../searchindex-fe4131d0.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-66ba242f.js"></script>
@@ -193,6 +193,10 @@
 </blockquote>
 <p><a href="./blueprint.html">Completion blueprint</a> · <a href="./completion.html">Percentage tracker</a></p>
 <p>JMax targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.</p>
+<h2 id="multi-file-projects-in-studio"><a class="header" href="#multi-file-projects-in-studio">Multi-file projects in Studio</a></h2>
+<p>Download <a href="https://raw.githubusercontent.com/openIE-dev/jmax/main/examples/conformance/development/project-editor/calibration.jmx">the calibration project</a> and open it in <a href="https://charlot-lang.dev/studio/">Studio</a>. The main script combines two identical stages, each multiplying its input by two. With a 5 W synthetic input the result is 20 W.</p>
+<p>Choose <strong>Symbols</strong> to see the function signature and its comment. Select a path to jump to a declaration. Rename <code>gain</code> to <code>amplify</code> and change the factor in <code>增益.jm</code> to three. Run the main script again and expect 45 W. <strong>Files → Backups → Restore before rename</strong> restores the earlier source. Run again to recover the original 20 W result. The separate script keeps its own <code>gain</code> function throughout.</p>
+<p>Use <code>include("folder/file.jm")</code> for declarations in another Studio file. Only project-relative paths are supported. Export a <code>.jmx</code> copy before clearing browser storage. See <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor">the replay guide</a> for backup limits, diagnostic tests and the differences from the native CLI.</p>
 <h2 id="gateway-planning-in-studio"><a class="header" href="#gateway-planning-in-studio">Gateway planning in Studio</a></h2>
 <p><a href="./site.html">Compare three gateway alternatives</a> using terrain profiles, a radio budget, outage windows, capacity, energy, access and costs. The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/site">replay</a> includes an independent calculation and a GIS reader. All service figures are modeled. Field checks remain pending.</p>
 <h2 id="three-dimensional-fields-in-studio"><a class="header" href="#three-dimensional-fields-in-studio">Three-dimensional fields in Studio</a></h2>
