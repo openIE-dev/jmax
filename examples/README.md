@@ -11,6 +11,7 @@ Choose a [native release](https://github.com/openIE-dev/jmax/releases) or open a
 
 | Example | Shows | Run |
 |---|---|---|
+| [`learning/`](./learning/) | train and reuse a model on synthetic solar data | `python3 examples/learning/check.py` |
 | [`hello/`](./hello/) | solve, eigenvalues, determinant | `jmax run examples/hello/hello.jm` |
 | [`linear-algebra/`](./linear-algebra/) | `\` solve, Cholesky, determinant | `jmax run examples/linear-algebra/solve.jm` |
 | [`signal-processing/`](./signal-processing/) | FFT, filter synthesis, phase, delay, power density and sample-rate conversion | `jmax notebook examples/signal-processing/filters.jmnb --fresh --json` |

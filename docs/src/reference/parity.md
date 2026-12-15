@@ -406,16 +406,16 @@ A capture holds up to 512 frames. Files are limited to 9 MiB, lines to 16 KiB of
 
 Keep the tab visible. The target is a nearest-rank 95th percentile of at most 120 ms per mode. Timing CSV measures from receipt of the complete line in the browser, or dispatch of a generated or replayed frame, through two animation-frame callbacks around the updated display. This includes browser processing and queueing. Receiver acquisition, line transmission and physical screen latency are outside the measurement. The automated check uses a simulated serial port with split lines in Chromium and exercises the actual decoder, Rust WebAssembly kernel, plots, export and replay.
 
-### I/Q measurements for Studio 1458ec6e0e87
+### I/Q measurements for Studio 3f0dc0601167
 
 | Build | Width | Generated p95 | Simulated port p95 | Replay p95 |
 |---|---:|---:|---:|---:|
-| Candidate | 390 px | 37.3 ms | 38.5 ms | 31.4 ms |
-| Candidate | 1350 px | 42.9 ms | 39.6 ms | 39.4 ms |
-| Production | 390 px | 35.2 ms | 32.0 ms | 46.4 ms |
-| Production | 1350 px | 44.0 ms | 45.1 ms | 34.9 ms |
+| Candidate | 390 px | 39.1 ms | 37.1 ms | 37.1 ms |
+| Candidate | 1350 px | 39.1 ms | 37.4 ms | 34.8 ms |
+| Production | 390 px | 39.6 ms | 37.1 ms | 34.5 ms |
+| Production | 1350 px | 38.8 ms | 33.5 ms | 38.3 ms |
 
-[Raw timings and all 256 spectral bins](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/iq-1458ec6e0e87.json) cover 48 generated frames, 24 simulated port frames and 24 replay frames in each row. The reference is a direct transform of two ideal complex tones. Each calibrated bin must agree within 0.00001 dB.
+[Raw timings and all 256 spectral bins](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/iq-3f0dc0601167.json) cover 48 generated frames, 24 simulated port frames and 24 replay frames in each row. The reference is a direct transform of two ideal complex tones. Each calibrated bin must agree within 0.00001 dB.
 
 ## Simulate a block model
 
@@ -470,10 +470,24 @@ The [Rust controller example](https://github.com/openIE-dev/jmax/tree/main/examp
 
 The two published studies compare the JMax model, native x86-64 software loop and native ARM64 execution with a closed-form rational solution. The controller traces matched byte for byte across machines. Checks include coincident clock order, 98 scope samples per signal and 45 model events across the two cases. The comparison covers arithmetic and logical time only. Physical I/O, wall-clock timing and the independent Simulink comparison remain unverified.
 
-[Candidate and production traces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-1458ec6e0e87.json) · [Graph build and file replays](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-1458ec6e0e87.log)
+### Validate and reuse a solar model
 
-[Hybrid event traces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/hybrid-1458ec6e0e87.json) · [Solver build and example checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/hybrid-1458ec6e0e87.log)
+In [Studio](https://charlot-lang.dev/studio/), choose **Machine learning**, select an estimator and press **Load example → Train and validate**. Save the final model, reload the page and predict with the [reordered batch](https://github.com/openIE-dev/jmax/blob/main/examples/learning/batch.csv). Each of the 90 simulated observations is held out exactly once. The final model uses all rows.
 
-[Project and script round trips](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/project-1458ec6e0e87.json) · [Native and headless comparisons](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/project-1458ec6e0e87.log)
+| Example | Out-of-fold score | Largest absolute discrepancy against scikit-learn |
+|---|---|---|
+| Power, ridge regression | 4.44922 W RMSE | 5.12 × 10⁻¹³ W |
+| Curtailment, binary logistic | 67 correct out of 90 | 2.05 × 10⁻¹¹ in probability |
+| Operating regimes, k-means | 0.13336 mean squared standardized distance | 1.81 × 10⁻¹⁵ in squared distance |
 
-[Generated controller and target traces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/controller-1458ec6e0e87.json) · [Builds and comparisons](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/controller-1458ec6e0e87.log)
+[Run the studies and independent checks](https://github.com/openIE-dev/jmax/tree/main/examples/learning). Both engines used the same validation rows. The scikit-learn comparison covers 90 held-out and nine final predictions for each method. Cluster IDs are local to a fit. These are random splits of synthetic data. They establish no field accuracy or future forecasting performance. Native installers at 0.1.16 predate this source command.
+
+[Candidate and production traces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-3f0dc0601167.json) · [Graph build and file replays](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-3f0dc0601167.log)
+
+[Hybrid event traces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/hybrid-3f0dc0601167.json) · [Solver build and example checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/hybrid-3f0dc0601167.log)
+
+[Project and script round trips](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/project-3f0dc0601167.json) · [Native and headless comparisons](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/project-3f0dc0601167.log)
+
+[Generated controller and target traces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/controller-3f0dc0601167.json) · [Builds and comparisons](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/controller-3f0dc0601167.log)
+
+[Learning runs and predictions](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/learn-3f0dc0601167.json) · [Native, browser and scikit-learn comparisons](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/learn-3f0dc0601167.log)

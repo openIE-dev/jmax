@@ -2,6 +2,10 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## Studio machine learning, 2026-12-15
+
+Train ridge regression, binary logistic classification and k-means with seeded cross-validation. Save a fitted model and score a named CSV batch in a new session. [Three studies](examples/learning/) include independent scikit-learn comparisons. The native learning command requires a source build. Released installers remain at 0.1.16.
+
 ## Model projects and controller examples, 2026-12-15
 
 Studio now supports [nested model projects](examples/project/), parameter sets, saved versions and editable model scripts. A separate [generator](examples/controller/) exports the supported two-clock feedback controller as a Rust library. The examples include native x86-64 and ARM64 traces with a simulated plant. Native installer versions are unchanged.

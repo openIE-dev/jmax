@@ -1,5 +1,7 @@
 # JMax
 
+[Train and reuse a solar model](examples/learning/) in [Studio](https://charlot-lang.dev/studio/). Compare regression, classification and clustering on held-out observations and reopen the model with reordered feature columns.
+
 [Run a solar station as a diagram or script](examples/project/) with named settings and checkpoints. [Generate a standalone Rust controller](examples/controller/) from a sampled voltage loop and compare its x86-64 and ARM64 traces.
 
 [Inspect a switching charger or a two-clock controller](examples/hybrid/) in [Studio](https://charlot-lang.dev/studio/). Download the model, scope traces and event list to check the result independently.

@@ -45,3 +45,5 @@ R04 checks a [solar project](../examples/project/) with two nested subsystems, a
 ### Generated controller
 
 R05 uses a [two-clock proportional controller](../examples/controller/) with a simulated integrator on a Linux x86-64 software loop and a Linux ARM64 target. For two clock arrangements the verifier compares integer schedules, JMax events and both native traces with an independent closed-form reference. It requires separate binary hashes, common generated source, reproducibility from the deployed engine, fault checks and byte-identical controller traces. The scope is a generated library for this graph family. No physical hardware loop or time-deadline qualification is claimed.
+
+G03 and G04 bind three [learning examples](../examples/learning/) to the native source revision, the deployed kernel and the browser runs at both widths. The tracker reconstructs seeded validation sets and checks training-only scaling, convex optimality or centroids, held-out metrics and batch predictions. The evidence includes separate scikit-learn fits, saved model imports, reordered headers, shape errors and recovery. It covers these numeric pipelines only.

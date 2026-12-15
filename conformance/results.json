@@ -10,11 +10,11 @@
         "extrema_require_nonempty_finite_numeric_data ... ok",
         "extrema_reduce_vectors_and_rectangular_matrices ... ok"
       ],
-      "web-1458ec6e0e87.txt": [
+      "web-3f0dc0601167.txt": [
         "Extrema, invalid vector and recovery PASS 390",
         "Extrema, invalid vector and recovery PASS 1350"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Extrema, invalid vector and recovery PASS 390",
         "Extrema, invalid vector and recovery PASS 1350"
       ]
@@ -34,7 +34,7 @@
       "wasm-result.log": [
         "PASS typed method dispatch, missing/ambiguous diagnostics and recovery"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Typed methods and missing signature recovery PASS 390",
         "Typed methods and missing signature recovery PASS 1350"
       ]
@@ -60,7 +60,7 @@
         "PASS 500000500000",
         "PASS [500000,1000000]"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Loop state and million-term generator PASS 390",
         "Loop state and million-term generator PASS 1350"
       ]
@@ -77,7 +77,7 @@
         "test invalid_subscripts_always_fail ... ok",
         "test edited_bounds_invalidate_cached_values_and_recover_after_errors ... ok"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Array slicing and bounds recovery PASS 390",
         "Array slicing and bounds recovery PASS 1350"
       ]
@@ -93,13 +93,13 @@
         "test matrix_selection_drops_only_scalar_axes ... ok",
         "test iteration_reuse_tests::captured_user_call_runs_once_per_evaluation_frame ... ok"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Array slicing and bounds recovery PASS 390",
         "Array slicing and bounds recovery PASS 1350",
         "Call reuse, distinct calls and per-iteration values PASS 390",
         "Call reuse, distinct calls and per-iteration values PASS 1350"
       ],
-      "web-1458ec6e0e87.txt": [
+      "web-3f0dc0601167.txt": [
         "Call reuse, distinct calls and per-iteration values PASS 390",
         "Call reuse, distinct calls and per-iteration values PASS 1350"
       ],
@@ -281,23 +281,23 @@
         "PASS fresh 15 shared cells",
         "PASS incremental 15 shared cells"
       ],
-      "web-1458ec6e0e87.txt": [
+      "web-3f0dc0601167.txt": [
         "Captured comprehensions reuse each loop PASS 390",
         "Captured comprehensions reuse each loop PASS 1350"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Captured comprehensions reuse each loop PASS 390",
         "Captured comprehensions reuse each loop PASS 1350"
       ],
       "mesh-web.log": [
-        "Web revision 1458ec6e0e8799f381144c9566e40b0b6a85240c",
+        "Web revision 3f0dc060116734b2e1cb127e2069f67aa9c8c34c",
         "PASS 12 grids, fields, second-order convergence and PDF 390",
         "PASS 15 shared cells and identical field summaries 390",
         "PASS 12 grids, fields, second-order convergence and PDF 1350",
         "PASS 15 shared cells and identical field summaries 1350"
       ],
       "mesh-audit.log": [
-        "Web revision 1458ec6e0e8799f381144c9566e40b0b6a85240c",
+        "Web revision 3f0dc060116734b2e1cb127e2069f67aa9c8c34c",
         "PASS verified 16 cells, 12 plots and units 390 21 pages 44f65f78500a9ccd309c48c32b4aa74fc6eb3bf88876d6d70339c08837dff0dc",
         "PASS verified 16 cells, 12 plots and units 1350 16 pages 3bf108252768dc0ac110d0790847e2e5f6fac1c4a1d8f274051f396da2741846"
       ]
@@ -309,7 +309,7 @@
       "native.txt": [
         "Native notebook and fresh results PASS"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Table workflow PASS 390",
         "Table workflow PASS 1350"
       ]
@@ -367,13 +367,75 @@
       ]
     }
   },
+  "G03": {
+    "version": "0.1.16",
+    "evidence": {
+      "learn-3f0dc0601167.json": [
+        "\"ridge\":",
+        "\"logistic\":",
+        "\"kmeans\":"
+      ],
+      "learn-3f0dc0601167.log": [
+        "standardized_ridge_agrees_with_closed_form_and_logistic_balances_classes ... ok",
+        "untouched_fold_is_independent_of_held_out_features_and_response ... ok",
+        "reject_bad_targets_leakage_constants_and_unbounded_work ... ok",
+        "live PASS independent ridge",
+        "live PASS independent logistic",
+        "live PASS independent kmeans",
+        "PASS scikit-learn ridge",
+        "PASS scikit-learn logistic",
+        "PASS scikit-learn kmeans"
+      ],
+      "site-3f0dc0601167.log": [
+        "13f703de977f883438acf1ff1eb7fa4335969d96747dad2084b2a2cda325fce5"
+      ],
+      "web-3f0dc0601167.txt": [
+        "Fold-isolated ridge, logistic and clustering, CSV validation and portable models PASS 390",
+        "Fold-isolated ridge, logistic and clustering, CSV validation and portable models PASS 1350"
+      ],
+      "live-3f0dc0601167.txt": [
+        "Fold-isolated ridge, logistic and clustering, CSV validation and portable models PASS 390",
+        "Fold-isolated ridge, logistic and clustering, CSV validation and portable models PASS 1350"
+      ]
+    }
+  },
+  "G04": {
+    "version": "0.1.16",
+    "evidence": {
+      "learn-3f0dc0601167.json": [
+        "\"ridge\":",
+        "\"logistic\":",
+        "\"kmeans\":"
+      ],
+      "learn-3f0dc0601167.log": [
+        "named_feature_permutation_and_invalid_model_recovery ... ok",
+        "live PASS portable ridge",
+        "live PASS portable logistic",
+        "live PASS portable kmeans",
+        "PASS scikit-learn ridge",
+        "PASS scikit-learn logistic",
+        "PASS scikit-learn kmeans"
+      ],
+      "site-3f0dc0601167.log": [
+        "13f703de977f883438acf1ff1eb7fa4335969d96747dad2084b2a2cda325fce5"
+      ],
+      "web-3f0dc0601167.txt": [
+        "Fold-isolated ridge, logistic and clustering, CSV validation and portable models PASS 390",
+        "Fold-isolated ridge, logistic and clustering, CSV validation and portable models PASS 1350"
+      ],
+      "live-3f0dc0601167.txt": [
+        "Fold-isolated ridge, logistic and clustering, CSV validation and portable models PASS 390",
+        "Fold-isolated ridge, logistic and clustering, CSV validation and portable models PASS 1350"
+      ]
+    }
+  },
   "H01": {
     "version": "0.1.16",
     "evidence": {
       "native.txt": [
         "polynomial_and_matrix_solve_are_distinct"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Scientific result and failure recovery PASS 390",
         "Scientific result and failure recovery PASS 1350"
       ]
@@ -488,7 +550,7 @@
   "L01": {
     "version": "0.1.16",
     "evidence": {
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Notebook edits, fresh run, reorder, stop, export and reload PASS 390",
         "Notebook edits, fresh run, reorder, stop, export and reload PASS 1350"
       ]
@@ -506,21 +568,21 @@
   "L03": {
     "version": "0.1.16",
     "evidence": {
-      "web-1458ec6e0e87.txt": [
+      "web-3f0dc0601167.txt": [
         "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 390",
         "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 1350",
         "JMax browser PASS"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 390",
         "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 1350",
         "JMax browser PASS"
       ],
-      "site-1458ec6e0e87.log": [
-        "Web revision 1458ec6e0e8799f381144c9566e40b0b6a85240c",
+      "site-3f0dc0601167.log": [
+        "Web revision 3f0dc060116734b2e1cb127e2069f67aa9c8c34c",
         "52 of 52 matched"
       ],
-      "pdf-1458ec6e0e87.log": [
+      "pdf-3f0dc0601167.log": [
         "pypdf 6.4.0",
         "Verified PDF text, figure, units, table and source 390",
         "Verified PDF text, figure, units, table and source 1350"
@@ -530,21 +592,21 @@
   "L04": {
     "version": "0.1.16",
     "evidence": {
-      "web-1458ec6e0e87.txt": [
+      "web-3f0dc0601167.txt": [
         "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 390",
         "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 1350",
         "JMax browser PASS"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 390",
         "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 1350",
         "JMax browser PASS"
       ],
-      "site-1458ec6e0e87.log": [
-        "Web revision 1458ec6e0e8799f381144c9566e40b0b6a85240c",
+      "site-3f0dc0601167.log": [
+        "Web revision 3f0dc060116734b2e1cb127e2069f67aa9c8c34c",
         "52 of 52 matched"
       ],
-      "nbformat-1458ec6e0e87.log": [
+      "nbformat-3f0dc0601167.log": [
         "nbformat 5.10.4",
         "Validated Jupyter 4.5 390",
         "Validated Jupyter 4.5 1350"
@@ -554,7 +616,7 @@
   "M01": {
     "version": "0.1.16",
     "evidence": {
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "RF plane, sphere rotation, marker, match, solve, CSV and SVG PASS 390",
         "RF plane, sphere rotation, marker, match, solve, CSV and SVG PASS 1350"
       ]
@@ -563,18 +625,18 @@
   "M02": {
     "version": "0.1.16",
     "evidence": {
-      "web-1458ec6e0e87.txt": [
+      "web-3f0dc0601167.txt": [
         "Linked scatter, histogram, cumulative distribution, band and row export PASS 390",
         "Linked scatter, histogram, cumulative distribution, band and row export PASS 1350",
         "JMax browser PASS"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Linked scatter, histogram, cumulative distribution, band and row export PASS 390",
         "Linked scatter, histogram, cumulative distribution, band and row export PASS 1350",
         "JMax browser PASS"
       ],
-      "site-1458ec6e0e87.log": [
-        "Web revision 1458ec6e0e8799f381144c9566e40b0b6a85240c",
+      "site-3f0dc0601167.log": [
+        "Web revision 3f0dc060116734b2e1cb127e2069f67aa9c8c34c",
         "52 of 52 matched"
       ]
     }
@@ -622,11 +684,11 @@
         "convolution_handles_different_lengths_and_rejects_invalid_samples ... ok",
         "convolution_charges_each_kernel_once_within_shared_budget ... ok"
       ],
-      "web-1458ec6e0e87.txt": [
+      "web-3f0dc0601167.txt": [
         "Convolution, limits and recovery PASS 390",
         "Convolution, limits and recovery PASS 1350"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Convolution, limits and recovery PASS 390",
         "Convolution, limits and recovery PASS 1350"
       ],
@@ -672,11 +734,11 @@
   "N04": {
     "version": "0.1.16",
     "evidence": {
-      "iq-1458ec6e0e87.json": [
+      "iq-3f0dc0601167.json": [
         "\"budget_ms\": 120",
         "\"calibration\": ["
       ],
-      "iq-rust-1458ec6e0e87.log": [
+      "iq-rust-3f0dc0601167.log": [
         "iq_signed_bins_recover_level_dc_and_phase_skew ... ok",
         "iq_floor_and_invalid_frames ... ok",
         "PASS capture 390 two-tone.jsonl",
@@ -684,14 +746,14 @@
         "PASS capture 1350 two-tone.jsonl",
         "PASS capture 1350 serial.jsonl"
       ],
-      "site-1458ec6e0e87.log": [
-        "098db4c3780ab0836ce7f9e0a86a8c5f35b3c90d78e37ae79aab3920d9000b16"
+      "site-3f0dc0601167.log": [
+        "13f703de977f883438acf1ff1eb7fa4335969d96747dad2084b2a2cda325fce5"
       ],
-      "web-1458ec6e0e87.txt": [
+      "web-3f0dc0601167.txt": [
         "I/Q serial acquisition, calibration, gap, replay, spectrum and capture recovery PASS 390",
         "I/Q serial acquisition, calibration, gap, replay, spectrum and capture recovery PASS 1350"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "I/Q serial acquisition, calibration, gap, replay, spectrum and capture recovery PASS 390",
         "I/Q serial acquisition, calibration, gap, replay, spectrum and capture recovery PASS 1350"
       ]
@@ -725,7 +787,7 @@
         "Import and clean replay PASS coupler.ts",
         "Incomplete record rejected PASS"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Network notebook, DB angles, 12_21 order, marker and replay PASS 390",
         "Network notebook, DB angles, 12_21 order, marker and replay PASS 1350"
       ]
@@ -734,7 +796,7 @@
   "O02": {
     "version": "0.1.16",
     "evidence": {
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Line power, tolerance search, CSV, tune rollback, Smith sphere and one-port SOL PASS 390",
         "Line power, tolerance search, CSV, tune rollback, Smith sphere and one-port SOL PASS 1350",
         "Circuit overlay, Gram matrix CSV, Touchstone roundtrip, unequal grids, cascade and fixture removal PASS 390",
@@ -745,7 +807,7 @@
   "O03": {
     "version": "0.1.16",
     "evidence": {
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Two-sided bandwidth export and restoration PASS phase 390",
         "Two-sided bandwidth export and restoration PASS phase 1350",
         "Adaptive resonance, comparison and history PASS 390",
@@ -882,7 +944,7 @@
         "PASS 8 assemblies for each unit, 12 blank readings, 11 pending installation checks",
         "Physical qualification pending",
         "PASS online and offline outputs identical",
-        "Web revision 1458ec6e0e8799f381144c9566e40b0b6a85240c",
+        "Web revision 3f0dc060116734b2e1cb127e2069f67aa9c8c34c",
         "PASS marker replayed on production 390",
         "PASS marker replayed on production 1350"
       ],
@@ -952,11 +1014,11 @@
   "R01": {
     "version": "0.1.16",
     "evidence": {
-      "diagram-1458ec6e0e87.json": [
+      "diagram-3f0dc0601167.json": [
         "\"draft\": {",
         "\"name\": \"Charge monitor\""
       ],
-      "diagram-1458ec6e0e87.log": [
+      "diagram-3f0dc0601167.log": [
         "test diagram::tests::event_inside_step_preserves_energy_and_layout ... ok",
         "test diagram::tests::simultaneous_feedback_uses_state_and_dimensional_gain ... ok",
         "test diagram::tests::rejects_bad_units_ports_and_drivers ... ok",
@@ -967,14 +1029,14 @@
         "PASS WASM graph loop 201 b5",
         "PASS WASM graph custom 81 b4"
       ],
-      "site-1458ec6e0e87.log": [
-        "098db4c3780ab0836ce7f9e0a86a8c5f35b3c90d78e37ae79aab3920d9000b16"
+      "site-3f0dc0601167.log": [
+        "13f703de977f883438acf1ff1eb7fa4335969d96747dad2084b2a2cda325fce5"
       ],
-      "web-1458ec6e0e87.txt": [
+      "web-3f0dc0601167.txt": [
         "Typed block diagram, unit errors, scope traces, file and layout recovery PASS 390",
         "Typed block diagram, unit errors, scope traces, file and layout recovery PASS 1350"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Typed block diagram, unit errors, scope traces, file and layout recovery PASS 390",
         "Typed block diagram, unit errors, scope traces, file and layout recovery PASS 1350"
       ]
@@ -987,12 +1049,12 @@
   "R03": {
     "version": "0.1.16",
     "evidence": {
-      "hybrid-1458ec6e0e87.json": [
+      "hybrid-3f0dc0601167.json": [
         "\"coarse\":",
         "\"diagnostics\":",
         "\"sampled\":"
       ],
-      "hybrid-1458ec6e0e87.log": [
+      "hybrid-3f0dc0601167.log": [
         "hysteresis_finds_multiple_crossings_within_one_step ... ok",
         "singular_loop_units_thresholds_and_chatter_are_diagnosed ... ok",
         "coincident_clocks_sample_atomically_and_have_a_bounded_schedule ... ok",
@@ -1001,14 +1063,14 @@
         "PASS hybrid 161 samples 10 events",
         "PASS sampled 49 samples 22 events"
       ],
-      "site-1458ec6e0e87.log": [
-        "098db4c3780ab0836ce7f9e0a86a8c5f35b3c90d78e37ae79aab3920d9000b16"
+      "site-3f0dc0601167.log": [
+        "13f703de977f883438acf1ff1eb7fa4335969d96747dad2084b2a2cda325fce5"
       ],
-      "web-1458ec6e0e87.txt": [
+      "web-3f0dc0601167.txt": [
         "Hybrid crossings, multirate events, algebraic solve and diagnostic recovery PASS 390",
         "Hybrid crossings, multirate events, algebraic solve and diagnostic recovery PASS 1350"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Hybrid crossings, multirate events, algebraic solve and diagnostic recovery PASS 390",
         "Hybrid crossings, multirate events, algebraic solve and diagnostic recovery PASS 1350"
       ]
@@ -1017,12 +1079,12 @@
   "R04": {
     "version": "0.1.16",
     "evidence": {
-      "project-1458ec6e0e87.json": [
+      "project-3f0dc0601167.json": [
         "\"script\": \"jmax-model 1",
         "\"name\": \"Commissioning\"",
         "\"name\": \"Overcast\""
       ],
-      "project-1458ec6e0e87.log": [
+      "project-3f0dc0601167.log": [
         "nested_versions_and_parameters_round_trip ... ok",
         "hierarchy_limits_and_version_corruption ... ok",
         "malformed_projects_are_rejected_before_execution ... ok",
@@ -1031,15 +1093,15 @@
         "web PASS script round trip and unknown parameter and version rejections",
         "live PASS script round trip and unknown parameter and version rejections"
       ],
-      "site-1458ec6e0e87.log": [
-        "a625d7665aad013778eabe26705bf4d0e2c9193444825a8ad25e9d235683d9c6",
-        "098db4c3780ab0836ce7f9e0a86a8c5f35b3c90d78e37ae79aab3920d9000b16"
+      "site-3f0dc0601167.log": [
+        "9e0c16aac49dfd1bc0d4dcaaa65fc9d245204275305b3a560c33e07ef26f5cb9",
+        "13f703de977f883438acf1ff1eb7fa4335969d96747dad2084b2a2cda325fce5"
       ],
-      "web-1458ec6e0e87.txt": [
+      "web-3f0dc0601167.txt": [
         "Nested subsystem copy, parameter isolation, version restore and script equivalence PASS 390",
         "Nested subsystem copy, parameter isolation, version restore and script equivalence PASS 1350"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Nested subsystem copy, parameter isolation, version restore and script equivalence PASS 390",
         "Nested subsystem copy, parameter isolation, version restore and script equivalence PASS 1350"
       ]
@@ -1048,13 +1110,13 @@
   "R05": {
     "version": "0.1.16",
     "evidence": {
-      "controller-1458ec6e0e87.json": [
+      "controller-3f0dc0601167.json": [
         "\"sampled\": {",
         "\"coincident\": {",
         "\"target.csv\":",
         "\"controller.rs\":"
       ],
-      "controller-1458ec6e0e87.log": [
+      "controller-3f0dc0601167.log": [
         "sil machine Linux x86_64",
         "target machine Linux aarch64",
         "production PASS generator 4 dependency checks, 11 unsupported or malformed graphs rejected",
@@ -1062,8 +1124,8 @@
         "production Local PASS sampled 49 samples 22 events 58 ticks per machine",
         "production Local PASS coincident 49 samples 23 events 49 ticks per machine"
       ],
-      "site-1458ec6e0e87.log": [
-        "098db4c3780ab0836ce7f9e0a86a8c5f35b3c90d78e37ae79aab3920d9000b16"
+      "site-3f0dc0601167.log": [
+        "13f703de977f883438acf1ff1eb7fa4335969d96747dad2084b2a2cda325fce5"
       ]
     }
   },
@@ -1111,7 +1173,7 @@
         "invalid_matrix_is_an_error_on_every_surface",
         "inverse_keeps_matrix_shape"
       ],
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Scientific result and failure recovery PASS 390",
         "Scientific result and failure recovery PASS 1350"
       ]
@@ -1141,7 +1203,7 @@
         "Verified jmax-0.1.16-aarch64-unknown-linux-gnu.tar.gz",
         "Verified jmax-0.1.16-x86_64-unknown-linux-gnu.tar.gz"
       ],
-      "site-1458ec6e0e87.log": [
+      "site-3f0dc0601167.log": [
         "52 of 52 matched"
       ]
     }
@@ -1183,7 +1245,7 @@
   "W01": {
     "version": "0.1.16",
     "evidence": {
-      "live-1458ec6e0e87.txt": [
+      "live-3f0dc0601167.txt": [
         "Tradeoff constraints, Pareto set, refinement and replay PASS 390",
         "Tradeoff constraints, Pareto set, refinement and replay PASS 1350",
         "Held baseline, signed cost, release and replay PASS 390",

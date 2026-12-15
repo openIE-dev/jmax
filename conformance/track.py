@@ -735,7 +735,57 @@ def validate_controller(evidence, meta):
         require(len(binaries)==2, "Identical executable across architectures")
 
 
+def validate_learning(evidence, meta):
+    """Reconstruct validation splits and evaluate each fitted model independently."""
+    from learning_reference import METHODS, compare, validate
+
+    tag = meta['web'][:12]
+    name = f'learn-{tag}.json'
+    require(name in evidence, 'No learning runs')
+    item = json.loads('\n'.join(evidence[name]))
+    log = evidence.get(f'learn-{tag}.log', [])
+    rust = meta.get('learn_rust', '')
+    require(len(rust) == 40 and all(c in '0123456789abcdef' for c in rust)
+            and item['rust'] == rust == meta['project_rust'] and item['web'] == meta['web']
+            and log[:2] == ['Rust '+rust, 'Web revision '+meta['web']], 'Wrong learning revision')
+    wasm = item['wasm']
+    require(f'PASS {wasm} https://charlot-lang.dev/wasm/jmax_wasm_bg.wasm' in evidence[f'site-{tag}.log']
+            and f'{wasm}  dist/wasm/jmax_wasm_bg.wasm' in log, 'Different learning engine')
+    require(set(item['native']) == set(item['inputs']) == set(METHODS), 'Missing estimator')
+    runs = item['runs']
+    require(set(runs) == {'web', 'live'} and runs['web'] == runs['live'], 'Learning replay changed')
+    require(set(runs['live']) == {'390', '1350'} and all(set(r) == set(METHODS)
+            for r in runs['live'].values()), 'Missing learning viewport or method')
+    for method in METHODS:
+        source = item['inputs'][method]
+        sha = hashlib.sha256(source.encode()).hexdigest()
+        require(f'{sha}  examples/learning/{method}.json' in log, 'Different training input')
+        req = json.loads(source)
+        require(req['config']['method'] == method, 'Different estimator')
+        pattern = f"PASS scikit-learn {method} 90 held-out and 9 final predictions, max absolute error "
+        matches = [s[len(pattern):] for s in log if s.startswith(pattern)]
+        require(len(matches) == 1 and 0 <= float(matches[0]) <= 1e-9, 'Independent fit differs')
+        native = item['native'][method]
+        validate(req, native['out'], native['prediction'])
+        require(any(line.startswith(f'PASS native {method} repeated fit, named feature order, 5 invalid batches, recovery ')
+                    for line in log), 'Native prediction checks missing')
+        for stage in ('web', 'live'):
+            require(f'{stage} PASS independent {method} 5 folds, 90 held-out rows, 9 predictions' in log
+                    and f'{stage} PASS portable {method} native agreement, reversed names, 6 rejections, recovery' in log,
+                    'Missing portable model check')
+        for data in runs['live'].values():
+            report = data[method]
+            compare(report['out'], native['out'])
+            compare(report['prediction'], native['prediction'])
+            problems = report['rejects']
+            require(len(problems) == 7 and all(text in msg for text, msg in zip(
+                ["exactly", "Missing feature", "exactly", "unique", "Missing or nonnumeric", "width", "Invalid model"],
+                problems)), 'Missing shape or schema rejection')
+
+
 WEB_TESTS = {
+    "G03": "Fold-isolated ridge, logistic and clustering, CSV validation and portable models PASS",
+    "G04": "Fold-isolated ridge, logistic and clustering, CSV validation and portable models PASS",
     "R04": "Nested subsystem copy, parameter isolation, version restore and script equivalence PASS",
     "R03": "Hybrid crossings, multirate events, algebraic solve and diagnostic recovery PASS",
     "R01": "Typed block diagram, unit errors, scope traces, file and layout recovery PASS",
@@ -842,6 +892,8 @@ def score(base=BASE, snapshot=None):
                     validate_diagram(evidence, meta)
                 if key == "R03":
                     validate_hybrid(evidence, meta)
+                if key in ("G03", "G04"):
+                    validate_learning(evidence, meta)
                 if key == "R04":
                     validate_project(evidence, meta)
                 if key == "R05":
@@ -925,6 +977,15 @@ def render(base=BASE):
         a,b,p = tally([r for r in rows if r["phase"] == i])
         out.append(f"| {i} · {name} | {a}/{b} | {p} |")
     out += ["", "## Workstreams", "", "| Area | Reference | Verified | Progress |", "|---|---|---:|---:|"]
+    tag = meta["web"][:12]
+    labels = {f"learn-{tag}.json": "Fits and predictions", f"learn-{tag}.log": "Independent comparisons",
+              f"web-{tag}.txt": "Candidate tests", f"live-{tag}.txt": "Production tests",
+              f"site-{tag}.log": "Deployed files"}
+
+    def proof_link(url):
+        file = url.rsplit("/", 1)[-1].split("#", 1)[0]
+        return f"[{labels.get(file, file)}]({url})"
+
     sections = []
     for t in plan:
         code = t["id"]
@@ -935,11 +996,11 @@ def render(base=BASE):
         sections += ["", f'<a id="track-{code.lower()}"></a>', "", f'### {code} · {t["area"]} — {p}', "",
                      f'Phase {t["phase"]} · Inputs from {deps} · [All workstreams](#workstreams)', ""]
         for r in group:
-            proofs = " ".join(f"[{url.split('/')[-1].split('.')[0]}]({url})" for url in r["evidence"].split())
+            proofs = " ".join(proof_link(url) for url in r["evidence"].split())
             state = r["state"].capitalize()
             sections.append(f'- **{r["id"]} · {state} · {r["completion"]}** — {r["criterion"]} {r["note"]} {proofs}'.rstrip())
     out += ["", "## Acceptance criteria", ""] + sections
-    payload = json.dumps(dict(rows=rows, phases=STAGES, version=meta["version"], date=meta["tested"]),
+    payload = json.dumps(dict(rows=rows, phases=STAGES, labels=labels, version=meta["version"], date=meta["tested"]),
                          ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     template = (base / "dashboard.html").read_text()
     require(template.count("__DATA__") == 1, "Missing dashboard data marker")

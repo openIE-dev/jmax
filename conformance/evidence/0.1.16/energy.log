@@ -13,7 +13,7 @@ Brownouts 0.0 59.0 22.0 109.0
 Winner 0.6093397849001934 1.0 17.0 16.0 2.0 2.0 28.0 54.0 2265.470557589512 26.0
 PASS incremental 12 source bounds, 4 seasons/outages, 27 designs and 3 altered results rejected
 PASS impossible service constraint gives no design and no tie
-Web revision 1458ec6e0e8799f381144c9566e40b0b6a85240c
+Web revision 3f0dc060116734b2e1cb127e2069f67aa9c8c34c
 PASS energy 66 results and 2 plots with PDF 390
 PASS energy 66 results and 2 plots with PDF 1350
 PASS verified 14 cells, 2 plots and source 390 9 pages 2a4c34f08668e274461aa65fa3d23d24d7c36f6fa1e7c01403219544fe1e592f

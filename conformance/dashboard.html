@@ -96,7 +96,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:.94rem}
 <footer class="wrap">Filters change the visible criteria. Percentages always use the full scope. Open a workstream to see its evidence and remaining work.</footer>
 <script id="dataset" type="application/json">__DATA__</script>
 <script>
-const {rows,phases,version,date}=JSON.parse(document.getElementById('dataset').textContent);
+const {rows,phases,version,date,labels}=JSON.parse(document.getElementById('dataset').textContent);
 const get=id=>document.getElementById(id);
 const el=(tag,content='',className='')=>{const x=document.createElement(tag);x.className=className;x.textContent=content;return x};
 const credit=items=>items.reduce((a,b)=>a+b.credit,0);
@@ -116,7 +116,9 @@ function criterion(r){
  if(r.evidence){
   const proofs=el('div','','proof');
   for(const url of r.evidence.split(' ')){
-   const proof=el('a',url.split('/').pop().split('.')[0].replaceAll('-',' '));
+   const file=url.split('/').pop().split('#')[0];
+   const proof=el('a',labels[file]||file);
+   proof.title=file;
    proof.href=url;proofs.append(proof)
   }
   body.append(proofs)

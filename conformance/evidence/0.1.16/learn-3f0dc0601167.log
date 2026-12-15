@@ -1,0 +1,92 @@
+Rust b0ee1726ad78268a8e6de835c594f2738f9f404c
+Web revision 3f0dc060116734b2e1cb127e2069f67aa9c8c34c
+13f703de977f883438acf1ff1eb7fa4335969d96747dad2084b2a2cda325fce5  dist/wasm/jmax_wasm_bg.wasm
+1a6c3d268de8b723c1114db93cbf24fae3aa8fbbf8779a763a7f40857defda9a  crates/jmax-stat/Cargo.toml
+9b03b8cca0fa10194a94b97ec04e43eadbecf6c624d0d168096f598c2c62432a  crates/jmax-stat/src/lib.rs
+00f82231ec66e9f0565ebd663c865702570a81eb1667e7de26e84d2282b5ced1  crates/jmax-stat/src/learning.rs
+c5448238a10a90fa248a7492cdcdb19e1133817b1dd968ebf3f59d4c7574837d  crates/jmax-stat/src/learning/fit.rs
+6c51d8e4ff1b54d563b880bf7f55d41f3bb4dbd6ba1b94f4abc5da38673fbba8  crates/jmax-wasm/Cargo.toml
+a40fb688ceb5d7a50752cf130d77dc810c511b5a934da78b954cefa3292dcdab  crates/jmax-wasm/src/lib.rs
+a055b070f4f35d62306b14f0eb5dccef911ffbf84cefa84c1582a005c2866c0c  crates/bin/jmax-cli/src/main.rs
+b99f85bbf5fda37852880dc31ea73a4004c0b79bc8a55fa9dad72919900552c5  crates/bin/jmax-cli/src/cmd_learn.rs
+825f58fbd80b70a77bdc53f7e0f4707fb290e52920c63267261944c3adefb840  crates/jmax-stat/src/learning/tests.rs
+a5963c25f8d554d3a3f8a7f1d586987f5f6948e160c60dc55589d1491fd35043  src/components/BlockModel.astro
+bdf8a5f7c71ed2b5b7fd35645e763501e51a256a215279264dea4fa31a9423d2  src/components/Learning.astro
+ab7eb3e715eec3a61aed5eeb0858f6e5d61bdc6489cac199544c06534fa49578  src/pages/studio.astro
+d7cfd1f2a8a33a5392d0a021b51cd0ad7aae0d664047c7521c81814795dccbe3  src/studio/main.js
+c0d0ebffd1c0e02bf22ff156a403c5ab80ac2e32c4f2f818a6b1f7854d018afd  src/studio/learn.js
+5c2618b72801739cc13382dff0e61787effc82b3e42375791011888e33a4ce9f  src/studio/learn-data.js
+27459181ee13cc41bf348e6b707589a0680cc20ba9616ce23cd2bdda691fdb8a  src/studio/learn-plot.js
+5375b70162c16c2cf5e27e86b3582923fb5028de96a8618737f5dbba8dbd0222  src/studio/learn.css
+93dbe43b2bc4bd71b484ffaac904a387785a2b9e3ce2e5e7f75af02e5754383b  e2e/learn.mjs
+696986b5835600c77fffc51b37e6f90256ade6ac68c394a75f1c594dae16391c  src/studio/diagram-project.js
+f97eb9de6a78473b6825cee0fe5f1d2c200e753cac0239c71d39ee8b499758ae  e2e/projects.mjs
+37e36110427e7cdcbfcc2c8124ac7b0dc2d7f3356c64ea196b51d9eeda84821a  public/studio-kernel.js
+17de830667fca0dc0b59c40f2422dd506f16e81e49d793de6ea4dd00a7924b92  src/studio/diagram.js
+9703c2f3b91caeca96be4d4f491c6688786e0e857ced82d2b0d6e9c82a6d3a1b  src/studio/diagram.css
+fabb459f6110c7ab21672042a4da6fc559752a23aa796e8c211be8b45004b4b9  src/studio/diagram-data.js
+e3d8a9a703697c96a0220307459d0ec4464e5ecb9c3fb9e9036d70c6eddabdab  src/studio/diagram-view.js
+869bbd7cc0b1c7b59e51d50a9af69a1df5d9c9f89beadc5f5b16ba4ba1313d58  e2e/verify.mjs
+9d22d9bf62f9d35e7de025b15c17866dd6a393ee00504666b28b6b56eb1f0e84  e2e/diagram.mjs
+50e5e696115e7796c8035f53072248f69d22d6a39540b6ad49206ae92b87f4c5  e2e/hybrid.mjs
+13f703de977f883438acf1ff1eb7fa4335969d96747dad2084b2a2cda325fce5  public/wasm/jmax_wasm_bg.wasm
+d5163fc695b5e4b32af2ab4947f79e7b3432b7f4783e30643bc26a9e0632919d  public/wasm/jmax_wasm.js
+14a6978be2d19c3f10224e801c06121ac58cb09c52f29f398d3caaf0d32b14a3  public/wasm/jmax_wasm.d.ts
+b3c8d71b04560a040f4dec0c689aaa5db6b4fd5c8ad1b126ca841ff7917f6b37  public/wasm/jmax_wasm_bg.wasm.d.ts
+1d385409caca9756b1e5ef6288513dbf17db60795ae192ccc69f06651e662de6  examples/learning/README.md
+cc5dfd7157e087c089fe59fc746588cac495963997e1508be774861c8988959c  examples/learning/batch.csv
+b63fdf330fd7851239fc59c944e425e222a71b7d3f0fccf610d8cff510961327  examples/learning/batch.json
+ab7c08498c13b1bb70a3ddece1bcfe4d5161d905f6bba440fbbad823d4c8df85  examples/learning/check.mjs
+9a9cda7f99dfa7274bfaaa78f64c7fcc51ff3525f7f8eb010c2c69b19442c6f2  examples/learning/check.py
+bacb2c75a653fb359555998834578aa1c933ac4e1cccec0c89b3d0f74a533d61  examples/learning/kmeans-model.json
+d4c38b0e7e04dc9e08366f8bc024b7156874fe558c75f5acb0c7992707e59297  examples/learning/kmeans-prediction.json
+195673c516bef323c902f1a5c335f0c582f271cd626f5aa294cccb2502c9c313  examples/learning/kmeans-report.json
+7f43a9c249b070914fc4f53697bd8b12827b1bd9fa4657ecd32d1243993e92e7  examples/learning/kmeans.csv
+e0650f8910bb0a889f233409da9dd6ba474fe480b1fad75624456882b1ff7417  examples/learning/kmeans.json
+e9358a99496eea23d8234877e6c418b1056853377769751ce653851a38044cc1  examples/learning/logistic-model.json
+51dedbe6a02248ea3fd795442cee25e52f77e03e6f9568ede1d10b7a4d5f11b5  examples/learning/logistic-prediction.json
+9651ba233a49a5bad34ffb381810b029bbf5befbc5e673f5e5e14c6008e796b3  examples/learning/logistic-report.json
+c0789fea394a3d8af38cba62ecce863c76488b580a45df906b840acaaab54198  examples/learning/logistic.csv
+09ea7cf9dc1b747f6ab0d735edad190a0590e22208d113fe6ca5cc00ce64ecf1  examples/learning/logistic.json
+fe9c43a591d154fdd9b61a59b0d2b0a29cdf73e99530b8dcbef87da62e079583  examples/learning/ridge-model.json
+432c0305ce4ab938c5011e1028f99e98bdf211d7d095e1badaae974960395af2  examples/learning/ridge-prediction.json
+0958559f4493d87e07bf4958602a40052a38051ec3889cabca7e2f14678ba85d  examples/learning/ridge-report.json
+df33b0c38954633bed6ed83a527d5eb251cfbbea337c9b981c8320c96f0b6e2d  examples/learning/ridge.csv
+97479c2e0af09c8667376ebdc4f081aec624ddf8fbc0325a88a6ff1aa19c0b1c  examples/learning/ridge.json
+203c4785fdcb7e2bebd398e9dfdb0aade4a5128c49d34514553ed7e27259b07d  examples/learning/run.mjs
+4c148a320f9cae1cba856fd74506185b413aed07d9a77889816ced4f4d9e6038  examples/learning/sklearn_compare.py
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 51 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test learning::tests::standardized_ridge_agrees_with_closed_form_and_logistic_balances_classes ... ok
+test learning::tests::named_feature_permutation_and_invalid_model_recovery ... ok
+test learning::tests::reject_bad_targets_leakage_constants_and_unbounded_work ... ok
+test learning::tests::untouched_fold_is_independent_of_held_out_features_and_response ... ok
+test result: ok. 49 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 48 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.50s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+JMax source build 08c678eb70704fe5a6a67c892e3bf19074827629c717415ae4b94d89976e7b86
+PASS native ridge repeated fit, named feature order, 5 invalid batches, recovery {'mae': 3.6134447790996207, 'r2': 0.993414638860178, 'rmse': 4.4492194500740085}
+PASS native logistic repeated fit, named feature order, 5 invalid batches, recovery {'accuracy': 0.7444444444444445, 'brier': 0.15297856556729905, 'log_loss': 0.4665687143483371}
+PASS native kmeans repeated fit, named feature order, 5 invalid batches, recovery {'mean_distance': 0.337610002859885, 'mean_squared_distance': 0.13336434841040476}
+scikit-learn 1.6.1 numpy 2.2.6
+PASS scikit-learn ridge 90 held-out and 9 final predictions, max absolute error 5.1159e-13
+PASS scikit-learn logistic 90 held-out and 9 final predictions, max absolute error 2.0445e-11
+PASS scikit-learn kmeans 90 held-out and 9 final predictions, max absolute error 1.8041e-15
+web PASS independent ridge 5 folds, 90 held-out rows, 9 predictions
+web PASS independent logistic 5 folds, 90 held-out rows, 9 predictions
+web PASS independent kmeans 5 folds, 90 held-out rows, 9 predictions
+web PASS portable ridge native agreement, reversed names, 6 rejections, recovery
+web PASS portable logistic native agreement, reversed names, 6 rejections, recovery
+web PASS portable kmeans native agreement, reversed names, 6 rejections, recovery
+live PASS independent ridge 5 folds, 90 held-out rows, 9 predictions
+live PASS independent logistic 5 folds, 90 held-out rows, 9 predictions
+live PASS independent kmeans 5 folds, 90 held-out rows, 9 predictions
+live PASS portable ridge native agreement, reversed names, 6 rejections, recovery
+live PASS portable logistic native agreement, reversed names, 6 rejections, recovery
+live PASS portable kmeans native agreement, reversed names, 6 rejections, recovery

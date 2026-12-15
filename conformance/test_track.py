@@ -79,6 +79,61 @@ class Coverage(unittest.TestCase):
             with self.subTest(problem=problem), self.assertRaises(ValueError):
                 validate_controller({**files,name:[json.dumps(receipt)],log:logs},meta)
 
+    def test_learning_replay(self):
+        from track import validate_learning
+        meta = json.loads((self.base/'baseline.json').read_text())
+        tag = meta['web'][:12]
+        name, log = f'learn-{tag}.json', f'learn-{tag}.log'
+        original = {f:(self.base/'evidence'/self.version/f).read_text().splitlines()
+                    for f in (name, log, f'site-{tag}.log')}
+        validate_learning(original, meta)
+        for case in ('seed', 'rows', 'leak', 'metrics', 'class', 'cluster', 'coefficient', 'prediction',
+                     'features', 'shape', 'width', 'revision', 'engine', 'stale', 'native', 'file', 'refit'):
+            with self.subTest(case=case):
+                files = dict(original)
+                item = json.loads('\n'.join(files[name]))
+                native = item['native']
+                fold = native['ridge']['out']['folds'][0]
+                if case == 'seed':
+                    fold['fitted']['seed'] += 1
+                if case == 'rows':
+                    fold['validation_rows'][0] = fold['validation_rows'][1]
+                if case == 'leak':
+                    fold['fitted']['mean'] = native['ridge']['out']['model']['mean']
+                if case == 'metrics':
+                    native['logistic']['out']['metrics']['brier'] += .01
+                if case == 'class':
+                    native['logistic']['prediction']['classes'][0] ^= 1
+                if case == 'cluster':
+                    native['kmeans']['out']['model']['parameters'][1][0] += .2
+                if case == 'coefficient':
+                    fold['fitted']['parameters'][0][0] += 1
+                if case == 'revision':
+                    item['web'] = '0'*40
+                if case == 'engine':
+                    item['wasm'] = '0'*64
+                if case == 'file':
+                    item['inputs']['ridge'] += ' '
+                if case == 'stale':
+                    del item['runs']['live']['390']
+                if case == 'refit':
+                    files[log] = [l.rsplit(' ', 1)[0]+' 1e-5' if l.startswith('PASS scikit-learn logistic ')
+                                  else l for l in files[log]]
+                if case == 'native':
+                    files[log] = [l for l in files[log] if not l.startswith('PASS native ridge ')]
+                for stage in item['runs'].values():
+                    if case == 'width':
+                        del stage['390']
+                    if case == 'shape':
+                        stage['1350']['ridge']['rejects'].pop()
+                    if case == 'prediction':
+                        stage['1350']['logistic']['prediction']['predictions'][0] += 1
+                    if case == 'features':
+                        stage['1350']['kmeans']['out']['model']['features'].reverse()
+                files[name] = [json.dumps(item)]
+                with self.assertRaises(ValueError):
+                    validate_learning(files, meta)
+
     def test_project_replay(self):
         from track import validate_project
         meta = json.loads((self.base/'baseline.json').read_text())
@@ -440,7 +495,7 @@ class Coverage(unittest.TestCase):
         evidence = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
                     for f in meta['files']}
         tag = meta['web'][:12]
-        for key in ("M02", "L04", "L03", "N04", "R01", "R03", "R04"):
+        for key in ("M02", "L04", "L03", "N04", "R01", "R03", "R04", "G03", "G04"):
             if key not in json.loads(self.results.read_text()):
                 continue
             with self.subTest(key=key):

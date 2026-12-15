@@ -1,0 +1,68 @@
+Rust b0ee1726ad78268a8e6de835c594f2738f9f404c
+Web revision 3f0dc060116734b2e1cb127e2069f67aa9c8c34c
+a564a7d8cceb69b217696645d1bc2ba283b21a207ce369d768f1774aff9c8711  crates/jmax-flowg/src/diagram.rs
+6827064b6b526647aec1849ebde1495ba3786c01e25e1f99bcfe0d749c757741  crates/jmax-flowg/src/diagram_loop.rs
+04e37b19c904655df935fff1c994a23921329d0e0e44647521556b3aae8ba568  crates/jmax-flowg/src/diagram_events.rs
+a40fb688ceb5d7a50752cf130d77dc810c511b5a934da78b954cefa3292dcdab  crates/jmax-wasm/src/lib.rs
+a5963c25f8d554d3a3f8a7f1d586987f5f6948e160c60dc55589d1491fd35043  src/components/BlockModel.astro
+bdf8a5f7c71ed2b5b7fd35645e763501e51a256a215279264dea4fa31a9423d2  src/components/Learning.astro
+ab7eb3e715eec3a61aed5eeb0858f6e5d61bdc6489cac199544c06534fa49578  src/pages/studio.astro
+d7cfd1f2a8a33a5392d0a021b51cd0ad7aae0d664047c7521c81814795dccbe3  src/studio/main.js
+c0d0ebffd1c0e02bf22ff156a403c5ab80ac2e32c4f2f818a6b1f7854d018afd  src/studio/learn.js
+5c2618b72801739cc13382dff0e61787effc82b3e42375791011888e33a4ce9f  src/studio/learn-data.js
+27459181ee13cc41bf348e6b707589a0680cc20ba9616ce23cd2bdda691fdb8a  src/studio/learn-plot.js
+5375b70162c16c2cf5e27e86b3582923fb5028de96a8618737f5dbba8dbd0222  src/studio/learn.css
+93dbe43b2bc4bd71b484ffaac904a387785a2b9e3ce2e5e7f75af02e5754383b  e2e/learn.mjs
+696986b5835600c77fffc51b37e6f90256ade6ac68c394a75f1c594dae16391c  src/studio/diagram-project.js
+f97eb9de6a78473b6825cee0fe5f1d2c200e753cac0239c71d39ee8b499758ae  e2e/projects.mjs
+37e36110427e7cdcbfcc2c8124ac7b0dc2d7f3356c64ea196b51d9eeda84821a  public/studio-kernel.js
+17de830667fca0dc0b59c40f2422dd506f16e81e49d793de6ea4dd00a7924b92  src/studio/diagram.js
+9703c2f3b91caeca96be4d4f491c6688786e0e857ced82d2b0d6e9c82a6d3a1b  src/studio/diagram.css
+fabb459f6110c7ab21672042a4da6fc559752a23aa796e8c211be8b45004b4b9  src/studio/diagram-data.js
+e3d8a9a703697c96a0220307459d0ec4464e5ecb9c3fb9e9036d70c6eddabdab  src/studio/diagram-view.js
+869bbd7cc0b1c7b59e51d50a9af69a1df5d9c9f89beadc5f5b16ba4ba1313d58  e2e/verify.mjs
+9d22d9bf62f9d35e7de025b15c17866dd6a393ee00504666b28b6b56eb1f0e84  e2e/diagram.mjs
+50e5e696115e7796c8035f53072248f69d22d6a39540b6ad49206ae92b87f4c5  e2e/hybrid.mjs
+13f703de977f883438acf1ff1eb7fa4335969d96747dad2084b2a2cda325fce5  public/wasm/jmax_wasm_bg.wasm
+d5163fc695b5e4b32af2ab4947f79e7b3432b7f4783e30643bc26a9e0632919d  public/wasm/jmax_wasm.js
+14a6978be2d19c3f10224e801c06121ac58cb09c52f29f398d3caaf0d32b14a3  public/wasm/jmax_wasm.d.ts
+b3c8d71b04560a040f4dec0c689aaa5db6b4fd5c8ad1b126ca841ff7917f6b37  public/wasm/jmax_wasm_bg.wasm.d.ts
+55a602b28c4a70ebc6722f38bd6e280235aeb87348be02061378b1128332bb54  examples/hybrid/README.md
+ff7038a14eaf47fb883f87ee78c6c3dd62fee4ee333d131a13653ccee3e9bfeb  examples/hybrid/check.py
+41b420df754ad873a6937df8f56b812b7cf31754d201af65b4da40cce7275b51  examples/hybrid/hybrid-events.csv
+5669a5bf6c5d477e330e353b56586bf4b52ab3347965c99afb14fd6e3bdb0852  examples/hybrid/hybrid.csv
+b81f0a15ac3da167bb6c0090c85af2b4549548b1c2d41ceb2260ab13a0e0d048  examples/hybrid/hybrid.jmdg
+d454f354be239106a09ab0d8e3562eaf906fc51e0010d35a698fb8590d91253c  examples/hybrid/replay.mjs
+777b564896d7d165d745c723721a64e1364bcfd2cbe90b9d3b3ab71b1fffd3c6  examples/hybrid/sampled-events.csv
+e671d601828a0ac17817b5f24fc3a2cf41a6fa728acf196abedcb26d87c08e60  examples/hybrid/sampled.csv
+2395c44dbce12efad4fa8bd377c92095bdfbd1d3cd1cbb09363179bfaecf1577  examples/hybrid/sampled.jmdg
+e2aead413b666b47ce4613465984a50c53bb821bf7c0ef50f09a51ce0b86f42a  examples/hybrid/simulink_reference.m
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test diagram::tests::coincident_clocks_sample_atomically_and_have_a_bounded_schedule ... ok
+test diagram::tests::event_inside_step_preserves_energy_and_layout ... ok
+test diagram::tests::singular_loop_units_thresholds_and_chatter_are_diagnosed ... ok
+test diagram::tests::rejects_bad_units_ports_and_drivers ... ok
+test diagram::tests::simultaneous_feedback_uses_state_and_dimensional_gain ... ok
+test diagram::tests::hysteresis_finds_multiple_crossings_within_one_step ... ok
+test result: ok. 51 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 49 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 48 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.50s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+PASS WASM hybrid hybrid 161 10 3 49
+PASS WASM hybrid sampled 49 22 0 0
+PASS hybrid 161 samples 10 events max error 5.5711e-13
+PASS sampled 49 samples 22 events max error 1.77636e-15
+PASS hybrid export 390 hybrid
+PASS hybrid export 390 sampled
+PASS hybrid export 1350 hybrid
+PASS hybrid export 1350 sampled
+PASS hybrid 161 samples 10 events max error 5.5711e-13
+PASS hybrid 161 samples 10 events max error 5.5711e-13
+PASS sampled 49 samples 22 events max error 1.77636e-15
+PASS sampled 49 samples 22 events max error 1.77636e-15

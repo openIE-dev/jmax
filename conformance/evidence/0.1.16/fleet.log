@@ -25,7 +25,7 @@ test tests::replay_fails_closed_on_ambiguous_evidence ... ok
 test tests::receiver_loss_and_failed_recovery_never_resume ... ok
 test tests::wrong_schema_scenario_units_and_versions ... ok
 test tests::rollback_preserves_failure_and_unstaged_version ... ok
-Web revision 1458ec6e0e8799f381144c9566e40b0b6a85240c
+Web revision 3f0dc060116734b2e1cb127e2069f67aa9c8c34c
 Simulation revision 1a51089cef3f05ff0e81e43bf48f44b988656523
 PASS Liquid 11 mission exports and reserve checks 390
 PASS JMax 3 rollout, rollback and recovery reports 390

@@ -1,0 +1,33 @@
+JMax SHA256 d5bbde76f271f16d4e18d5a8f11aa6888a9624503efe85df11c0cd01c8469676
+PASS paused margins mWh [1900, -8100, 5500, 14200] versions [12, 12, 12]
+PASS reported margins mWh [1900, 0, 900] versions [13, 13, 13]
+PASS recovery-required margins mWh [1900, 1900, 5500, 14200] versions [12, 13, 12]
+PASS 11 executable mission files, 3 JMax notebooks and 8 invalid inputs
+c3640a36b2cfd82c27eaa7724aeb487b5cd0672e317c2f827657279790b45d16 paused-1.mission.json
+c77daedc0e1267ac0ae2be603f7576d2a988abb4bb59599fe4163c70ffc4c58e paused-2.mission.json
+1f256b286b1e51e65582fe2d839993295e2f1fbd901e02fdcf0f99ec51512e2a paused-3.mission.json
+b0b7089281b46a70f255839bc671f5259afba525bb73778d84f240d232930df1 paused-4.mission.json
+fe462ce71dabc1d9d47068d872a0b8dee720d13380449f1f92a48df4400ccfa2 paused.jmnb
+97cb4ebf21fcc6409356df2142861860ae521f2c9b26fb6ae543d0fbe4a6f034 paused.json
+c3640a36b2cfd82c27eaa7724aeb487b5cd0672e317c2f827657279790b45d16 recovery-required-1.mission.json
+2d85f5639fb4e4790d3625ed99f165823faef1e410e8b9142bb7bc1e4b5e625a recovery-required-2.mission.json
+4ba9f91c68ee78c7d913793f82c6f682437c81c37e8bd1a26792838a95e1b7cb recovery-required-3.mission.json
+b0b7089281b46a70f255839bc671f5259afba525bb73778d84f240d232930df1 recovery-required-4.mission.json
+1a4ab9ebf9737ccf9eb137991d41a2410e9072817f644c824a9410261b1342f3 recovery-required.jmnb
+b6e869a6f1dabf823d2abcdf7a2b5585eff8e53840c329a494ece27f7e7bc04c recovery-required.json
+c3640a36b2cfd82c27eaa7724aeb487b5cd0672e317c2f827657279790b45d16 reported-1.mission.json
+cdce9a466fd42ffa3b619a3f9a35472ebf8702b86d5c577570d3edb29b1d7c6c reported-2.mission.json
+0c081aa534e539088f9e556fe42f351ad21b28224cf77e8a9c766ae48770be7c reported-3.mission.json
+243aae902e0879dc95e1333f0ff67d89302b33efe82823eaf6325b515a399de9 reported.jmnb
+ee2be2e89e07ff4f08971e33e6bde9773479f00469350f1192160f0eb52a6f5c reported.json
+test tests::exact_reserve_and_clean_rollout ... ok
+test tests::replay_fails_closed_on_ambiguous_evidence ... ok
+test tests::receiver_loss_and_failed_recovery_never_resume ... ok
+test tests::wrong_schema_scenario_units_and_versions ... ok
+test tests::rollback_preserves_failure_and_unstaged_version ... ok
+Web revision 1458ec6e0e8799f381144c9566e40b0b6a85240c
+Simulation revision 1a51089cef3f05ff0e81e43bf48f44b988656523
+PASS Liquid 11 mission exports and reserve checks 390
+PASS JMax 3 rollout, rollback and recovery reports 390
+PASS Liquid 11 mission exports and reserve checks 1350
+PASS JMax 3 rollout, rollback and recovery reports 1350

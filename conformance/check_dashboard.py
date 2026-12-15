@@ -61,6 +61,20 @@ with sync_playwright() as tool:
     assert section.locator(".ratio").inner_text()==str(sum(r["credit"] for r in models))+"/5"
    check()
   page.select_option("#state","")
+  group=[r for r in data["rows"] if r["id"].startswith("G")]
+  for row in group:
+   if row["id"] not in ("G03","G04") or not row["credit"]:
+    continue
+   page.fill("#query",row["id"])
+   item=page.locator("#"+row["id"])
+   assert item.is_visible()
+   section=page.locator("details").filter(has=item)
+   assert section.locator(".ratio").inner_text()==str(sum(r["credit"] for r in group))+"/5"
+   anchors=item.locator(".proof a")
+   assert anchors.evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
+   assert set(anchors.all_inner_texts())=={"Fits and predictions","Independent comparisons",
+                                           "Candidate tests","Production tests","Deployed files"}
+   check()
   page.fill("#query","GNU Octave")
   assert page.locator("#B02").is_visible()
   page.fill('#query','Julia')
