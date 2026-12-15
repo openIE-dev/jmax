@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-86767446.js";
+            window.path_to_searchindex_js = "searchindex-fd5dbb07.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-3004ef0c.js"></script>
@@ -190,8 +190,14 @@ or the <a href="https://charlot-lang.dev/notebook/">Notebook</a> in a browser.</
 <ul>
 <li><strong>macOS</strong> — The <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax-0.1.9-universal-macos.pkg">universal package</a> installs both architectures at <code>/usr/local/bin/jmax</code>. It carries a Developer ID signature. Apple notarization is unconfirmed, so macOS may block installation.</li>
 <li><strong>Windows</strong> — The <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax-0.1.9-x86_64-pc-windows-msvc.msi">x64 MSI</a> installs to <code>C:\Program Files\JMax</code>. Run <code>&amp; "$env:ProgramFiles\JMax\jmax.exe" --version</code> in PowerShell. The MSI is unsigned. The ZIP below is the portable option.</li>
-<li><strong>Debian and Ubuntu</strong> — Choose <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9_amd64.deb">amd64</a> or <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9_arm64.deb">arm64</a>. Run <code>sudo apt install ./jmax_0.1.9_amd64.deb</code> with your downloaded filename. The package manager checks the C library requirement.</li>
+<li><strong>Debian and Ubuntu</strong> — Choose <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9-1_amd64.deb">amd64</a> or <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9-1_arm64.deb">arm64</a>. Revision 0.1.9-1 installs the same executable with both license texts in the standard copyright file. We tested clean installation, upgrades, study replay and removal on Ubuntu 24.04 and Debian 13 on native x86-64 and ARM64 hosts using isolated containers. Debian 12 has glibc 2.36 and cannot run this build.</li>
 </ul>
+<p>For Linux packages, verify the matching <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9-1_amd64.deb.sha256">amd64 checksum</a> or <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9-1_arm64.deb.sha256">arm64 checksum</a> before installation. Keep the package and checksum in the same folder. The original SHA256SUMS covers the initial release files.</p>
+<pre><code class="language-sh">arch=$(dpkg --print-architecture)
+file="jmax_0.1.9-1_${arch}.deb"
+sha256sum -c "$file.sha256" &amp;&amp; sudo apt install "./$file"
+</code></pre>
+<p>The command <code>jmax --version</code> reports 0.1.9. Check the packaging revision with <code>dpkg-query -W jmax</code>. Remove the package with <code>sudo apt remove jmax</code>.</p>
 <h2 id="macos-and-linux"><a class="header" href="#macos-and-linux">macOS and Linux</a></h2>
 <p>With Homebrew, install the release with <code>brew install openie-dev/jmax/jmax</code>.
 For an existing installation run <code>brew update</code> and <code>brew upgrade jmax</code>.</p>

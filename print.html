@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-86767446.js";
+            window.path_to_searchindex_js = "searchindex-fd5dbb07.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-3004ef0c.js"></script>
@@ -212,8 +212,14 @@ or the <a href="https://charlot-lang.dev/notebook/">Notebook</a> in a browser.</
 <ul>
 <li><strong>macOS</strong> — The <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax-0.1.9-universal-macos.pkg">universal package</a> installs both architectures at <code>/usr/local/bin/jmax</code>. It carries a Developer ID signature. Apple notarization is unconfirmed, so macOS may block installation.</li>
 <li><strong>Windows</strong> — The <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax-0.1.9-x86_64-pc-windows-msvc.msi">x64 MSI</a> installs to <code>C:\Program Files\JMax</code>. Run <code>&amp; "$env:ProgramFiles\JMax\jmax.exe" --version</code> in PowerShell. The MSI is unsigned. The ZIP below is the portable option.</li>
-<li><strong>Debian and Ubuntu</strong> — Choose <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9_amd64.deb">amd64</a> or <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9_arm64.deb">arm64</a>. Run <code>sudo apt install ./jmax_0.1.9_amd64.deb</code> with your downloaded filename. The package manager checks the C library requirement.</li>
+<li><strong>Debian and Ubuntu</strong> — Choose <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9-1_amd64.deb">amd64</a> or <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9-1_arm64.deb">arm64</a>. Revision 0.1.9-1 installs the same executable with both license texts in the standard copyright file. We tested clean installation, upgrades, study replay and removal on Ubuntu 24.04 and Debian 13 on native x86-64 and ARM64 hosts using isolated containers. Debian 12 has glibc 2.36 and cannot run this build.</li>
 </ul>
+<p>For Linux packages, verify the matching <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9-1_amd64.deb.sha256">amd64 checksum</a> or <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9-1_arm64.deb.sha256">arm64 checksum</a> before installation. Keep the package and checksum in the same folder. The original SHA256SUMS covers the initial release files.</p>
+<pre><code class="language-sh">arch=$(dpkg --print-architecture)
+file="jmax_0.1.9-1_${arch}.deb"
+sha256sum -c "$file.sha256" &amp;&amp; sudo apt install "./$file"
+</code></pre>
+<p>The command <code>jmax --version</code> reports 0.1.9. Check the packaging revision with <code>dpkg-query -W jmax</code>. Remove the package with <code>sudo apt remove jmax</code>.</p>
 <h2 id="macos-and-linux"><a class="header" href="#macos-and-linux">macOS and Linux</a></h2>
 <p>With Homebrew, install the release with <code>brew install openie-dev/jmax/jmax</code>.
 For an existing installation run <code>brew update</code> and <code>brew upgrade jmax</code>.</p>
@@ -1238,7 +1244,7 @@ jmax notebook filter.jmnb --json
 <p>The <a href="#scientific-computing-coverage">scientific coverage page</a> records numerical details and reproducible comparisons. The <a href="#jmax-completion-tracker">tracker</a> is the authoritative list of acceptance decisions.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="jmax-completion-tracker"><a class="header" href="#jmax-completion-tracker">JMax completion tracker</a></h1>
-<p><strong>25% verified</strong> · 30 of 120 criteria · 90 remaining · JMax 0.1.9 · 2026-12-14</p>
+<p><strong>26.7% verified</strong> · 32 of 120 criteria · 88 remaining · JMax 0.1.9 · 2026-12-14</p>
 <p><a href="reference/dashboard.html">Interactive dashboard</a> · <a href="#jmax-completion-blueprint">Blueprint</a> · <a href="reference/completion.csv">Download CSV</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/conformance">Scope and evidence</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance">Reproduce numerical comparisons</a></p>
 <p>Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.</p>
 <h2 id="release-history"><a class="header" href="#release-history">Release history</a></h2>
@@ -1250,7 +1256,7 @@ jmax notebook filter.jmnb --json
 <tbody>
 <tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.7">0.1.7</a></td><td style="text-align: right">25/120</td><td style="text-align: right">20.8%</td><td>Baseline</td><td>—</td></tr>
 <tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.8">0.1.8</a></td><td style="text-align: right">27/120</td><td style="text-align: right">22.5%</td><td><a href="#track-b">B01</a>, <a href="#track-b">B02</a></td><td>—</td></tr>
-<tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.9">0.1.9</a></td><td style="text-align: right">30/120</td><td style="text-align: right">25%</td><td><a href="#track-a">A02</a>, <a href="#track-a">A04</a>, <a href="#track-i">I02</a></td><td>—</td></tr>
+<tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.9">0.1.9</a></td><td style="text-align: right">32/120</td><td style="text-align: right">26.7%</td><td><a href="#track-a">A02</a>, <a href="#track-a">A04</a>, <a href="#track-i">I02</a>, <a href="#track-i">I03</a>, <a href="#track-v">V04</a></td><td>—</td></tr>
 </tbody>
 </table>
 </div>
@@ -1262,8 +1268,8 @@ jmax notebook filter.jmnb --json
 <tr><th>Phase</th><th style="text-align: right">Verified</th><th style="text-align: right">Progress</th></tr>
 </thead>
 <tbody>
-<tr><td>1 · Foundations</td><td style="text-align: right">10/25</td><td style="text-align: right">40%</td></tr>
-<tr><td>2 · Scientific workflows</td><td style="text-align: right">15/50</td><td style="text-align: right">30%</td></tr>
+<tr><td>1 · Foundations</td><td style="text-align: right">11/25</td><td style="text-align: right">44%</td></tr>
+<tr><td>2 · Scientific workflows</td><td style="text-align: right">16/50</td><td style="text-align: right">32%</td></tr>
 <tr><td>3 · Extension and scale</td><td style="text-align: right">4/30</td><td style="text-align: right">13.3%</td></tr>
 <tr><td>4 · Customer studies</td><td style="text-align: right">1/10</td><td style="text-align: right">10%</td></tr>
 <tr><td>5 · Independent acceptance</td><td style="text-align: right">0/5</td><td style="text-align: right">0%</td></tr>
@@ -1285,7 +1291,7 @@ jmax notebook filter.jmnb --json
 <tr><td><a href="#track-f">F · Inference and statistics</a></td><td>R · Octave</td><td style="text-align: right">1/5</td><td style="text-align: right">20%</td></tr>
 <tr><td><a href="#track-g">G · Time series and learning</a></td><td>R · Julia · Python</td><td style="text-align: right">1/5</td><td style="text-align: right">20%</td></tr>
 <tr><td><a href="#track-h">H · Computer algebra</a></td><td>Mathematica · Octave</td><td style="text-align: right">2/5</td><td style="text-align: right">40%</td></tr>
-<tr><td><a href="#track-i">I · Proof and reasoning</a></td><td>Lean · Aeneas · Charon</td><td style="text-align: right">2/5</td><td style="text-align: right">40%</td></tr>
+<tr><td><a href="#track-i">I · Proof and reasoning</a></td><td>Lean · Aeneas · Charon</td><td style="text-align: right">3/5</td><td style="text-align: right">60%</td></tr>
 <tr><td><a href="#track-j">J · AI scientific assistant</a></td><td>MCP · JMax</td><td style="text-align: right">1/5</td><td style="text-align: right">20%</td></tr>
 <tr><td><a href="#track-k">K · Studio and debugging</a></td><td>MATLAB · Julia · RStudio</td><td style="text-align: right">1/5</td><td style="text-align: right">20%</td></tr>
 <tr><td><a href="#track-l">L · Notebooks and reports</a></td><td>Mathematica · Jupyter · Quarto</td><td style="text-align: right">2/5</td><td style="text-align: right">40%</td></tr>
@@ -1298,7 +1304,7 @@ jmax notebook filter.jmnb --json
 <tr><td><a href="#track-s">S · Packages and interoperation</a></td><td>Julia Pkg · R · Python</td><td style="text-align: right">0/5</td><td style="text-align: right">0%</td></tr>
 <tr><td><a href="#track-t">T · Performance and scale</a></td><td>Julia · GPU computing</td><td style="text-align: right">1/5</td><td style="text-align: right">20%</td></tr>
 <tr><td><a href="#track-u">U · Reliability and security</a></td><td>All targets</td><td style="text-align: right">1/5</td><td style="text-align: right">20%</td></tr>
-<tr><td><a href="#track-v">V · Distribution and releases</a></td><td>All targets</td><td style="text-align: right">1/5</td><td style="text-align: right">20%</td></tr>
+<tr><td><a href="#track-v">V · Distribution and releases</a></td><td>All targets</td><td style="text-align: right">2/5</td><td style="text-align: right">40%</td></tr>
 <tr><td><a href="#track-w">W · Human workflows</a></td><td>All targets</td><td style="text-align: right">1/5</td><td style="text-align: right">20%</td></tr>
 <tr><td><a href="#track-x">X · Independent acceptance</a></td><td>All targets</td><td style="text-align: right">0/5</td><td style="text-align: right">0%</td></tr>
 </tbody>
@@ -1386,12 +1392,12 @@ jmax notebook filter.jmnb --json
 <li><strong>H05 · Open · 0%</strong> — Reproduce a Mathematica study with conditional integration, piecewise identities, substitution checks and export of symbolic steps.</li>
 </ul>
 <p><a id="track-i"></a></p>
-<h3 id="i--proof-and-reasoning--40"><a class="header" href="#i--proof-and-reasoning--40">I · Proof and reasoning — 40%</a></h3>
+<h3 id="i--proof-and-reasoning--60"><a class="header" href="#i--proof-and-reasoning--60">I · Proof and reasoning — 60%</a></h3>
 <p>Phase 2 · Inputs from <a href="#track-h">H</a> · <a href="#workstreams">All workstreams</a></p>
 <ul>
 <li><strong>I01 · Verified · 100%</strong> — Check domain preservation, an exact counterexample and proof generation from the original expression in the reasoner.  <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/native.txt#L747">native</a></li>
 <li><strong>I02 · Verified · 100%</strong> — Run Lean on a corpus of valid and invalid claims. Bind results to the exact input, theorem, axioms, tool version and exit status.  <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/lean.log#L15">lean</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/proof.json#L2">proof</a></li>
-<li><strong>I03 · Open · 0%</strong> — Translate selected Rust arithmetic and bounds kernels through Charon and Aeneas. Check their Lean obligations without admitted claims.</li>
+<li><strong>I03 · Verified · 100%</strong> — Translate selected Rust arithmetic and bounds kernels through Charon and Aeneas. Check their Lean obligations without admitted claims.  <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/runtime-proofs.log#L62">runtime-proofs</a></li>
 <li><strong>I04 · Open · 0%</strong> — Propagate units, intervals, assumptions and proof dependencies through a notebook and invalidate certificates after edits.</li>
 <li><strong>I05 · Open · 0%</strong> — Reproduce an end-to-end proof bundle on a clean host with counterexamples, timeouts and unavailable-verifier states.</li>
 </ul>
@@ -1516,13 +1522,13 @@ jmax notebook filter.jmnb --json
 <li><strong>U05 · Open · 0%</strong> — Test corruption recovery, migration, backups and rollback without losing a project or reusing stale numerical results.</li>
 </ul>
 <p><a id="track-v"></a></p>
-<h3 id="v--distribution-and-releases--20"><a class="header" href="#v--distribution-and-releases--20">V · Distribution and releases — 20%</a></h3>
+<h3 id="v--distribution-and-releases--40"><a class="header" href="#v--distribution-and-releases--40">V · Distribution and releases — 40%</a></h3>
 <p>Phase 1 · Inputs from <a href="#track-u">U</a> · <a href="#workstreams">All workstreams</a></p>
 <ul>
 <li><strong>V01 · Verified · 100%</strong> — Verify nine native payload checksums and four Homebrew archives. Confirm 50 deployed files and 18 manual pages against the release build.  <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/checksums.log#L1">checksums</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/docs-check.log#L1">docs-check</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/site-check.log#L51">site-check</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/tap-check.log#L1">tap-check</a></li>
 <li><strong>V02 · Open · 0%</strong> — Execute Apple silicon and Intel builds on compatible hardware, validate signatures, notarization and clean install, update and removal.</li>
 <li><strong>V03 · Open · 0%</strong> — Validate a signed Windows installer on clean hardware with install, update, repair, replay and removal.</li>
-<li><strong>V04 · Open · 0%</strong> — Test Linux x64 and ARM64 packages on clean declared distributions including dependency resolution, upgrade and removal.</li>
+<li><strong>V04 · Verified · 100%</strong> — Test Linux x64 and ARM64 packages on clean declared distributions including dependency resolution, upgrade and removal.  <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/download-revision.log#L24">download-revision</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/deb-amd64.log#L9">deb-amd64</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/deb-arm64.log#L9">deb-arm64</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/rev-arm.log#L6">rev-arm</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/rev-fw1.log#L6">rev-fw1</a></li>
 <li><strong>V05 · Open · 0%</strong> — Publish reproducible installers, rollback artifacts, changelog, API compatibility and a versioned cross-platform acceptance matrix.</li>
 </ul>
 <p><a id="track-w"></a></p>
@@ -1625,6 +1631,9 @@ jmax notebook filter.jmnb --json
 <p>Equivalent results, source compatibility, package support and interactive tooling are tracked separately. A successful numerical comparison alone establishes none of the other three.</p>
 <h2 id="proof-replay"><a class="header" href="#proof-replay">Proof replay</a></h2>
 <p>JMax 0.1.9 and Lean 4.36.0 verified six polynomial identities over commutative rings. Each of six false identities had a concrete integer counterexample. The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance#replay-the-lean-corpus">replay script</a> checked that each theorem preserved its input, ran Lean on all twelve statements and checked the counterexamples independently. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/proof.json">proof records</a> name the axioms used. This corpus does not cover division, floating point or general symbolic reasoning.</p>
+<h2 id="rust-verification"><a class="header" href="#rust-verification">Rust verification</a></h2>
+<p>Charon and Aeneas translated the selected Rust kernels from the 0.1.9 engine revision into Lean models. Lean checked 144 distinct theorem reports. These include ten integer arithmetic obligations, four graph bounds obligations and the session admission rule. The latter accepts an exact fit. Changing the comparison to reject an exact fit caused the proof to fail in a separate copy. See the <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/runtime-proofs.log">source digests, tool versions and axiom reports</a>.</p>
+<p>The models abstract unused graph payloads and omit serialization and diagnostic attributes. The session theorem assumes the caller supplied the correct charge. These proofs do not establish the correctness of floating-point operations, allocation estimates, translation tools, compiled binaries or the entire runtime. Rebuilding them requires access to the private engine sources.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="numerics"><a class="header" href="#numerics">Numerics</a></h1>
 <p>JMax includes special functions, interpolation, polynomials, matrix decompositions, regression and signal processing. See the <a href="#scientific-computing-coverage">numerical checks</a> for current results and differences between interactive and script execution.</p>
