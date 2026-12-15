@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-dbf45f48.js";
+            window.path_to_searchindex_js = "../searchindex-b0d77e3b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3004ef0c.js"></script>
@@ -243,7 +243,7 @@ the CLI, and the Rust library. This page mirrors
 <tbody>
 <tr><td><code>fft(signal)</code></td><td>Fast Fourier Transform (Cooley-Tukey). Returns magnitude spectrum.</td></tr>
 <tr><td><code>ifft(spectrum)</code></td><td>Inverse FFT.</td></tr>
-<tr><td><code>convolve(a, b)</code></td><td>Linear convolution. Version 0.1.15 rejects generated vector pairs. See the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/signal-processing">explicit summation example</a>.</td></tr>
+<tr><td><code>convolve(a, b)</code></td><td>Full linear convolution of two nonempty, finite numeric vectors. See the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/signal-processing">resampling notebook</a>.</td></tr>
 <tr><td><code>fir_filter(signal, coeffs)</code></td><td>FIR filter.</td></tr>
 <tr><td><code>spectrogram(signal, win, hop)</code></td><td>STFT magnitude spectrogram.</td></tr>
 <tr><td><code>hann(n)</code></td><td>Hann window of length n.</td></tr>
@@ -252,6 +252,14 @@ the CLI, and the Rust library. This page mirrors
 </tbody>
 </table>
 </div>
+<h3 id="linear-convolution"><a class="header" href="#linear-convolution">Linear convolution</a></h3>
+<p>In 0.1.16 or later, try this in a notebook or the Playground.</p>
+<pre><code class="language-text">let x = [i for i in 1..4]
+let h = [2.0,-1.0]
+convolve(x,h)
+</code></pre>
+<p>The result is <code>[2,3,4,-3]</code>. Samples beyond each end are zero. Inputs of lengths N and M produce N + M − 1 samples, including the tail. The direct kernel consumes N × M steps from the same two-million-step budget as loops. The limit for the output is one million samples. Save a result before reading it repeatedly in the same evaluation. Separate calls are charged individually.</p>
+<p>An empty vector, nested matrix, scalar operand, nonfinite sample or nonfinite result raises a diagnostic. Check the lengths, magnitudes and shapes before retrying. Version 0.1.15 rejected generated lists. The example README links to the comparison and provides the older explicit sum.</p>
 <h2 id="machine-learning"><a class="header" href="#machine-learning">Machine Learning</a></h2>
 <div class="table-wrapper">
 <table>
