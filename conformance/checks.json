@@ -7,6 +7,46 @@
       "script_results_reach_the_browser"
     ]
   },
+  "A02": {
+    "live-browser.txt": [
+      "Typed methods and missing signature recovery PASS 390",
+      "Typed methods and missing signature recovery PASS 1350"
+    ],
+    "methods-julia.log": [
+      "typed dispatch 72 exact results across two declaration orders, missing and ambiguous calls rejected"
+    ],
+    "native.txt": [
+      "test nominal_methods_choose_by_all_parameters ... ok",
+      "test nominal_dispatch_rejects_missing_and_ambiguous_matches ... ok",
+      "test nested_structs_and_overloads_preserve_declared_types ... ok"
+    ],
+    "wasm-result.log": [
+      "PASS typed method dispatch, missing/ambiguous diagnostics and recovery"
+    ]
+  },
+  "A04": {
+    "iteration.log": [
+      "PASS 4 loop regressions",
+      "PASS runaway loop and zero stride rejected",
+      "PASS generator 1000000 terms",
+      "PASS iterator 1000000 terms",
+      "PASS comprehension 1000000 terms"
+    ],
+    "live-browser.txt": [
+      "Loop state and million-term generator PASS 390",
+      "Loop state and million-term generator PASS 1350"
+    ],
+    "native.txt": [
+      "test iteration_carries_state_and_terminates ... ok",
+      "test filtered_ranges_stream_and_skip_rejected_values ... ok",
+      "test iteration_diagnostics_prevent_partial_results ... ok",
+      "test generator_eval_and_session_recovery ... ok"
+    ],
+    "wasm-result.log": [
+      "PASS 500000500000",
+      "PASS [500000,1000000]"
+    ]
+  },
   "B01": {
     "compare.log": [
       "PASS Octave selections 19/19 exact values and nested shapes"
@@ -109,6 +149,19 @@
       "proof_is_about_the_original_expression"
     ]
   },
+  "I02": {
+    "lean.log": [
+      "PASS Lean replay 6 checked theorems and 6 independently validated counterexamples"
+    ],
+    "proof.json": [
+      "\"lean\": \"Lean (version 4.36.0",
+      "\"source_sha256\":",
+      "\"verdict\": \"verified\"",
+      "\"verdict\": \"counterexample\"",
+      "\"lean_exit\": 1",
+      "\"lean_exit\": 0"
+    ]
+  },
   "J01": {
     "native.txt": [
       "schema_types_scalar_array_and_flag",
@@ -205,28 +258,28 @@
   },
   "V01": {
     "checksums.log": [
-      "jmax-0.1.8-aarch64-apple-darwin.tar.gz: OK",
-      "jmax-0.1.8-aarch64-unknown-linux-gnu.tar.gz: OK",
-      "jmax-0.1.8-universal-macos.pkg: OK",
-      "jmax-0.1.8-x86_64-apple-darwin.tar.gz: OK",
-      "jmax-0.1.8-x86_64-pc-windows-msvc.msi: OK",
-      "jmax-0.1.8-x86_64-pc-windows-msvc.zip: OK",
-      "jmax-0.1.8-x86_64-unknown-linux-gnu.tar.gz: OK",
-      "jmax_0.1.8_amd64.deb: OK",
-      "jmax_0.1.8_arm64.deb: OK"
+      "jmax-0.1.9-aarch64-apple-darwin.tar.gz: OK",
+      "jmax-0.1.9-aarch64-unknown-linux-gnu.tar.gz: OK",
+      "jmax-0.1.9-universal-macos.pkg: OK",
+      "jmax-0.1.9-x86_64-apple-darwin.tar.gz: OK",
+      "jmax-0.1.9-x86_64-pc-windows-msvc.msi: OK",
+      "jmax-0.1.9-x86_64-pc-windows-msvc.zip: OK",
+      "jmax-0.1.9-x86_64-unknown-linux-gnu.tar.gz: OK",
+      "jmax_0.1.9_amd64.deb: OK",
+      "jmax_0.1.9_arm64.deb: OK"
     ],
     "docs-check.log": [
-      "HTML byte matches 22 / 22"
+      "HTML byte matches 24 / 24"
     ],
     "site-check.log": [
       "50 of 50 matched"
     ],
     "tap-check.log": [
       "Syntax OK",
-      "Verified jmax-0.1.8-aarch64-apple-darwin.tar.gz",
-      "Verified jmax-0.1.8-x86_64-apple-darwin.tar.gz",
-      "Verified jmax-0.1.8-aarch64-unknown-linux-gnu.tar.gz",
-      "Verified jmax-0.1.8-x86_64-unknown-linux-gnu.tar.gz"
+      "Verified jmax-0.1.9-aarch64-apple-darwin.tar.gz",
+      "Verified jmax-0.1.9-x86_64-apple-darwin.tar.gz",
+      "Verified jmax-0.1.9-aarch64-unknown-linux-gnu.tar.gz",
+      "Verified jmax-0.1.9-x86_64-unknown-linux-gnu.tar.gz"
     ]
   },
   "W01": {

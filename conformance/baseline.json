@@ -1,19 +1,24 @@
 {
   "scope": "eb92f72100449726a52b3ec05fce69963357081bfca93705587701be4fedd138",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "tested": "2026-12-14",
-  "rust": "e6ffa7bb340adf59198a7c4e75aedc5e080024e7",
-  "web": "06d0e888a259db900f5911cf3daa5b7af843dc73",
+  "rust": "05526b2ea74a873155dcf6336fa3f611dc0de472",
+  "web": "43a53284d6ac1a6e7a09a78426465712486c2e84",
   "files": {
-    "checksums.log": "8dfe84c5db85688d30152eeaa28ac58685197bdfe9bbbda7e896f416831eff96",
-    "compare.log": "374211f2da14ce275494053e1d19d77495ea87f4667885b4d0113604dcc8842e",
-    "docs-check.log": "e239078af5fa4ff1eb5fe949c06e03e46163d81411f8f24a3d12d98c4e439e1a",
-    "linux-pack.log": "13ea2a99a144ebf74582e4a8af7de3b5c7c66c410e42a149b64720c83ce75fda",
-    "live-browser.txt": "304d977921e22156c5a22886fbbe893e39a6f69ecdd9dc048deb0b55c8e3ccfb",
-    "native.txt": "b56ecd84c9409027ff449a7442612547d177d2605493c4950c3f7fb0f5802f45",
-    "site-check.log": "1e09dd9eab5517f31b051baab651fc77ef36bb7838b8296c575768f1275ec1a7",
-    "tap-check.log": "d55408a00a8e77a1decdaa60ab4b2198b265707eec50d20e02a080f95499939a",
-    "verify.log": "8c4c5226413164b8d823910fadab3e3bfceefa91fdabb8e3de1989325be845f1",
-    "web-browser.txt": "304d977921e22156c5a22886fbbe893e39a6f69ecdd9dc048deb0b55c8e3ccfb"
+    "checksums.log": "cdf3a180648fa386c26c11158b01898407bb6d302ee576b49c335e15fea7d1a6",
+    "compare.log": "9455cad017a71f3966eabbea3f5ce795c53832d68568b8e85a34f790e62710c1",
+    "docs-check.log": "8ae0faa606689fe95f39785e88607c2fee8f17e94afec94f185bb3acc5b8dfcb",
+    "iteration.log": "214a929477d950df0967ee66e0cef74340e49176387de65ed177d222051ebb16",
+    "lean.log": "4f7074a776ab7a7aff04a196c519114a7a342ba97d71c646700c4d713648327a",
+    "linux-pack.log": "90a1b2c232585b98c3c209e014f98ae21d30258c4b7f3312f380d19cbea3ddc0",
+    "live-browser.txt": "b97650a1b092305407e5f0fcfd024a638590dad25811bce6cb46a573cbc3a904",
+    "methods-julia.log": "fcf25480d45eb4000c1fd5fcbfc0c4e9ddac75053b164e571dd955df032eed4e",
+    "native.txt": "f87caf519ae2a5218f84654000148890d1836e993221222e16952aa214174c02",
+    "proof.json": "cd85a91754c92afeb6009de01ce063dcc26348a0039c6a71106eccd1ee86b14e",
+    "site-check.log": "6ec97c655af3d4884cb47e4de99dac4ef840983e48ba8158dcb1b1c24c3c8055",
+    "tap-check.log": "f87881b2e47b2731879ba4cfe29bbb3664434f7a4052e67363aa479063e66a44",
+    "verify.log": "2870bbb1e93eacc66d923b7c065ea2183922d7802a63a92bf858a597f1103b6e",
+    "wasm-result.log": "863912bb080f130fcb96ffb7eb8aa26459143cf5414d597c575b81301099abe9",
+    "web-browser.txt": "45a3826a9b69689ba32f414efad8de709f9f8bf85aa7fa8db9a7146814a744ce"
   }
 }

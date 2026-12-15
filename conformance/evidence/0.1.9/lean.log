@@ -1,0 +1,15 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+verified x == x []
+verified x+1 == 1+x ['propext', 'Classical.choice', 'Quot.sound']
+verified a*b == b*a ['propext', 'Classical.choice', 'Quot.sound']
+verified x*(y+z) == x*y+x*z ['propext', 'Classical.choice', 'Quot.sound']
+verified (x+1)^2 == x^2+2*x+1 ['propext', 'Classical.choice', 'Quot.sound']
+verified (x-y)*(x+y) == x^2-y^2 ['propext', 'Classical.choice', 'Quot.sound']
+counterexample x+1 == x+2 None
+counterexample a*b == a+b None
+counterexample x*(y+z) == x*y+z None
+counterexample (x+1)^2 == x^2+1 None
+counterexample (x-y)*(x+y) == x^2+y^2 None
+counterexample x^2 == x None
+PASS Lean replay 6 checked theorems and 6 independently validated counterexamples

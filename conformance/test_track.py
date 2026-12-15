@@ -83,6 +83,24 @@ class Coverage(unittest.TestCase):
         self.change(F01={"state":"regressed","reason":"</script> updated"})
         self.assertNotIn("</script> updated",render(self.base)["dashboard.html"])
 
+    def test_lean_receipts(self):
+        from track import validate_proof
+        path = self.base/'evidence/0.1.9/proof.json'
+        for index, changes in [
+            (0, {"axioms": ["sorryAx"]}), (1, {"input": "x == y"}),
+            (2, {"theorem": "theorem jmax_claim : True"}), (3, {"lean_exit": 1}),
+            (-1, {"witness": None}), (-2, {"lean_exit": 0}),
+        ]:
+            with self.subTest(index=index, changes=changes):
+                proof = json.loads(path.read_text())
+                proof["claims"][index].update(changes)
+                with self.assertRaises(ValueError):
+                    validate_proof(proof, "0.1.9")
+        proof = json.loads(path.read_text())
+        proof["claims"].pop()
+        with self.assertRaisesRegex(ValueError, "Incomplete proof corpus"):
+            validate_proof(proof, "0.1.9")
+
     def test_scope_change(self):
         (self.base/'scope-v1.json').write_text("[]")
         with self.assertRaises(ValueError):score(self.base)

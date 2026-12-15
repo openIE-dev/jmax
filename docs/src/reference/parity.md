@@ -65,3 +65,7 @@ If you previously used JMax 0.1.6 to invert a matrix, repeat the calculation. A 
 | Julia | Replay a package project with a user-defined numeric type and benchmark allocations | Open |
 
 Equivalent results, source compatibility, package support and interactive tooling are tracked separately. A successful numerical comparison alone establishes none of the other three.
+
+## Proof replay
+
+JMax 0.1.9 and Lean 4.36.0 verified six polynomial identities over commutative rings. Each of six false identities had a concrete integer counterexample. The [replay script](https://github.com/openIE-dev/jmax/tree/main/examples/conformance#replay-the-lean-corpus) checked that each theorem preserved its input, ran Lean on all twelve statements and checked the counterexamples independently. The [proof records](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/proof.json) name the axioms used. This corpus does not cover division, floating point or general symbolic reasoning.

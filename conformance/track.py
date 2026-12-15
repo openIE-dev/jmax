@@ -28,6 +28,34 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def validate_proof(record, version):
+    def sha(text):
+        return hashlib.sha256(text.encode()).hexdigest()
+
+    require(record["jmax"] == "jmax " + version and record["lean"].startswith("Lean (version ")
+            and "commit " in record["lean"] and record["flags"] == ["-DwarningAsError=true"],
+            "Proof toolchain mismatch")
+    rows = record["claims"]
+    require(len({r["input"] for r in rows}) == len(rows), "Repeated claim")
+    for verdict in ("verified", "counterexample"):
+        require(sum(r["verdict"] == verdict for r in rows) >= 6, "Incomplete proof corpus")
+    for r in rows:
+        require(r["input_sha256"] == sha(r["input"]) and r["source_sha256"] == sha(r["source"])
+                and r["source"] == f'import Std\n{r["theorem"]} := by first | rfl | grind\n#print axioms jmax_claim\n',
+                "Proof source mismatch")
+        witness = r["witness"]
+        if r["verdict"] == "verified":
+            require(r["cli_status"] == "verified" and r["cli_exit"] == r["lean_exit"] == 0
+                    and witness is None and isinstance(r["axioms"], list)
+                    and set(r["axioms"]) <= {"propext", "Classical.choice", "Quot.sound"}
+                    and sha(r["lean_diagnostics"]) == r["lean_output_sha256"], "Invalid Lean acceptance")
+        else:
+            require(r["verdict"] == "counterexample" and r["cli_status"] == "not_run"
+                    and r["cli_exit"] == r["lean_exit"] == 1 and r["axioms"] is None
+                    and witness and witness["lhs"] != witness["rhs"]
+                    and witness["assignment"].keys() == r["bindings"].keys(), "Invalid counterexample")
+
+
 def score(base=BASE, snapshot=None):
     plan = load(base / "scope-v1.json")
     folder = snapshot or base
@@ -66,6 +94,9 @@ def score(base=BASE, snapshot=None):
                         require(n is not None, f"{key} missing {line}")
                         positions.append(n)
                     links.append(f'{REPO}/blob/main/conformance/evidence/{meta["version"]}/{file}#L{min(positions)}')
+                if key == "I02":
+                    require("proof.json" in required, "Missing Lean receipts")
+                    validate_proof(load(base / "evidence" / meta["version"] / "proof.json"), meta["version"])
                 require(links, f"No evidence for {key}")
                 require(key != "X05" or all(r["credit"] for r in rows), "Final acceptance requires all preceding checks")
             elif status in ("blocked", "regressed"):
@@ -124,8 +155,7 @@ def render(base=BASE):
         "Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. "
         "A library check earns credit only for the library behavior it names.", "",
         *history(base, (meta["version"], rows)), "",
-        "[Development checks for typed methods](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development) "
-        "remain separate from release credit.", "",
+        "[Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)", "",
         "## Delivery phases", "", "| Phase | Verified | Progress |", "|---|---:|---:|"
     ]
     for i, name in enumerate(STAGES,1):

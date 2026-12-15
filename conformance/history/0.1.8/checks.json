@@ -1,0 +1,246 @@
+{
+  "A01": {
+    "native.txt": [
+      "test interpret_function_call ... ok",
+      "test matrix_multiply ... ok",
+      "standalone_symbolic_expression_evaluates",
+      "script_results_reach_the_browser"
+    ]
+  },
+  "B01": {
+    "compare.log": [
+      "PASS Octave selections 19/19 exact values and nested shapes"
+    ],
+    "live-browser.txt": [
+      "Array slicing and bounds recovery PASS 390",
+      "Array slicing and bounds recovery PASS 1350"
+    ],
+    "native.txt": [
+      "test ranges_and_strides_agree_across_science_surfaces ... ok",
+      "test invalid_subscripts_always_fail ... ok",
+      "test edited_bounds_invalidate_cached_values_and_recover_after_errors ... ok"
+    ]
+  },
+  "B02": {
+    "compare.log": [
+      "PASS Octave selections 19/19 exact values and nested shapes"
+    ],
+    "live-browser.txt": [
+      "Array slicing and bounds recovery PASS 390",
+      "Array slicing and bounds recovery PASS 1350"
+    ],
+    "native.txt": [
+      "test matrix_selection_drops_only_scalar_axes ... ok"
+    ]
+  },
+  "B03": {
+    "native.txt": [
+      "broadcasting_add",
+      "broadcasting_mul_div_sub",
+      "matmul_equals_tensor_matmul"
+    ]
+  },
+  "C01": {
+    "linux-pack.log": [
+      "PASS 60 inverses and 60 solves"
+    ],
+    "native.txt": [
+      "invalid_matrix_is_an_error_on_every_surface",
+      "inverse_keeps_matrix_shape"
+    ]
+  },
+  "C02": {
+    "native.txt": [
+      "csr_matvec_matches_dense",
+      "lu_detects_singular",
+      "lanczos::tests::eigenvector_residual_is_small"
+    ]
+  },
+  "D01": {
+    "native.txt": [
+      "autodiff::tests::agrees_with_finite_differences",
+      "hvp_agrees_with_finite_difference_of_gradient",
+      "adjoint_gradient_matches_finite_differences"
+    ]
+  },
+  "E01": {
+    "live-browser.txt": [
+      "Table workflow PASS 390",
+      "Table workflow PASS 1350"
+    ],
+    "native.txt": [
+      "Native notebook and fresh results PASS"
+    ]
+  },
+  "F01": {
+    "compare.log": [
+      "PASS R 30/30",
+      "PASS Octave 39/39"
+    ]
+  },
+  "G01": {
+    "native.txt": [
+      "arima_d1_forecast_continues_linear_trend",
+      "arima_q0_matches_plain_ar",
+      "arima_q1_is_robust_and_finite"
+    ]
+  },
+  "H01": {
+    "live-browser.txt": [
+      "Scientific result and failure recovery PASS 390",
+      "Scientific result and failure recovery PASS 1350"
+    ],
+    "native.txt": [
+      "polynomial_and_matrix_solve_are_distinct"
+    ]
+  },
+  "H02": {
+    "native.txt": [
+      "by_parts_log_x",
+      "partial_fractions_distinct_linears",
+      "u_sub_cos_of_x_squared_times_x",
+      "declines_non_elementary"
+    ]
+  },
+  "I01": {
+    "native.txt": [
+      "never_clear_a_denominator_or_hide_a_domain",
+      "exact_witness_beyond_zero_and_units",
+      "proof_is_about_the_original_expression"
+    ]
+  },
+  "J01": {
+    "native.txt": [
+      "schema_types_scalar_array_and_flag",
+      "tools_list_covers_the_cli_and_hides_mcp",
+      "unknown_and_hidden_tools_are_errors",
+      "argv_missing_required_positional_errors"
+    ]
+  },
+  "K01": {
+    "native.txt": [
+      "failed_edits_leave_previous_snapshot_intact",
+      "independent_branches_match_clean_runs",
+      "changed_functions_and_their_dependents_are_never_substituted"
+    ]
+  },
+  "L01": {
+    "live-browser.txt": [
+      "Notebook edits, fresh run, reorder, stop, export and reload PASS 390",
+      "Notebook edits, fresh run, reorder, stop, export and reload PASS 1350"
+    ]
+  },
+  "L02": {
+    "native.txt": [
+      "notebook_encodings_preserve_unicode_and_reject_truncation",
+      "Native notebook and fresh results PASS"
+    ]
+  },
+  "M01": {
+    "live-browser.txt": [
+      "RF plane, sphere rotation, marker, match, solve, CSV and SVG PASS 390",
+      "RF plane, sphere rotation, marker, match, solve, CSV and SVG PASS 1350"
+    ]
+  },
+  "N01": {
+    "compare.log": [
+      "PASS Octave 39/39"
+    ],
+    "native.txt": [
+      "ifft_inverts_fft"
+    ]
+  },
+  "O01": {
+    "live-browser.txt": [
+      "Network notebook, DB angles, 12_21 order, marker and replay PASS 390",
+      "Network notebook, DB angles, 12_21 order, marker and replay PASS 1350"
+    ],
+    "native.txt": [
+      "Import and clean replay PASS coupler.ts",
+      "Incomplete record rejected PASS"
+    ]
+  },
+  "O02": {
+    "live-browser.txt": [
+      "Line power, tolerance search, CSV, tune rollback, Smith sphere and one-port SOL PASS 390",
+      "Line power, tolerance search, CSV, tune rollback, Smith sphere and one-port SOL PASS 1350",
+      "Circuit overlay, Gram matrix CSV, Touchstone roundtrip, unequal grids, cascade and fixture removal PASS 390",
+      "Circuit overlay, Gram matrix CSV, Touchstone roundtrip, unequal grids, cascade and fixture removal PASS 1350"
+    ]
+  },
+  "O03": {
+    "live-browser.txt": [
+      "Two-sided bandwidth export and restoration PASS phase 390",
+      "Two-sided bandwidth export and restoration PASS phase 1350",
+      "Adaptive resonance, comparison and history PASS 390",
+      "Adaptive resonance, comparison and history PASS 1350",
+      "Uncertainty overlap, target, tighter grid, restore and straddling limits PASS 390",
+      "Uncertainty overlap, target, tighter grid, restore and straddling limits PASS 1350",
+      "Line sweep and tolerance report PASS 390",
+      "Line sweep and tolerance report PASS 1350"
+    ]
+  },
+  "P01": {
+    "native.txt": [
+      "Finite differences, SI energy and failed edit rollback PASS 1001 points"
+    ]
+  },
+  "T01": {
+    "native.txt": [
+      "parallel_spmv_is_deterministic_and_correct",
+      "tensor::tests::broadcasting_add",
+      "least_recent_file_is_evicted",
+      "budget_never_wraps_or_admits_an_excess"
+    ]
+  },
+  "U01": {
+    "live-browser.txt": [
+      "Scientific result and failure recovery PASS 390",
+      "Scientific result and failure recovery PASS 1350"
+    ],
+    "native.txt": [
+      "invalid_matrix_is_an_error_on_every_surface",
+      "inverse_keeps_matrix_shape"
+    ]
+  },
+  "V01": {
+    "checksums.log": [
+      "jmax-0.1.8-aarch64-apple-darwin.tar.gz: OK",
+      "jmax-0.1.8-aarch64-unknown-linux-gnu.tar.gz: OK",
+      "jmax-0.1.8-universal-macos.pkg: OK",
+      "jmax-0.1.8-x86_64-apple-darwin.tar.gz: OK",
+      "jmax-0.1.8-x86_64-pc-windows-msvc.msi: OK",
+      "jmax-0.1.8-x86_64-pc-windows-msvc.zip: OK",
+      "jmax-0.1.8-x86_64-unknown-linux-gnu.tar.gz: OK",
+      "jmax_0.1.8_amd64.deb: OK",
+      "jmax_0.1.8_arm64.deb: OK"
+    ],
+    "docs-check.log": [
+      "HTML byte matches 22 / 22"
+    ],
+    "site-check.log": [
+      "50 of 50 matched"
+    ],
+    "tap-check.log": [
+      "Syntax OK",
+      "Verified jmax-0.1.8-aarch64-apple-darwin.tar.gz",
+      "Verified jmax-0.1.8-x86_64-apple-darwin.tar.gz",
+      "Verified jmax-0.1.8-aarch64-unknown-linux-gnu.tar.gz",
+      "Verified jmax-0.1.8-x86_64-unknown-linux-gnu.tar.gz"
+    ]
+  },
+  "W01": {
+    "live-browser.txt": [
+      "Tradeoff constraints, Pareto set, refinement and replay PASS 390",
+      "Tradeoff constraints, Pareto set, refinement and replay PASS 1350",
+      "Held baseline, signed cost, release and replay PASS 390",
+      "Held baseline, signed cost, release and replay PASS 1350",
+      "Pinned designs, current rules, replacement and replay PASS 390",
+      "Pinned designs, current rules, replacement and replay PASS 1350",
+      "Operating range, summary, invalid selections and replay PASS 390",
+      "Operating range, summary, invalid selections and replay PASS 1350",
+      "Sweep project replay PASS 390",
+      "Sweep project replay PASS 1350"
+    ]
+  }
+}
