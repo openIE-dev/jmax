@@ -1,0 +1,29 @@
+{
+  "engine": "63f19e4e9e6c38493c85dca9ed6294dabf2d2b00",
+  "evidence": {
+    "downloads.sha256": "786e1f9cdbae99417597d7c9fea720c7a43b94aeedd558564498b52739a0337f",
+    "kernel-format.log": "bfab1c69e8183ecd7e0237eb463d5e49eabecf870bd01f697de7c02718780f4d",
+    "live-format.log": "dab5a8afa6ef5fc18e2c3a2b30a53d3fd0f06c60568c6d3c91c55254eb16e050",
+    "native-format.json": "bfe5dc26ae741d99da154654d8ddb3e45ce4c4dca01d89a249ef2270711c0022",
+    "rechecked-format.log": "dab5a8afa6ef5fc18e2c3a2b30a53d3fd0f06c60568c6d3c91c55254eb16e050",
+    "site-format.log": "d29ce1f688be27c3b1124acc8b07ccc059656a9a0f22ca6b98c07d47f9082216",
+    "studio-format.log": "1b5ee5765842bb972204ff3364624e261ae43354bfdd23d6ac0b72db68d114d6"
+  },
+  "examples": {
+    "README.md": "657948b92f110544cbe13a0da6f85c7e9a38b4ee92df2448ccdf7142e84a2485",
+    "calibration.jm": "dabfbab7e0bc1dcd226bb75dbd8fda2d66b5957fbdce726cf276432d77291af0",
+    "check.mjs": "0b7b149a61ff9db9259363189586e9abb0cc2e86757506aafe9f91bb56cee9a8",
+    "corpus.json": "8511fb9cc22e4ac0e7de16c7f793cfedf6c1e20820d123abff8a0ee5cd8434ae",
+    "declarations.jm": "862c90dd7fc8c7819405b94cfe93e3a79a8f6cc0963dbcd384af632bdda31a4f",
+    "diagnostics.jm": "97923cef3ac567995ab13db6cb3174716fab98f5723217cc9d30fa25bb226d65",
+    "expected.jm": "c6a1df9ed478d0ff46f6ab3b220ff621fb30e725a72044c3b634bbbe0d16794e",
+    "invalid.jm": "7c0212123c484aeada5ca607aa65aa7a943ff5f9416e05d0feab78018f042af6",
+    "kernel.log": "bfab1c69e8183ecd7e0237eb463d5e49eabecf870bd01f697de7c02718780f4d",
+    "recover.jm": "995bc864742c8fdca931005c0313ec0b931921e434d2f5098f78374afadf1908",
+    "verify_format.py": "e4c6f9964de19e256a61c71669ab725635e86080f0d5550e55bd2303f10b68cb"
+  },
+  "rust": "6b46c091831040abe651e1b7418605fb28b80ebf",
+  "tested": "2026-12-15",
+  "version": "0.1.33",
+  "web": "42f3e431de12f09a85ad70bf9c72a24a42c23717"
+}

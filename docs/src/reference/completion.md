@@ -1,12 +1,12 @@
 # JMax completion tracker
 
-**71.7% verified** · 86 of 120 criteria · 34 remaining · 2026-12-15
+**72.5% verified** · 87 of 120 criteria · 33 remaining · 2026-12-15
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
 Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.
 
-1 workflow passed on 0.1.32. 4 additional workflows passed in Studio. 81 retain earlier evidence and await a new run. Each workflow counts once.
+1 workflow passed on 0.1.33. 4 additional workflows passed in Studio. 82 retain earlier evidence and await a new run. Each workflow counts once.
 
 ## Release history
 
@@ -53,14 +53,15 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [studio-2829d6157362](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-2829d6157362) · Studio only | 84/120 | 70% | [M03](#track-m) | — |
 | [studio-ae2007af1ab8](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-ae2007af1ab8) · Studio only | 85/120 | 70.8% | [Q02](#track-q) | — |
 | [0.1.32](https://github.com/openIE-dev/jmax/releases/tag/v0.1.32) · 1 verified on this release | 86/120 | 71.7% | [A03](#track-a) | — |
+| [0.1.33](https://github.com/openIE-dev/jmax/releases/tag/v0.1.33) · 1 verified on this release | 87/120 | 72.5% | [A05](#track-a) | — |
 
-[Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
+[Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
 ## Delivery phases
 
 | Phase | Verified | Progress |
 |---|---:|---:|
-| 1 · Foundations | 17/25 | 68% |
+| 1 · Foundations | 18/25 | 72% |
 | 2 · Scientific workflows | 42/50 | 84% |
 | 3 · Extension and scale | 21/30 | 70% |
 | 4 · Customer studies | 6/10 | 60% |
@@ -70,7 +71,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 
 | Area | Reference | Verified | Progress |
 |---|---|---:|---:|
-| [A · Language and types](#track-a) | Julia · MATLAB | 4/5 | 80% |
+| [A · Language and types](#track-a) | Julia · MATLAB | 5/5 | 100% |
 | [B · Indexing and arrays](#track-b) | Octave · MATLAB · Julia | 5/5 | 100% |
 | [C · Dense and sparse algebra](#track-c) | Julia · Octave | 5/5 | 100% |
 | [D · Analysis and solvers](#track-d) | Julia SciML · MATLAB | 5/5 | 100% |
@@ -100,7 +101,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 
 <a id="track-a"></a>
 
-### A · Language and types — 80%
+### A · Language and types — 100%
 
 Phase 1 · Inputs from None · [All workstreams](#workstreams)
 
@@ -108,7 +109,7 @@ Phase 1 · Inputs from None · [All workstreams](#workstreams)
 - **A02 · Verified · 100%** — Dispatch a user-defined type through two methods and diagnose missing and ambiguous matches. Verified on 0.1.31. [methods-julia.log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/methods-julia.log#L1) [native.txt](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/native.txt#L94) [wasm-result.log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/wasm-result.log#L1) [Production tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/live-170cf7c93381.txt#L132)
 - **A03 · Verified · 100%** — Implement closures, lexical scopes, recursion and exceptions with stack locations and reproducible error recovery. Verified on 0.1.32. Numeric snapshot closures, lexical handlers, recursion, call locations and rollback. Five native targets and Studio. [Study revisions and hashes](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.32/recovery.json) [Five native builds](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.32/native-recovery.json) [Julia and kernel checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.32/kernel-recovery.log) [Live error and retry](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.32/studio-recovery.log) [Candidate checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.32/candidate-recovery.log) [Live checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.32/live-recovery.log) [Published files](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.32/site-recovery.log) [Release checksums](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.32/SHA256SUMS)
 - **A04 · Verified · 100%** — Run comprehensions, iterators and generators without materializing a million-element range. Verified on 0.1.31. [iteration.log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/iteration.log#L2) [native.txt](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/native.txt#L98) [wasm-result.log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/wasm-result.log#L6) [Production tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/live-170cf7c93381.txt#L133)
-- **A05 · Open · 0%** — Round-trip modules through parse, format and reparse with stable semantics and source spans.
+- **A05 · Verified · 100%** — Round-trip modules through parse, format and reparse with stable semantics and source spans. Verified on 0.1.33. 56 module files, 5,595 token locations and 257 generated inputs. Five native targets and Studio. [Module study and revisions](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.33/format.json) [CLI replay on five platforms](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.33/native-format.json) [Token locations and evaluations](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.33/kernel-format.log) [Candidate editor](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.33/rechecked-format.log) [Deployed editor](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.33/live-format.log) [Independent browser replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.33/studio-format.log) [Deployed files](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.33/site-format.log) [Installer and archive digests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.33/downloads.sha256)
 
 <a id="track-b"></a>
 
@@ -360,7 +361,7 @@ Phase 1 · Inputs from [U](#track-u) · [All workstreams](#workstreams)
 - **V02 · Open · 0%** — Execute Apple silicon and Intel builds on compatible hardware, validate signatures, notarization and clean install, update and removal.
 - **V03 · Open · 0%** — Validate a signed Windows installer on clean hardware with install, update, repair, replay and removal.
 - **V04 · Verified · 100%** — Test Linux x64 and ARM64 packages on clean declared distributions including dependency resolution, upgrade and removal. Verified on 0.1.31. [download-revision.log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/download-revision.log#L20) [deb-amd64.log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/deb-amd64.log#L9) [deb-arm64.log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/deb-arm64.log#L9) [rev-arm.log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/rev-arm.log#L1) [rev-fw1.log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/rev-fw1.log#L1)
-- **V05 · Open · 0%** — Publish reproducible installers, rollback artifacts, changelog, API compatibility and a versioned cross-platform acceptance matrix.
+- **V05 · Active · 0%** — Publish reproducible installers, rollback artifacts, changelog, API compatibility and a versioned cross-platform acceptance matrix. Linux package reconstruction and rollback, CLI and browser signatures checked. Full compiler and signed installer reproduction remain open. [0.1.33](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/0.1.33)
 
 <a id="track-w"></a>
 

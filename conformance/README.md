@@ -153,3 +153,7 @@ The original denominator matters even when the simplified expression is zero. Fo
 ## Recovery in 0.1.32
 
 The [A03 study](../examples/conformance/development/exceptions/) adds one criterion after the four independent Studio studies. `exception_reference.py` checks the pinned [record](evidence/0.1.32/recovery.json), examples, browser kernel, exact native target set, two viewport widths and deployment comparison. Use [the archive hashes](evidence/0.1.32/SHA256SUMS) before unpacking a download. Compare the resulting executable with the matching `sha256` in [the native log](evidence/0.1.32/native-recovery.json) before running the verifier. The extra regression runs are included for context. Earlier workflows retain their original verification versions.
+
+## Formatting in 0.1.33
+
+The [module study](../examples/conformance/development/format/) adds A05. `format_reference.py` validates the [record](evidence/0.1.33/format.json), exact input file set, module hashes, counts of token locations and whitespace edits, five native logs, two viewport widths and published runtime. The CLI verifier compares each input and output hash with the browser log. The browser verifier also checks 257 generated inputs against a direct arithmetic calculation. Only the formatting workflow receives new credit.

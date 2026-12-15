@@ -1277,10 +1277,28 @@ def render(base=BASE):
                         evidence=" ".join(f"{root}/{name}" for name in recovery.LABELS))
         origins["A03"] = recovery.VERSION
         partial.append((recovery.VERSION, [r.copy() for r in rows], 1))
+
+        import format_reference as formatting
+        record = formatting.check(base, load, digest)
+        date = max(date, record["tested"])
+        row = next(r for r in rows if r["id"] == "A05")
+        require(row["state"] == "open", "Conflicting formatting study for A05")
+        root = f"{REPO}/blob/main/conformance/evidence/{formatting.VERSION}"
+        study_labels.update(formatting.LABELS)
+        row.update(credit=1, completion="100%", state="verified",
+                   note="56 module files, 5,595 token locations and 257 generated inputs. Five native targets and Studio.",
+                   evidence=" ".join(f"{root}/{name}" for name in formatting.LABELS))
+        delivery = next(r for r in rows if r["id"] == "V05")
+        require(delivery["state"] == "open", "Conflicting release evidence for V05")
+        delivery.update(state="active",
+                        note="Linux package reconstruction and rollback, CLI and browser signatures checked. Full compiler and signed installer reproduction remain open.",
+                        evidence=f"{REPO}/tree/v0.1.33/examples/conformance/0.1.33")
+        origins["A05"] = formatting.VERSION
+        partial.append((formatting.VERSION, [r.copy() for r in rows], 1))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
-        latest = recovery.VERSION
+        latest = formatting.VERSION
         fresh = sum(v == latest for v in origins.values())
         studio = sum(v.startswith("studio-") for v in origins.values())
         older = tally(rows)[0] - fresh - studio
@@ -1303,6 +1321,7 @@ def render(base=BASE):
         "A library check earns credit only for the library behavior it names.", "",
         coverage, "",
         *history(base, (meta["version"], baseline), partial), "",
+        "[Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · "
         "[Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · "
         "[Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)", "",
         "## Delivery phases", "", "| Phase | Verified | Progress |", "|---|---:|---:|"
