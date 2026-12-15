@@ -504,7 +504,54 @@ def validate_replay(evidence, meta, key):
             "Missing timeout within the deadline")
 
 
+def validate_iq(evidence, meta):
+    """Recompute each p95 and all signed bins independently of Studio."""
+    import cmath
+    import math
+
+    web = meta["web"]
+    tag = web[:12]
+    name = f"iq-{tag}.json"
+    require(name in evidence, "Missing I/Q receipt")
+    record = json.loads("\n".join(evidence[name]))
+    rust = meta.get("iq_rust", "")
+    require(len(rust) == 40 and all(c in "0123456789abcdef" for c in rust)
+            and record["rust"] == rust and record["web"] == web, "Wrong I/Q revision")
+    require(f'PASS {record["wasm"]} https://charlot-lang.dev/wasm/jmax_wasm_bg.wasm'
+            in evidence[f"site-{tag}.log"], "Different deployed I/Q kernel")
+    compiled = evidence.get(f"iq-rust-{tag}.log", [])
+    require(compiled[:2] == ["Rust " + rust, "Web revision " + web]
+            and record["wasm"] + "  public/wasm/jmax_wasm_bg.wasm" in compiled,
+            "Mismatched I/Q compiler receipt")
+    require(record["calibration"] == [4, -3, 0.02, 0.012, 10] and record["rate_hz"] == 4096
+            and record["budget_ms"] == 120, "Changed I/Q reference")
+    require(set(record["runs"]) == {"web", "live"}, "Missing I/Q stage")
+    window = [0.5 - 0.5 * math.cos(math.tau*j/255) for j in range(256)]
+    expected = []
+    for k in range(-128, 128):
+        value = sum(w * (0.5 * cmath.exp(1j * (-8-k)*math.tau*j/256)
+                         + 0.08 * cmath.exp(1j * (27-k)*math.tau*j/256))
+                    for j, w in enumerate(window))
+        expected.append(20 * math.log10(max(1e-9, abs(value)/sum(window))))
+    for stage in record["runs"].values():
+        require(set(stage) == {"390", "1350"}, "Incomplete I/Q widths")
+        for run in stage.values():
+            bins = run["db"]
+            require(len(bins) == 256 and all(abs(x-y) < 1e-5 for x, y in zip(bins, expected)),
+                    "I/Q spectrum mismatch")
+            for mode in ("demo", "serial", "replay"):
+                end, first, epoch = (50, 30, 0) if mode == "demo" else (26, 11, 1700000000000000)
+                rows = run[mode]
+                require([(i, t) for i, t, ms in rows] ==
+                        [(i, epoch+62500*i) for i in range(end) if i not in (first, first+1)],
+                        "Missing or reordered I/Q frames")
+                times = sorted(ms for i, t, ms in rows)
+                require(all(type(ms) in (int, float) and math.isfinite(ms) and ms > 0 for ms in times)
+                        and times[math.ceil(0.95*len(times))-1] <= 120, "I/Q display budget exceeded")
+
+
 WEB_TESTS = {
+    "N04": "I/Q serial acquisition, calibration, gap, replay, spectrum and capture recovery PASS",
     "L03": "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS",
     "M02": "Linked scatter, histogram, cumulative distribution, band and row export PASS",
     "L04": "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS",
@@ -563,6 +610,8 @@ def score(base=BASE, snapshot=None):
     evidence = {}
     for file, expected in meta["files"].items():
         path = base / "evidence" / meta["version"] / file
+        if snapshot and (snapshot / "evidence" / file).is_file():
+            path = snapshot / "evidence" / file
         require(digest(path) == expected, f"Changed evidence {file}")
         evidence[file] = path.read_text().splitlines()
     rows = []
@@ -599,6 +648,8 @@ def score(base=BASE, snapshot=None):
                     validate_runtime(evidence["runtime-proofs.log"], meta["rust"])
                 if key in WEB_TESTS:
                     validate_web(evidence, meta, key)
+                if key == "N04":
+                    validate_iq(evidence, meta)
                 if key == "T02":
                     validate_performance(evidence, meta)
                 if key == "V04":

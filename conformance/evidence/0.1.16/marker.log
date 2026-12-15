@@ -6,7 +6,7 @@ PASS modeled single-unit power 6.175 W and day demand 148.2 Wh
 PASS 8 assemblies for each unit, 12 blank readings, 11 pending installation checks
 Physical qualification pending
 PASS online and offline outputs identical
-Web revision c87221bee00d2bc86eb5ca7a4b907a53ecdc1882
+Web revision 61a6d71b5f485177682426d8aec61741b2abb33c
 PASS marker replayed on production 390
 PASS marker replayed on production 1350
 PASS matching browser and native bom 390 8 rows

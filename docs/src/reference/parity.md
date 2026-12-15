@@ -380,3 +380,39 @@ Check the exit code and `warnings`. An exhausted iteration budget, detected comp
 The [linear comparison](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-lm.py) uses R 4.5.2 with three interval levels, two categorical baselines and missing predictors and responses. It checks coefficient labels, row selection, coefficients, standard errors, fitted values, residuals, degrees of freedom, residual scale, Student t critical values and both interval types. The [generalized comparison](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-glm.py) checks 75 values per fit, including standard errors and model diagnostics, with and without offsets. It exercises deliberately shortened iteration budgets and a separated dataset.
 
 Numeric error is the absolute difference divided by the larger of one and the absolute reference value. The limits are 10⁻⁹ for linear fits and 10⁻⁶ for generalized fits. Review the [linear results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/lm.log) and [generalized results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/glm-release.log) for this release.
+
+## Stream complex samples
+
+Open the [Studio](https://charlot-lang.dev/studio/) **I/Q monitor** from the file sidebar. Start the built-in signal to see a changing tone above a fixed −640 Hz reference. Use [this two-tone capture and generator](https://github.com/openIE-dev/jmax/tree/main/examples/iq) for a repeatable calibration check. Replay respects timestamp differences with pauses capped at one second. Save a capture before starting a new one.
+
+### Receiver contract
+
+Send one newline-terminated UTF-8 JSON object per frame through a user-selected Web Serial port. Files use the same lines and can begin with an optional calibration record. Omit the header on a live port. Match the baud rate and budget for every byte on the wire. At 921600 baud with 8N1 framing and 16 frames per second, each line must fit within 5760 bytes for sustained transfer. Use compact integer counts for that case.
+
+| Field | Meaning |
+|---|---|
+| `seq` | Strictly increasing unsigned 32-bit integer. Start a new capture before wrap. |
+| `t_us` | Strictly increasing nonnegative integer microseconds up to 2⁵³ − 1. |
+| `rate_hz` | Fixed complex sample rate above zero and at most 10⁹ Hz. |
+| `iq` | 512 numbers in I₀, Q₀, I₁, Q₁ order through pair 255, each within ±10¹² counts. |
+
+For the sample file the first line is `{"schema":"jmax.iq.v1","calibration":[4,-3,0.02,0.012,10]}`. The first two values are DC offsets in counts. Subtract them and multiply each channel by its positive gain in volts per count. With the last value θ in degrees (±80° maximum), correct Q using (Q − I sin θ) / cos θ. The default is zero offsets, unit gains and zero skew. Corrections always start from the original counts.
+
+The spectrum uses a symmetric Hann window and divides by the sum of its weights. A bin-centered complex exponential of magnitude 1 V reads 0 dB. The floor is −180 dB. Bins span −Fs/2 through Fs/2 − Fs/256. The plot measures amplitude. A power density comparison needs a different normalization.
+
+A capture holds up to 512 frames. Files are limited to 9 MiB, lines to 16 KiB of ASCII JSON and the live queue to 32 waiting frames. The missing-sample count sums internal sequence gaps times 256. Loss outside the observed sequence interval is unknown. A malformed file leaves the current capture intact.
+
+### Display budget
+
+Keep the tab visible. The target is a nearest-rank 95th percentile of at most 120 ms per mode. Timing CSV measures from receipt of the complete line in the browser, or dispatch of a generated or replayed frame, through two animation-frame callbacks around the updated display. This includes browser processing and queueing. Receiver acquisition, line transmission and physical screen latency are outside the measurement. The automated check uses a simulated serial port with split lines in Chromium and exercises the actual decoder, Rust WebAssembly kernel, plots, export and replay.
+
+### I/Q measurements for Studio 61a6d71b5f48
+
+| Build | Width | Generated p95 | Simulated port p95 | Replay p95 |
+|---|---:|---:|---:|---:|
+| Candidate | 390 px | 31.7 ms | 33.5 ms | 30.7 ms |
+| Candidate | 1350 px | 34.8 ms | 33.6 ms | 34.0 ms |
+| Production | 390 px | 34.0 ms | 32.9 ms | 31.4 ms |
+| Production | 1350 px | 33.0 ms | 32.5 ms | 31.5 ms |
+
+[Raw timings and all 256 spectral bins](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/iq-61a6d71b5f48.json) cover 48 generated frames, 24 simulated port frames and 24 replay frames in each row. The reference is a direct transform of two ideal complex tones. Each calibrated bin must agree within 0.00001 dB.

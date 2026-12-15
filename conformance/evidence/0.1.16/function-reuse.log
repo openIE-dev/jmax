@@ -1,5 +1,5 @@
 Rust 2a4584d3679d7ef76dcd80a12df0b7ccba232770
-Web revision c87221bee00d2bc86eb5ca7a4b907a53ecdc1882
+Web revision 61a6d71b5f485177682426d8aec61741b2abb33c
 Reproduction on 0.1.14
 budget.jm
 error: unsupported operation: Iteration budget exceeded
@@ -32,5 +32,5 @@ fw1
   [245000350000.0, 245000350000.0, 245000350000.0]
 PASS impossible service constraint gives no design and no tie
 PASS Windows shared user call on PowerShell 5 and 7
-Call reuse, distinct calls and per-iteration values PASS 1350
 Call reuse, distinct calls and per-iteration values PASS 390
+Call reuse, distinct calls and per-iteration values PASS 1350

@@ -20,6 +20,39 @@ class Coverage(unittest.TestCase):
     def change(self, **changes):
         self.results.write_text(json.dumps({**json.loads(self.results.read_text()), **changes}))
 
+    def test_iq_replay(self):
+        from track import validate_iq
+        meta = json.loads((self.base/'baseline.json').read_text())
+        tag = meta['web'][:12]
+        name = f'iq-{tag}.json'
+        files = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
+                 for f in (name, f'site-{tag}.log', f'iq-rust-{tag}.log')}
+        validate_iq(files, meta)
+        for failure in ('budget', 'frames', 'spectrum', 'kernel', 'reference', 'widths'):
+            data = json.loads('\n'.join(files[name]))
+            run = data['runs']['live']['390']
+            if failure == 'budget':
+                for row in run['serial'][-2:]:
+                    row[2] = 121
+            elif failure == 'frames':
+                run['replay'].pop()
+            elif failure == 'spectrum':
+                run['db'][201] += 0.01
+            elif failure == 'kernel':
+                data['wasm'] = '0'*64
+            elif failure == 'reference':
+                data['calibration'][4] = 0
+            else:
+                del data['runs']['web']['1350']
+            with self.subTest(failure=failure), self.assertRaisesRegex(ValueError, failure):
+                validate_iq({**files, name: [json.dumps(data)]}, meta)
+
+    def test_replaced_browser_receipt(self):
+        snapshot = self.base/'revisions/003/0.1.16'
+        (snapshot/'evidence/modem.log').write_text('changed')
+        with self.assertRaisesRegex(ValueError, 'Changed evidence modem.log'):
+            score(self.base, snapshot)
+
     def test_signal_vectors(self):
         from track import validate_replay
         _, meta, _ = score(self.base)
@@ -229,7 +262,7 @@ class Coverage(unittest.TestCase):
         evidence = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
                     for f in meta['files']}
         tag = meta['web'][:12]
-        for key in ("M02", "L04", "L03"):
+        for key in ("M02", "L04", "L03", "N04"):
             if key not in json.loads(self.results.read_text()):
                 continue
             with self.subTest(key=key):

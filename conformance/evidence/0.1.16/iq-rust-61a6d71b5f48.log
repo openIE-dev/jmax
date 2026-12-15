@@ -1,0 +1,109 @@
+Rust b62125483ac7fba12eb8271af26ba7322e0ff164
+Web revision 61a6d71b5f485177682426d8aec61741b2abb33c
+6c9f6948e6eb0ef971367a4550697ba26ec97030882c3095c6b475bd91aa6adc  crates/jmax-dsp/src/iq.rs
+a88c39f45db9da265f7a5fc27ae83c31593a9e89d95b5c244f04b702a329e1d5  crates/jmax-wasm/src/lib.rs
+2e3bdc125ce018fd390385e303ad79552e06125c7952e7ec6b70aaab7983cb37  crates/jmax-wasm/Cargo.toml
+a5bfe6a3bc736502dee9ecdaf6e200e8288b377eaecadd1f28544aacc0019585  src/studio/iq.js
+df5b85d7a79db98f17baf27a5c12f4fad6ed4015176da804907420921c8e3fa4  src/studio/iq.css
+b90c067dcdbac69ec8ce9720744c990832f875f3ac17bbb826bec9438ac8761d  src/studio/iq-data.js
+8c44bbc072771deb8c730ff9c55ad35ca1f166bde8ebf738e5119bddc1ae9eb1  src/studio/iq-plot.js
+00d234f55957a827239541a434dccfbcfe9bef6454a75a721b48f9d3fc926df2  e2e/iq.mjs
+2aa0b1cf0e88f367e3ebb56b61fac1ce9a772f77f237a39dd216f4265ba002e4  public/wasm/jmax_wasm_bg.wasm
+4b010c63fd11c3b225366c03ada44e8f11758cde65af842fcd23674d7cc07b6c  public/wasm/jmax_wasm.js
+fcf735063a1533be1d2927f1fcdcec2b3483bd7cda3f2fbc09e4dcb1e8585d05  public/wasm/jmax_wasm.d.ts
+4d3eec42fd62532cabe6cb311da11e58a19226bd9983d690683c2b66adb8644f  public/wasm/jmax_wasm_bg.wasm.d.ts
+9286da730db2ebecfa90338a56781a1916cbe8c7edac25544e74b1da109ef6b8  examples/iq/simulate.py
+cf4b21aed57a37226f241677878de09ed0364cb9400f9d8509a27248cf1b9c9b  examples/iq/check.mjs
+23869b7abc0841b88342eb9c7a9df7a1e01d98d46ba6c0f8edd4fd7c0e989a8d  examples/iq/two-tone.jsonl
+test extras::tests::bartlett_is_triangular_and_symmetric ... ok
+test extras::tests::butterworth_lowpass_dc_and_attenuation ... ok
+test extras::tests::convolve_with_unit_is_identity ... ok
+test extras::tests::convolve_hand_example_and_length ... ok
+test extras::tests::correlate_peaks_at_alignment ... ok
+test extras::tests::filtfilt_is_zero_phase ... ok
+test extras::tests::hann_hamming_endpoints_match_spec ... ok
+test extras::tests::periodogram_concentrates_tone_energy ... ok
+test extras::tests::next_pow2_rounds_up ... ok
+test extras::tests::rectangular_is_all_ones ... ok
+test extras::tests::power_spectral_density_alias_matches_periodogram ... ok
+test extras::tests::spectrogram_windowed_dimensions_and_tone_bin ... ok
+test extras::tests::zero_pad_extends_and_truncates ... ok
+test iq::tests::iq_floor_and_invalid_frames ... ok
+test tests::biquad_lowpass_passes_dc_blocks_high ... ok
+test extras::tests::fir_highpass_blocks_dc_passes_high ... ok
+test extras::tests::fir_lowpass_unity_dc_and_separation ... ok
+test tests::convolution_is_polynomial_product ... ok
+test tests::dft_matches_fft ... ok
+test tests::fft_finds_sinusoid_frequency ... ok
+test tests::fft_of_constant_is_dc_spike ... ok
+test tests::fft_of_delta_is_flat ... ok
+test tests::fir_impulse_response_is_the_taps ... ok
+test tests::ifft_inverts_fft ... ok
+test tests::lowpass_passes_dc_blocks_nyquist ... ok
+test tests::moving_average_smooths_constant ... ok
+test tests::parseval_holds ... ok
+test tests::windows_have_expected_shape ... ok
+test tests::spectrogram_dimensions ... ok
+test wavelet::tests::energy_is_preserved ... ok
+test iq::tests::iq_signed_bins_recover_level_dc_and_phase_skew ... ok
+test wavelet::tests::haar_level_one_matches_hand_computation ... ok
+test wavelet::tests::denoising_reduces_error_to_the_clean_signal ... ok
+test wavelet::tests::perfect_reconstruction_all_wavelets ... ok
+test extras::tests::fir_bandpass_passes_mid_only ... ok
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test notebook::tests::invalid_documents_are_rejected ... ok
+test notebook::tests::moves_edits_and_failures_never_return_stale_answers ... ok
+test iteration_reuse_tests::convolution_handles_different_lengths_and_rejects_invalid_samples ... ok
+test frame_tests::outer_join_preserves_quoted_labels_and_blanks ... ok
+test geometry_tests::projected_rows_and_poles ... ok
+test frame_tests::join_rejects_large_duplicates_before_materializing ... ok
+test session::tests::budget_never_wraps_or_admits_an_excess ... ok
+test script_tests::invalid_shapes_return_an_error ... ok
+test script_tests::script_results_reach_the_browser ... ok
+test notebook::tests::prefix_reuse_and_independent_main ... ok
+test iteration_reuse_tests::many_small_comprehensions_share_captured_results ... ok
+test session::tests::changed_functions_and_their_dependents_are_never_substituted ... ok
+test session::tests::least_recent_file_is_evicted ... ok
+test frame_tests::table_pipeline_preserves_ids_and_missing_values ... ok
+test notebook::tests::figures_belong_to_the_defining_cell ... ok
+test units::rf_checks::dimensions_and_shapes ... ok
+test units::rf_checks::complex_calculus ... ok
+test units::rf_checks::lossless_resonance_flanks_conserve_power ... ok
+test units::rf_checks::dense_complex ... ok
+test workspace_tests::extrema_reduce_vectors_and_rectangular_matrices ... ok
+test session::tests::independent_branches_match_clean_runs ... ok
+test units::rf_checks::sol_standards ... ok
+test workspace_tests::extrema_require_nonempty_finite_numeric_data ... ok
+test workspace_tests::variables_and_figures_share_values ... ok
+test units::rf_checks::generated_frequency_bands ... ok
+test frame_tests::malformed_tables_and_ambiguous_results_fail_cleanly ... ok
+test workspace_tests::malformed_data_never_commits_a_partial_workspace ... ok
+test units::rf_checks::mixed_system_and_adjoint ... ok
+test session::tests::failed_edits_leave_previous_snapshot_intact ... ok
+test units::tests::differentiate_in_si ... ok
+test units::rf_checks::circuit_analysis ... ok
+test network::tests::replay_and_termination ... ok
+test units::tests::mixed_scales ... ok
+test units::rf_checks::fixture_roundtrip_and_rejections ... ok
+test network::tests::matching_and_bypass ... ok
+test session::tests::data_and_operand_order_are_part_of_the_key ... ok
+test units::rf_checks::matched_attenuation ... ok
+test units::tests::unrelated_scripts_skip_units ... ok
+test units::tests::display_conversion_keeps_si_for_following_arithmetic ... ok
+test units::tests::reject_bad_units_before_execution ... ok
+test workspace_tests::main_and_vector_functions ... ok
+test units::rf_checks::reject_invalid_domains ... ok
+test units::rf_checks::smith_coordinates ... ok
+test units::rf_checks::line_power_and_scale ... ok
+test units::rf_checks::phase_steps_cover_hidden_resonances ... ok
+test iteration_reuse_tests::convolution_charges_each_kernel_once_within_shared_budget ... ok
+test iteration_reuse_tests::generator_results_are_charged_once_but_distinct_loops_keep_the_budget ... ok
+test iteration_reuse_tests::captured_user_call_runs_once_per_evaluation_frame ... ok
+test result: ok. 48 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.20s
+test crates/jmax-dsp/src/wavelet.rs - wavelet (line 21) ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+PASS capture 390 two-tone.jsonl 23869b7abc0841b88342eb9c7a9df7a1e01d98d46ba6c0f8edd4fd7c0e989a8d -6.0205959670997355 -21.938046113563257
+PASS capture 390 serial.jsonl 04d52d60f792e787ba7019371e265ef9459a2e36e911298a14a440e4fd8d0038 -6.022157475955473 -22.001942032563008
+PASS capture 1350 two-tone.jsonl 23869b7abc0841b88342eb9c7a9df7a1e01d98d46ba6c0f8edd4fd7c0e989a8d -6.0205959670997355 -21.938046113563257
+PASS capture 1350 serial.jsonl 04d52d60f792e787ba7019371e265ef9459a2e36e911298a14a440e4fd8d0038 -6.022157475955473 -22.001942032563008

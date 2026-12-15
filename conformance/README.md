@@ -23,3 +23,9 @@ python3 conformance/test_track.py
 With Playwright and Chromium installed, run `python3 conformance/check_dashboard.py` against the generated file or append the published dashboard URL. It checks selection, navigation, evidence, stable percentages and mobile layout.
 
 The [reference scripts](../examples/conformance) reproduce the Julia, GNU Octave and R comparisons. Native test records also cover private Rust packages. A passing library test never certifies a full product workflow.
+
+### Studio revisions and complex sample evidence
+
+Within a native release, the baseline records the installer source in `rust` and the Studio build in `web`. The I/Q kernel has its own `iq_rust` source revision. Its WebAssembly digest must match the production receipt. If a browser revision replaces a same-name file, preserve its previous bytes under the earlier snapshot’s `evidence/` directory. Snapshot validation reads these overrides first and checks every digest against that snapshot's manifest.
+
+N04 requires a simulated serial transport, gap and calibration recovery, candidate and production runs at both widths, a signed-bin direct transform comparison and a 120 ms display p95 in every mode. The I/Q JSON stores raw [sequence, timestamp in microseconds, display time in milliseconds] rows and spectrum values in increasing frequency order. These results cover browser timing with generated input. Qualification of physical receivers requires separate measurements.
