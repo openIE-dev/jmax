@@ -1100,6 +1100,14 @@ class Coverage(unittest.TestCase):
         site = next(line for line in lines if line.startswith(f"| [{site_id}]("))
         self.assertIn("Studio only | 85/120 | 70.8% | [Q02](#track-q) | — |", site)
 
+    def test_language_activity_does_not_change_release_coverage(self):
+        rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
+        row = next(r for r in rows if r["id"] == "A03")
+        self.assertEqual((row["credit"], row["completion"], row["state"]), ("0", "0%", "active"))
+        self.assertIn("closures/observed.txt", row["evidence"])
+        self.assertIn("assertions/README.md", row["evidence"])
+        self.assertIn("stack traces", row["note"])
+
     def test_site_rejects_changed_terrain_service_and_map(self):
         from site_reference import ID, check_studio
         from track import load, digest

@@ -1263,6 +1263,16 @@ def render(base=BASE):
                                evidence=" ".join(f"{root}/{name}" for name in module.LABELS))
                     origins[key] = module.ID
                     partial.append((module.ID, [r.copy() for r in rows], 1))
+                # Preserve the unfinished language criterion in the live view
+                # without backdating or adding credit to any release snapshot.
+                language = next(r for r in rows if r["id"] == "A03")
+                if language["state"] == "open":
+                    root = f"{REPO}/blob/main/examples/conformance/development"
+                    language.update(
+                        state="active",
+                        note="Numeric captures and 297 Julia comparisons passed. Review the failed assertion reproduction. Exception handling and complete stack traces remain open.",
+                        evidence=f"{root}/closures/observed.txt {root}/assertions/README.md",
+                    )
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()

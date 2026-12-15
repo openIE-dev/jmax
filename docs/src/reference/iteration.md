@@ -2,6 +2,25 @@
 
 **Recompute earlier studies.** In 0.1.8 a loop inside a function could return the result after one step. A sum from 1 through 4 returned 1. The examples here require JMax 0.1.9 or later. Use the [regression files](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops) to check an installation.
 
+## Keep two calibrations independent in Studio
+
+A numeric closure keeps the values it captured when you created it. In [Studio](https://charlot-lang.dev/studio/), try these two instruments. The second calibration leaves the first intact.
+
+```text
+# Use independent calibration curves for two measurements.
+fn calibrate(gain: f64, offset: f64):
+  return |sample| gain*sample + offset
+let west = calibrate(1.25, -0.5)
+let east = calibrate(0.75, 0.5)
+[west(2.0),east(2.0),west(8.0),east(8.0)]
+```
+
+The output is `[2.0, 2.0, 9.5, 6.5]`. The readings agree at input 2 and diverge at input 8. The [Julia comparison](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/closures) checks 297 cases. The example uses positional real scalar arguments. It requires a newer kernel than the 0.1.31 installers.
+
+## Check a precondition before trusting a result
+
+A failed assertion must stop evaluation. Try the [two-file reproduction](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assertions). If the negative case returns −4, the installation ignored the condition. Recheck any previous work that relied on it. The second file should return 4. Ordinary assertions here do not establish catchable exceptions or a full call stack.
+
 ## Accumulate measurements
 
 Save the block below as `energy.jm`, then run `jmax run energy.jm`. You can also paste the block into the [Playground](https://charlot-lang.dev/playground/) and select numeric evaluation.
