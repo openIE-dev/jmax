@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-d1bddf0a.js";
+            window.path_to_searchindex_js = "searchindex-dbf45f48.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-3004ef0c.js"></script>
@@ -585,7 +585,7 @@ the CLI, and the Rust library. This page mirrors
 <tbody>
 <tr><td><code>fft(signal)</code></td><td>Fast Fourier Transform (Cooley-Tukey). Returns magnitude spectrum.</td></tr>
 <tr><td><code>ifft(spectrum)</code></td><td>Inverse FFT.</td></tr>
-<tr><td><code>convolve(a, b)</code></td><td>Linear convolution.</td></tr>
+<tr><td><code>convolve(a, b)</code></td><td>Linear convolution. Version 0.1.15 rejects generated vector pairs. See the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/signal-processing">explicit summation example</a>.</td></tr>
 <tr><td><code>fir_filter(signal, coeffs)</code></td><td>FIR filter.</td></tr>
 <tr><td><code>spectrogram(signal, win, hop)</code></td><td>STFT magnitude spectrogram.</td></tr>
 <tr><td><code>hann(n)</code></td><td>Hann window of length n.</td></tr>
@@ -1266,7 +1266,7 @@ jmax notebook filter.jmnb --json
 <p>The <a href="#scientific-computing-coverage">scientific coverage page</a> records numerical details and reproducible comparisons. The <a href="#jmax-completion-tracker">tracker</a> is the authoritative list of acceptance decisions.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="jmax-completion-tracker"><a class="header" href="#jmax-completion-tracker">JMax completion tracker</a></h1>
-<p><strong>45% verified</strong> · 54 of 120 criteria · 66 remaining · JMax 0.1.15 · 2026-12-15</p>
+<p><strong>45.8% verified</strong> · 55 of 120 criteria · 65 remaining · JMax 0.1.15 · 2026-12-15</p>
 <p><a href="reference/dashboard.html">Interactive dashboard</a> · <a href="#jmax-completion-blueprint">Blueprint</a> · <a href="reference/completion.csv">Download CSV</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/conformance">Scope and evidence</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance">Reproduce numerical comparisons</a></p>
 <p>Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.</p>
 <h2 id="release-history"><a class="header" href="#release-history">Release history</a></h2>
@@ -1286,7 +1286,7 @@ jmax notebook filter.jmnb --json
 <tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.13">0.1.13</a> · web 16ac86c5</td><td style="text-align: right">40/120</td><td style="text-align: right">33.3%</td><td><a href="#track-m">M02</a></td><td>—</td></tr>
 <tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.13">0.1.13</a></td><td style="text-align: right">45/120</td><td style="text-align: right">37.5%</td><td><a href="#track-l">L03</a>, <a href="#track-l">L04</a>, <a href="#track-q">Q03</a>, <a href="#track-q">Q04</a>, <a href="#track-q">Q05</a></td><td>—</td></tr>
 <tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.14">0.1.14</a></td><td style="text-align: right">53/120</td><td style="text-align: right">44.2%</td><td><a href="#track-d">D03</a>, <a href="#track-d">D05</a>, <a href="#track-n">N05</a>, <a href="#track-p">P02</a>, <a href="#track-p">P03</a>, <a href="#track-p">P04</a>, <a href="#track-p">P05</a>, <a href="#track-q">Q01</a></td><td>—</td></tr>
-<tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.15">0.1.15</a></td><td style="text-align: right">54/120</td><td style="text-align: right">45%</td><td><a href="#track-t">T02</a></td><td>—</td></tr>
+<tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.15">0.1.15</a></td><td style="text-align: right">55/120</td><td style="text-align: right">45.8%</td><td><a href="#track-n">N02</a>, <a href="#track-t">T02</a></td><td>—</td></tr>
 </tbody>
 </table>
 </div>
@@ -1299,7 +1299,7 @@ jmax notebook filter.jmnb --json
 </thead>
 <tbody>
 <tr><td>1 · Foundations</td><td style="text-align: right">13/25</td><td style="text-align: right">52%</td></tr>
-<tr><td>2 · Scientific workflows</td><td style="text-align: right">27/50</td><td style="text-align: right">54%</td></tr>
+<tr><td>2 · Scientific workflows</td><td style="text-align: right">28/50</td><td style="text-align: right">56%</td></tr>
 <tr><td>3 · Extension and scale</td><td style="text-align: right">9/30</td><td style="text-align: right">30%</td></tr>
 <tr><td>4 · Customer studies</td><td style="text-align: right">5/10</td><td style="text-align: right">50%</td></tr>
 <tr><td>5 · Independent acceptance</td><td style="text-align: right">0/5</td><td style="text-align: right">0%</td></tr>
@@ -1326,7 +1326,7 @@ jmax notebook filter.jmnb --json
 <tr><td><a href="#track-k">K · Studio and debugging</a></td><td>MATLAB · Julia · RStudio</td><td style="text-align: right">1/5</td><td style="text-align: right">20%</td></tr>
 <tr><td><a href="#track-l">L · Notebooks and reports</a></td><td>Mathematica · Jupyter · Quarto</td><td style="text-align: right">4/5</td><td style="text-align: right">80%</td></tr>
 <tr><td><a href="#track-m">M · Visualization</a></td><td>Makie · MATLAB · ggplot2</td><td style="text-align: right">2/5</td><td style="text-align: right">40%</td></tr>
-<tr><td><a href="#track-n">N · Signals and communications</a></td><td>MATLAB · Octave</td><td style="text-align: right">2/5</td><td style="text-align: right">40%</td></tr>
+<tr><td><a href="#track-n">N · Signals and communications</a></td><td>MATLAB · Octave</td><td style="text-align: right">3/5</td><td style="text-align: right">60%</td></tr>
 <tr><td><a href="#track-o">O · RF networks and instruments</a></td><td>MATLAB RF Toolbox · ThermoEdge</td><td style="text-align: right">3/5</td><td style="text-align: right">60%</td></tr>
 <tr><td><a href="#track-p">P · Energy and harvesting</a></td><td>ThermoEdge · MATLAB</td><td style="text-align: right">5/5</td><td style="text-align: right">100%</td></tr>
 <tr><td><a href="#track-q">Q · Engineering delivery</a></td><td>ThermoEdge · GIS</td><td style="text-align: right">4/5</td><td style="text-align: right">80%</td></tr>
@@ -1472,11 +1472,11 @@ jmax notebook filter.jmnb --json
 <li><strong>M05 · Open · 0%</strong> — Verify publication-quality SVG, PNG, PDF and accessible data tables plus interactive navigation at a million samples.</li>
 </ul>
 <p><a id="track-n"></a></p>
-<h3 id="n--signals-and-communications--40"><a class="header" href="#n--signals-and-communications--40">N · Signals and communications — 40%</a></h3>
+<h3 id="n--signals-and-communications--60"><a class="header" href="#n--signals-and-communications--60">N · Signals and communications — 60%</a></h3>
 <p>Phase 2 · Inputs from <a href="#track-c">C</a> · <a href="#workstreams">All workstreams</a></p>
 <ul>
 <li><strong>N01 · Verified · 100%</strong> — Compare FFT magnitudes for five signal lengths and four matrix solves with Octave. Check inverse FFT round-trip in Rust.  <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/compare.log#L5">compare</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/native.txt#L127">native</a></li>
-<li><strong>N02 · Open · 0%</strong> — Compare FIR and IIR synthesis, phase, group delay, windowing, PSD and multirate processing against trusted reference vectors.</li>
+<li><strong>N02 · Verified · 100%</strong> — Compare FIR and IIR synthesis, phase, group delay, windowing, PSD and multirate processing against trusted reference vectors.  <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/filters.log#L4">filters</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/filters.jmnb#L6">filters</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/filters-check.py#L17">filters-check</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/payload.log#L1">payload</a></li>
 <li><strong>N03 · Open · 0%</strong> — Reproduce modulation, synchronization, equalization, coding and channel models with seeded BER, EVM and link-budget checks.</li>
 <li><strong>N04 · Open · 0%</strong> — Stream timestamped IQ samples with drop counts, replay, calibration and spectrum or waterfall views under a documented latency budget.</li>
 <li><strong>N05 · Verified · 100%</strong> — Compare radio, free-space optical, acoustic, JANUS and wired channels on equivalent delivered-bit, energy and reliability metrics.  <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/links.log#L13">links</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/payload.log#L1">payload</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/links.jmnb#L6">links</a></li>
@@ -1591,6 +1591,9 @@ jmax notebook filter.jmnb --json
 </blockquote>
 <p><a href="#jmax-completion-blueprint">Completion blueprint</a> · <a href="#jmax-completion-tracker">Percentage tracker</a></p>
 <p>JMax 0.1.15 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.</p>
+<h2 id="filter-design-and-resampling"><a class="header" href="#filter-design-and-resampling">Filter design and resampling</a></h2>
+<p>Open the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/signal-processing">sensor notebook and reference script</a> to compare the phase and group delay of two low-pass designs. A second experiment measures the power density of a two-tone signal and converts 64 Hz samples to 96 Hz.</p>
+<p>On JMax 0.1.15, the largest absolute difference across 1,443 entries was below 8.63 × 10⁻¹¹. It occurred in FIR group delay, measured in samples. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/filters.log">recorded vectors</a> use SciPy 1.18.1 as the independent reference. Direct MATLAB toolbox comparisons remain open. The resampling cell computes an explicit finite sum because the built-in convolution rejects these generated lists in this version.</p>
 <h2 id="linked-distributions-in-studio"><a class="header" href="#linked-distributions-in-studio">Linked distributions in Studio</a></h2>
 <p>Open <a href="https://charlot-lang.dev/studio/">Studio</a>, choose <strong>Import CSV</strong>, and load the <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/power.csv">sample power readings</a>. Under <strong>Data</strong>, click <strong>Explore</strong>. Choose <code>time</code> for Horizontal, <code>power</code> for Measure, <code>margin</code> for Margin ± and four bins.</p>
 <p>The points and the histogram share row numbers. The green line is the empirical cumulative distribution of the measure. Pick a bar, a point or a row number. Amber marks the selected observations and their cumulative distribution. The median changes with the selection. Arrow keys move between points or nonempty bins. Escape clears the selection. <strong>Save rows</strong> writes the selected records in source order, including their original row numbers. <strong>SVG</strong> saves both views.</p>

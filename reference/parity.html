@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d1bddf0a.js";
+            window.path_to_searchindex_js = "../searchindex-dbf45f48.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3004ef0c.js"></script>
@@ -189,6 +189,9 @@
 </blockquote>
 <p><a href="./blueprint.html">Completion blueprint</a> · <a href="./completion.html">Percentage tracker</a></p>
 <p>JMax 0.1.15 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.</p>
+<h2 id="filter-design-and-resampling"><a class="header" href="#filter-design-and-resampling">Filter design and resampling</a></h2>
+<p>Open the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/signal-processing">sensor notebook and reference script</a> to compare the phase and group delay of two low-pass designs. A second experiment measures the power density of a two-tone signal and converts 64 Hz samples to 96 Hz.</p>
+<p>On JMax 0.1.15, the largest absolute difference across 1,443 entries was below 8.63 × 10⁻¹¹. It occurred in FIR group delay, measured in samples. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/filters.log">recorded vectors</a> use SciPy 1.18.1 as the independent reference. Direct MATLAB toolbox comparisons remain open. The resampling cell computes an explicit finite sum because the built-in convolution rejects these generated lists in this version.</p>
 <h2 id="linked-distributions-in-studio"><a class="header" href="#linked-distributions-in-studio">Linked distributions in Studio</a></h2>
 <p>Open <a href="https://charlot-lang.dev/studio/">Studio</a>, choose <strong>Import CSV</strong>, and load the <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/power.csv">sample power readings</a>. Under <strong>Data</strong>, click <strong>Explore</strong>. Choose <code>time</code> for Horizontal, <code>power</code> for Measure, <code>margin</code> for Margin ± and four bins.</p>
 <p>The points and the histogram share row numbers. The green line is the empirical cumulative distribution of the measure. Pick a bar, a point or a row number. Amber marks the selected observations and their cumulative distribution. The median changes with the selection. Arrow keys move between points or nonempty bins. Escape clears the selection. <strong>Save rows</strong> writes the selected records in source order, including their original row numbers. <strong>SVG</strong> saves both views.</p>

@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d1bddf0a.js";
+            window.path_to_searchindex_js = "../searchindex-dbf45f48.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3004ef0c.js"></script>
@@ -243,7 +243,7 @@ the CLI, and the Rust library. This page mirrors
 <tbody>
 <tr><td><code>fft(signal)</code></td><td>Fast Fourier Transform (Cooley-Tukey). Returns magnitude spectrum.</td></tr>
 <tr><td><code>ifft(spectrum)</code></td><td>Inverse FFT.</td></tr>
-<tr><td><code>convolve(a, b)</code></td><td>Linear convolution.</td></tr>
+<tr><td><code>convolve(a, b)</code></td><td>Linear convolution. Version 0.1.15 rejects generated vector pairs. See the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/signal-processing">explicit summation example</a>.</td></tr>
 <tr><td><code>fir_filter(signal, coeffs)</code></td><td>FIR filter.</td></tr>
 <tr><td><code>spectrogram(signal, win, hop)</code></td><td>STFT magnitude spectrogram.</td></tr>
 <tr><td><code>hann(n)</code></td><td>Hann window of length n.</td></tr>
