@@ -1243,12 +1243,14 @@ def render(base=BASE):
                 import smith_reference
                 import publication_reference
                 import field_reference
+                import site_reference
                 # Studio studies have their own web revisions. Keep every snapshot
                 # so a later browser capability never backdates a native release.
                 studies = [
                     ("M04", smith_reference, "Synthetic sweep with signed bounds and reversible coordinates."),
                     ("M05", publication_reference, "Million-sample line navigation, linked table and three figure formats."),
                     ("M03", field_reference, "Thermal volume, three slice axes, clipped picks and camera replay."),
+                    ("Q02", site_reference, "Modeled sites, georeferenced profiles, outages, cost and map exports. Field validation pending."),
                 ]
                 for key, module, note in studies:
                     record = module.check_studio(base, load, digest)

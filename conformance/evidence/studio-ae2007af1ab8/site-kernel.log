@@ -1,0 +1,8 @@
+Rust e172a971ee977563ff1e0ce596810c27c9c33cde
+2399 passed, 0 failed, 1 ignored
+Ignored · crates/flowg-ingest-gguf/src/lib.rs - (line 14)
+WASM dfc7cb4f48b4e9822c93dae4f8b50859e57fd2bf8374832858f9d26a543aca19
+PASS service and installation controls
+PASS exported JMax script 151 clearances
+PASS 18 profiles, 5473 terrain samples, 10080 service minutes and three installations
+PASS GDAL 3.10.3 EPSG:4326 27 features, 18 geodesic distances

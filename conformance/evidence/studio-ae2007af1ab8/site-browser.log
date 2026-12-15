@@ -1,0 +1,6 @@
+Studio ae2007af1ab8256a7e83b8fbc80308d92b9c423d
+Candidate and production · 153 passing checks each
+Independent Chromium replay of https://charlot-lang.dev/studio/?example=site
+PASS site, terrain, transport, installation, maps and clearance script 390
+PASS site, terrain, transport, installation, maps and clearance script 1350
+Map, GIS layer, script and result downloads matched both widths and deployments.

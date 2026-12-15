@@ -1,0 +1,384 @@
+{
+  "gateways": [
+    {
+      "autonomy_h": 36,
+      "blocks": [],
+      "covered": 6,
+      "daily_wh": 44.25,
+      "eligible": 2,
+      "installed_usd": 8410,
+      "links": [
+        {
+          "covered": true,
+          "link": {
+            "clearance_m": -11.913511719386223,
+            "diffraction_db": 18.003989722455742,
+            "distance_m": 2307.417,
+            "free_space_db": 98.93938458774953,
+            "fresnel_m": 9.593625792637194,
+            "margin_db": 1.0566256897947284,
+            "nu": 1.7561921022578668,
+            "obstruction": 248,
+            "step_m": 7.98414186851211
+          },
+          "meets_target": true,
+          "name": "North bend",
+          "served_min": 10025,
+          "service_pct": 99.45436507936508
+        },
+        {
+          "covered": true,
+          "link": {
+            "clearance_m": -1.3378647349770907,
+            "diffraction_db": 7.282004437432586,
+            "distance_m": 2329.038,
+            "free_space_db": 99.02076333362797,
+            "fresnel_m": 13.139614105616216,
+            "margin_db": 11.697232228939445,
+            "nu": 0.14399406539774912,
+            "obstruction": 191,
+            "step_m": 7.976157534246576
+          },
+          "meets_target": false,
+          "name": "Creek",
+          "served_min": 9855,
+          "service_pct": 97.76785714285714
+        },
+        {
+          "covered": true,
+          "link": {
+            "clearance_m": 1.3396506587321142,
+            "diffraction_db": 4.7544974628231165,
+            "distance_m": 1986.782,
+            "free_space_db": 97.6408008905406,
+            "fresnel_m": 12.670078579776678,
+            "margin_db": 15.60470164663628,
+            "nu": -0.14952962749931104,
+            "obstruction": 110,
+            "step_m": 7.979044176706827
+          },
+          "meets_target": false,
+          "name": "Greenway",
+          "served_min": 9855,
+          "service_pct": 97.76785714285714
+        },
+        {
+          "covered": true,
+          "link": {
+            "clearance_m": -8.092265708119083,
+            "diffraction_db": 17.82083808901748,
+            "distance_m": 2618.001,
+            "free_space_db": 100.036396864396,
+            "fresnel_m": 6.670032718091428,
+            "margin_db": 0.142765046586522,
+            "nu": 1.715762485498479,
+            "obstruction": 310,
+            "step_m": 7.981710365853659
+          },
+          "meets_target": false,
+          "name": "Crossing",
+          "served_min": 9855,
+          "service_pct": 97.76785714285714
+        },
+        {
+          "covered": true,
+          "link": {
+            "clearance_m": -8.313870305802462,
+            "diffraction_db": 14.300434325500472,
+            "distance_m": 2825.753,
+            "free_space_db": 100.69908644764948,
+            "fresnel_m": 11.103650581965358,
+            "margin_db": 3.00047922685005,
+            "nu": 1.0588939246137272,
+            "obstruction": 298,
+            "step_m": 7.982353107344633
+          },
+          "meets_target": true,
+          "name": "Meadow",
+          "served_min": 10025,
+          "service_pct": 99.45436507936508
+        },
+        {
+          "covered": true,
+          "link": {
+            "clearance_m": -10.20721268240451,
+            "diffraction_db": 12.393761917864135,
+            "distance_m": 4240.803,
+            "free_space_db": 104.22550299715786,
+            "fresnel_m": 18.61365690725472,
+            "margin_db": 1.3807350849780047,
+            "nu": 0.7755154552062776,
+            "obstruction": 279,
+            "step_m": 7.986446327683615
+          },
+          "meets_target": false,
+          "name": "South bend",
+          "served_min": 9855,
+          "service_pct": 97.76785714285714
+        }
+      ],
+      "missing": 0,
+      "name": "West",
+      "qualified": 2,
+      "spare_backup_kbps": 0,
+      "spare_primary_kbps": 32
+    },
+    {
+      "autonomy_h": 50,
+      "blocks": [],
+      "covered": 5,
+      "daily_wh": 136.125,
+      "eligible": 3,
+      "installed_usd": 10430,
+      "links": [
+        {
+          "covered": true,
+          "link": {
+            "clearance_m": -3.469713082973698,
+            "diffraction_db": 9.795725818718342,
+            "distance_m": 2987.064,
+            "free_space_db": 101.18110996787813,
+            "fresnel_m": 11.162411781732933,
+            "margin_db": 7.023164213403529,
+            "nu": 0.4395927506916416,
+            "obstruction": 56,
+            "step_m": 7.986802139037433
+          },
+          "meets_target": true,
+          "name": "North bend",
+          "served_min": 10025,
+          "service_pct": 99.45436507936508
+        },
+        {
+          "covered": true,
+          "link": {
+            "clearance_m": -5.618040123592904,
+            "diffraction_db": 12.271333128661158,
+            "distance_m": 1845.673,
+            "free_space_db": 96.99951040025317,
+            "fresnel_m": 10.473766382276068,
+            "margin_db": 8.72915647108567,
+            "nu": 0.7585722505884976,
+            "obstruction": 55,
+            "step_m": 7.989926406926407
+          },
+          "meets_target": true,
+          "name": "Creek",
+          "served_min": 10025,
+          "service_pct": 99.45436507936508
+        },
+        {
+          "covered": true,
+          "link": {
+            "clearance_m": -4.822477376834581,
+            "diffraction_db": 12.369253642123137,
+            "distance_m": 1198.895,
+            "free_space_db": 93.25251340575262,
+            "fresnel_m": 8.832920003130045,
+            "margin_db": 12.37823295212424,
+            "nu": 0.7721130620610335,
+            "obstruction": 41,
+            "step_m": 7.992633333333333
+          },
+          "meets_target": true,
+          "name": "Greenway",
+          "served_min": 10025,
+          "service_pct": 99.45436507936508
+        },
+        {
+          "covered": true,
+          "link": {
+            "clearance_m": 2.155273770824415,
+            "diffraction_db": 2.9057051803298335,
+            "distance_m": 1193.59,
+            "free_space_db": 93.21378185630556,
+            "fresnel_m": 8.101251669898584,
+            "margin_db": 21.88051296336461,
+            "nu": -0.37624030477318166,
+            "obstruction": 118,
+            "step_m": 7.9572666666666665
+          },
+          "meets_target": false,
+          "name": "Crossing",
+          "served_min": 9855,
+          "service_pct": 97.76785714285714
+        },
+        {
+          "covered": true,
+          "link": {
+            "clearance_m": -15.77698705858073,
+            "diffraction_db": 18.2122570566098,
+            "distance_m": 2207.471,
+            "free_space_db": 98.55411896371793,
+            "fresnel_m": 12.374523455298974,
+            "margin_db": 1.2336239796722737,
+            "nu": 1.8030616817066436,
+            "obstruction": 192,
+            "step_m": 7.998083333333334
+          },
+          "meets_target": false,
+          "name": "Meadow",
+          "served_min": 9855,
+          "service_pct": 97.76785714285714
+        },
+        {
+          "covered": false,
+          "link": {
+            "clearance_m": -6.8193920630211835,
+            "diffraction_db": 21.470868113376568,
+            "distance_m": 2974.478,
+            "free_space_db": 101.14452102474297,
+            "fresnel_m": 3.5948459095615024,
+            "margin_db": -4.615389138119539,
+            "nu": 2.682751078985852,
+            "obstruction": 367,
+            "step_m": 7.9959086021505374
+          },
+          "meets_target": false,
+          "name": "South bend",
+          "served_min": 0,
+          "service_pct": 0
+        }
+      ],
+      "missing": 0,
+      "name": "East",
+      "qualified": 3,
+      "spare_backup_kbps": 8,
+      "spare_primary_kbps": 112
+    },
+    {
+      "autonomy_h": 24,
+      "blocks": [
+        "Access pending",
+        "Mount limit",
+        "Daily power deficit",
+        "Insufficient reserve"
+      ],
+      "covered": 2,
+      "daily_wh": -34.5,
+      "eligible": 0,
+      "installed_usd": 9950,
+      "links": [
+        {
+          "covered": false,
+          "link": {
+            "clearance_m": -33.11674521373857,
+            "diffraction_db": 22.28705988360391,
+            "distance_m": 4895.302,
+            "free_space_db": 105.47188576589916,
+            "fresnel_m": 15.850211705565517,
+            "margin_db": -9.758945649503069,
+            "nu": 2.954796509530431,
+            "obstruction": 119,
+            "step_m": 7.998859477124182
+          },
+          "meets_target": false,
+          "name": "North bend",
+          "served_min": 0,
+          "service_pct": 0
+        },
+        {
+          "covered": false,
+          "link": {
+            "clearance_m": -30.266378827488232,
+            "diffraction_db": 20.874893458876564,
+            "distance_m": 4010.666,
+            "free_space_db": 103.74059559165718,
+            "fresnel_m": 17.130490742570995,
+            "margin_db": -6.615489050533746,
+            "nu": 2.498651326747207,
+            "obstruction": 169,
+            "step_m": 7.989374501992033
+          },
+          "meets_target": false,
+          "name": "Creek",
+          "served_min": 0,
+          "service_pct": 0
+        },
+        {
+          "covered": false,
+          "link": {
+            "clearance_m": -30.643189606210836,
+            "diffraction_db": 22.23060465984736,
+            "distance_m": 2668.992,
+            "free_space_db": 100.2032497134233,
+            "fresnel_m": 14.764265659194079,
+            "margin_db": -4.433854373270663,
+            "nu": 2.9351960561944512,
+            "obstruction": 158,
+            "step_m": 7.990994011976048
+          },
+          "meets_target": false,
+          "name": "Greenway",
+          "served_min": 0,
+          "service_pct": 0
+        },
+        {
+          "covered": false,
+          "link": {
+            "clearance_m": -34.84983544839749,
+            "diffraction_db": 26.60554318448979,
+            "distance_m": 1724.878,
+            "free_space_db": 96.41171687020103,
+            "fresnel_m": 10.096068881663408,
+            "margin_db": -5.017260054690823,
+            "nu": 4.881613875189239,
+            "obstruction": 165,
+            "step_m": 7.985546296296296
+          },
+          "meets_target": false,
+          "name": "Crossing",
+          "served_min": 0,
+          "service_pct": 0
+        },
+        {
+          "covered": true,
+          "link": {
+            "clearance_m": -4.110664118596032,
+            "diffraction_db": 12.303614824055732,
+            "distance_m": 781.93,
+            "free_space_db": 89.54671215063243,
+            "fresnel_m": 7.618809456642154,
+            "margin_db": 16.149673025311838,
+            "nu": 0.7630269505966988,
+            "obstruction": 34,
+            "step_m": 7.978877551020408
+          },
+          "meets_target": true,
+          "name": "Meadow",
+          "served_min": 10025,
+          "service_pct": 99.45436507936508
+        },
+        {
+          "covered": true,
+          "link": {
+            "clearance_m": 0.9225470759469019,
+            "diffraction_db": 0,
+            "distance_m": 774.391,
+            "free_space_db": 89.45672914850493,
+            "fresnel_m": 1.6089547682185679,
+            "margin_db": 28.543270851495066,
+            "nu": -0.810885807670211,
+            "obstruction": 96,
+            "step_m": 7.98341237113402
+          },
+          "meets_target": true,
+          "name": "South bend",
+          "served_min": 10025,
+          "service_pct": 99.45436507936508
+        }
+      ],
+      "missing": 0,
+      "name": "South",
+      "qualified": 2,
+      "spare_backup_kbps": 64,
+      "spare_primary_kbps": 160
+    }
+  ],
+  "schema": "jmax.site.result.v1",
+  "transport_min": [
+    9855,
+    170,
+    55
+  ]
+}

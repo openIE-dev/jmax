@@ -124,6 +124,10 @@ The [0.1.29 replay](partial/0.1.29/) adds H04 and repeats 49 prior workflows. Th
 
 Use the opt-in `jmax eval --digits` path for this study. Default notebook arithmetic is unchanged. The tested grammar and supported transform families are bounded. A verified polynomial root disk certifies its enclosed root count. It does not establish the domain of an arbitrary symbolic expression.
 
+### Terrain and delivery after 0.1.31
+
+[Site planning](../docs/src/reference/site.md) adds Q02 in Studio. The [manifest](site.json) binds the terrain, replay scripts and exported files to the tested revisions. The [validator](site_reference.py) recomputes signal margins, availability and installation constraints, then checks the exported map and service records. Native release coverage is unchanged.
+
 ### 3D fields after 0.1.31
 
 [Field exploration](../docs/src/reference/fields.md) adds M03 in Studio. The [manifest](fields.json) records the kernel and web revisions, source digests and browser output. The [validator](field_reference.py) recomputes the projected positions and depths in the clipped slice. The 0.1.31 native score is unchanged.

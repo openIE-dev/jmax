@@ -8,6 +8,10 @@
 
 JMax targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
 
+## Gateway planning in Studio
+
+[Compare three gateway alternatives](./site.md) using terrain profiles, a radio budget, outage windows, capacity, energy, access and costs. The [replay](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/site) includes an independent calculation and a GIS reader. All service figures are modeled. Field checks remain pending.
+
 ## Three-dimensional fields in Studio
 
 [Try the field study](./fields.md) or [replay the checks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/fields). The kernel now preserves quantities through reshape, axis permutation, slicing and matrix conversion. The Studio measurement covers rectilinear grids with ascending axes. It does not establish accuracy for a physical simulation or support for unstructured meshes.

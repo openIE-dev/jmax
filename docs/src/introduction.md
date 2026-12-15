@@ -1,5 +1,7 @@
 # Introduction
 
+[Plan a marker network](./reference/site.md). See why the site with the most usable radio paths can serve fewer markers.
+
 [Inspect temperature and velocity in 3D](./reference/fields.md). Compare a volume, a section and a surface at the same sample.
 
 [Find one sharp transient in a million samples](./reference/publication.md). Jump to an exact row and export a figure for print.

@@ -506,7 +506,7 @@ class Coverage(unittest.TestCase):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "M03", "M04", "M05"])
+                          if int(r["credit"]) != b["credit"]], ["B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "M03", "M04", "M05", "Q02"])
         assignment = next(r for r in rows if r["id"] == "B05")
         self.assertEqual(assignment["note"], "Verified on 0.1.31.")
         self.assertIn("mutation-native.json", assignment["evidence"])
@@ -520,7 +520,7 @@ class Coverage(unittest.TestCase):
     def test_partial_release_cannot_double_count(self):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
-        verified.update(("C05", "M03", "M04", "M05"))
+        verified.update(("C05", "M03", "M04", "M05", "Q02"))
         for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
@@ -1096,6 +1096,41 @@ class Coverage(unittest.TestCase):
         from field_reference import ID as field_id
         fields = next(line for line in lines if line.startswith(f"| [{field_id}]("))
         self.assertIn("Studio only | 84/120 | 70% | [M03](#track-m) | — |", fields)
+        from site_reference import ID as site_id
+        site = next(line for line in lines if line.startswith(f"| [{site_id}]("))
+        self.assertIn("Studio only | 85/120 | 70.8% | [Q02](#track-q) | — |", site)
+
+    def test_site_rejects_changed_terrain_service_and_map(self):
+        from site_reference import ID, check_studio
+        from track import load, digest
+        folder = self.base/"evidence"/ID
+        manifest = self.base/"site.json"
+        original = manifest.read_text()
+        for defect in ("distance", "outage", "service", "cost", "coordinates"):
+            target = folder/("site-390.geojson" if defect == "coordinates" else "site-390-result.json")
+            raw = target.read_text()
+            record = load(manifest)
+            data = json.loads(raw)
+            if defect == "distance":
+                data["gateways"][0]["links"][4]["link"]["distance_m"] += 1
+            if defect == "outage":
+                data["transport_min"][0] -= 1
+            if defect == "service":
+                data["gateways"][1]["links"][1]["service_pct"] = 100
+            if defect == "cost":
+                data["gateways"][2]["installed_usd"] = 0
+            if defect == "coordinates":
+                data["features"][-1]["geometry"]["coordinates"][0].reverse()
+            try:
+                target.write_text(json.dumps(data))
+                record["files"][target.name] = digest(target)
+                manifest.write_text(json.dumps(record))
+                with self.assertRaises(ValueError):
+                    check_studio(self.base, load, digest)
+            finally:
+                target.write_text(raw)
+                manifest.write_text(original)
+
 
     def test_fields_reject_wrong_plane_depth_and_projection(self):
         from field_reference import ID, check_studio

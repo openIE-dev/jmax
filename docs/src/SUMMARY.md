@@ -18,6 +18,7 @@
   - [C, Rust and Python SDK](./reference/interop.md)
   - [Packages and offline projects](./reference/packages.md)
   - [Inspect multidimensional arrays](./reference/arrays.md)
+  - [Compare gateway sites](./reference/site.md)
   - [Explore a thermal field in 3D](./reference/fields.md)
   - [Find a transient in a million samples](./reference/publication.md)
   - [Explore Smith power bounds](./reference/smith.md)
