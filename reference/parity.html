@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-b0d77e3b.js";
+            window.path_to_searchindex_js = "../searchindex-0af3150d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3004ef0c.js"></script>
@@ -192,6 +192,9 @@
 <h2 id="filter-design-and-resampling"><a class="header" href="#filter-design-and-resampling">Filter design and resampling</a></h2>
 <p>Open the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/signal-processing">sensor notebook and reference script</a> to compare the phase and group delay of two low-pass designs. A second experiment measures the power density of a two-tone signal and converts 64 Hz samples to 96 Hz.</p>
 <p>On JMax 0.1.16, the largest absolute difference across 1,443 entries was below 8.63 × 10⁻¹¹. It occurred in FIR group delay, measured in samples. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/filters.log">recorded vectors</a> use SciPy 1.18.1 as the independent reference. Direct MATLAB toolbox comparisons remain open. The resampling cell uses the repaired built-in convolution and keeps the complete filter tail. See the <a href="./builtins.html#signal-processing">vector rules</a> for limits and diagnostics.</p>
+<h2 id="recover-a-digital-frame"><a class="header" href="#recover-a-digital-frame">Recover a digital frame</a></h2>
+<p>In the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/modem">BPSK receiver study</a>, inspect how the pilot peak moves with delay. Each simulated frame carries 96 data bits. A threefold repetition code expands them to 288 symbols. Keep the link budget visible while changing the noise or phase.</p>
+<p>At 3 dB, seed 101 produced six wrong symbol decisions and the majority vote recovered the original bits. At −1 dB, seed 770 left two errors after decoding. These are single frames under different seeded conditions. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/modem.log">independent replay</a> compares NumPy and JMax using the same draws. The comparison covers acquisition at integer symbol offsets, complex equalization, bit errors and RMS error vector magnitude. It assumes constant phase over each frame.</p>
 <h2 id="linked-distributions-in-studio"><a class="header" href="#linked-distributions-in-studio">Linked distributions in Studio</a></h2>
 <p>Open <a href="https://charlot-lang.dev/studio/">Studio</a>, choose <strong>Import CSV</strong>, and load the <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/power.csv">sample power readings</a>. Under <strong>Data</strong>, click <strong>Explore</strong>. Choose <code>time</code> for Horizontal, <code>power</code> for Measure, <code>margin</code> for Margin ± and four bins.</p>
 <p>The points and the histogram share row numbers. The green line is the empirical cumulative distribution of the measure. Pick a bar, a point or a row number. Amber marks the selected observations and their cumulative distribution. The median changes with the selection. Arrow keys move between points or nonempty bins. Escape clears the selection. <strong>Save rows</strong> writes the selected records in source order, including their original row numbers. <strong>SVG</strong> saves both views.</p>
