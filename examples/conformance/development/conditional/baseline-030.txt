@@ -1,0 +1,13 @@
+sha256 493932a85eb8119b95521cbdf06df462de03f908d4f5104396052e059f39e27a
+eval integrate(exp(a*x),x) exit 0 exp(a*x)*a^-1
+eval --digits 40 integrate(exp(a*x),x) exit 1 error: unknown precision operation or variable
+eval integrate(exp(a*x),x,0,oo) exit 0 integrate(exp(a*x), x, 0, oo)
+eval --digits 40 integrate(exp(a*x),x,0,oo) exit 1 error: unknown precision operation or variable
+eval integrate(exp(a*abs(t-b)),t,-oo,oo) exit 0 integrate(exp(a*abs(t - b)), t, -oo, oo)
+eval --digits 40 integrate(exp(a*abs(t-b)),t,-oo,oo) exit 1 error: unknown precision operation or variable
+eval refine_real(abs(t-2),t) exit 0 {"algebraic":{},"argument":{"denominator":["1"],"numerator":["-2","1"]},"assumption":[["-oo","oo",false,false]],"digits":40,"domain":[["-oo","oo",false,false]],"excluded":[],"input":"refine_real(abs(t-2),t)","kind":"refine_real","operation":"abs","schema":"jmax.precision.v1","variable":"t"}
+eval --digits 40 refine_real(abs(t-2),t) exit 0 {"algebraic":{},"argument":{"denominator":["1"],"numerator":["-2","1"]},"assumption":[["-oo","oo",false,false]],"digits":40,"domain":[["-oo","oo",false,false]],"excluded":[],"input":"refine_real(abs(t-2),t)","kind":"refine_real","operation":"abs","schema":"jmax.precision.v1","variable":"t"}
+eval reduce_real(a,a,lt) exit 0 {"algebraic":{},"argument":{"denominator":["1"],"numerator":["0","1"]},"assumption":[["-oo","oo",false,false]],"digits":40,"domain":[["-oo","oo",false,false]],"excluded":[],"input":"reduce_real(a,a,lt)","kind":"reduce_real","operation":"rational","relation":"lt","schema":"jmax.precision.v1","solution":[["-oo","0",false,false]],"variable":"a"}
+eval --digits 40 reduce_real(a,a,lt) exit 0 {"algebraic":{},"argument":{"denominator":["1"],"numerator":["0","1"]},"assumption":[["-oo","oo",false,false]],"digits":40,"domain":[["-oo","oo",false,false]],"excluded":[],"input":"reduce_real(a,a,lt)","kind":"reduce_real","operation":"rational","relation":"lt","schema":"jmax.precision.v1","solution":[["-oo","0",false,false]],"variable":"a"}
+eval laplace(exp(-2*t),t,s) exit 0 laplace(exp(-2*t), t, s)
+eval --digits 40 laplace(exp(-2*t),t,s) exit 0 {"abscissa":"-2","denominator":["2","1"],"digits":40,"domain":"Re(s) > -2","input":"laplace(exp(-2*t),t,s)","kind":"laplace","numerator":["1"],"schema":"jmax.precision.v1","variable":"s"}
