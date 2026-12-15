@@ -1,6 +1,6 @@
 # JMax completion blueprint
 
-> **0.1.8 loop warning.** Recheck studies that rely on loops inside functions. A four-term range sum returned 1 instead of 10. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
+> **Recompute studies that used loops in 0.1.8.** A four-term range sum could return 1 instead of 10. Upgrade to 0.1.9 and rerun the original inputs. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
 
 **Scope v1 · 24 workstreams · 120 acceptance criteria**
 

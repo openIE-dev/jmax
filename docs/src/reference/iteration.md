@@ -1,0 +1,70 @@
+# Iteration and typed methods
+
+**Recompute earlier studies.** In 0.1.8 a loop inside a function could return the result after one step. A sum from 1 through 4 returned 1. The examples here require JMax 0.1.9 or later. Use the [regression files](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops) to check an installation.
+
+## Accumulate measurements
+
+Save the block below as `energy.jm`, then run `jmax run energy.jm`. You can also paste the block into the [Playground](https://charlot-lang.dev/playground/) and select numeric evaluation.
+
+```text
+let watts = [1.0,2.0,3.0]
+let seconds = 2.0
+let joules = 0.0
+for sample in watts:
+  joules += sample * seconds
+joules
+```
+
+The samples span two seconds each. The total is 12 joules. The variable names describe the units in this example. The operands are plain numbers.
+
+A `for` loop reads elements in sequence. A `while` loop evaluates its condition before every step, including the first. Each assignment sees preceding assignments from that iteration. A loop that never enters its body leaves the accumulator unchanged.
+
+```text
+let n = 0
+while n < 4:
+  n += 1
+n
+```
+
+This returns 4. Define each accumulator before the loop. The current loop body accepts local bindings and assignments to named variables. Nested statements, conditional branches within the body, `break`, `continue`, indexed assignments and early returns are unsupported. Use the filter in a comprehension for conditional selection.
+
+## Iterate without creating an input vector
+
+| Expression | Result |
+|---|---|
+| `[x + 2 for x in [1..=4]]` | `[3,4,5,6]` |
+| `[x for x in 1..4]` | `[1,2,3]` |
+| `[x for x in 7..=1 step -2]` | `[7,5,3,1]` |
+| `[i for i in 1..=1000000 if i % 500000 == 0]` | `[500000,1000000]` |
+| `sum(i for i in 1..=1000000)` | `500000500000` |
+| `sum([i for i in 2..2])` | `0` |
+
+Use `..` for an exclusive endpoint and `..=` to include an endpoint reached by the stride. Ranges require integers and a nonzero stride. Omitting the stride gives a forward step of one. A reversed interval with a positive stride is empty.
+
+A range stores its endpoints, step and endpoint rule. Each input is produced on demand. A comprehension collects accepted scalar results. The `sum` generator consumes terms directly and uses compensated floating-point accumulation. This generator form is specific to reductions in `sum`. It does not expose a resumable generator object.
+
+The interpreter allows up to 2,000,000 iteration steps per evaluation, counting rejected filter inputs too, and at most 1,000,000 collected results per comprehension. Exceeding either limit fails evaluation. Output storage grows with the number of collected results. The [memory check](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-iteration.py) measures bounded outputs separately from the input range.
+
+## Choose a method by type
+
+```text
+struct Voltage:
+  value: float
+struct Current:
+  value: float
+fn power(v: Voltage, i: Current) -> float:
+  v.value * i.value
+fn power(i: Current, v: Voltage) -> float:
+  power(v, i)
+let v = Voltage(4.0)
+let i = Current(3.0)
+[power(v, i), power(i, v)]
+```
+
+Both calls return 12. Structures with identical fields have distinct names and types. Constructors take positional values in declaration order. Declare the result type explicitly for a function returning a named structure.
+
+The compiler checks all argument types when selecting an overload. A formal parameter accepts its declared type, or any type with the explicit wildcard `Any`. The winner must be at least as specific as every other matching method on every argument and more specific on at least one. Declaration order never resolves a tie.
+
+For example, `f(Voltage, Any)` and `f(Any, Current)` both match a voltage followed by a current. Supply `f(Voltage, Current)` to resolve the ambiguity. Neither original signature matches two plain numbers. The compiler diagnoses both ambiguous calls and missing methods.
+
+This is static dispatch based on the inferred or declared types available when compiling the call. The comparison with Julia covers positional methods, exact type matches, wildcards, ties and missing methods. Dynamic specialization, parametric types, package compatibility and method dispatch on array shape remain open.

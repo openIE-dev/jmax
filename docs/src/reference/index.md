@@ -2,6 +2,7 @@
 
 Start with the [acceptance tracker](./completion.md) for measured coverage and the [blueprint](./blueprint.md) for the remaining work.
 
+- **[Iteration and typed methods](./iteration.md)** — Process large ranges and select an overload by its argument types.
 - **[Indexing and slicing](./selection.md)** — Extract windows, rows, columns and submatrices and handle out-of-range inputs.
 
 - **[Built-in functions](./builtins.md)** — 113 functions across 15 domains

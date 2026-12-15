@@ -1,10 +1,10 @@
 # Scientific computing coverage
 
-> **0.1.8 loop warning.** Recheck studies that rely on loops inside functions. A four-term range sum returned 1 instead of 10. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
+> **Recompute studies that used loops in 0.1.8.** A four-term range sum could return 1 instead of 10. Upgrade to 0.1.9 and rerun the original inputs. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
 
 [Completion blueprint](./blueprint.md) · [Percentage tracker](./completion.md)
 
-JMax 0.1.8 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
+JMax 0.1.9 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
 
 ## Numerical checks
 
@@ -15,9 +15,21 @@ JMax 0.1.8 targets reproducible scientific workflows in Rust. We track evidence 
 | R 4.5.2 summary statistics | 30 / 30 | 100% |
 | GNU Octave 11.1.0 statistics, FFT magnitudes and solves | 39 / 39 | 100% |
 | GNU Octave 11.1.0 vector and matrix selections | 19 / 19 | 100% |
-| CLI and workspace regression groups | 8 / 8 | 100% |
+| Julia 1.11.9 typed method results | 72 / 72 | 100% |
+| Linux bounded-output iteration checks | 3 / 3 | 100% |
+| CLI and workspace regression groups | 15 / 15 | 100% |
 
-The Julia comparison uses a fixed random seed, real matrices of orders 2, 3, 5 and 8, three row rotations per order and five scales from 10⁻¹⁰⁰ to 10¹⁰⁰. It compares the entries against Julia, checks output dimensions and verifies both residuals. The largest error across those checks was 1.776 × 10⁻¹⁵ with a tolerance of 10⁻¹⁰. The sample does not establish accuracy on arbitrary ill-conditioned inputs.
+The [iteration and dispatch checks](./iteration.md) compare four method calls across nine input pairs in two definition orders. Additional tests reject a missing method and an ambiguous call. Three regression groups exercise nominal types and four exercise iteration and failure recovery.
+
+For a separate Linux x86-64 measurement, GNU time reported the following peak resident memory in KiB for independent processes. Each million-term workload had a growth budget below 4 MiB relative to 1,000 terms. Small differences between processes can reflect startup and paging. The filter returns at most ten integers. The result does not bound memory for an unfiltered output vector.
+
+| Workload | 1,000 inputs | 1,000,000 inputs |
+|---|---:|---:|
+| Generator sum | 7,432 | 6,624 |
+| Accumulator loop | 7,472 | 7,164 |
+| Filtered comprehension | 7,672 | 7,356 |
+
+The Julia matrix comparison uses a fixed random seed, real matrices of orders 2, 3, 5 and 8, three row rotations per order and five scales from 10⁻¹⁰⁰ to 10¹⁰⁰. It compares the entries against Julia, checks output dimensions and verifies both residuals. The largest error across those checks was 1.776 × 10⁻¹⁵ with a tolerance of 10⁻¹⁰. The sample does not establish accuracy on arbitrary ill-conditioned inputs.
 
 The [reproduction scripts](https://github.com/openIE-dev/jmax/tree/main/examples/conformance) run directly against a JMax executable. R and Octave each supplied 30 reference values for the mean, median, sum, sample standard deviation and sample variance across six datasets. Octave supplied five FFT magnitude spectra and four linear solves. Relative and absolute tolerances were both 10⁻¹⁰. Maximum absolute error divided by the larger of one and the absolute reference value was 6.521 × 10⁻¹⁶ for R and 5.246 × 10⁻¹⁵ for Octave.
 

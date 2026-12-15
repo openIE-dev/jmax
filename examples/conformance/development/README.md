@@ -1,6 +1,6 @@
-# Typed dispatch on the development branch
+# Typed dispatch and iteration checks
 
-JMax 0.1.8 does not include this feature. The development compiler at revision `b73ac7516` resolves calls based on declared and inferred argument types. It can distinguish two structures with identical fields, choose a more specific overload, and diagnose missing and ambiguous calls.
+JMax 0.1.9 resolves calls based on declared and inferred argument types. It can distinguish two structures with identical fields, choose a more specific overload, and diagnose missing and ambiguous calls.
 
 ```text
 struct Voltage:
@@ -20,24 +20,25 @@ Both results should be 12. A positional constructor takes fields in declaration 
 
 ## Reproduce the development checks
 
-Use a development build of the JMax CLI. Run the following command from this directory with Julia 1.11 or newer.
+Use the JMax 0.1.9 CLI. Run the following command from this directory with Julia 1.11 or newer.
 
 ```sh
-julia --startup-file=no compare-methods.jl /path/to/development/jmax
+julia --startup-file=no compare-methods.jl /path/to/jmax
 ```
 
-For the WebAssembly check, use a temporary directory containing `methods-wasm.mjs` and the matching development build of `jmax_wasm.js` and `jmax_wasm_bg.wasm`. Run with Node.js.
+For the WebAssembly check, use a temporary directory containing `methods-wasm.mjs` and the matching 0.1.9 build of `jmax_wasm.js` and `jmax_wasm_bg.wasm`. Run with Node.js.
 
 ```sh
 cp jmax_wasm.js kernel.mjs
 node methods-wasm.mjs
+node iterate-wasm.mjs
 ```
 
-The Julia check ran 72 exact comparisons across two declaration orders and checked missing and ambiguous calls. The WebAssembly check exercises evaluation, sessions and notebook steps including error recovery. See [development results](./results.txt). The [release tracker](https://openie-dev.github.io/jmax/reference/completion.html#track-a) keeps A02 open until release verification.
+The Julia check ran 72 exact comparisons across two declaration orders and checked missing and ambiguous calls. The WebAssembly check exercises evaluation, sessions and notebook steps including error recovery. See [development results](./results.txt) for the earlier compiler check and the [release tracker](https://openie-dev.github.io/jmax/reference/completion.html#track-a) for acceptance.
 
 ## Loop regressions in 0.1.8
 
-**Recheck numerical results that depend on loops inside functions.** These cases are outside the accepted workflows. Run each file independently with `jmax run`. The [released binary results](./loops/observed-0.1.8.txt) demonstrate why the iteration criterion remains open.
+**Recheck numerical results that depend on loops inside functions.** These cases reproduce the original defect. Run each file independently with `jmax run`. The [released binary results](./loops/observed-0.1.8.txt) are retained for comparison with current builds.
 
 | File | Expected | Observed in 0.1.8 |
 |---|---|---|
@@ -46,4 +47,4 @@ The Julia check ran 72 exact comparisons across two declaration orders and check
 | [Sum a vector](./loops/iterator-fn.jm) | 6 | 0 |
 | [Collect a mapped range](./loops/selection-fn.jm) | [3,4,5,6] | Unsupported operation |
 
-The top-level parser also rejects loops outside functions. Do not rely on 0.1.8 for these workflows.
+The 0.1.8 top-level parser also rejects loops outside functions. Do not rely on 0.1.8 for these workflows.

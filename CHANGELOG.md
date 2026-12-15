@@ -2,6 +2,14 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.9](https://github.com/openIE-dev/jmax/releases/tag/v0.1.9), 2026-12-14
+
+**Recompute any 0.1.8 study that used loops inside functions.** A four-term range sum could return 1 instead of 10. 0.1.9 corrects the four [published failures](https://github.com/openIE-dev/jmax/tree/v0.1.9/examples/conformance/development/loops) and supports loops at the top level.
+
+- Iterate over ranges, vectors and matrix rows. Carry local calculations and multiple updated variables through successive steps. Loop bodies currently support local bindings and assignments.
+- Use `sum(i for i in 1..=1000000)` for a streaming sum. The result is 500000500000. The interpreter permits two million steps per evaluation and one million collected results per comprehension.
+- Declare named structures, select positional methods by argument type and diagnose missing or ambiguous calls. The compiler uses static dispatch.
+
 ## [0.1.8](https://github.com/openIE-dev/jmax/releases/tag/v0.1.8), 2026-12-14
 
 JMax 0.1.8 adds checked vector and matrix selection in Rust, Studio, the Playground and the command line.
