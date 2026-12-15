@@ -1,0 +1,12 @@
+Release 0.1.14 before fix
+budget.jm
+error: unsupported operation: Iteration budget exceeded
+exit 1
+double.jm
+exit 1
+error: unsupported operation: Iteration budget exceeded
+Rust main 047ec1c279cc831de85bb582f53650a7832b0a89
+Web revision e0c51d1390fcf0cac4ffadba56dfb719b564c9a5
+Call reuse, distinct calls and per-iteration values PASS 390
+Call reuse, distinct calls and per-iteration values PASS 1350
+PASS one call used three times, distinct calls over budget, separate comprehension frames

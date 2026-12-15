@@ -8,11 +8,11 @@
       "extrema_require_nonempty_finite_numeric_data ... ok",
       "extrema_reduce_vectors_and_rectangular_matrices ... ok"
     ],
-    "web-7d735e3c48dc.txt": [
+    "web-e0c51d1390fc.txt": [
       "Extrema, invalid vector and recovery PASS 390",
       "Extrema, invalid vector and recovery PASS 1350"
     ],
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "Extrema, invalid vector and recovery PASS 390",
       "Extrema, invalid vector and recovery PASS 1350"
     ]
@@ -29,7 +29,7 @@
     "wasm-result.log": [
       "PASS typed method dispatch, missing/ambiguous diagnostics and recovery"
     ],
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "Typed methods and missing signature recovery PASS 390",
       "Typed methods and missing signature recovery PASS 1350"
     ]
@@ -52,7 +52,7 @@
       "PASS 500000500000",
       "PASS [500000,1000000]"
     ],
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "Loop state and million-term generator PASS 390",
       "Loop state and million-term generator PASS 1350"
     ]
@@ -66,7 +66,7 @@
       "test invalid_subscripts_always_fail ... ok",
       "test edited_bounds_invalidate_cached_values_and_recover_after_errors ... ok"
     ],
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "Array slicing and bounds recovery PASS 390",
       "Array slicing and bounds recovery PASS 1350"
     ]
@@ -78,9 +78,15 @@
     "native.txt": [
       "test matrix_selection_drops_only_scalar_axes ... ok"
     ],
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "Array slicing and bounds recovery PASS 390",
-      "Array slicing and bounds recovery PASS 1350"
+      "Array slicing and bounds recovery PASS 1350",
+      "Call reuse, distinct calls and per-iteration values PASS 390",
+      "Call reuse, distinct calls and per-iteration values PASS 1350"
+    ],
+    "web-e0c51d1390fc.txt": [
+      "Call reuse, distinct calls and per-iteration values PASS 390",
+      "Call reuse, distinct calls and per-iteration values PASS 1350"
     ]
   },
   "B03": {
@@ -219,23 +225,23 @@
       "PASS fresh 15 shared cells",
       "PASS incremental 15 shared cells"
     ],
-    "web-7d735e3c48dc.txt": [
+    "web-e0c51d1390fc.txt": [
       "Captured comprehensions reuse each loop PASS 390",
       "Captured comprehensions reuse each loop PASS 1350"
     ],
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "Captured comprehensions reuse each loop PASS 390",
       "Captured comprehensions reuse each loop PASS 1350"
     ],
     "mesh-web.log": [
-      "Web revision 7d735e3c48dc49c602878a8c824cf069c0afb1a3",
+      "Web revision e0c51d1390fcf0cac4ffadba56dfb719b564c9a5",
       "PASS 12 grids, fields, second-order convergence and PDF 390",
       "PASS 15 shared cells and identical field summaries 390",
       "PASS 12 grids, fields, second-order convergence and PDF 1350",
       "PASS 15 shared cells and identical field summaries 1350"
     ],
     "mesh-audit.log": [
-      "Web revision 7d735e3c48dc49c602878a8c824cf069c0afb1a3",
+      "Web revision e0c51d1390fcf0cac4ffadba56dfb719b564c9a5",
       "PASS verified 16 cells, 12 plots and units 390 21 pages 44f65f78500a9ccd309c48c32b4aa74fc6eb3bf88876d6d70339c08837dff0dc",
       "PASS verified 16 cells, 12 plots and units 1350 16 pages 3bf108252768dc0ac110d0790847e2e5f6fac1c4a1d8f274051f396da2741846"
     ]
@@ -244,7 +250,7 @@
     "native.txt": [
       "Native notebook and fresh results PASS"
     ],
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "Table workflow PASS 390",
       "Table workflow PASS 1350"
     ]
@@ -293,7 +299,7 @@
     "native.txt": [
       "polynomial_and_matrix_solve_are_distinct"
     ],
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "Scientific result and failure recovery PASS 390",
       "Scientific result and failure recovery PASS 1350"
     ]
@@ -384,7 +390,7 @@
     ]
   },
   "L01": {
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "Notebook edits, fresh run, reorder, stop, export and reload PASS 390",
       "Notebook edits, fresh run, reorder, stop, export and reload PASS 1350"
     ]
@@ -396,66 +402,66 @@
     ]
   },
   "L03": {
-    "web-7d735e3c48dc.txt": [
+    "web-e0c51d1390fc.txt": [
       "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 390",
       "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 1350",
       "JMax browser PASS"
     ],
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 390",
       "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 1350",
       "JMax browser PASS"
     ],
-    "site-7d735e3c48dc.log": [
-      "Web revision 7d735e3c48dc49c602878a8c824cf069c0afb1a3",
+    "site-e0c51d1390fc.log": [
+      "Web revision e0c51d1390fcf0cac4ffadba56dfb719b564c9a5",
       "52 of 52 matched"
     ],
-    "pdf-7d735e3c48dc.log": [
+    "pdf-e0c51d1390fc.log": [
       "pypdf 6.4.0",
       "Verified PDF text, figure, units, table and source 390",
       "Verified PDF text, figure, units, table and source 1350"
     ]
   },
   "L04": {
-    "web-7d735e3c48dc.txt": [
+    "web-e0c51d1390fc.txt": [
       "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 390",
       "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 1350",
       "JMax browser PASS"
     ],
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 390",
       "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 1350",
       "JMax browser PASS"
     ],
-    "site-7d735e3c48dc.log": [
-      "Web revision 7d735e3c48dc49c602878a8c824cf069c0afb1a3",
+    "site-e0c51d1390fc.log": [
+      "Web revision e0c51d1390fcf0cac4ffadba56dfb719b564c9a5",
       "52 of 52 matched"
     ],
-    "nbformat-7d735e3c48dc.log": [
+    "nbformat-e0c51d1390fc.log": [
       "nbformat 5.10.4",
       "Validated Jupyter 4.5 390",
       "Validated Jupyter 4.5 1350"
     ]
   },
   "M01": {
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "RF plane, sphere rotation, marker, match, solve, CSV and SVG PASS 390",
       "RF plane, sphere rotation, marker, match, solve, CSV and SVG PASS 1350"
     ]
   },
   "M02": {
-    "web-7d735e3c48dc.txt": [
+    "web-e0c51d1390fc.txt": [
       "Linked scatter, histogram, cumulative distribution, band and row export PASS 390",
       "Linked scatter, histogram, cumulative distribution, band and row export PASS 1350",
       "JMax browser PASS"
     ],
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "Linked scatter, histogram, cumulative distribution, band and row export PASS 390",
       "Linked scatter, histogram, cumulative distribution, band and row export PASS 1350",
       "JMax browser PASS"
     ],
-    "site-7d735e3c48dc.log": [
-      "Web revision 7d735e3c48dc49c602878a8c824cf069c0afb1a3",
+    "site-e0c51d1390fc.log": [
+      "Web revision e0c51d1390fcf0cac4ffadba56dfb719b564c9a5",
       "52 of 52 matched"
     ]
   },
@@ -467,18 +473,36 @@
       "ifft_inverts_fft"
     ]
   },
+  "N05": {
+    "links.log": [
+      "per_j 22000.994259261017 10911.255719544148 30.850833513747563 4.841115324538979 153091.2948208881",
+      "PASS fresh 16 margins, 35 service values and 3 alterations rejected",
+      "PASS incremental 16 margins, 35 service values and 3 alterations rejected",
+      "PASS links 13 results and 2 plots with PDF 390",
+      "PASS links 13 results and 2 plots with PDF 1350",
+      "PASS verified 6 cells, 2 plots and source 390 3 pages ee5c2c590a4678742e51b551e7d2d2e129f21300d1c358201c29aac5981af8ed",
+      "PASS verified 6 cells, 2 plots and source 1350 3 pages 451eeaf78bf25a19b663685710a6146d927550810f56df63b9636ab71107cb7a"
+    ],
+    "payload.log": [
+      "  jmax"
+    ],
+    "links.jmnb": [
+      "Comparable alert service",
+      "Which path can carry an alert"
+    ]
+  },
   "O01": {
     "native.txt": [
       "Import and clean replay PASS coupler.ts",
       "Incomplete record rejected PASS"
     ],
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "Network notebook, DB angles, 12_21 order, marker and replay PASS 390",
       "Network notebook, DB angles, 12_21 order, marker and replay PASS 1350"
     ]
   },
   "O02": {
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "Line power, tolerance search, CSV, tune rollback, Smith sphere and one-port SOL PASS 390",
       "Line power, tolerance search, CSV, tune rollback, Smith sphere and one-port SOL PASS 1350",
       "Circuit overlay, Gram matrix CSV, Touchstone roundtrip, unequal grids, cascade and fixture removal PASS 390",
@@ -486,7 +510,7 @@
     ]
   },
   "O03": {
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "Two-sided bandwidth export and restoration PASS phase 390",
       "Two-sided bandwidth export and restoration PASS phase 1350",
       "Adaptive resonance, comparison and history PASS 390",
@@ -575,6 +599,24 @@
       "All powers are modeled"
     ]
   },
+  "Q01": {
+    "links.log": [
+      "Stressed 3.8019697156740335 0.6691248977477784 3.7243630749521515 -7.575410524095446 -12.54264628708657 -20.876205103212328 -2.321825181113624 -13.69260334851797",
+      "PASS fresh 16 margins, 35 service values and 3 alterations rejected",
+      "PASS incremental 16 margins, 35 service values and 3 alterations rejected",
+      "PASS links 13 results and 2 plots with PDF 390",
+      "PASS links 13 results and 2 plots with PDF 1350",
+      "PASS verified 6 cells, 2 plots and source 390 3 pages ee5c2c590a4678742e51b551e7d2d2e129f21300d1c358201c29aac5981af8ed",
+      "PASS verified 6 cells, 2 plots and source 1350 3 pages 451eeaf78bf25a19b663685710a6146d927550810f56df63b9636ab71107cb7a"
+    ],
+    "payload.log": [
+      "  jmax"
+    ],
+    "links.jmnb": [
+      "Path margin",
+      "Which path can carry an alert"
+    ]
+  },
   "Q03": {
     "marker.log": [
       "PASS changed archive, mesh, drawing and duplicate assembly rejected",
@@ -584,7 +626,7 @@
       "PASS 8 assemblies for each unit, 12 blank readings, 11 pending installation checks",
       "Physical qualification pending",
       "PASS online and offline outputs identical",
-      "Web revision 7d735e3c48dc49c602878a8c824cf069c0afb1a3",
+      "Web revision e0c51d1390fcf0cac4ffadba56dfb719b564c9a5",
       "PASS marker replayed on production 390",
       "PASS marker replayed on production 1350"
     ],
@@ -657,7 +699,7 @@
       "invalid_matrix_is_an_error_on_every_surface",
       "inverse_keeps_matrix_shape"
     ],
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "Scientific result and failure recovery PASS 390",
       "Scientific result and failure recovery PASS 1350"
     ]
@@ -684,7 +726,7 @@
       "Verified jmax-0.1.14-aarch64-unknown-linux-gnu.tar.gz",
       "Verified jmax-0.1.14-x86_64-unknown-linux-gnu.tar.gz"
     ],
-    "site-7d735e3c48dc.log": [
+    "site-e0c51d1390fc.log": [
       "52 of 52 matched"
     ]
   },
@@ -720,7 +762,7 @@
     ]
   },
   "W01": {
-    "live-7d735e3c48dc.txt": [
+    "live-e0c51d1390fc.txt": [
       "Tradeoff constraints, Pareto set, refinement and replay PASS 390",
       "Tradeoff constraints, Pareto set, refinement and replay PASS 1350",
       "Held baseline, signed cost, release and replay PASS 390",

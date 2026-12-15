@@ -315,6 +315,23 @@ class Coverage(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, reason):
                 validate_replay(files, meta, key)
 
+    def test_path_and_service_replay(self):
+        from track import validate_replay
+        _, meta, _ = score(self.base)
+        files = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
+                 for f in meta['files']}
+        original = files["links.log"]
+        for key, prefix, replacement, reason in [
+            ("Q01", "Stressed ", "Stressed " + "1 "*8, "stress"),
+            ("N05", "air ", "air " + "1 "*5, "duration"),
+            ("N05", "joules ", "joules " + "0 "*5, "energy"),
+            ("N05", "ok ", "ok " + "0 "*4, "vector"),
+            ("Q01", "PASS links fresh ", "PASS links fresh nan 0", "tolerance")
+        ]:
+            files["links.log"] = [replacement if s.startswith(prefix) else s for s in original]
+            with self.assertRaisesRegex(ValueError, reason):
+                validate_replay(files, meta, key)
+
     def test_scope_change(self):
         (self.base/'scope-v1.json').write_text("[]")
         with self.assertRaises(ValueError):score(self.base)

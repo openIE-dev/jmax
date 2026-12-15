@@ -276,6 +276,32 @@ def validate_replay(evidence, meta, key):
                     "PASS impossible service constraint gives no design and no tie" in log,
                     "Winter design selection changed")
         return
+    if key in ("N05", "Q01"):
+        log = evidence["links.log"]
+        require(log[0] == "JMax SHA256 " + binary and "Web revision " + meta["web"] in log,
+                "Link study revision mismatch")
+        for label, name in [("Notebook","links.jmnb"),("Reference","links-check.py"),
+                            ("Generator","links-generate.py")]:
+            require(label+" SHA256 "+meta["files"][name] in log, "Link input mismatch")
+        for mode in ("fresh","incremental"):
+            errors = [list(map(float,s.split()[3:])) for s in log
+                      if s.startswith("PASS links "+mode+" ")]
+            require(len(errors)==1 and len(errors[0])==2 and all(0<=x<1e-9 for x in errors[0]),
+                    "Link comparison outside tolerance")
+        def pair(name, n):
+            rows = [list(map(float,s.split()[1:])) for s in log if s.startswith(name+" ")]
+            require(len(rows)==2 and rows[0]==rows[1] and len(rows[0])==n, "Missing link vector")
+            return rows[0]
+        if key == "Q01":
+            differences = (a-b for a,b in zip(pair("Nominal",8),pair("Stressed",8)))
+            require(all(abs(x-y)<1e-9 for x,y in zip(differences,[9,10,5,5,5,25,12,30])),
+                    "Path stress mismatch")
+        else:
+            require(abs(pair("air",5)[3]-1.1)<1e-12, "JANUS duration mismatch")
+            for p,b,j,r in zip(*(pair(kind,5) for kind in ("ok","bits","joules","per_j"))):
+                require(0<=p<=1 and j>0 and abs(b-16*p)<1e-9 and abs(r-b/j)<1e-9,
+                        "Delivered bits or energy mismatch")
+        return
     if key == "Q05":
         log = evidence["city.log"]
         require(log[0] == "JMax SHA256 " + binary and "Web revision " + meta["web"] in log,
@@ -449,7 +475,7 @@ def score(base=BASE, snapshot=None):
                         require(n is not None, f"{key} missing {line}")
                         positions.append(n)
                     links.append(f'{REPO}/blob/main/conformance/evidence/{meta["version"]}/{file}#L{min(positions)}')
-                if key in ("C03", "I05", "D02", "D03", "D04", "D05", "F02", "F03", "P02", "P03", "P04", "P05", "Q03", "Q04", "Q05"):
+                if key in ("C03", "I05", "D02", "D03", "D04", "D05", "F02", "F03", "N05", "P02", "P03", "P04", "P05", "Q01", "Q03", "Q04", "Q05"):
                     validate_replay(evidence, meta, key)
                 if key == "I02":
                     require("proof.json" in required, "Missing Lean receipts")

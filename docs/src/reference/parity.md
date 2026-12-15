@@ -90,6 +90,12 @@ Run the [energy study](https://github.com/openIE-dev/jmax/tree/main/examples/ene
 
 The [independent comparison](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/energy.log) checks every field of 27 designs. The top weighted score still falls 18 hours short of continuous service in the 72-hour outage. Inputs and costs are modeled. Field and procurement validation remain open.
 
+## Path margins and alert delivery
+
+The [link comparison](https://github.com/openIE-dev/jmax/tree/main/examples/links) studies eight paths. Under the stated loss allowances, the ground, aerial and low-orbit paths retain positive margins in the stress case. The tunnel, underwater and optical paths cross from positive to negative. Medium and geostationary orbits start below zero. Try raising an allowance or reducing an excess loss and replay the notebook.
+
+A separate experiment compares radio, free-space optical, acoustic, JANUS baseline timing and guided fiber over 100 metres. Each carries 16 useful bits. Persistent blockage can defeat all three attempts. The [calculation record](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/links.log) includes active energy, delivery probability, airtime and expected delivered bits. These results use assumed probabilities. They do not demonstrate JANUS conformance or measured availability.
+
 ## Numerical boundaries
 
 Use the native 0.1.14 CLI for these examples. Each command accepts `--json`. Successful evaluations return `ok: true`. A numerical error returns a diagnostic, exits with code 2 and omits the result. CLI usage errors may print help on standard error.

@@ -45,6 +45,19 @@ A range stores its endpoints, step and endpoint rule. Each input is produced on 
 
 The interpreter allows up to 2,000,000 iteration steps per evaluation, counting rejected filter inputs too, and at most 1,000,000 collected results per comprehension. Exceeding either limit fails evaluation. Output storage grows with the number of collected results. The [memory check](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-iteration.py) measures bounded outputs separately from the input range.
 
+## Reading a saved function result
+
+The [browser engine](https://charlot-lang.dev/playground/) evaluates a shared function call once per execution frame. One variable can feed several expressions. Two separate calls still consume their own iteration budgets. A call in a comprehension runs again for each item.
+
+```text
+fn triangular(count: int) -> float:
+  sum(k for k in 1..=count)
+let a = triangular(700000)
+[a,a,a]
+```
+
+The browser returns 245000350000 three times. The native 0.1.14 executable can reject this example with an iteration limit error because it repeats the call for each use. On that release, placing the sum directly in the binding avoids the extra evaluations. This distinction is covered by the [browser replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/function-reuse.log).
+
 ## Choose a method by type
 
 ```text
