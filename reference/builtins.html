@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-b4490a9c.js";
+            window.path_to_searchindex_js = "../searchindex-1a214899.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fb214a85.js"></script>
+        <script src="../toc-a3358635.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -187,6 +187,7 @@ or the Rust library expose the same operation. See <a href="./parity.html">measu
 for tested cases and <a href="./numerics.html#matrix-decompositions">matrix decompositions</a>
 for the factor outputs.</p>
 <h2 id="linear-algebra"><a class="header" href="#linear-algebra">Linear Algebra</a></h2>
+<p><a href="./matrix.html">Inspect matrix factors and sparse solves</a> in Studio or JMax scripts from 0.1.17.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -197,8 +198,8 @@ for the factor outputs.</p>
 <tr><td><code>A \ b</code></td><td>Solve linear system Ax = b. NxN via LU decomposition.</td></tr>
 <tr><td><code>eig(A)</code></td><td>Eigenvalues of a symmetric matrix via QR algorithm.</td></tr>
 <tr><td><code>svd(A)</code></td><td>Singular values. Scripts and WebAssembly use a one-sided Jacobi iteration.</td></tr>
-<tr><td><code>qr(A)</code></td><td>Upper factor R in native <code>jmax eval</code>.</td></tr>
-<tr><td><code>cholesky(A)</code></td><td>Lower factor in native <code>jmax eval</code>. A must be symmetric positive definite.</td></tr>
+<tr><td><code>qr(A)</code></td><td>Upper factor R. Use <code>qr_q(A)</code> for the full Q in scripts.</td></tr>
+<tr><td><code>cholesky(A)</code></td><td>Lower factor, also spelled <code>chol(A)</code>. A must be symmetric positive definite.</td></tr>
 <tr><td><code>inv(A)</code></td><td>Matrix inverse. Singular or rectangular inputs produce an error.</td></tr>
 <tr><td><code>det(A)</code></td><td>Determinant via LU decomposition.</td></tr>
 <tr><td><code>trace(A)</code></td><td>Sum of diagonal elements.</td></tr>

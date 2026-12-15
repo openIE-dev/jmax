@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-b4490a9c.js";
+            window.path_to_searchindex_js = "../searchindex-1a214899.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-fb214a85.js"></script>
+        <script src="../toc-a3358635.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -182,10 +182,10 @@
                     <main>
                         <h1 id="jmax-completion-blueprint"><a class="header" href="#jmax-completion-blueprint">JMax completion blueprint</a></h1>
 <blockquote>
-<p><strong>Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.</strong> Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.16 and rerun the original inputs. <a href="https://openie-dev.github.io/jmax/reference/parity.html">Review the numerical checks</a>.</p>
+<p><strong>Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.</strong> Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.17 and rerun the original inputs. <a href="https://openie-dev.github.io/jmax/reference/parity.html">Review the numerical checks</a>.</p>
 </blockquote>
 <blockquote>
-<p><strong>Recompute studies that used loops in 0.1.8.</strong> A four-term range sum could return 1 instead of 10. Upgrade to 0.1.16 and rerun the original inputs. <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018">See the reproductions</a>.</p>
+<p><strong>Recompute studies that used loops in 0.1.8.</strong> A four-term range sum could return 1 instead of 10. Upgrade to 0.1.17 and rerun the original inputs. <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018">See the reproductions</a>.</p>
 </blockquote>
 <p><strong>Scope v1 · 24 workstreams · 120 acceptance criteria</strong></p>
 <p><a href="./dashboard.html">Filter the dashboard</a> · <a href="./completion.html">View the percentage tracker</a> · <a href="../architecture.html">Open the architecture diagram</a> · <a href="./completion.csv">Download the tracker</a></p>
@@ -193,6 +193,7 @@
 <h2 id="what-100-means"><a class="header" href="#what-100-means">What 100% means</a></h2>
 <p>Every <a href="./completion.html#acceptance-criteria">criterion</a> must pass in the declared scope. Each letter identifies a workstream. Each workstream contains five acceptance tests. A verified test earns one point, worth 20% of its workstream. Overall completion is the number of verified points divided by 120. Weights are equal across outcomes. Points measure accepted capabilities, not person-hours or feature counts.</p>
 <ul>
+<li>The dashboard counts distinct accepted outcomes across the named releases. Each verified row lists its tested version. The release history reports each full baseline separately. A partial study cannot certify a complete release or satisfy final acceptance.</li>
 <li><strong>Open</strong> means evidence is absent or incomplete. <strong>Active</strong> identifies current work. <strong>Blocked</strong> records an external dependency. <strong>Regressed</strong> reopens a previously accepted check. All four earn zero points.</li>
 <li><strong>Verified</strong> requires the named outcome, a relevant release, executable evidence or a recorded external verification, and review of the result. Scope determines the surface under test. A library result verifies only a library criterion. A user workflow requires the actual CLI or application, including failures and recovery.</li>
 <li>Preserve the denominator when a tool, license, instrument or operating system is unavailable. Any material change to scope needs a new version, an explanation, and a mapping to the previous criteria. A regression immediately removes credit.</li>
