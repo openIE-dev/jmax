@@ -1,0 +1,7 @@
+let gain = 3.0
+let v = linspace(1.0,8.0,1024)
+let p = v .* v
+mean(p)
+# %% Delivery
+let watts = mean(p) * gain
+watts

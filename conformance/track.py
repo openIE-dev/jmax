@@ -1052,6 +1052,12 @@ def score(base=BASE, snapshot=None):
                     validate_project(evidence, meta)
                 if key == "R05":
                     validate_controller(evidence, meta)
+                if key == "K04":
+                    from profile_reference import validate_profiles
+                    current = dict(meta, web=meta["profile_web"])
+                    for feature in WEB_TESTS:
+                        validate_web(evidence, current, feature)
+                    validate_profiles(evidence, current)
                 if key == "S03":
                     from composition_reference import validate_composition
                     validate_composition(evidence, meta)
@@ -1092,7 +1098,7 @@ def history(base, current):
     revisions = {}
     for path in sorted((base / "revisions").glob("*/*/baseline.json")):
         _, meta, rows = score(base, path.parent)
-        revisions.setdefault(meta["version"], []).append((meta["web"], rows))
+        revisions.setdefault(meta["version"], []).append((meta.get("profile_web", meta["web"]), rows))
     require(set(revisions) <= {v for v, _ in records}, "Unknown web baseline")
     output = ["## Release history", "", "| Release | Verified | Progress | Newly verified | Reopened |",
               "|---|---:|---:|---|---|"]
@@ -1149,6 +1155,13 @@ def render(base=BASE):
               f"learn-{tag}.json": "Fits and predictions", f"learn-{tag}.log": "Independent comparisons",
               f"web-{tag}.txt": "Candidate tests", f"live-{tag}.txt": "Production tests",
               f"site-{tag}.log": "Deployed files"}
+
+    if "profile_web" in meta:
+        build = meta["profile_web"][:12]
+        labels.update({f"profile-{build}.json": "Cell measurements",
+                       f"profile-{build}.log": "Kernel and trace checks",
+                       f"web-{build}.txt": "Candidate tests", f"live-{build}.txt": "Production tests",
+                       f"site-{build}.log": "Deployed files"})
 
     def proof_link(url):
         file = url.rsplit("/", 1)[-1].split("#", 1)[0]

@@ -1,5 +1,7 @@
 # JMax
 
+[Compare fresh and repeated runs](examples/profiling/) in Notebook or Studio. See which graph operations cost time and memory, then export results with the source of any energy figures.
+
 [Profile a dual-number calculation](examples/composition/) with two signed JMax packages. Compare the chosen methods, allocations and cold and warm execution with Julia.
 
 [Use JMax in C, Rust or Python](examples/interop/) with the [native SDK](https://github.com/openIE-dev/jmax/releases/tag/sdk-v0.1.0). Exchange arrays and nullable tables, fit a model and predict from reordered columns.

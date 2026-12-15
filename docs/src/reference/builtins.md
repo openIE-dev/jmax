@@ -1,9 +1,10 @@
 # Built-in functions
 
-Every function below is built into the `jmax` binary — no packages to
-install. They run identically in the [browser playground](https://play.charlot-lang.dev),
-the CLI, and the Rust library. This page mirrors
-[docs.charlot-lang.dev](https://docs.charlot-lang.dev).
+JMax has several evaluation paths. A function can be available in native
+`jmax eval` before scripts, the [browser](https://charlot-lang.dev/studio/)
+or the Rust library expose the same operation. See [measured coverage](./parity.md)
+for tested cases and [matrix decompositions](./numerics.md#matrix-decompositions)
+for the factor outputs.
 
 ## Linear Algebra
 
@@ -12,9 +13,9 @@ the CLI, and the Rust library. This page mirrors
 | `A * B` | Matrix multiply. Use * operator on matrices. |
 | `A \ b` | Solve linear system Ax = b. NxN via LU decomposition. |
 | `eig(A)` | Eigenvalues of a symmetric matrix via QR algorithm. |
-| `svd(A)` | Singular values via eigendecomposition of A'A. |
-| `qr(A)` | QR decomposition via Gram-Schmidt. |
-| `cholesky(A)` | Cholesky decomposition. A must be symmetric positive definite. |
+| `svd(A)` | Singular values. Scripts and WebAssembly use a one-sided Jacobi iteration. |
+| `qr(A)` | Upper factor R in native `jmax eval`. |
+| `cholesky(A)` | Lower factor in native `jmax eval`. A must be symmetric positive definite. |
 | `inv(A)` | Matrix inverse. Singular or rectangular inputs produce an error. |
 | `det(A)` | Determinant via LU decomposition. |
 | `trace(A)` | Sum of diagonal elements. |

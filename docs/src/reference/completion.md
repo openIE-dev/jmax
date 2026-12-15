@@ -1,6 +1,6 @@
 # JMax completion tracker
 
-**55.8% verified** · 67 of 120 criteria · 53 remaining · JMax 0.1.16 · 2026-12-15
+**56.7% verified** · 68 of 120 criteria · 52 remaining · JMax 0.1.16 · 2026-12-15
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
@@ -30,6 +30,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16) · [pkg-v0.1.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.1.0) | 65/120 | 54.2% | [S01](#track-s), [S02](#track-s) | — |
 | [0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16) · [sdk-v0.1.0](https://github.com/openIE-dev/jmax/releases/tag/sdk-v0.1.0) | 66/120 | 55% | [S04](#track-s) | — |
 | [0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16) · [pkg-v0.2.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0) | 67/120 | 55.8% | [S03](#track-s) | — |
+| [0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16) | 68/120 | 56.7% | [K04](#track-k) | — |
 
 [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
@@ -38,7 +39,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | Phase | Verified | Progress |
 |---|---:|---:|
 | 1 · Foundations | 13/25 | 52% |
-| 2 · Scientific workflows | 30/50 | 60% |
+| 2 · Scientific workflows | 31/50 | 62% |
 | 3 · Extension and scale | 19/30 | 63.3% |
 | 4 · Customer studies | 5/10 | 50% |
 | 5 · Independent acceptance | 0/5 | 0% |
@@ -57,7 +58,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [H · Computer algebra](#track-h) | Mathematica · Octave | 2/5 | 40% |
 | [I · Proof and reasoning](#track-i) | Lean · Aeneas · Charon | 4/5 | 80% |
 | [J · AI scientific assistant](#track-j) | MCP · JMax | 1/5 | 20% |
-| [K · Studio and debugging](#track-k) | MATLAB · Julia · RStudio | 1/5 | 20% |
+| [K · Studio and debugging](#track-k) | MATLAB · Julia · RStudio | 2/5 | 40% |
 | [L · Notebooks and reports](#track-l) | Mathematica · Jupyter · Quarto | 4/5 | 80% |
 | [M · Visualization](#track-m) | Makie · MATLAB · ggplot2 | 2/5 | 40% |
 | [N · Signals and communications](#track-n) | MATLAB · Octave | 5/5 | 100% |
@@ -197,14 +198,14 @@ Phase 3 · Inputs from [I](#track-i), [E](#track-e) · [All workstreams](#workst
 
 <a id="track-k"></a>
 
-### K · Studio and debugging — 20%
+### K · Studio and debugging — 40%
 
 Phase 2 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 
 - **K01 · Verified · 100%** — Check failed edits preserve prior state, independent branches agree with fresh runs and changed dependencies invalidate cached results.  [native.txt](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/native.txt#L969)
 - **K02 · Open · 0%** — Run completion, type hints, help, rename, jump to definition and diagnostics on a multi-file project with Unicode paths.
 - **K03 · Open · 0%** — Step through functions with conditional breakpoints, call stack, watches and variable inspection. Recover from a runtime failure.
-- **K04 · Open · 0%** — Profile time, allocations, energy provenance and graph hotspots per cell with an exportable comparison.
+- **K04 · Verified · 100%** — Profile time, allocations, energy provenance and graph hotspots per cell with an exportable comparison.  [Cell measurements](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/profile-8530533018db.json#L9) [Kernel and trace checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/profile-8530533018db.log#L15) [Candidate tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/web-8530533018db.txt#L18) [Production tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/live-8530533018db.txt#L18) [Deployed files](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/site-8530533018db.log#L34)
 - **K05 · Open · 0%** — Verify keyboard-only editing, screen reader labels, high contrast, zoom, small screens, offline restore and crash recovery.
 
 <a id="track-l"></a>

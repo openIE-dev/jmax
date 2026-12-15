@@ -107,7 +107,15 @@
     "bridge-0.1.0.json": "a8ae0712b42212147b2ebf606394b49350d550b66ed76389bef3b1edd66e65f8",
     "bridge-0.1.0.log": "e8e517aafdb92c7463e76c78b1395f9c48b7ffd248a97206a99cee880a784deb",
     "composition-0.2.0.json": "015bafe5acdbed7188dadfdd5ef34b93c3a80a131624a9022744eab80ab47065",
-    "composition-0.2.0.log": "ede83589452860c1e56be62592d046aa29862087544944d6ebd820d646568c31"
+    "composition-0.2.0.log": "ede83589452860c1e56be62592d046aa29862087544944d6ebd820d646568c31",
+    "web-8530533018db.txt": "817629aba044b6c1e00ab34d16f15f18637e3d1b02fa6be96c6f79410972cdcb",
+    "live-8530533018db.txt": "001deb141fbbe036790fa9c28ae8df6ebd46c76cdfa756a3bab173ce8ea3da37",
+    "pdf-8530533018db.log": "93ad14e319594fe1dd982914aef4fa5dbf9a5c479b2e2d08bb86c4766353207f",
+    "nbformat-8530533018db.log": "6943ae0667abb9873daba27fd2e09d9c525db52ecfc18b7620da58d950f8ce67",
+    "example-8530533018db.ipynb": "63872b5ad5e3f425edb60fe057ecc1e9079d1e0a3bed013aa119be90d43289b2",
+    "site-8530533018db.log": "6b0a4e625e93a93b2e92131362595c5ba59ffd3de21fc3f6ee76a5490352a2ea",
+    "profile-8530533018db.json": "8d14e89a652f9657d5b64eeac9a3377b05c115428f2dd897cfb55ce37150f1ed",
+    "profile-8530533018db.log": "632bb6bbd88fdff0c1e043793ca2b327adc204e4850c693e94d0e6a1502f204e"
   },
   "iq_rust": "b0ee1726ad78268a8e6de835c594f2738f9f404c",
   "diagram_rust": "b0ee1726ad78268a8e6de835c594f2738f9f404c",
@@ -119,5 +127,7 @@
   "bridge_rust": "e5a295263de4d84f79591d406a3eb8c5e59a9eab",
   "bridge_release": "6b6aee1a6cab5ba9e7b2886a016bdf992d690825",
   "composition_rust": "780c973180dc891d5eabbbdb90cb2f562441dcc1",
-  "composition_release": "0faaafaafcd1d1309d64cdbcb257000a7fe1ead1"
+  "composition_release": "0faaafaafcd1d1309d64cdbcb257000a7fe1ead1",
+  "profile_web": "8530533018db9c20b851e0dd98d8934a06eb3aa2",
+  "profile_rust": "dc35e10273e3127a64318b3f0e64522cd61557ba"
 }

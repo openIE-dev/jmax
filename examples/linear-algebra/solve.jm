@@ -1,8 +1,6 @@
-# Linear algebra: solve, verify, and decompose — pure Rust, no LAPACK.
-# Run:  jmax run examples/linear-algebra/solve.jm
+# Check both equations of A x = b.
 let A = [[4.0, 1.0], [1.0, 3.0]]
 let b = [1.0, 2.0]
-let x = A \ b            # LU solve
-let residual = A * x     # should match b = [1, 2]
-let L = cholesky(A)      # A is symmetric positive definite
-det(A)                   # -> 11
+let x = A \ b
+let residual = (4.0*x[0]+x[1]-b[0])^2 + (x[0]+3.0*x[1]-b[1])^2
+[det(A), x[0], x[1], residual]

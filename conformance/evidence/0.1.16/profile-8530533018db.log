@@ -1,0 +1,40 @@
+Rust dc35e10273e3127a64318b3f0e64522cd61557ba
+Web revision 8530533018db9c20b851e0dd98d8934a06eb3aa2
+f10c78f242a772e6f02b384df29b3b2e82681bc4e5c24d988c841463916b5dcd  jmax_wasm_bg.wasm
+b9c36ac9be2adcd2199aa6623e03a538791e90a896566b1943a353c668057146  examples/profiling/README.md
+4791efa1ab26136aadfebd45c2d8371efffb0d4c589637eaeeea0848c71c1480  examples/profiling/compare.py
+61f147ccc2f3cc829006b06a3ade64a65ab5cdb2e8e237f703725f93202bff7d  examples/profiling/solar.jm
+152294e517325f9f6a1c8320db3b42b58e4697195b48792a8c6a35033b1ff824  examples/profiling/solar.jmnb
+7f3a4f3bc629f21b6c6e39250e1e2b04b9c5415713a1afe8b39cc0e6c11f6c8b  examples/profiling/verify.mjs
+PASS four browser exports studio 4 6d9bd604e29e550d0b90
+PASS four browser exports meter 6 6d9bd604e29e550d0b90
+PASS four browser exports notebook 6 6d9bd604e29e550d0b90
+NOTEBOOK 2 3 817248 785783
+NOTEBOOK 3 1 13381 14358
+NOTEBOOK 4 4 907583 762333
+PASS three repeated studies, six rejection cases and clock resolution
+fresh 8 0 0 [ 'main' ]
+repeat 2 0 3 [ 'main' ]
+fresh 7 0 0 [ 'main', 'square' ]
+repeat 7 0 0 [ 'main', 'square' ]
+fresh 64 59 0 [ 'main' ]
+repeat 2 0 1 [ 'main' ]
+PASS profile reconciliation, nested calls, truncation, workspace isolation and recovery
+REFERENCE first 89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e
+REFERENCE main 1db1c4e6cd25c2a06eee3802f0c0fb467a51133dbb002fc83954c3bb66ca4e16
+REFERENCE end 9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875
+PASS five source scopes, two passes each, analytical mean-square and standalone main
+test result: ok. 51 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 48 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.39s
+05c6b6f04ffdfd34041aaa319352012488d316c779ee3ecc7de446f9a38a09a8  web-390/notebook
+38a3e1091cbd3785d598c7cbfd0e21ef2af4063b5fcf3dd40bc35beacacb223d  web-390/studio
+9bfd9af818c5760589a1f6f45ecd32f99031bde0e284133764b6695785b16d7c  web-390/meter
+1b566717fd064d7918e5fbe55fbaad35fadc4df102e19510907b0d3499f685d2  web-1350/notebook
+9c1741e2380f20aebe435d42b82aef9d8f8b44c031e9a3b5da7aa84bdc6487ec  web-1350/studio
+6f654cfc9a08692971f152bb2cbc9fc89d8d26fd0b0c7daa00d7c9db5c5ac4c9  web-1350/meter
+e7106a1f74559abaa335dcb6b237556a3f2ab5053c4ba75226d091845b9e4fb0  live-390/notebook
+a3d170b1927bc0aab45c10d8606c0f0ed48c218605acd5c911c57afe568c7bc3  live-390/studio
+78ac5b80cc6f04683168b251a33d44d63647d96728d49083337032b246b2c33d  live-390/meter
+11fbd8b1a6a57b003bc51590acfa10356e7030f1da226992c3bf2ece9d21f659  live-1350/notebook
+f1ac71b770c4c99a5d58ae9c084e6ac6fefe9eaea532d467f253ed5a8a71a087  live-1350/studio
+4ab6a2944a3265cff3a79eb172f8ff1bd0a52d0db595ca665016161ab6eb5afe  live-1350/meter

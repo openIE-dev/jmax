@@ -1,0 +1,5720 @@
+{
+  "web": "8530533018db9c20b851e0dd98d8934a06eb3aa2",
+  "rust": "dc35e10273e3127a64318b3f0e64522cd61557ba",
+  "wasm": "f10c78f242a772e6f02b384df29b3b2e82681bc4e5c24d988c841463916b5dcd",
+  "kernel": "6d9bd604e29e550d0b90",
+  "runs": {
+    "web-390": {
+      "notebook": {
+        "schema": "jmax.profile.comparison.v1",
+        "id": "b00f2e20-8eae-4708-9828-ea3ecf104792",
+        "kernel": "6d9bd604e29e550d0b90",
+        "document": "notebook",
+        "started": "2026-12-15T09:09:21.286Z",
+        "clock": "performance.now",
+        "allocationScope": "Wasm allocator requests including full reallocations",
+        "strategy": "Empty cache then same-source repeat per item",
+        "cells": [
+          {
+            "cell": 2,
+            "scope": "Through cell 2",
+            "sourceHash": "5d6cc40f7f839be1ce6f8b61f689a4d36507bdcd5668f5d1e4661d6b564e209f",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 8.5,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 9,
+                    "bytes": 16352,
+                    "ms": 0.29999999701976776
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 12,
+                    "bytes": 33050,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 5,
+                    "bytes": 81920,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 5
+                },
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 65408,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6495,
+                "bytes": 620202,
+                "ms": 7.799999997019768
+              },
+              "total": {
+                "allocations": 6541,
+                "bytes": 817248,
+                "ms": 8.299999997019768
+              },
+              "started": "2026-12-15T09:09:21.306Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.17,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 1.5999999940395355,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 66026,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 10,
+                    "bytes": 32736,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6529,
+                "bytes": 687021,
+                "ms": 1.5
+              },
+              "total": {
+                "allocations": 6554,
+                "bytes": 785783,
+                "ms": 1.5999999940395355
+              },
+              "started": "2026-12-15T09:09:21.316Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 3,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.03199999988079071,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            }
+          },
+          {
+            "cell": 3,
+            "scope": "Independent main",
+            "sourceHash": "4d76e3c8ef066eca323ceddf03e72e6e2136e30d2aa134039876ee9b6bac1652",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.4000000059604645,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 3,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Array",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 8,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 32,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 198,
+                "bytes": 12633,
+                "ms": 0.4000000059604645
+              },
+              "total": {
+                "allocations": 211,
+                "bytes": 13381,
+                "ms": 0.4000000059604645
+              },
+              "started": "2026-12-15T09:09:21.318Z",
+              "resultHash": "1db1c4e6cd25c2a06eee3802f0c0fb467a51133dbb002fc83954c3bb66ca4e16",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 6,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.00800000011920929,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.09999999403953552,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 8,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 2,
+                    "bytes": 80,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 220,
+                "bytes": 13974,
+                "ms": 0.09999999403953552
+              },
+              "total": {
+                "allocations": 230,
+                "bytes": 14358,
+                "ms": 0.09999999403953552
+              },
+              "started": "2026-12-15T09:09:21.319Z",
+              "resultHash": "1db1c4e6cd25c2a06eee3802f0c0fb467a51133dbb002fc83954c3bb66ca4e16",
+              "reused": 1,
+              "bypass": false,
+              "graphNodes": 6,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.0019999998807907105,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            }
+          },
+          {
+            "cell": 4,
+            "scope": "Through cell 4",
+            "sourceHash": "a88f794d847f8aa1ad226fef3d6ec755e2a080a568ddec850d2489a20c1b041e",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 1.1000000089406967,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 32704,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "mean",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 27,
+                    "bytes": 98112,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 3
+                },
+                {
+                  "cost": {
+                    "allocations": 7,
+                    "bytes": 114688,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 7
+                },
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 33348,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 8,
+                  "operation": "Mul",
+                  "visits": 2
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6608,
+                "bytes": 628415,
+                "ms": 0.9000000059604645
+              },
+              "total": {
+                "allocations": 6677,
+                "bytes": 907583,
+                "ms": 1.1000000089406967
+              },
+              "started": "2026-12-15T09:09:21.319Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.022000000178813935,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.7999999970197678,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 17,
+                    "bytes": 66116,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6648,
+                "bytes": 696217,
+                "ms": 0.699999988079071
+              },
+              "total": {
+                "allocations": 6665,
+                "bytes": 762333,
+                "ms": 0.7999999970197678
+              },
+              "started": "2026-12-15T09:09:21.320Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 4,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.015999999940395356,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            }
+          }
+        ]
+      },
+      "studio": {
+        "schema": "jmax.profile.comparison.v1",
+        "id": "424950b1-1622-4d91-af52-196a35e6b5b0",
+        "kernel": "6d9bd604e29e550d0b90",
+        "document": "studio",
+        "started": "2026-12-15T09:09:21.982Z",
+        "clock": "performance.now",
+        "allocationScope": "Wasm allocator requests including full reallocations",
+        "strategy": "Empty cache then same-source repeat per item",
+        "cells": [
+          {
+            "cell": 1,
+            "scope": "Through line 4",
+            "sourceHash": "a72f3c8373eedc646507b271c30161b505e307b9bf15bfb0a0424db75d199cfd",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 9.600000008940697,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 65408,
+                    "ms": 1
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 9,
+                    "bytes": 16352,
+                    "ms": 0.4000000059604645
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 5,
+                    "bytes": 81920,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 5
+                },
+                {
+                  "cost": {
+                    "allocations": 12,
+                    "bytes": 33050,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6495,
+                "bytes": 620090,
+                "ms": 7.900000020861626
+              },
+              "total": {
+                "allocations": 6541,
+                "bytes": 817136,
+                "ms": 9.400000020861626
+              },
+              "started": "2026-12-15T09:09:21.998Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "unavailable",
+                "joules": null,
+                "source": "Browser has no hardware energy counter"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 1.2000000029802322,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 10,
+                    "bytes": 32736,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 66026,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6529,
+                "bytes": 686909,
+                "ms": 1.0999999940395355
+              },
+              "total": {
+                "allocations": 6554,
+                "bytes": 785671,
+                "ms": 1.2000000029802322
+              },
+              "started": "2026-12-15T09:09:22.010Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 3,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "unavailable",
+                "joules": null,
+                "source": "Browser has no hardware energy counter"
+              }
+            }
+          },
+          {
+            "cell": 2,
+            "scope": "Through line 7",
+            "sourceHash": "61f147ccc2f3cc829006b06a3ade64a65ab5cdb2e8e237f703725f93202bff7d",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.8999999910593033,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 27,
+                    "bytes": 98112,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 3
+                },
+                {
+                  "cost": {
+                    "allocations": 7,
+                    "bytes": 114688,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 7
+                },
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 33348,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 32704,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "mean",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 8,
+                  "operation": "Mul",
+                  "visits": 2
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6606,
+                "bytes": 628325,
+                "ms": 0.7999999821186066
+              },
+              "total": {
+                "allocations": 6675,
+                "bytes": 907493,
+                "ms": 0.8999999910593033
+              },
+              "started": "2026-12-15T09:09:22.011Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "unavailable",
+                "joules": null,
+                "source": "Browser has no hardware energy counter"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.5999999940395355,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 17,
+                    "bytes": 66116,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6652,
+                "bytes": 696148,
+                "ms": 0.5999999940395355
+              },
+              "total": {
+                "allocations": 6669,
+                "bytes": 762264,
+                "ms": 0.5999999940395355
+              },
+              "started": "2026-12-15T09:09:22.013Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 4,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "unavailable",
+                "joules": null,
+                "source": "Browser has no hardware energy counter"
+              }
+            }
+          }
+        ]
+      },
+      "meter": {
+        "schema": "jmax.profile.comparison.v1",
+        "id": "b00f2e20-8eae-4708-9828-ea3ecf104792",
+        "kernel": "6d9bd604e29e550d0b90",
+        "document": "notebook",
+        "started": "2026-12-15T09:09:21.286Z",
+        "clock": "performance.now",
+        "allocationScope": "Wasm allocator requests including full reallocations",
+        "strategy": "Empty cache then same-source repeat per item",
+        "cells": [
+          {
+            "cell": 2,
+            "scope": "Through cell 2",
+            "sourceHash": "5d6cc40f7f839be1ce6f8b61f689a4d36507bdcd5668f5d1e4661d6b564e209f",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 8.5,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 9,
+                    "bytes": 16352,
+                    "ms": 0.29999999701976776
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 12,
+                    "bytes": 33050,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 5,
+                    "bytes": 81920,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 5
+                },
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 65408,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6495,
+                "bytes": 620202,
+                "ms": 7.799999997019768
+              },
+              "total": {
+                "allocations": 6541,
+                "bytes": 817248,
+                "ms": 8.299999997019768
+              },
+              "started": "2026-12-15T09:09:21.306Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "external",
+                "joules": 0.001,
+                "source": "Test fixture, simulated"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 1.5999999940395355,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 66026,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 10,
+                    "bytes": 32736,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6529,
+                "bytes": 687021,
+                "ms": 1.5
+              },
+              "total": {
+                "allocations": 6554,
+                "bytes": 785783,
+                "ms": 1.5999999940395355
+              },
+              "started": "2026-12-15T09:09:21.316Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 3,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "external",
+                "joules": 0.002,
+                "source": "Test fixture, simulated"
+              }
+            }
+          },
+          {
+            "cell": 3,
+            "scope": "Independent main",
+            "sourceHash": "4d76e3c8ef066eca323ceddf03e72e6e2136e30d2aa134039876ee9b6bac1652",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.4000000059604645,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 3,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Array",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 8,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 32,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 198,
+                "bytes": 12633,
+                "ms": 0.4000000059604645
+              },
+              "total": {
+                "allocations": 211,
+                "bytes": 13381,
+                "ms": 0.4000000059604645
+              },
+              "started": "2026-12-15T09:09:21.318Z",
+              "resultHash": "1db1c4e6cd25c2a06eee3802f0c0fb467a51133dbb002fc83954c3bb66ca4e16",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 6,
+              "energy": {
+                "kind": "external",
+                "joules": 0.003,
+                "source": "Test fixture, simulated"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.09999999403953552,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 8,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 2,
+                    "bytes": 80,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 220,
+                "bytes": 13974,
+                "ms": 0.09999999403953552
+              },
+              "total": {
+                "allocations": 230,
+                "bytes": 14358,
+                "ms": 0.09999999403953552
+              },
+              "started": "2026-12-15T09:09:21.319Z",
+              "resultHash": "1db1c4e6cd25c2a06eee3802f0c0fb467a51133dbb002fc83954c3bb66ca4e16",
+              "reused": 1,
+              "bypass": false,
+              "graphNodes": 6,
+              "energy": {
+                "kind": "external",
+                "joules": 0.004,
+                "source": "Test fixture, simulated"
+              }
+            }
+          },
+          {
+            "cell": 4,
+            "scope": "Through cell 4",
+            "sourceHash": "a88f794d847f8aa1ad226fef3d6ec755e2a080a568ddec850d2489a20c1b041e",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 1.1000000089406967,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 32704,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "mean",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 27,
+                    "bytes": 98112,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 3
+                },
+                {
+                  "cost": {
+                    "allocations": 7,
+                    "bytes": 114688,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 7
+                },
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 33348,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 8,
+                  "operation": "Mul",
+                  "visits": 2
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6608,
+                "bytes": 628415,
+                "ms": 0.9000000059604645
+              },
+              "total": {
+                "allocations": 6677,
+                "bytes": 907583,
+                "ms": 1.1000000089406967
+              },
+              "started": "2026-12-15T09:09:21.319Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "external",
+                "joules": 0.005,
+                "source": "Test fixture, simulated"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.7999999970197678,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 17,
+                    "bytes": 66116,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6648,
+                "bytes": 696217,
+                "ms": 0.699999988079071
+              },
+              "total": {
+                "allocations": 6665,
+                "bytes": 762333,
+                "ms": 0.7999999970197678
+              },
+              "started": "2026-12-15T09:09:21.320Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 4,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "external",
+                "joules": 0.006,
+                "source": "Test fixture, simulated"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "web-1350": {
+      "notebook": {
+        "schema": "jmax.profile.comparison.v1",
+        "id": "1952d9fe-e9bd-44cb-887b-c83734911def",
+        "kernel": "6d9bd604e29e550d0b90",
+        "document": "notebook",
+        "started": "2026-12-15T09:09:22.399Z",
+        "clock": "performance.now",
+        "allocationScope": "Wasm allocator requests including full reallocations",
+        "strategy": "Empty cache then same-source repeat per item",
+        "cells": [
+          {
+            "cell": 2,
+            "scope": "Through cell 2",
+            "sourceHash": "5d6cc40f7f839be1ce6f8b61f689a4d36507bdcd5668f5d1e4661d6b564e209f",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 8.200000002980232,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 9,
+                    "bytes": 16352,
+                    "ms": 0.20000000298023224
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 65408,
+                    "ms": 0.19999998807907104
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 5,
+                    "bytes": 81920,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 5
+                },
+                {
+                  "cost": {
+                    "allocations": 12,
+                    "bytes": 33050,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6495,
+                "bytes": 620202,
+                "ms": 7.600000008940697
+              },
+              "total": {
+                "allocations": 6541,
+                "bytes": 817248,
+                "ms": 8.100000008940697
+              },
+              "started": "2026-12-15T09:09:22.416Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.16400000005960463,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 1.2000000029802322,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 66026,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 10,
+                    "bytes": 32736,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6529,
+                "bytes": 687021,
+                "ms": 1.1000000089406967
+              },
+              "total": {
+                "allocations": 6554,
+                "bytes": 785783,
+                "ms": 1.2000000029802322
+              },
+              "started": "2026-12-15T09:09:22.426Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 3,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.024000000059604645,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            }
+          },
+          {
+            "cell": 3,
+            "scope": "Independent main",
+            "sourceHash": "4d76e3c8ef066eca323ceddf03e72e6e2136e30d2aa134039876ee9b6bac1652",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.29999999701976776,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 3,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Array",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 8,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 32,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 198,
+                "bytes": 12633,
+                "ms": 0.29999999701976776
+              },
+              "total": {
+                "allocations": 211,
+                "bytes": 13381,
+                "ms": 0.29999999701976776
+              },
+              "started": "2026-12-15T09:09:22.428Z",
+              "resultHash": "1db1c4e6cd25c2a06eee3802f0c0fb467a51133dbb002fc83954c3bb66ca4e16",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 6,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.005999999940395355,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 8,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 2,
+                    "bytes": 80,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 220,
+                "bytes": 13974,
+                "ms": 0
+              },
+              "total": {
+                "allocations": 230,
+                "bytes": 14358,
+                "ms": 0
+              },
+              "started": "2026-12-15T09:09:22.428Z",
+              "resultHash": "1db1c4e6cd25c2a06eee3802f0c0fb467a51133dbb002fc83954c3bb66ca4e16",
+              "reused": 1,
+              "bypass": false,
+              "graphNodes": 6,
+              "energy": {
+                "kind": "estimate",
+                "joules": null,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            }
+          },
+          {
+            "cell": 4,
+            "scope": "Through cell 4",
+            "sourceHash": "a88f794d847f8aa1ad226fef3d6ec755e2a080a568ddec850d2489a20c1b041e",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.8999999910593033,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 32704,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "mean",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 7,
+                    "bytes": 114688,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 7
+                },
+                {
+                  "cost": {
+                    "allocations": 27,
+                    "bytes": 98112,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 3
+                },
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 33348,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 8,
+                  "operation": "Mul",
+                  "visits": 2
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6608,
+                "bytes": 628415,
+                "ms": 0.7999999970197678
+              },
+              "total": {
+                "allocations": 6677,
+                "bytes": 907583,
+                "ms": 0.8999999910593033
+              },
+              "started": "2026-12-15T09:09:22.428Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.017999999821186066,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.6000000089406967,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 17,
+                    "bytes": 66116,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6648,
+                "bytes": 696217,
+                "ms": 0.6000000089406967
+              },
+              "total": {
+                "allocations": 6665,
+                "bytes": 762333,
+                "ms": 0.6000000089406967
+              },
+              "started": "2026-12-15T09:09:22.430Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 4,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.012000000178813934,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            }
+          }
+        ]
+      },
+      "studio": {
+        "schema": "jmax.profile.comparison.v1",
+        "id": "e81cfd71-692a-4e4b-a349-041d2cf110f5",
+        "kernel": "6d9bd604e29e550d0b90",
+        "document": "studio",
+        "started": "2026-12-15T09:09:23.095Z",
+        "clock": "performance.now",
+        "allocationScope": "Wasm allocator requests including full reallocations",
+        "strategy": "Empty cache then same-source repeat per item",
+        "cells": [
+          {
+            "cell": 1,
+            "scope": "Through line 4",
+            "sourceHash": "a72f3c8373eedc646507b271c30161b505e307b9bf15bfb0a0424db75d199cfd",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 8.700000002980232,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 9,
+                    "bytes": 16352,
+                    "ms": 0.30000001192092896
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 5,
+                    "bytes": 81920,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 5
+                },
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 65408,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 12,
+                    "bytes": 33050,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6495,
+                "bytes": 620090,
+                "ms": 7.899999991059303
+              },
+              "total": {
+                "allocations": 6541,
+                "bytes": 817136,
+                "ms": 8.299999997019768
+              },
+              "started": "2026-12-15T09:09:23.111Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "unavailable",
+                "joules": null,
+                "source": "Browser has no hardware energy counter"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 1.199999988079071,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 66026,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 10,
+                    "bytes": 32736,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6529,
+                "bytes": 686909,
+                "ms": 1.0999999940395355
+              },
+              "total": {
+                "allocations": 6554,
+                "bytes": 785671,
+                "ms": 1.199999988079071
+              },
+              "started": "2026-12-15T09:09:23.122Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 3,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "unavailable",
+                "joules": null,
+                "source": "Browser has no hardware energy counter"
+              }
+            }
+          },
+          {
+            "cell": 2,
+            "scope": "Through line 7",
+            "sourceHash": "61f147ccc2f3cc829006b06a3ade64a65ab5cdb2e8e237f703725f93202bff7d",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.9000000059604645,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 27,
+                    "bytes": 98112,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 3
+                },
+                {
+                  "cost": {
+                    "allocations": 7,
+                    "bytes": 114688,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 7
+                },
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 33348,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 32704,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "mean",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 8,
+                  "operation": "Mul",
+                  "visits": 2
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6606,
+                "bytes": 628325,
+                "ms": 0.7000000029802322
+              },
+              "total": {
+                "allocations": 6675,
+                "bytes": 907493,
+                "ms": 0.7999999970197678
+              },
+              "started": "2026-12-15T09:09:23.123Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "unavailable",
+                "joules": null,
+                "source": "Browser has no hardware energy counter"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.7999999970197678,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 17,
+                    "bytes": 66116,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6652,
+                "bytes": 696148,
+                "ms": 0.7999999970197678
+              },
+              "total": {
+                "allocations": 6669,
+                "bytes": 762264,
+                "ms": 0.7999999970197678
+              },
+              "started": "2026-12-15T09:09:23.125Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 4,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "unavailable",
+                "joules": null,
+                "source": "Browser has no hardware energy counter"
+              }
+            }
+          }
+        ]
+      },
+      "meter": {
+        "schema": "jmax.profile.comparison.v1",
+        "id": "1952d9fe-e9bd-44cb-887b-c83734911def",
+        "kernel": "6d9bd604e29e550d0b90",
+        "document": "notebook",
+        "started": "2026-12-15T09:09:22.399Z",
+        "clock": "performance.now",
+        "allocationScope": "Wasm allocator requests including full reallocations",
+        "strategy": "Empty cache then same-source repeat per item",
+        "cells": [
+          {
+            "cell": 2,
+            "scope": "Through cell 2",
+            "sourceHash": "5d6cc40f7f839be1ce6f8b61f689a4d36507bdcd5668f5d1e4661d6b564e209f",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 8.200000002980232,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 9,
+                    "bytes": 16352,
+                    "ms": 0.20000000298023224
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 65408,
+                    "ms": 0.19999998807907104
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 5,
+                    "bytes": 81920,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 5
+                },
+                {
+                  "cost": {
+                    "allocations": 12,
+                    "bytes": 33050,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6495,
+                "bytes": 620202,
+                "ms": 7.600000008940697
+              },
+              "total": {
+                "allocations": 6541,
+                "bytes": 817248,
+                "ms": 8.100000008940697
+              },
+              "started": "2026-12-15T09:09:22.416Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "external",
+                "joules": 0.001,
+                "source": "Test fixture, simulated"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 1.2000000029802322,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 66026,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 10,
+                    "bytes": 32736,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6529,
+                "bytes": 687021,
+                "ms": 1.1000000089406967
+              },
+              "total": {
+                "allocations": 6554,
+                "bytes": 785783,
+                "ms": 1.2000000029802322
+              },
+              "started": "2026-12-15T09:09:22.426Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 3,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "external",
+                "joules": 0.002,
+                "source": "Test fixture, simulated"
+              }
+            }
+          },
+          {
+            "cell": 3,
+            "scope": "Independent main",
+            "sourceHash": "4d76e3c8ef066eca323ceddf03e72e6e2136e30d2aa134039876ee9b6bac1652",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.29999999701976776,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 3,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Array",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 8,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 32,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 198,
+                "bytes": 12633,
+                "ms": 0.29999999701976776
+              },
+              "total": {
+                "allocations": 211,
+                "bytes": 13381,
+                "ms": 0.29999999701976776
+              },
+              "started": "2026-12-15T09:09:22.428Z",
+              "resultHash": "1db1c4e6cd25c2a06eee3802f0c0fb467a51133dbb002fc83954c3bb66ca4e16",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 6,
+              "energy": {
+                "kind": "external",
+                "joules": 0.003,
+                "source": "Test fixture, simulated"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 8,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 2,
+                    "bytes": 80,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 220,
+                "bytes": 13974,
+                "ms": 0
+              },
+              "total": {
+                "allocations": 230,
+                "bytes": 14358,
+                "ms": 0
+              },
+              "started": "2026-12-15T09:09:22.428Z",
+              "resultHash": "1db1c4e6cd25c2a06eee3802f0c0fb467a51133dbb002fc83954c3bb66ca4e16",
+              "reused": 1,
+              "bypass": false,
+              "graphNodes": 6,
+              "energy": {
+                "kind": "external",
+                "joules": 0.004,
+                "source": "Test fixture, simulated"
+              }
+            }
+          },
+          {
+            "cell": 4,
+            "scope": "Through cell 4",
+            "sourceHash": "a88f794d847f8aa1ad226fef3d6ec755e2a080a568ddec850d2489a20c1b041e",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.8999999910593033,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 32704,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "mean",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 7,
+                    "bytes": 114688,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 7
+                },
+                {
+                  "cost": {
+                    "allocations": 27,
+                    "bytes": 98112,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 3
+                },
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 33348,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 8,
+                  "operation": "Mul",
+                  "visits": 2
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6608,
+                "bytes": 628415,
+                "ms": 0.7999999970197678
+              },
+              "total": {
+                "allocations": 6677,
+                "bytes": 907583,
+                "ms": 0.8999999910593033
+              },
+              "started": "2026-12-15T09:09:22.428Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "external",
+                "joules": 0.005,
+                "source": "Test fixture, simulated"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.6000000089406967,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 17,
+                    "bytes": 66116,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6648,
+                "bytes": 696217,
+                "ms": 0.6000000089406967
+              },
+              "total": {
+                "allocations": 6665,
+                "bytes": 762333,
+                "ms": 0.6000000089406967
+              },
+              "started": "2026-12-15T09:09:22.430Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 4,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "external",
+                "joules": 0.006,
+                "source": "Test fixture, simulated"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "live-390": {
+      "notebook": {
+        "schema": "jmax.profile.comparison.v1",
+        "id": "9e565da0-3c37-4bc4-b8db-0fa984475d8b",
+        "kernel": "6d9bd604e29e550d0b90",
+        "document": "notebook",
+        "started": "2026-12-15T09:12:24.692Z",
+        "clock": "performance.now",
+        "allocationScope": "Wasm allocator requests including full reallocations",
+        "strategy": "Empty cache then same-source repeat per item",
+        "cells": [
+          {
+            "cell": 2,
+            "scope": "Through cell 2",
+            "sourceHash": "5d6cc40f7f839be1ce6f8b61f689a4d36507bdcd5668f5d1e4661d6b564e209f",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 8.300000011920929,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 9,
+                    "bytes": 16352,
+                    "ms": 0.29999999701976776
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 12,
+                    "bytes": 33050,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 65408,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 5,
+                    "bytes": 81920,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 5
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6495,
+                "bytes": 620202,
+                "ms": 7.5
+              },
+              "total": {
+                "allocations": 6541,
+                "bytes": 817248,
+                "ms": 8.100000008940697
+              },
+              "started": "2026-12-15T09:12:24.817Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.16600000023841857,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 1.1000000089406967,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 66026,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 10,
+                    "bytes": 32736,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6529,
+                "bytes": 687021,
+                "ms": 1.1000000089406967
+              },
+              "total": {
+                "allocations": 6554,
+                "bytes": 785783,
+                "ms": 1.1000000089406967
+              },
+              "started": "2026-12-15T09:12:24.827Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 3,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.022000000178813935,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            }
+          },
+          {
+            "cell": 3,
+            "scope": "Independent main",
+            "sourceHash": "4d76e3c8ef066eca323ceddf03e72e6e2136e30d2aa134039876ee9b6bac1652",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.5,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 3,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Array",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 8,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 32,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 198,
+                "bytes": 12633,
+                "ms": 0.5
+              },
+              "total": {
+                "allocations": 211,
+                "bytes": 13381,
+                "ms": 0.5
+              },
+              "started": "2026-12-15T09:12:24.829Z",
+              "resultHash": "1db1c4e6cd25c2a06eee3802f0c0fb467a51133dbb002fc83954c3bb66ca4e16",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 6,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.01,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 8,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 2,
+                    "bytes": 80,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 220,
+                "bytes": 13974,
+                "ms": 0
+              },
+              "total": {
+                "allocations": 230,
+                "bytes": 14358,
+                "ms": 0
+              },
+              "started": "2026-12-15T09:12:24.829Z",
+              "resultHash": "1db1c4e6cd25c2a06eee3802f0c0fb467a51133dbb002fc83954c3bb66ca4e16",
+              "reused": 1,
+              "bypass": false,
+              "graphNodes": 6,
+              "energy": {
+                "kind": "estimate",
+                "joules": null,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            }
+          },
+          {
+            "cell": 4,
+            "scope": "Through cell 4",
+            "sourceHash": "a88f794d847f8aa1ad226fef3d6ec755e2a080a568ddec850d2489a20c1b041e",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 1,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 27,
+                    "bytes": 98112,
+                    "ms": 0.19999998807907104
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 3
+                },
+                {
+                  "cost": {
+                    "allocations": 7,
+                    "bytes": 114688,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 7
+                },
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 33348,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 32704,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "mean",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 8,
+                  "operation": "Mul",
+                  "visits": 2
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6608,
+                "bytes": 628415,
+                "ms": 0.800000011920929
+              },
+              "total": {
+                "allocations": 6677,
+                "bytes": 907583,
+                "ms": 1
+              },
+              "started": "2026-12-15T09:12:24.829Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.02,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.7000000029802322,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 17,
+                    "bytes": 66116,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6648,
+                "bytes": 696217,
+                "ms": 0.7000000029802322
+              },
+              "total": {
+                "allocations": 6665,
+                "bytes": 762333,
+                "ms": 0.7000000029802322
+              },
+              "started": "2026-12-15T09:12:24.831Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 4,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.014000000059604644,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            }
+          }
+        ]
+      },
+      "studio": {
+        "schema": "jmax.profile.comparison.v1",
+        "id": "bf870619-8b5a-4db0-9320-afcb62c6b871",
+        "kernel": "6d9bd604e29e550d0b90",
+        "document": "studio",
+        "started": "2026-12-15T09:12:25.924Z",
+        "clock": "performance.now",
+        "allocationScope": "Wasm allocator requests including full reallocations",
+        "strategy": "Empty cache then same-source repeat per item",
+        "cells": [
+          {
+            "cell": 1,
+            "scope": "Through line 4",
+            "sourceHash": "a72f3c8373eedc646507b271c30161b505e307b9bf15bfb0a0424db75d199cfd",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 9,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 65408,
+                    "ms": 0.20000001788139343
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 9,
+                    "bytes": 16352,
+                    "ms": 0.19999998807907104
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 5,
+                    "bytes": 81920,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 5
+                },
+                {
+                  "cost": {
+                    "allocations": 12,
+                    "bytes": 33050,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6495,
+                "bytes": 620090,
+                "ms": 8.100000008940697
+              },
+              "total": {
+                "allocations": 6541,
+                "bytes": 817136,
+                "ms": 8.700000017881393
+              },
+              "started": "2026-12-15T09:12:25.937Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "unavailable",
+                "joules": null,
+                "source": "Browser has no hardware energy counter"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 1.2000000029802322,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 66026,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 10,
+                    "bytes": 32736,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6529,
+                "bytes": 686909,
+                "ms": 1.2000000029802322
+              },
+              "total": {
+                "allocations": 6554,
+                "bytes": 785671,
+                "ms": 1.2000000029802322
+              },
+              "started": "2026-12-15T09:12:25.948Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 3,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "unavailable",
+                "joules": null,
+                "source": "Browser has no hardware energy counter"
+              }
+            }
+          },
+          {
+            "cell": 2,
+            "scope": "Through line 7",
+            "sourceHash": "61f147ccc2f3cc829006b06a3ade64a65ab5cdb2e8e237f703725f93202bff7d",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.9000000059604645,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 7,
+                    "bytes": 114688,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 7
+                },
+                {
+                  "cost": {
+                    "allocations": 27,
+                    "bytes": 98112,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 3
+                },
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 33348,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 32704,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "mean",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 8,
+                  "operation": "Mul",
+                  "visits": 2
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6606,
+                "bytes": 628325,
+                "ms": 0.7999999970197678
+              },
+              "total": {
+                "allocations": 6675,
+                "bytes": 907493,
+                "ms": 0.7999999970197678
+              },
+              "started": "2026-12-15T09:12:25.950Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "unavailable",
+                "joules": null,
+                "source": "Browser has no hardware energy counter"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.6000000089406967,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 17,
+                    "bytes": 66116,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6652,
+                "bytes": 696148,
+                "ms": 0.6000000089406967
+              },
+              "total": {
+                "allocations": 6669,
+                "bytes": 762264,
+                "ms": 0.6000000089406967
+              },
+              "started": "2026-12-15T09:12:25.951Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 4,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "unavailable",
+                "joules": null,
+                "source": "Browser has no hardware energy counter"
+              }
+            }
+          }
+        ]
+      },
+      "meter": {
+        "schema": "jmax.profile.comparison.v1",
+        "id": "9e565da0-3c37-4bc4-b8db-0fa984475d8b",
+        "kernel": "6d9bd604e29e550d0b90",
+        "document": "notebook",
+        "started": "2026-12-15T09:12:24.692Z",
+        "clock": "performance.now",
+        "allocationScope": "Wasm allocator requests including full reallocations",
+        "strategy": "Empty cache then same-source repeat per item",
+        "cells": [
+          {
+            "cell": 2,
+            "scope": "Through cell 2",
+            "sourceHash": "5d6cc40f7f839be1ce6f8b61f689a4d36507bdcd5668f5d1e4661d6b564e209f",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 8.300000011920929,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 9,
+                    "bytes": 16352,
+                    "ms": 0.29999999701976776
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 12,
+                    "bytes": 33050,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 65408,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 5,
+                    "bytes": 81920,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 5
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6495,
+                "bytes": 620202,
+                "ms": 7.5
+              },
+              "total": {
+                "allocations": 6541,
+                "bytes": 817248,
+                "ms": 8.100000008940697
+              },
+              "started": "2026-12-15T09:12:24.817Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "external",
+                "joules": 0.001,
+                "source": "Test fixture, simulated"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 1.1000000089406967,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 66026,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 10,
+                    "bytes": 32736,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6529,
+                "bytes": 687021,
+                "ms": 1.1000000089406967
+              },
+              "total": {
+                "allocations": 6554,
+                "bytes": 785783,
+                "ms": 1.1000000089406967
+              },
+              "started": "2026-12-15T09:12:24.827Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 3,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "external",
+                "joules": 0.002,
+                "source": "Test fixture, simulated"
+              }
+            }
+          },
+          {
+            "cell": 3,
+            "scope": "Independent main",
+            "sourceHash": "4d76e3c8ef066eca323ceddf03e72e6e2136e30d2aa134039876ee9b6bac1652",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.5,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 3,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Array",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 8,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 32,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 198,
+                "bytes": 12633,
+                "ms": 0.5
+              },
+              "total": {
+                "allocations": 211,
+                "bytes": 13381,
+                "ms": 0.5
+              },
+              "started": "2026-12-15T09:12:24.829Z",
+              "resultHash": "1db1c4e6cd25c2a06eee3802f0c0fb467a51133dbb002fc83954c3bb66ca4e16",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 6,
+              "energy": {
+                "kind": "external",
+                "joules": 0.003,
+                "source": "Test fixture, simulated"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 8,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 2,
+                    "bytes": 80,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 220,
+                "bytes": 13974,
+                "ms": 0
+              },
+              "total": {
+                "allocations": 230,
+                "bytes": 14358,
+                "ms": 0
+              },
+              "started": "2026-12-15T09:12:24.829Z",
+              "resultHash": "1db1c4e6cd25c2a06eee3802f0c0fb467a51133dbb002fc83954c3bb66ca4e16",
+              "reused": 1,
+              "bypass": false,
+              "graphNodes": 6,
+              "energy": {
+                "kind": "external",
+                "joules": 0.004,
+                "source": "Test fixture, simulated"
+              }
+            }
+          },
+          {
+            "cell": 4,
+            "scope": "Through cell 4",
+            "sourceHash": "a88f794d847f8aa1ad226fef3d6ec755e2a080a568ddec850d2489a20c1b041e",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 1,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 27,
+                    "bytes": 98112,
+                    "ms": 0.19999998807907104
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 3
+                },
+                {
+                  "cost": {
+                    "allocations": 7,
+                    "bytes": 114688,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 7
+                },
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 33348,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 32704,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "mean",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 8,
+                  "operation": "Mul",
+                  "visits": 2
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6608,
+                "bytes": 628415,
+                "ms": 0.800000011920929
+              },
+              "total": {
+                "allocations": 6677,
+                "bytes": 907583,
+                "ms": 1
+              },
+              "started": "2026-12-15T09:12:24.829Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "external",
+                "joules": 0.005,
+                "source": "Test fixture, simulated"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.7000000029802322,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 17,
+                    "bytes": 66116,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6648,
+                "bytes": 696217,
+                "ms": 0.7000000029802322
+              },
+              "total": {
+                "allocations": 6665,
+                "bytes": 762333,
+                "ms": 0.7000000029802322
+              },
+              "started": "2026-12-15T09:12:24.831Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 4,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "external",
+                "joules": 0.006,
+                "source": "Test fixture, simulated"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "live-1350": {
+      "notebook": {
+        "schema": "jmax.profile.comparison.v1",
+        "id": "49c884cd-15aa-42f5-ad41-144012a3b2ba",
+        "kernel": "6d9bd604e29e550d0b90",
+        "document": "notebook",
+        "started": "2026-12-15T09:12:27.367Z",
+        "clock": "performance.now",
+        "allocationScope": "Wasm allocator requests including full reallocations",
+        "strategy": "Empty cache then same-source repeat per item",
+        "cells": [
+          {
+            "cell": 2,
+            "scope": "Through cell 2",
+            "sourceHash": "5d6cc40f7f839be1ce6f8b61f689a4d36507bdcd5668f5d1e4661d6b564e209f",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 8.600000008940697,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 9,
+                    "bytes": 16352,
+                    "ms": 0.4000000059604645
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 5,
+                    "bytes": 81920,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 5
+                },
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 65408,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 12,
+                    "bytes": 33050,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6495,
+                "bytes": 620202,
+                "ms": 8.000000014901161
+              },
+              "total": {
+                "allocations": 6541,
+                "bytes": 817248,
+                "ms": 8.500000014901161
+              },
+              "started": "2026-12-15T09:12:27.384Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.17200000017881392,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 1.2000000029802322,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 66026,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 10,
+                    "bytes": 32736,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6529,
+                "bytes": 687021,
+                "ms": 1.0999999940395355
+              },
+              "total": {
+                "allocations": 6554,
+                "bytes": 785783,
+                "ms": 1.0999999940395355
+              },
+              "started": "2026-12-15T09:12:27.394Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 3,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.024000000059604645,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            }
+          },
+          {
+            "cell": 3,
+            "scope": "Independent main",
+            "sourceHash": "4d76e3c8ef066eca323ceddf03e72e6e2136e30d2aa134039876ee9b6bac1652",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.4000000059604645,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 3,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Array",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 8,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 32,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 198,
+                "bytes": 12633,
+                "ms": 0.4000000059604645
+              },
+              "total": {
+                "allocations": 211,
+                "bytes": 13381,
+                "ms": 0.4000000059604645
+              },
+              "started": "2026-12-15T09:12:27.396Z",
+              "resultHash": "1db1c4e6cd25c2a06eee3802f0c0fb467a51133dbb002fc83954c3bb66ca4e16",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 6,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.00800000011920929,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.09999999403953552,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 8,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 2,
+                    "bytes": 80,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 220,
+                "bytes": 13974,
+                "ms": 0.09999999403953552
+              },
+              "total": {
+                "allocations": 230,
+                "bytes": 14358,
+                "ms": 0.09999999403953552
+              },
+              "started": "2026-12-15T09:12:27.396Z",
+              "resultHash": "1db1c4e6cd25c2a06eee3802f0c0fb467a51133dbb002fc83954c3bb66ca4e16",
+              "reused": 1,
+              "bypass": false,
+              "graphNodes": 6,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.0019999998807907105,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            }
+          },
+          {
+            "cell": 4,
+            "scope": "Through cell 4",
+            "sourceHash": "a88f794d847f8aa1ad226fef3d6ec755e2a080a568ddec850d2489a20c1b041e",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.9000000059604645,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 7,
+                    "bytes": 114688,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 7
+                },
+                {
+                  "cost": {
+                    "allocations": 27,
+                    "bytes": 98112,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 3
+                },
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 33348,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 32704,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "mean",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 8,
+                  "operation": "Mul",
+                  "visits": 2
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6608,
+                "bytes": 628415,
+                "ms": 0.7000000029802322
+              },
+              "total": {
+                "allocations": 6677,
+                "bytes": 907583,
+                "ms": 0.9000000059604645
+              },
+              "started": "2026-12-15T09:12:27.396Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.01800000011920929,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.699999988079071,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 17,
+                    "bytes": 66116,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6648,
+                "bytes": 696217,
+                "ms": 0.699999988079071
+              },
+              "total": {
+                "allocations": 6665,
+                "bytes": 762333,
+                "ms": 0.699999988079071
+              },
+              "started": "2026-12-15T09:12:27.398Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 4,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "estimate",
+                "joules": 0.01399999976158142,
+                "watts": 20,
+                "source": "Example load assumption"
+              }
+            }
+          }
+        ]
+      },
+      "studio": {
+        "schema": "jmax.profile.comparison.v1",
+        "id": "112b5c31-a1ec-4f31-b995-f99474361df9",
+        "kernel": "6d9bd604e29e550d0b90",
+        "document": "studio",
+        "started": "2026-12-15T09:12:28.242Z",
+        "clock": "performance.now",
+        "allocationScope": "Wasm allocator requests including full reallocations",
+        "strategy": "Empty cache then same-source repeat per item",
+        "cells": [
+          {
+            "cell": 1,
+            "scope": "Through line 4",
+            "sourceHash": "a72f3c8373eedc646507b271c30161b505e307b9bf15bfb0a0424db75d199cfd",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 9.099999994039536,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 9,
+                    "bytes": 16352,
+                    "ms": 0.20000000298023224
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 65408,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 12,
+                    "bytes": 33050,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 5,
+                    "bytes": 81920,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 5
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6495,
+                "bytes": 620090,
+                "ms": 8.299999997019768
+              },
+              "total": {
+                "allocations": 6541,
+                "bytes": 817136,
+                "ms": 8.799999997019768
+              },
+              "started": "2026-12-15T09:12:28.258Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "unavailable",
+                "joules": null,
+                "source": "Browser has no hardware energy counter"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 1.2999999970197678,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 66026,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 10,
+                    "bytes": 32736,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6529,
+                "bytes": 686909,
+                "ms": 1.2999999970197678
+              },
+              "total": {
+                "allocations": 6554,
+                "bytes": 785671,
+                "ms": 1.2999999970197678
+              },
+              "started": "2026-12-15T09:12:28.269Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 3,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "unavailable",
+                "joules": null,
+                "source": "Browser has no hardware energy counter"
+              }
+            }
+          },
+          {
+            "cell": 2,
+            "scope": "Through line 7",
+            "sourceHash": "61f147ccc2f3cc829006b06a3ade64a65ab5cdb2e8e237f703725f93202bff7d",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.7999999970197678,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 32704,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "mean",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 7,
+                    "bytes": 114688,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 7
+                },
+                {
+                  "cost": {
+                    "allocations": 27,
+                    "bytes": 98112,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 3
+                },
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 33348,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 8,
+                  "operation": "Mul",
+                  "visits": 2
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6606,
+                "bytes": 628325,
+                "ms": 0.7000000029802322
+              },
+              "total": {
+                "allocations": 6675,
+                "bytes": 907493,
+                "ms": 0.7999999970197678
+              },
+              "started": "2026-12-15T09:12:28.271Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "unavailable",
+                "joules": null,
+                "source": "Browser has no hardware energy counter"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.7999999970197678,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 17,
+                    "bytes": 66116,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6652,
+                "bytes": 696148,
+                "ms": 0.7999999970197678
+              },
+              "total": {
+                "allocations": 6669,
+                "bytes": 762264,
+                "ms": 0.7999999970197678
+              },
+              "started": "2026-12-15T09:12:28.272Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 4,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "unavailable",
+                "joules": null,
+                "source": "Browser has no hardware energy counter"
+              }
+            }
+          }
+        ]
+      },
+      "meter": {
+        "schema": "jmax.profile.comparison.v1",
+        "id": "49c884cd-15aa-42f5-ad41-144012a3b2ba",
+        "kernel": "6d9bd604e29e550d0b90",
+        "document": "notebook",
+        "started": "2026-12-15T09:12:27.367Z",
+        "clock": "performance.now",
+        "allocationScope": "Wasm allocator requests including full reallocations",
+        "strategy": "Empty cache then same-source repeat per item",
+        "cells": [
+          {
+            "cell": 2,
+            "scope": "Through cell 2",
+            "sourceHash": "5d6cc40f7f839be1ce6f8b61f689a4d36507bdcd5668f5d1e4661d6b564e209f",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 8.600000008940697,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 9,
+                    "bytes": 16352,
+                    "ms": 0.4000000059604645
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 5,
+                    "bytes": 81920,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 5
+                },
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 65408,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 12,
+                    "bytes": 33050,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6495,
+                "bytes": 620202,
+                "ms": 8.000000014901161
+              },
+              "total": {
+                "allocations": 6541,
+                "bytes": 817248,
+                "ms": 8.500000014901161
+              },
+              "started": "2026-12-15T09:12:27.384Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "external",
+                "joules": 0.001,
+                "source": "Test fixture, simulated"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 1.2000000029802322,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 66026,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 10,
+                    "bytes": 32736,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 6,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6529,
+                "bytes": 687021,
+                "ms": 1.0999999940395355
+              },
+              "total": {
+                "allocations": 6554,
+                "bytes": 785783,
+                "ms": 1.0999999940395355
+              },
+              "started": "2026-12-15T09:12:27.394Z",
+              "resultHash": "89c79174795f06ce03d9dc34005b3fdc420eb0b2fe2d7f50d286cdefe73bee0e",
+              "reused": 3,
+              "bypass": false,
+              "graphNodes": 8,
+              "energy": {
+                "kind": "external",
+                "joules": 0.002,
+                "source": "Test fixture, simulated"
+              }
+            }
+          },
+          {
+            "cell": 3,
+            "scope": "Independent main",
+            "sourceHash": "4d76e3c8ef066eca323ceddf03e72e6e2136e30d2aa134039876ee9b6bac1652",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.4000000059604645,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 3,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Array",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 8,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 32,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "mean",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 198,
+                "bytes": 12633,
+                "ms": 0.4000000059604645
+              },
+              "total": {
+                "allocations": 211,
+                "bytes": 13381,
+                "ms": 0.4000000059604645
+              },
+              "started": "2026-12-15T09:12:27.396Z",
+              "resultHash": "1db1c4e6cd25c2a06eee3802f0c0fb467a51133dbb002fc83954c3bb66ca4e16",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 6,
+              "energy": {
+                "kind": "external",
+                "joules": 0.003,
+                "source": "Test fixture, simulated"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.09999999403953552,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 8,
+                    "bytes": 304,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 2,
+                    "bytes": 80,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "mean",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 220,
+                "bytes": 13974,
+                "ms": 0.09999999403953552
+              },
+              "total": {
+                "allocations": 230,
+                "bytes": 14358,
+                "ms": 0.09999999403953552
+              },
+              "started": "2026-12-15T09:12:27.396Z",
+              "resultHash": "1db1c4e6cd25c2a06eee3802f0c0fb467a51133dbb002fc83954c3bb66ca4e16",
+              "reused": 1,
+              "bypass": false,
+              "graphNodes": 6,
+              "energy": {
+                "kind": "external",
+                "joules": 0.004,
+                "source": "Test fixture, simulated"
+              }
+            }
+          },
+          {
+            "cell": 4,
+            "scope": "Through cell 4",
+            "sourceHash": "a88f794d847f8aa1ad226fef3d6ec755e2a080a568ddec850d2489a20c1b041e",
+            "fresh": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.9000000059604645,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 7,
+                    "bytes": 114688,
+                    "ms": 0.10000000894069672
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 4,
+                  "operation": "jmax_linspace",
+                  "visits": 7
+                },
+                {
+                  "cost": {
+                    "allocations": 27,
+                    "bytes": 98112,
+                    "ms": 0.09999999403953552
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 5,
+                  "operation": "elem_mul",
+                  "visits": 3
+                },
+                {
+                  "cost": {
+                    "allocations": 15,
+                    "bytes": 33348,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 18,
+                    "bytes": 32704,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 7,
+                  "operation": "mean",
+                  "visits": 2
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 208,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 0,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 1,
+                    "bytes": 108,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 1,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 2,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 3,
+                  "operation": "Literal",
+                  "visits": 1
+                },
+                {
+                  "cost": {
+                    "allocations": 0,
+                    "bytes": 0,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 8,
+                  "operation": "Mul",
+                  "visits": 2
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6608,
+                "bytes": 628415,
+                "ms": 0.7000000029802322
+              },
+              "total": {
+                "allocations": 6677,
+                "bytes": 907583,
+                "ms": 0.9000000059604645
+              },
+              "started": "2026-12-15T09:12:27.396Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 0,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "external",
+                "joules": 0.005,
+                "source": "Test fixture, simulated"
+              }
+            },
+            "repeat": {
+              "droppedVisits": 0,
+              "elapsedMs": 0.699999988079071,
+              "nodes": [
+                {
+                  "cost": {
+                    "allocations": 17,
+                    "bytes": 66116,
+                    "ms": 0
+                  },
+                  "function": "main",
+                  "graph": 0,
+                  "index": 9,
+                  "operation": "Record",
+                  "visits": 1
+                }
+              ],
+              "omittedNodes": 0,
+              "other": {
+                "allocations": 6648,
+                "bytes": 696217,
+                "ms": 0.699999988079071
+              },
+              "total": {
+                "allocations": 6665,
+                "bytes": 762333,
+                "ms": 0.699999988079071
+              },
+              "started": "2026-12-15T09:12:27.398Z",
+              "resultHash": "9163d1c914167d36f027ecebdb316e824352444f6054f24db12dc89d1450a875",
+              "reused": 4,
+              "bypass": false,
+              "graphNodes": 10,
+              "energy": {
+                "kind": "external",
+                "joules": 0.006,
+                "source": "Test fixture, simulated"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

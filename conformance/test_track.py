@@ -20,6 +20,34 @@ class Coverage(unittest.TestCase):
     def change(self, **changes):
         self.results.write_text(json.dumps({**json.loads(self.results.read_text()), **changes}))
 
+    def test_profiler_rejects_inconsistent_runs(self):
+        from profile_reference import check_runs
+        import copy
+        meta = json.loads((self.base/'baseline.json').read_text())
+        tag = meta['profile_web'][:12]
+        data = json.loads((self.base/'evidence'/self.version/f'profile-{tag}.json').read_text())
+        check_runs(data['runs'], data['kernel'])
+        for change in ('sum','reading','estimate','result','source','viewport','cache'):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                runs = copy.deepcopy(data['runs'])
+                pair = runs['live-390']
+                cell = pair['studio']['cells'][0]
+                if change == 'sum':
+                    cell['fresh']['other']['bytes'] += 1
+                elif change == 'reading':
+                    pair['meter']['cells'][0]['fresh']['energy']['joules'] = 1
+                elif change == 'estimate':
+                    pair['notebook']['cells'][1]['fresh']['energy']['watts'] = 21
+                elif change == 'result':
+                    cell['repeat']['resultHash'] = '0'*64
+                elif change == 'source':
+                    cell['sourceHash'] = '0'*64
+                elif change == 'viewport':
+                    del runs['web-1350']
+                else:
+                    cell['repeat']['reused'] = 0
+                check_runs(runs, data['kernel'])
+
     def test_multirate_reference_import(self):
         # These are synthetic parser fixtures. They cannot certify an external run.
         import contextlib

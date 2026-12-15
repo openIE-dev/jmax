@@ -1,17 +1,18 @@
-# linear-algebra
+# Check a linear solve
 
-Solve a linear system with the built-in `\` operator, verify the result, and
-take a Cholesky factorization — pure Rust, no LAPACK to install.
+Run the script in [Studio](https://charlot-lang.dev/studio/) or from the repository root with JMax 0.1.16.
 
-```bash
+```sh
 jmax run examples/linear-algebra/solve.jm
-# -> 11.0   (det of A)
 ```
 
-What this shows:
-- The `\` solver (LU under the hood, dispatched at runtime)
-- Matrix multiply `A * x` to check the residual
-- `cholesky(A)` for a symmetric positive-definite matrix, and `det(A)`
+The four values are the determinant (11), the two entries of the solution (1/11 and 7/11), and the squared residual for the two equations (zero to floating-point precision). Each quantity is part of the final result so the graph evaluates it.
 
-The full linear-algebra surface (`eig`, `svd`, `qr`, `inv`, `rank`, `pinv`, …)
-is in the [reference](https://openie-dev.github.io/jmax/reference/builtins.html#linear-algebra).
+## Inspect factors with the native evaluator
+
+```sh
+jmax eval 'cholesky([[4.0,1.0],[1.0,3.0]])'
+jmax eval 'qr([[4.0,1.0],[1.0,3.0]])'
+```
+
+Cholesky returns the lower factor with rows `[2, 0]` and `[0.5, sqrt(2.75)]`. QR returns the upper factor R. The 0.1.16 script evaluator and the browser kernel tested here reject both functions when their values are requested. See the [reference](https://openie-dev.github.io/jmax/reference/builtins.html#linear-algebra).

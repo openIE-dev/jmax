@@ -57,3 +57,7 @@ S04 uses [SDK 0.1.0](https://github.com/openIE-dev/jmax/releases/tag/sdk-v0.1.0)
 ### Numeric package composition
 
 S03 uses [jmax-pkg 0.2.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0) and the pinned runtime. Replay the [two-package study](../examples/composition) with Julia 1.11.9. The [raw results](evidence/0.1.16/composition-0.2.0.json) include the assembled JMax programs, Julia sources, locks and six profiles per target. The [execution log](evidence/0.1.16/composition-0.2.0.log) contains OpenSSL verification records, digests and rejection tests. The validator checks all samples and recomputes medians for the shared Linux x86-64 host. S03 measures composition and reports performance differences. It confers no speed guarantee.
+
+### Browser execution profiles
+
+K04 uses the [solar prefix study](../examples/profiling/) on the browser build recorded under `profile_web` and `profile_rust`. Older studies keep the revisions on which their detailed receipts were collected. The new run rechecks the browser suite and deployed bytes, including notebook and PDF validation. The [independent checker](profile_reference.py) verifies exclusive costs, fresh and repeated results across both viewport sizes and environments, source hashes, cache reuse and energy provenance. Meter input is simulated. Trace times include instrumentation cost and provide no hardware performance guarantee.

@@ -1,0 +1,21 @@
+{
+  "schema": "jmax.notebook.v1",
+  "cells": [
+    {
+      "type": "md",
+      "source": "Solar measurements"
+    },
+    {
+      "type": "code",
+      "source": "let gain = 3.0\nlet v = linspace(1.0,8.0,1024)\nlet p = v .* v\nmean(p)"
+    },
+    {
+      "type": "code",
+      "source": "fn main():\n  let x = [1.0,2.0,3.0]\n  mean(x)"
+    },
+    {
+      "type": "code",
+      "source": "let watts = mean(p) * gain\nwatts"
+    }
+  ]
+}

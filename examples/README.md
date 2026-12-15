@@ -11,12 +11,13 @@ Choose a [native release](https://github.com/openIE-dev/jmax/releases) or open a
 
 | Example | Shows | Run |
 |---|---|---|
+| [`profiling/`](./profiling/) | compare per-cell graph costs, cache reuse and energy sources | [open Notebook](https://charlot-lang.dev/notebook/) |
 | [`interop/`](./interop/) | pass solar measurements through C, Rust and Python | [install the SDK](https://github.com/openIE-dev/jmax/releases/tag/sdk-v0.1.0) |
 | [`composition/`](./composition/) | compare user-defined types and execution costs with Julia | [install jmax-pkg 0.2.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0) |
 | [`packages/`](./packages/) | sign, resolve, restore and roll back a solar study | [install the companion](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0) |
 | [`learning/`](./learning/) | train and reuse a model on synthetic solar data | `python3 examples/learning/check.py` |
 | [`hello/`](./hello/) | solve, eigenvalues, determinant | `jmax run examples/hello/hello.jm` |
-| [`linear-algebra/`](./linear-algebra/) | `\` solve, Cholesky, determinant | `jmax run examples/linear-algebra/solve.jm` |
+| [`linear-algebra/`](./linear-algebra/) | `\` solve, determinant and squared residual | `jmax run examples/linear-algebra/solve.jm` |
 | [`signal-processing/`](./signal-processing/) | FFT, filter synthesis, phase, delay, power density and sample-rate conversion | `jmax notebook examples/signal-processing/filters.jmnb --fresh --json` |
 | [`modem/`](./modem/) | Synchronization, equalization and bit errors | `jmax notebook examples/modem/modem.jmnb --fresh --json` |
 | [`iq/`](./iq/) | Calibrated complex baseband, sequence gaps and replay | Studio → I/Q monitor → Open capture |

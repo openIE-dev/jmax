@@ -457,6 +457,34 @@
       "changed_functions_and_their_dependents_are_never_substituted"
     ]
   },
+  "K04": {
+    "profile-8530533018db.json": [
+      "\"jmax.profile.comparison.v1\"",
+      "\"elem_mul\"",
+      "\"external\"",
+      "\"unavailable\"",
+      "\"estimate\""
+    ],
+    "profile-8530533018db.log": [
+      "PASS profile reconciliation, nested calls, truncation, workspace isolation and recovery",
+      "PASS five source scopes, two passes each, analytical mean-square and standalone main",
+      "PASS three repeated studies",
+      "live-1350/meter"
+    ],
+    "web-8530533018db.txt": [
+      "PASS profiles 390",
+      "PASS profiles 1350"
+    ],
+    "live-8530533018db.txt": [
+      "PASS profiles 390",
+      "PASS profiles 1350"
+    ],
+    "site-8530533018db.log": [
+      "f10c78f242a772e6f02b384df29b3b2e82681bc4e5c24d988c841463916b5dcd",
+      "https://charlot-lang.dev/studio/",
+      "https://charlot-lang.dev/notebook/"
+    ]
+  },
   "L01": {
     "live-3f0dc0601167.txt": [
       "Notebook edits, fresh run, reorder, stop, export and reload PASS 390",

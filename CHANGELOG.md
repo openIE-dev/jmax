@@ -2,6 +2,10 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## Notebook and Studio profiling, 2026-12-15
+
+[Compare isolated runs](examples/profiling/), inspect exclusive graph costs, and export results with optional power estimates or user-supplied readings. The native runtime is unchanged.
+
 ## jmax-pkg 0.2.0, 2026-12-15
 
 Use namespaced structs and overloads in signed packages. Export verified source and [measure compilation and interpretation](examples/composition/) with the new source and profile commands. Each project must supply a single zero-argument main. The separate runtime remains 0.1.16.
