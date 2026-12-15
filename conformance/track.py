@@ -1263,24 +1263,28 @@ def render(base=BASE):
                                evidence=" ".join(f"{root}/{name}" for name in module.LABELS))
                     origins[key] = module.ID
                     partial.append((module.ID, [r.copy() for r in rows], 1))
-                # Preserve the unfinished language criterion in the live view
-                # without backdating or adding credit to any release snapshot.
-                language = next(r for r in rows if r["id"] == "A03")
-                if language["state"] == "open":
-                    root = f"{REPO}/blob/main/examples/conformance/development"
-                    language.update(
-                        state="active",
-                        note="Numeric captures and 297 Julia comparisons passed. Review the failed assertion reproduction. Exception handling and complete stack traces remain open.",
-                        evidence=f"{root}/closures/observed.txt {root}/assertions/README.md",
-                    )
+        # Record the narrower native study after the four Studio-only releases.
+        # Each older row keeps its own evidence and version.
+        import exception_reference as recovery
+        record = recovery.check(base, load, digest)
+        date = max(date, record["tested"])
+        language = next(r for r in rows if r["id"] == "A03")
+        require(language["state"] == "open", "Conflicting language study for A03")
+        root = f"{REPO}/blob/main/conformance/evidence/{recovery.VERSION}"
+        study_labels.update(recovery.LABELS)
+        language.update(credit=1, completion="100%", state="verified",
+                        note="Numeric snapshot closures, lexical handlers, recursion, call locations and rollback. Five native targets and Studio.",
+                        evidence=" ".join(f"{root}/{name}" for name in recovery.LABELS))
+        origins["A03"] = recovery.VERSION
+        partial.append((recovery.VERSION, [r.copy() for r in rows], 1))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
-        latest = releases[-1]
+        latest = recovery.VERSION
         fresh = sum(v == latest for v in origins.values())
         studio = sum(v.startswith("studio-") for v in origins.values())
         older = tally(rows)[0] - fresh - studio
-        coverage = (f'{fresh} workflows passed on {latest}. '
+        coverage = (f'{fresh} workflow passed on {latest}. '
                     f'{studio} additional workflows passed in Studio. '
                     f'{older} retain earlier evidence and await a new run. Each workflow counts once.')
     buf = io.StringIO()
@@ -1299,6 +1303,7 @@ def render(base=BASE):
         "A library check earns credit only for the library behavior it names.", "",
         coverage, "",
         *history(base, (meta["version"], baseline), partial), "",
+        "[Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · "
         "[Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)", "",
         "## Delivery phases", "", "| Phase | Verified | Progress |", "|---|---:|---:|"
     ]

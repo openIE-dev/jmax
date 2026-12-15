@@ -1,0 +1,97 @@
+{
+  "aarch64-apple-darwin": {
+    "sha256": "c2e98f47b43969e6593b25be3a2fd1b7b9616a173774fbcef788d35fae1ad224",
+    "checks": [
+      "PASS exceptions 17 cases, stack locations, lexical capture, recursion, rollback and recovery",
+      "PASS integrals 38 replays, 12 unsupported inputs and 9 altered records c2e98f47b43969e6593b25be3a2fd1b7b9616a173774fbcef788d35fae1ad224",
+      "PASS domains 30 controls, 16 rejections and recovery c2e98f47b43969e6593b25be3a2fd1b7b9616a173774fbcef788d35fae1ad224",
+      "PASS precision 27 controls at 40 and 80 digits, 27 rejections, recovery and legacy division c2e98f47b43969e6593b25be3a2fd1b7b9616a173774fbcef788d35fae1ad224",
+      "PASS neural CPU 642 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite c2e98f47b43969e6593b25be3a2fd1b7b9616a173774fbcef788d35fae1ad224",
+      "PASS 3 seasonal windows, 103 R values, SVG, 16 rejections and 3 legacy models c2e98f47b43969e6593b25be3a2fd1b7b9616a173774fbcef788d35fae1ad224",
+      "PASS 19 R controls, 172 values, HTML tables, 24 rejections and recovery c2e98f47b43969e6593b25be3a2fd1b7b9616a173774fbcef788d35fae1ad224",
+      "PASS 20 R controls, 98304 draws, 12 rejections and MCP isolation c2e98f47b43969e6593b25be3a2fd1b7b9616a173774fbcef788d35fae1ad224",
+      "PASS 5 query cases, 11 rejections, metadata and MCP isolation c2e98f47b43969e6593b25be3a2fd1b7b9616a173774fbcef788d35fae1ad224",
+      "PASS 5 dataset formats, JMax script, 11 rejections and MCP isolation c2e98f47b43969e6593b25be3a2fd1b7b9616a173774fbcef788d35fae1ad224",
+      "PASS 3 typed round trips, 21 rejections, recovery and MCP isolation c2e98f47b43969e6593b25be3a2fd1b7b9616a173774fbcef788d35fae1ad224",
+      "PASS station telemetry against R, 12 invalid inputs c2e98f47b43969e6593b25be3a2fd1b7b9616a173774fbcef788d35fae1ad224",
+      "PASS 9 mutation studies, 12 invalid writes, 3 function updates c2e98f47b43969e6593b25be3a2fd1b7b9616a173774fbcef788d35fae1ad224",
+      "PASS 47 array scripts against Julia, 19 rejections c2e98f47b43969e6593b25be3a2fd1b7b9616a173774fbcef788d35fae1ad224"
+    ]
+  },
+  "aarch64-unknown-linux-gnu": {
+    "sha256": "7bcf7287f05f4d6599dc7a4c2c35afa1531043b411f42957d8fc9f4e10cfacb2",
+    "checks": [
+      "PASS exceptions 17 cases, stack locations, lexical capture, recursion, rollback and recovery",
+      "PASS integrals 38 replays, 12 unsupported inputs and 9 altered records 7bcf7287f05f4d6599dc7a4c2c35afa1531043b411f42957d8fc9f4e10cfacb2",
+      "PASS domains 30 controls, 16 rejections and recovery 7bcf7287f05f4d6599dc7a4c2c35afa1531043b411f42957d8fc9f4e10cfacb2",
+      "PASS precision 27 controls at 40 and 80 digits, 27 rejections, recovery and legacy division 7bcf7287f05f4d6599dc7a4c2c35afa1531043b411f42957d8fc9f4e10cfacb2",
+      "PASS neural CPU 642 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite 7bcf7287f05f4d6599dc7a4c2c35afa1531043b411f42957d8fc9f4e10cfacb2",
+      "PASS 3 seasonal windows, 103 R values, SVG, 16 rejections and 3 legacy models 7bcf7287f05f4d6599dc7a4c2c35afa1531043b411f42957d8fc9f4e10cfacb2",
+      "PASS 19 R controls, 172 values, HTML tables, 24 rejections and recovery 7bcf7287f05f4d6599dc7a4c2c35afa1531043b411f42957d8fc9f4e10cfacb2",
+      "PASS 20 R controls, 98304 draws, 12 rejections and MCP isolation 7bcf7287f05f4d6599dc7a4c2c35afa1531043b411f42957d8fc9f4e10cfacb2",
+      "PASS 5 query cases, 11 rejections, metadata and MCP isolation 7bcf7287f05f4d6599dc7a4c2c35afa1531043b411f42957d8fc9f4e10cfacb2",
+      "PASS 5 dataset formats, JMax script, 11 rejections and MCP isolation 7bcf7287f05f4d6599dc7a4c2c35afa1531043b411f42957d8fc9f4e10cfacb2",
+      "PASS 3 typed round trips, 21 rejections, recovery and MCP isolation 7bcf7287f05f4d6599dc7a4c2c35afa1531043b411f42957d8fc9f4e10cfacb2",
+      "PASS station telemetry against R, 12 invalid inputs 7bcf7287f05f4d6599dc7a4c2c35afa1531043b411f42957d8fc9f4e10cfacb2",
+      "PASS 9 mutation studies, 12 invalid writes, 3 function updates 7bcf7287f05f4d6599dc7a4c2c35afa1531043b411f42957d8fc9f4e10cfacb2",
+      "PASS 47 array scripts against Julia, 19 rejections 7bcf7287f05f4d6599dc7a4c2c35afa1531043b411f42957d8fc9f4e10cfacb2"
+    ]
+  },
+  "x86_64-apple-darwin": {
+    "sha256": "3d5a910993d0ae98fb16f8682d2bcff05becced34243da91718dc0f42bc0957b",
+    "checks": [
+      "PASS exceptions 17 cases, stack locations, lexical capture, recursion, rollback and recovery",
+      "PASS integrals 38 replays, 12 unsupported inputs and 9 altered records 3d5a910993d0ae98fb16f8682d2bcff05becced34243da91718dc0f42bc0957b",
+      "PASS domains 30 controls, 16 rejections and recovery 3d5a910993d0ae98fb16f8682d2bcff05becced34243da91718dc0f42bc0957b",
+      "PASS precision 27 controls at 40 and 80 digits, 27 rejections, recovery and legacy division 3d5a910993d0ae98fb16f8682d2bcff05becced34243da91718dc0f42bc0957b",
+      "PASS neural CPU 642 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite 3d5a910993d0ae98fb16f8682d2bcff05becced34243da91718dc0f42bc0957b",
+      "PASS 3 seasonal windows, 103 R values, SVG, 16 rejections and 3 legacy models 3d5a910993d0ae98fb16f8682d2bcff05becced34243da91718dc0f42bc0957b",
+      "PASS 19 R controls, 172 values, HTML tables, 24 rejections and recovery 3d5a910993d0ae98fb16f8682d2bcff05becced34243da91718dc0f42bc0957b",
+      "PASS 20 R controls, 98304 draws, 12 rejections and MCP isolation 3d5a910993d0ae98fb16f8682d2bcff05becced34243da91718dc0f42bc0957b",
+      "PASS 5 query cases, 11 rejections, metadata and MCP isolation 3d5a910993d0ae98fb16f8682d2bcff05becced34243da91718dc0f42bc0957b",
+      "PASS 5 dataset formats, JMax script, 11 rejections and MCP isolation 3d5a910993d0ae98fb16f8682d2bcff05becced34243da91718dc0f42bc0957b",
+      "PASS 3 typed round trips, 21 rejections, recovery and MCP isolation 3d5a910993d0ae98fb16f8682d2bcff05becced34243da91718dc0f42bc0957b",
+      "PASS station telemetry against R, 12 invalid inputs 3d5a910993d0ae98fb16f8682d2bcff05becced34243da91718dc0f42bc0957b",
+      "PASS 9 mutation studies, 12 invalid writes, 3 function updates 3d5a910993d0ae98fb16f8682d2bcff05becced34243da91718dc0f42bc0957b",
+      "PASS 47 array scripts against Julia, 19 rejections 3d5a910993d0ae98fb16f8682d2bcff05becced34243da91718dc0f42bc0957b"
+    ]
+  },
+  "x86_64-pc-windows-msvc": {
+    "sha256": "e08e6194a56180f3ce972e63c80650f79f51d7adeae5e126c5e6e7447be2b6ff",
+    "checks": [
+      "PASS exceptions 17 cases, stack locations, lexical capture, recursion, rollback and recovery",
+      "PASS integrals 38 replays, 12 unsupported inputs and 9 altered records e08e6194a56180f3ce972e63c80650f79f51d7adeae5e126c5e6e7447be2b6ff",
+      "PASS domains 30 controls, 16 rejections and recovery e08e6194a56180f3ce972e63c80650f79f51d7adeae5e126c5e6e7447be2b6ff",
+      "PASS precision 27 controls at 40 and 80 digits, 27 rejections, recovery and legacy division e08e6194a56180f3ce972e63c80650f79f51d7adeae5e126c5e6e7447be2b6ff",
+      "PASS neural CPU 642 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite e08e6194a56180f3ce972e63c80650f79f51d7adeae5e126c5e6e7447be2b6ff",
+      "PASS 3 seasonal windows, 103 R values, SVG, 16 rejections and 3 legacy models e08e6194a56180f3ce972e63c80650f79f51d7adeae5e126c5e6e7447be2b6ff",
+      "PASS 19 R controls, 172 values, HTML tables, 24 rejections and recovery e08e6194a56180f3ce972e63c80650f79f51d7adeae5e126c5e6e7447be2b6ff",
+      "PASS 20 R controls, 98304 draws, 12 rejections and MCP isolation e08e6194a56180f3ce972e63c80650f79f51d7adeae5e126c5e6e7447be2b6ff",
+      "PASS 5 query cases, 11 rejections, metadata and MCP isolation e08e6194a56180f3ce972e63c80650f79f51d7adeae5e126c5e6e7447be2b6ff",
+      "PASS 5 dataset formats, JMax script, 11 rejections and MCP isolation e08e6194a56180f3ce972e63c80650f79f51d7adeae5e126c5e6e7447be2b6ff",
+      "PASS 3 typed round trips, 21 rejections, recovery and MCP isolation e08e6194a56180f3ce972e63c80650f79f51d7adeae5e126c5e6e7447be2b6ff",
+      "PASS station telemetry against R, 12 invalid inputs e08e6194a56180f3ce972e63c80650f79f51d7adeae5e126c5e6e7447be2b6ff",
+      "PASS 9 mutation studies, 12 invalid writes, 3 function updates e08e6194a56180f3ce972e63c80650f79f51d7adeae5e126c5e6e7447be2b6ff",
+      "PASS 47 array scripts against Julia, 19 rejections e08e6194a56180f3ce972e63c80650f79f51d7adeae5e126c5e6e7447be2b6ff"
+    ]
+  },
+  "x86_64-unknown-linux-gnu": {
+    "sha256": "13eb858dc6a34f27abf9d83f3e567347329156d7b1f7fe1ae00b4113301309db",
+    "checks": [
+      "PASS exceptions 17 cases, stack locations, lexical capture, recursion, rollback and recovery",
+      "PASS integrals 38 replays, 12 unsupported inputs and 9 altered records 13eb858dc6a34f27abf9d83f3e567347329156d7b1f7fe1ae00b4113301309db",
+      "PASS domains 30 controls, 16 rejections and recovery 13eb858dc6a34f27abf9d83f3e567347329156d7b1f7fe1ae00b4113301309db",
+      "PASS precision 27 controls at 40 and 80 digits, 27 rejections, recovery and legacy division 13eb858dc6a34f27abf9d83f3e567347329156d7b1f7fe1ae00b4113301309db",
+      "PASS neural CPU 642 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite 13eb858dc6a34f27abf9d83f3e567347329156d7b1f7fe1ae00b4113301309db",
+      "PASS 3 seasonal windows, 103 R values, SVG, 16 rejections and 3 legacy models 13eb858dc6a34f27abf9d83f3e567347329156d7b1f7fe1ae00b4113301309db",
+      "PASS 19 R controls, 172 values, HTML tables, 24 rejections and recovery 13eb858dc6a34f27abf9d83f3e567347329156d7b1f7fe1ae00b4113301309db",
+      "PASS 20 R controls, 98304 draws, 12 rejections and MCP isolation 13eb858dc6a34f27abf9d83f3e567347329156d7b1f7fe1ae00b4113301309db",
+      "PASS 5 query cases, 11 rejections, metadata and MCP isolation 13eb858dc6a34f27abf9d83f3e567347329156d7b1f7fe1ae00b4113301309db",
+      "PASS 5 dataset formats, JMax script, 11 rejections and MCP isolation 13eb858dc6a34f27abf9d83f3e567347329156d7b1f7fe1ae00b4113301309db",
+      "PASS 3 typed round trips, 21 rejections, recovery and MCP isolation 13eb858dc6a34f27abf9d83f3e567347329156d7b1f7fe1ae00b4113301309db",
+      "PASS station telemetry against R, 12 invalid inputs 13eb858dc6a34f27abf9d83f3e567347329156d7b1f7fe1ae00b4113301309db",
+      "PASS 9 mutation studies, 12 invalid writes, 3 function updates 13eb858dc6a34f27abf9d83f3e567347329156d7b1f7fe1ae00b4113301309db",
+      "PASS 47 array scripts against Julia, 19 rejections 13eb858dc6a34f27abf9d83f3e567347329156d7b1f7fe1ae00b4113301309db"
+    ]
+  }
+}

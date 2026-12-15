@@ -506,7 +506,7 @@ class Coverage(unittest.TestCase):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "M03", "M04", "M05", "Q02"])
+                          if int(r["credit"]) != b["credit"]], ["A03", "B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "M03", "M04", "M05", "Q02"])
         assignment = next(r for r in rows if r["id"] == "B05")
         self.assertEqual(assignment["note"], "Verified on 0.1.31.")
         self.assertIn("mutation-native.json", assignment["evidence"])
@@ -520,7 +520,7 @@ class Coverage(unittest.TestCase):
     def test_partial_release_cannot_double_count(self):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
-        verified.update(("C05", "M03", "M04", "M05", "Q02"))
+        verified.update(("A03", "C05", "M03", "M04", "M05", "Q02"))
         for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
@@ -1100,13 +1100,29 @@ class Coverage(unittest.TestCase):
         site = next(line for line in lines if line.startswith(f"| [{site_id}]("))
         self.assertIn("Studio only | 85/120 | 70.8% | [Q02](#track-q) | — |", site)
 
-    def test_language_activity_does_not_change_release_coverage(self):
+        self.assertEqual(record("0.1.32", 1), ["86/120", "71.7%", "[A03](#track-a)", "—"])
+
+    def test_recovery_study_requires_original_evidence(self):
+        from exception_reference import check, VERSION, LABELS
+        from track import load, digest
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         row = next(r for r in rows if r["id"] == "A03")
-        self.assertEqual((row["credit"], row["completion"], row["state"]), ("0", "0%", "active"))
-        self.assertIn("closures/observed.txt", row["evidence"])
-        self.assertIn("assertions/README.md", row["evidence"])
-        self.assertIn("stack traces", row["note"])
+        self.assertEqual((row["credit"], row["completion"], row["state"]), ("1", "100%", "verified"))
+        self.assertIn("Verified on 0.1.32.", row["note"])
+        folder = self.base / "evidence" / VERSION
+        for name in LABELS:
+            with self.subTest(name=name):
+                path = folder / name
+                original = path.read_bytes()
+                path.write_bytes(original + b" ")
+                with self.assertRaisesRegex(ValueError, "Invalid A03"):
+                    check(self.base, load, digest)
+                path.write_bytes(original)
+        meta = load(folder / "recovery.json")
+        meta["evidence"]["kernel-recovery.log"] = "0" * 64
+        (folder / "recovery.json").write_text(json.dumps(meta))
+        with self.assertRaisesRegex(ValueError, "release identity"):
+            check(self.base, load, digest)
 
     def test_site_rejects_changed_terrain_service_and_map(self):
         from site_reference import ID, check_studio

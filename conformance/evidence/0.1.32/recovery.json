@@ -1,0 +1,29 @@
+{
+  "evidence": {
+    "SHA256SUMS": "2c626eba1c2b186f0e20dc7d738f480d5a4f9f5769ccc3ea31903c45ee327462",
+    "candidate-recovery.log": "83d3af016b4f13f45ac922b73350a5df18e2da59172392817f845d5d6a601553",
+    "kernel-recovery.log": "798d6dae67b68668ff7be652a98b2a23d63d9f33571ead077ecf2ce4be27ad95",
+    "live-recovery.log": "83d3af016b4f13f45ac922b73350a5df18e2da59172392817f845d5d6a601553",
+    "native-recovery.json": "4148783a1f172caf1c26f21f9d023cf188002f83e3a56be413b5ac8971bbb297",
+    "site-recovery.log": "8704435642c4f1de8a194fc76e2195a8d1e6e2caecee8dab2aef9c0a7956a678",
+    "studio-recovery.log": "6208e51f2de3b7f5894ef412171861b629c18e87ac04ee520754d23cfc248c17"
+  },
+  "examples": {
+    "closures/amplifier.jm": "0123e6923009e6034301bb35a96ca9e59f5ea46ce11b4b29581997515d530552",
+    "closures/compare.mjs": "0581b6c0b9f258737bed85024e2bcd67c2840aae62f6bea5447ebc7eef756af2",
+    "closures/julia.csv": "13fdea406bfe3110ef5b4d865d3564d48052f876e0b0f671e34bd51f525a2a06",
+    "closures/reference.jl": "26f79dbd24c6f8411d4b79999bf00b6e0ef20733cdbdadf01b2e63c8913576aa",
+    "exceptions/README.md": "65c1a3b6fa0b56cc8ccc2ce7a3d141c98e7c7fb005f3b9b3404c54f362654be4",
+    "exceptions/diagnostics.jm": "d2008a65cbc1d0a67584f502722c70d06aeaeaba780cac6ab5236f012e95bee7",
+    "exceptions/exceptions.mjs": "1074dc568f04eea4cff968a1f6601d191755820fd06493d3122816c0bb5ae068",
+    "exceptions/lexical.jm": "11f3797c02a0fde38261e77092f171623a5cc2a22999baa773a62aa646c2d468",
+    "exceptions/ratio.jm": "d98cd9c5d4c9bab816eb0044ce53277c0ed2d6231e01bda38f20914c9a657ffa",
+    "exceptions/recover.jm": "adc2fe1728ab099b7a22ce446d1b4d8e97e1b9fdac9f153f82754eb75addfe2f",
+    "exceptions/valid.jm": "22602b33e92b300d5a25aa530fad355beb81a4c970742bea3398556ef659ebe5",
+    "exceptions/verify_exceptions.py": "0e3f60c9b4944750340f0e22259514ae197c48d1ef77ec333395988765b2fdf7"
+  },
+  "rust": "ba56616eaa7f9c124616f7bb202c9d28e191297b",
+  "tested": "2026-12-15",
+  "version": "0.1.32",
+  "web": "f5d60aefbc3b173a63a288704b4d96dec45e5a19"
+}

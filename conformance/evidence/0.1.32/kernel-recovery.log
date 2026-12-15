@@ -1,0 +1,19 @@
+WASM 2a9e341dcab96e150182514755660c48d4f3a6867c18b6463a302b8e6ffe391b
+PASS exceptions, exact stack, lexical scope, recursion, rollback, retry, nested rethrow, budget and depth errors
+WASM 2a9e341dcab96e150182514755660c48d4f3a6867c18b6463a302b8e6ffe391b
+PASS assertions, discarded results, diagnostic locations, loops and recovery
+WASM 2a9e341dcab96e150182514755660c48d4f3a6867c18b6463a302b8e6ffe391b
+PASS closure snapshots, shadowing, factories, composition, comprehensions, recursion and recovery
+PASS 297 Julia cases, 891 exact scalar comparisons in each of two JMax evaluation modes
+WASM 2a9e341dcab96e150182514755660c48d4f3a6867c18b6463a302b8e6ffe391b
+West 6 2 2 []
+East 5 3 3 []
+South 2 2 0 [
+  'Access pending',
+  'Mount limit',
+  'Daily power deficit',
+  'Insufficient reserve'
+]
+PASS service and installation controls
+PASS exported JMax script 151 clearances
+PASS 18 profiles, 5473 terrain samples, 10080 service minutes and three installations
