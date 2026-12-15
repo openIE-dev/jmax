@@ -79,6 +79,61 @@ class Coverage(unittest.TestCase):
             with self.subTest(problem=problem), self.assertRaises(ValueError):
                 validate_controller({**files,name:[json.dumps(receipt)],log:logs},meta)
 
+    def test_composition_replay(self):
+        from composition_reference import validate_composition
+        meta = json.loads((self.base/'baseline.json').read_text())
+        name, log = 'composition-0.2.0.json', 'composition-0.2.0.log'
+        records = {f:(self.base/'evidence'/self.version/f).read_text().splitlines()
+                   for f in (name, log, 'packages-0.1.0.json')}
+        validate_composition(records, meta)
+        for case in ('graph','stable','alloc','compile','bytes','time','first','warm','model','archive',
+                     'julia','julia_type','input','lock','library','revision','platform','No matching method',
+                     'Ambiguous method','REJECT source','SIGNATURE dual','Model name'):
+            with self.subTest(case=case):
+                evidence = dict(records)
+                doc = json.loads('\n'.join(records[name]))
+                run = doc['runs']['linux-x86_64']
+                profile = run['profiles']['dd_slope']
+                if case == 'graph':
+                    profile['functions'][-1]['calls'] = ['grid__net$2']
+                elif case == 'stable':
+                    profile['stable'] = False
+                elif case == 'alloc':
+                    profile['warm'][4]['allocations'] += 1
+                elif case == 'compile':
+                    profile['compile']['ns'] = 0
+                elif case == 'bytes':
+                    profile['warm'][0]['bytes'] = -1
+                elif case == 'time':
+                    profile['warm'][1]['ns'] += 1
+                elif case == 'first':
+                    profile['first']['allocations'] = 0
+                elif case == 'warm':
+                    profile['warm'].pop()
+                elif case == 'model':
+                    profile['scalar'] = 295.0
+                elif case == 'archive':
+                    doc['assets']['windows-x86_64']['binary'] = 'a'*64
+                elif case == 'julia':
+                    doc['julia']['fd_slope'] = doc['julia']['dd_slope']
+                elif case == 'julia_type':
+                    doc['julia']['df_value'] = doc['julia']['df_value'].replace('Float64','Dual')
+                elif case == 'input':
+                    doc['programs']['df_value'] += ' '
+                elif case == 'lock':
+                    run['lock'] = doc['runs']['macos-aarch64']['lock']
+                elif case == 'library':
+                    doc['inputs']['sources/dual/lib.jm'] += ' '
+                elif case == 'revision':
+                    doc['release'] = '0'*40
+                elif case == 'platform':
+                    del doc['runs']['linux-aarch64']
+                else:
+                    evidence[log] = [s for s in records[log] if case not in s]
+                evidence[name] = [json.dumps(doc)]
+                with self.assertRaises(ValueError):
+                    validate_composition(evidence, meta)
+
     def test_bridge_replay(self):
         from track import validate_bridge
         meta = json.loads((self.base/'baseline.json').read_text())

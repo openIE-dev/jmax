@@ -1,6 +1,6 @@
 # JMax completion tracker
 
-**55% verified** · 66 of 120 criteria · 54 remaining · JMax 0.1.16 · 2026-12-15
+**55.8% verified** · 67 of 120 criteria · 53 remaining · JMax 0.1.16 · 2026-12-15
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
@@ -27,8 +27,9 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16) · web 731ce78b | 59/120 | 49.2% | [R03](#track-r) | — |
 | [0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16) · web 1458ec6e | 61/120 | 50.8% | [R04](#track-r), [R05](#track-r) | — |
 | [0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16) · web 3f0dc060 | 63/120 | 52.5% | [G03](#track-g), [G04](#track-g) | — |
-| [0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16) · web 3f0dc060 | 65/120 | 54.2% | [S01](#track-s), [S02](#track-s) | — |
-| [0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16) | 66/120 | 55% | [S04](#track-s) | — |
+| [0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16) · [pkg-v0.1.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.1.0) | 65/120 | 54.2% | [S01](#track-s), [S02](#track-s) | — |
+| [0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16) · [sdk-v0.1.0](https://github.com/openIE-dev/jmax/releases/tag/sdk-v0.1.0) | 66/120 | 55% | [S04](#track-s) | — |
+| [0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16) · [pkg-v0.2.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0) | 67/120 | 55.8% | [S03](#track-s) | — |
 
 [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
@@ -38,7 +39,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 |---|---:|---:|
 | 1 · Foundations | 13/25 | 52% |
 | 2 · Scientific workflows | 30/50 | 60% |
-| 3 · Extension and scale | 18/30 | 60% |
+| 3 · Extension and scale | 19/30 | 63.3% |
 | 4 · Customer studies | 5/10 | 50% |
 | 5 · Independent acceptance | 0/5 | 0% |
 
@@ -64,7 +65,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [P · Energy and harvesting](#track-p) | ThermoEdge · MATLAB | 5/5 | 100% |
 | [Q · Engineering delivery](#track-q) | ThermoEdge · GIS | 4/5 | 80% |
 | [R · Graphical modeling](#track-r) | MathWorks Simulink | 4/5 | 80% |
-| [S · Packages and interoperation](#track-s) | Julia Pkg · R · Python | 3/5 | 60% |
+| [S · Packages and interoperation](#track-s) | Julia Pkg · R · Python | 4/5 | 80% |
 | [T · Performance and scale](#track-t) | Julia · GPU computing | 2/5 | 40% |
 | [U · Reliability and security](#track-u) | All targets | 1/5 | 20% |
 | [V · Distribution and releases](#track-v) | All targets | 2/5 | 40% |
@@ -292,13 +293,13 @@ Phase 3 · Inputs from [D](#track-d), [K](#track-k) · [All workstreams](#workst
 
 <a id="track-s"></a>
 
-### S · Packages and interoperation — 60%
+### S · Packages and interoperation — 80%
 
 Phase 3 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 
 - **S01 · Verified · 100%** — Resolve packages and lock versions, hashes and platform requirements. Restore the same project on a clean offline host.  [Package locks and bundles](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.json#L6) [Platform and signature checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.log#L105)
 - **S02 · Verified · 100%** — Publish and consume a signed extension with dependency conflict, revoked package and rollback tests.  [Package locks and bundles](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.json#L54) [Platform and signature checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.log#L54)
-- **S03 · Open · 0%** — Compose a user-defined numeric type and two packages in Julia and JMax, comparing dispatch, allocations and cold and warm execution.
+- **S03 · Verified · 100%** — Compose a user-defined numeric type and two packages in Julia and JMax, comparing dispatch, allocations and cold and warm execution.  [Dispatch and timing samples](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/composition-0.2.0.json#L35) [Julia and package checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/composition-0.2.0.log#L38)
 - **S04 · Verified · 100%** — Exchange arrays, tables and exceptions through Rust, C and Python bindings with ownership and lifetime checks.  [Cross-language results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/bridge-0.1.0.json#L35) [Ownership and platform checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/bridge-0.1.0.log#L118)
 - **S05 · Open · 0%** — Run migration suites for selected Octave and MATLAB scripts, R formulas, Julia projects and Wolfram expressions with unsupported syntax reports.
 

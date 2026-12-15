@@ -105,7 +105,9 @@
     "packages-0.1.0.json": "91df7f1ae1ad7d0c7bb844db0caa7ec000b788632c73558f445e500c31c991e6",
     "packages-0.1.0.log": "c6698d8cbe1f4ae8da673c1a20b435d343891bef08e376b204f7fd6d1ee79f40",
     "bridge-0.1.0.json": "a8ae0712b42212147b2ebf606394b49350d550b66ed76389bef3b1edd66e65f8",
-    "bridge-0.1.0.log": "e8e517aafdb92c7463e76c78b1395f9c48b7ffd248a97206a99cee880a784deb"
+    "bridge-0.1.0.log": "e8e517aafdb92c7463e76c78b1395f9c48b7ffd248a97206a99cee880a784deb",
+    "composition-0.2.0.json": "015bafe5acdbed7188dadfdd5ef34b93c3a80a131624a9022744eab80ab47065",
+    "composition-0.2.0.log": "ede83589452860c1e56be62592d046aa29862087544944d6ebd820d646568c31"
   },
   "iq_rust": "b0ee1726ad78268a8e6de835c594f2738f9f404c",
   "diagram_rust": "b0ee1726ad78268a8e6de835c594f2738f9f404c",
@@ -115,5 +117,7 @@
   "package_rust": "ae6e02e78a126395ace7d1104a30ef40af683d9e",
   "package_release": "6ca0ba75f81d50900a248694fcb17de9a2e969a8",
   "bridge_rust": "e5a295263de4d84f79591d406a3eb8c5e59a9eab",
-  "bridge_release": "6b6aee1a6cab5ba9e7b2886a016bdf992d690825"
+  "bridge_release": "6b6aee1a6cab5ba9e7b2886a016bdf992d690825",
+  "composition_rust": "780c973180dc891d5eabbbdb90cb2f562441dcc1",
+  "composition_release": "0faaafaafcd1d1309d64cdbcb257000a7fe1ead1"
 }

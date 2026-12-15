@@ -1052,6 +1052,9 @@ def score(base=BASE, snapshot=None):
                     validate_project(evidence, meta)
                 if key == "R05":
                     validate_controller(evidence, meta)
+                if key == "S03":
+                    from composition_reference import validate_composition
+                    validate_composition(evidence, meta)
                 if key == "S04":
                     validate_bridge(evidence, meta)
                 if key in ("S01","S02"):
@@ -1104,6 +1107,10 @@ def history(base, current):
         ids = {r["id"] for r in rows if r["credit"]}
         def links(keys):
             return ", ".join(f"[{k}](#track-{k[0].lower()})" for k in sorted(keys)) or "—"
+        if prior is not None:
+            for key, tag in (("S01","pkg-v0.1.0"),("S04","sdk-v0.1.0"),("S03","pkg-v0.2.0")):
+                if key in ids - prior:
+                    suffix = f" · [{tag}]({REPO}/releases/tag/{tag})"
         gains = "Baseline" if prior is None else links(ids - prior)
         losses = "—" if prior is None else links(prior - ids)
         output.append(f"| [{version}]({REPO}/releases/tag/v{version}){suffix} | {a}/{b} | {percent} | {gains} | {losses} |")
@@ -1136,7 +1143,8 @@ def render(base=BASE):
         out.append(f"| {i} · {name} | {a}/{b} | {p} |")
     out += ["", "## Workstreams", "", "| Area | Reference | Verified | Progress |", "|---|---|---:|---:|"]
     tag = meta["web"][:12]
-    labels = {"bridge-0.1.0.json":"Cross-language results", "bridge-0.1.0.log":"Ownership and platform checks",
+    labels = {"composition-0.2.0.json":"Dispatch and timing samples", "composition-0.2.0.log":"Julia and package checks",
+              "bridge-0.1.0.json":"Cross-language results", "bridge-0.1.0.log":"Ownership and platform checks",
               "packages-0.1.0.json":"Package locks and bundles", "packages-0.1.0.log":"Platform and signature checks",
               f"learn-{tag}.json": "Fits and predictions", f"learn-{tag}.log": "Independent comparisons",
               f"web-{tag}.txt": "Candidate tests", f"live-{tag}.txt": "Production tests",

@@ -1162,6 +1162,25 @@
       ]
     }
   },
+  "S03": {
+    "version": "0.1.16",
+    "evidence": {
+      "composition-0.2.0.json": [
+        "\"profiles\":",
+        "\"julia\":",
+        "\"programs\":",
+        "\"warm\":"
+      ],
+      "composition-0.2.0.log": [
+        "PASS Julia 1.11.9 dd_slope",
+        "PASS all six dispatch",
+        "PASS two signed packages",
+        "REJECT profile Ambiguous method",
+        "REJECT run No matching method",
+        "SIGNATURE grid@1.0.0.jmx"
+      ]
+    }
+  },
   "S04": {
     "version": "0.1.16",
     "evidence": {

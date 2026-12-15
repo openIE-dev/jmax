@@ -53,3 +53,7 @@ S01 and S02 use [jmax-pkg 0.1.0](https://github.com/openIE-dev/jmax/releases/tag
 ### Native bindings
 
 S04 uses [SDK 0.1.0](https://github.com/openIE-dev/jmax/releases/tag/sdk-v0.1.0). Follow the [cross-language example](../examples/interop) from an extracted archive. Compare the BRIDGE_DATA line to the matching platform in [the recorded runs](evidence/0.1.16/bridge-0.1.0.json). The validator recomputes the matrix product, broadcast sums and nullable groups, then checks predictions against the previous learning study. The [log](evidence/0.1.16/bridge-0.1.0.log) identifies the client sources, tested builds, downloads and ownership checks. The C sanitizer and optional NumPy runs used Linux x86-64. Intel Mac tests used Rosetta.
+
+### Numeric package composition
+
+S03 uses [jmax-pkg 0.2.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0) and the pinned runtime. Replay the [two-package study](../examples/composition) with Julia 1.11.9. The [raw results](evidence/0.1.16/composition-0.2.0.json) include the assembled JMax programs, Julia sources, locks and six profiles per target. The [execution log](evidence/0.1.16/composition-0.2.0.log) contains OpenSSL verification records, digests and rejection tests. The validator checks all samples and recomputes medians for the shared Linux x86-64 host. S03 measures composition and reports performance differences. It confers no speed guarantee.

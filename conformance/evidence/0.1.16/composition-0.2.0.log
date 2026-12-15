@@ -1,0 +1,313 @@
+Rust 780c973180dc891d5eabbbdb90cb2f562441dcc1
+Public 0faaafaafcd1d1309d64cdbcb257000a7fe1ead1
+https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0
+pkg-v0.2.0
+31922affbe954f42300fa5b7ef3d739a2746e2feeedb175c371e4b1ee0fdd97d  examples/composition/.gitattributes
+9c75c03678bccede52037ac24fbd3434247784cdfb491a789c6a91d545aea115  examples/composition/.gitignore
+610ed6614299353a586fc75255b01c39afed1dcbfe731d8ed90f28996e285c5f  examples/composition/README.md
+bafa1a36796fae8ba677138b8099bcb65ccca59d8e29c1459ab697c0b9e2832b  examples/composition/catalog/public.hex
+dec47d308c453d32527aaaf2b6bb8f0f65cbb652c7fbb11bbd2bb570bd63d583  examples/composition/catalog/registry/dual@1.0.0.jmx
+a7cc682453e9b634736e34e879220b093e5a36f66989059142476abb30a634d1  examples/composition/catalog/registry/grid@1.0.0.jmx
+15eb33b40f2d91a7ff171f2372d66a7da0633a4f750bcb6706433d4d89c4daa5  examples/composition/catalog/trust.json
+64f35abc356b7b49547d97eee4528f246d1d45add2fcbc656df21d1186534516  examples/composition/check.py
+ccf0bd469dd72c728c05692da71a0a61b6ac8eef3c385748775b81aa10039a69  examples/composition/compare.py
+2ce8cce7261ea12838270b48ee12fc623e63cf339be940ba6bd12e6b94691c05  examples/composition/julia/GridBalance/Project.toml
+836d052906fff4ee668bb19cef12071928c5d10dfe2e1ea0df266b940907242c  examples/composition/julia/GridBalance/src/GridBalance.jl
+e5a7124bc620c1e11066cbd14bbd8ecfbc88f6240525eaddd3367758003889f1  examples/composition/julia/PowerDual/Project.toml
+0234701603f207c2c7e6bc1834b669d0e242ed7050f5220ec01a42bac81fa74e  examples/composition/julia/PowerDual/src/PowerDual.jl
+24ef3ff9bc65fd3310bca6a9be970024702b546f79bbfdba11c19aeb1fe254e8  examples/composition/julia/compare.jl
+413b61fd327c3d07f1598c370155d96407b315b3f6aa8cb30f12644de9aad7af  examples/composition/plant/JMax.json
+b6e2c35b8422502cfb05c8ca584c6d5247fbba9e89b959d128fb549c552a1e15  examples/composition/plant/main.jm
+b33dde27f6418d4a2203780855ba5bd9ce927e4b6d18d09df3d05fe70215781b  examples/composition/publish.py
+365e8dfee0c934298a7165ec01aa577a96694f8ea5c68c37b2aa2f7011846ed1  examples/composition/reference.csv
+be37b3b15dee9905db3251a865f26f666613186df68afcedb805d57f16f8b153  examples/composition/sources/dual/JMax.json
+b3394a9db050870e3d743b22523a751e92d72aac4e5d3531544a3a7ac35c7568  examples/composition/sources/dual/lib.jm
+dd002071e632af59b4d096ce42d283482df159eb2a5c7071b852779cf600dd74  examples/composition/sources/grid/JMax.json
+b7c20a73e8054fd3bfedb3b29b307413044f99e584bd137ed150701720fb7969  examples/composition/sources/grid/lib.jm
+63f9f9ad49c508d24357243756fb5c1670811470c8a3ec2bd236fbc08a4e2fa0  examples/composition/verify_catalog.py
+Checksums 110c358e4a57ee2345b93502ba18cb2c3d077b69edaa027267bc948f474de3e4
+ARCHIVE jmax-pkg-0.2.0-linux-aarch64.tar.gz c88f653d00a1d2723895d2cdb5a8c1455c2d0865936431b2753e8e912986c536 65 4d151442c10d4ac29b540b3725f74a4365d98670d55abae8dfaa9d956da3ec06
+ARCHIVE jmax-pkg-0.2.0-linux-x86_64.tar.gz fdf0bb5b349b74608cf192012e34955c858332b2d911779efc9ccd380439b2f0 65 59557a4497f51ae82546832f412223eb49b93865c93b0c57e0d9135cebc90ccb
+ARCHIVE jmax-pkg-0.2.0-macos-aarch64.tar.gz 15d3c4ea9cfbc80d62457d8fd7752a7acb7a40f5128fcdee8e129137e02a9e0b 65 6d258e2df60cde1801be1afd7618ece450cbf8565992d122202862289d2d525c
+ARCHIVE jmax-pkg-0.2.0-macos-x86_64.tar.gz 9b1dbeb74b602733289162c8cbbe605ee69f03c51bc9e3616657366910643a71 65 f3b8674c33c98e071aef8ed3d8b752bd12c89a76e6776c6868866033689881b6
+ARCHIVE jmax-pkg-0.2.0-windows-x86_64.zip 63911b7667ac7060ccbc3ac235e3275b239324623725bb8437ea1f43b26354b2 65 edafc70300f84874912d225ff6b9b9c737cedc591c3d4cb71abd573fd673b6b2
+Linux x86_64
+Model name:                              AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+SIGNATURE dual@1.0.0.jmx dec47d308c453d32527aaaf2b6bb8f0f65cbb652c7fbb11bbd2bb570bd63d583
+SIGNATURE grid@1.0.0.jmx a7cc682453e9b634736e34e879220b093e5a36f66989059142476abb30a634d1
+PASS Julia 1.11.9 dd_slope 1.0 Dual Dual
+PASS Julia 1.11.9 dd_value 295.0 Dual Dual
+PASS Julia 1.11.9 df_slope 1.625 Dual Float64
+PASS Julia 1.11.9 df_value 295.0 Dual Float64
+PASS Julia 1.11.9 fd_slope -0.875 Float64 Dual
+PASS Julia 1.11.9 fd_value 295.0 Float64 Dual
+PASS all six dispatch and allocation comparisons
+96147c8a7e1f7bf2bac140da599827f9d26f5cff9f6ca3bae72680e1f9168457  julia/dd_slope.csv
+0669a1479e3434315ac24da4b5898013928f4de2cdfdd9f7bec279434a723f08  julia/dd_value.csv
+33753b878dd177133b1acae8e204f32f0792cd25673c2b38f253036ab1a9e510  julia/df_slope.csv
+f9b70b121a2e6f47e166f6749288d8df990441a96cbb2320ed738f38b47bef47  julia/df_value.csv
+29ac47e52fc9d38aa8c4bd3e8160e9a7f77948b231afac8bda8296173f7908a8  julia/fd_slope.csv
+be2a1f3ecc85d3009fd8b4a35c9a96f23907d7abf69626fd1ed1b6afbf126e97  julia/fd_value.csv
+linux-aarch64 Model name:                              -
+linux-aarch64 COMPANION jmax-pkg 0.2.0 4d151442c10d4ac29b540b3725f74a4365d98670d55abae8dfaa9d956da3ec06
+linux-aarch64 ENGINE jmax 0.1.16 f462724de9b204d6755751bc9c622d1bcd377f6855085aefe0d77fe1adf40bdd
+linux-aarch64 PASS dd_slope grid__net$0 1.0 e1be2ab7f4bcbea9a612fab4455c2cbbf61094995bc60df2b0b2226e48a08ed9
+linux-aarch64 REJECT source destination already exists
+linux-aarch64 REJECT profile revoked package
+linux-aarch64 REJECT source revoked package
+linux-aarch64 PASS dd_value grid__net$0 295.0 1224c081d2e3284412e3eb5cf4c1164a8c499432d434d48d44aaddf9880ae9ca
+linux-aarch64 PASS df_slope grid__net$1 1.625 deb57fb974dc41e95477a8be74348454d5f1ede756aa8be9ab018d71623123b6
+linux-aarch64 PASS df_value grid__net$1 295.0 2d55b3f004519860753beda00300548e1a4fcb7d73d2e3296c9b2cf31d2f7893
+linux-aarch64 PASS fd_slope grid__net$2 -0.875 acbfe5b8e292eeba0470e9a6bea006b96670b7725bbc811f92fc50473185e65f
+linux-aarch64 PASS fd_value grid__net$2 295.0 26aeda58004681ab7cea9424c2c215660234360e865845bb9ce1533df6ffe145
+linux-aarch64 REJECT profile No matching method
+linux-aarch64 REJECT run No matching method
+linux-aarch64 REJECT profile Ambiguous method
+linux-aarch64 REJECT run Ambiguous method
+linux-aarch64 REJECT profile project changed
+linux-aarch64 PASS two signed packages, exact dispatch, both rejections, recovery
+linux-aarch64 COMPANION jmax-pkg 0.2.0 4d151442c10d4ac29b540b3725f74a4365d98670d55abae8dfaa9d956da3ec06
+linux-aarch64 ENGINE jmax 0.1.16 f462724de9b204d6755751bc9c622d1bcd377f6855085aefe0d77fe1adf40bdd
+linux-aarch64 PASS upgrade 288 to 304 W and idempotent resolution
+linux-aarch64 REJECT lock dependency conflict
+linux-aarch64 REJECT lock incompatible platform
+linux-aarch64 REJECT lock incompatible platform or runtime
+linux-aarch64 PASS conflict, unsupported target and runtime leave both locks intact
+linux-aarch64 REJECT run revoked package
+linux-aarch64 REJECT bundle revoked package
+linux-aarch64 REJECT rollback revoked package
+linux-aarch64 PASS revoked upgrade blocked, previous lock restored, revoked rollback blocked
+linux-aarch64 REJECT verify revoked publisher key
+linux-aarch64 REJECT run untrusted publisher
+linux-aarch64 REJECT lock invalid package signature
+linux-aarch64 REJECT publish destination already exists
+linux-aarch64 REJECT lock untrusted publisher
+linux-aarch64 PASS publisher scopes, key revocation, signature and immutable version
+linux-aarch64 REJECT run project changed
+linux-aarch64 REJECT verify lock metadata mismatch
+linux-aarch64 REJECT run runtime hash
+linux-aarch64 REJECT run package hash mismatch
+linux-aarch64 PASS edited source, lock, engine and stored package rejected before run
+linux-aarch64 PASS semver backtracking, shared transitive package and platform filtering
+linux-aarch64 REJECT restore bundle hash mismatch
+linux-aarch64 REJECT restore revoked package
+linux-aarch64 REJECT restore restore needs a new directory
+linux-aarch64 PASS deterministic bundle, rejected wrong digest, revoked dependency and existing destination
+linux-aarch64 RESTORED 304.0 0c76577b728904ba613f58e4ba1beef7c2e928f540ed01ec72490be304402694 e3dee24247a98be807109d59cc32ed000c8a7725c83c9ee897036150aa3bec1d
+linux-aarch64 REJECT debian:bookworm aarch64 GLIBC_2.39 missing, no output
+linux-aarch64 OFFLINE aarch64 lo 4 304.0 0c76577b728904ba613f58e4ba1beef7c2e928f540ed01ec72490be304402694 e3dee24247a98be807109d59cc32ed000c8a7725c83c9ee897036150aa3bec1d
+linux-aarch64 OFFLINE aarch64 lo 4 304.0 0c76577b728904ba613f58e4ba1beef7c2e928f540ed01ec72490be304402694 e3dee24247a98be807109d59cc32ed000c8a7725c83c9ee897036150aa3bec1d
+linux-aarch64 dd_slope aaab55a7ca3eb50e6d6351521fd984cede1085d8bbbf5372e8df69b61539eda2 canonical profile
+linux-aarch64 dd_value 52d27eb3bea89aefd8bfa151af10aa114ad13707d142278141096aef482f4ad8 canonical profile
+linux-aarch64 df_slope 10355c34bd2894cfddd77b6b3ef00eb025584be4d4b69eefa1a9034afb7b9573 canonical profile
+linux-aarch64 df_value 001be4180151f1470973e265e5a058181994afbfc48d9f1c6411b9d1c37e003a canonical profile
+linux-aarch64 fd_slope 9d527616b9c878fef0993f13c24523b3f79ab6d9c9b1aaab1ea342918f0364e0 canonical profile
+linux-aarch64 fd_value 9f9a8c957a27e1c1861ee804ed3dd23a5e1a9d1c0ac6a3ec295e05f1f866d19f canonical profile
+linux-x86_64 Model name:                              AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+linux-x86_64 COMPANION jmax-pkg 0.2.0 59557a4497f51ae82546832f412223eb49b93865c93b0c57e0d9135cebc90ccb
+linux-x86_64 ENGINE jmax 0.1.16 d5bbde76f271f16d4e18d5a8f11aa6888a9624503efe85df11c0cd01c8469676
+linux-x86_64 PASS dd_slope grid__net$0 1.0 e1be2ab7f4bcbea9a612fab4455c2cbbf61094995bc60df2b0b2226e48a08ed9
+linux-x86_64 REJECT source destination already exists
+linux-x86_64 REJECT profile revoked package
+linux-x86_64 REJECT source revoked package
+linux-x86_64 PASS dd_value grid__net$0 295.0 1224c081d2e3284412e3eb5cf4c1164a8c499432d434d48d44aaddf9880ae9ca
+linux-x86_64 PASS df_slope grid__net$1 1.625 deb57fb974dc41e95477a8be74348454d5f1ede756aa8be9ab018d71623123b6
+linux-x86_64 PASS df_value grid__net$1 295.0 2d55b3f004519860753beda00300548e1a4fcb7d73d2e3296c9b2cf31d2f7893
+linux-x86_64 PASS fd_slope grid__net$2 -0.875 acbfe5b8e292eeba0470e9a6bea006b96670b7725bbc811f92fc50473185e65f
+linux-x86_64 PASS fd_value grid__net$2 295.0 26aeda58004681ab7cea9424c2c215660234360e865845bb9ce1533df6ffe145
+linux-x86_64 REJECT profile No matching method
+linux-x86_64 REJECT run No matching method
+linux-x86_64 REJECT profile Ambiguous method
+linux-x86_64 REJECT run Ambiguous method
+linux-x86_64 REJECT profile project changed
+linux-x86_64 PASS two signed packages, exact dispatch, both rejections, recovery
+linux-x86_64 COMPANION jmax-pkg 0.2.0 59557a4497f51ae82546832f412223eb49b93865c93b0c57e0d9135cebc90ccb
+linux-x86_64 ENGINE jmax 0.1.16 d5bbde76f271f16d4e18d5a8f11aa6888a9624503efe85df11c0cd01c8469676
+linux-x86_64 PASS upgrade 288 to 304 W and idempotent resolution
+linux-x86_64 REJECT lock dependency conflict
+linux-x86_64 REJECT lock incompatible platform
+linux-x86_64 REJECT lock incompatible platform or runtime
+linux-x86_64 PASS conflict, unsupported target and runtime leave both locks intact
+linux-x86_64 REJECT run revoked package
+linux-x86_64 REJECT bundle revoked package
+linux-x86_64 REJECT rollback revoked package
+linux-x86_64 PASS revoked upgrade blocked, previous lock restored, revoked rollback blocked
+linux-x86_64 REJECT verify revoked publisher key
+linux-x86_64 REJECT run untrusted publisher
+linux-x86_64 REJECT lock invalid package signature
+linux-x86_64 REJECT publish destination already exists
+linux-x86_64 REJECT lock untrusted publisher
+linux-x86_64 PASS publisher scopes, key revocation, signature and immutable version
+linux-x86_64 REJECT run project changed
+linux-x86_64 REJECT verify lock metadata mismatch
+linux-x86_64 REJECT run runtime hash
+linux-x86_64 REJECT run package hash mismatch
+linux-x86_64 PASS edited source, lock, engine and stored package rejected before run
+linux-x86_64 PASS semver backtracking, shared transitive package and platform filtering
+linux-x86_64 REJECT restore bundle hash mismatch
+linux-x86_64 REJECT restore revoked package
+linux-x86_64 REJECT restore restore needs a new directory
+linux-x86_64 PASS deterministic bundle, rejected wrong digest, revoked dependency and existing destination
+linux-x86_64 RESTORED 304.0 7a792871cf0705699f67bbcdd7135cf0f1324fa9c33983b3b14ed36af1a2cd76 9a3a65e7c10a5e2b9a73946c218fbaa6f77dcf098d5add79f50c2c880d1d14de
+linux-x86_64 OFFLINE x86_64 lo 4 304.0 7a792871cf0705699f67bbcdd7135cf0f1324fa9c33983b3b14ed36af1a2cd76 9a3a65e7c10a5e2b9a73946c218fbaa6f77dcf098d5add79f50c2c880d1d14de
+linux-x86_64 OFFLINE x86_64 lo 4 304.0 7a792871cf0705699f67bbcdd7135cf0f1324fa9c33983b3b14ed36af1a2cd76 9a3a65e7c10a5e2b9a73946c218fbaa6f77dcf098d5add79f50c2c880d1d14de
+linux-x86_64 dd_slope 823770a578fab2ab1f3301c9d37b49abf975d32fbd73d9111b4db6a6ef7f685a canonical profile
+linux-x86_64 dd_value d526c9b27c36f4c1d98a3e93d628574b9c6643b18893c6bb25222d16a053a72d canonical profile
+linux-x86_64 df_slope dcdf1b2e9453e32da020ae4d6bfeea9abd8dbe2755aea7af57dfd954a0d1f901 canonical profile
+linux-x86_64 df_value 864bce773090ec4abe2be65d6f436b27aefb0b35eb5b7e218b9cd246b3115e35 canonical profile
+linux-x86_64 fd_slope 06e10182f08f3f79c39a36319ce621faebe7262efb8f1607f2d20fbf78706f77 canonical profile
+linux-x86_64 fd_value 70829f61d9801abd0b73c0a153e28dff0267be7d6644d2bf8045c70b697ceffc canonical profile
+macos-aarch64 COMPANION jmax-pkg 0.2.0 6d258e2df60cde1801be1afd7618ece450cbf8565992d122202862289d2d525c
+macos-aarch64 ENGINE jmax 0.1.16 4d0dd61238cb3475ba68353fc580f1a4d073e926e9a99af898c6b2fe0017e574
+macos-aarch64 PASS dd_slope grid__net$0 1.0 e1be2ab7f4bcbea9a612fab4455c2cbbf61094995bc60df2b0b2226e48a08ed9
+macos-aarch64 REJECT source destination already exists
+macos-aarch64 REJECT profile revoked package
+macos-aarch64 REJECT source revoked package
+macos-aarch64 PASS dd_value grid__net$0 295.0 1224c081d2e3284412e3eb5cf4c1164a8c499432d434d48d44aaddf9880ae9ca
+macos-aarch64 PASS df_slope grid__net$1 1.625 deb57fb974dc41e95477a8be74348454d5f1ede756aa8be9ab018d71623123b6
+macos-aarch64 PASS df_value grid__net$1 295.0 2d55b3f004519860753beda00300548e1a4fcb7d73d2e3296c9b2cf31d2f7893
+macos-aarch64 PASS fd_slope grid__net$2 -0.875 acbfe5b8e292eeba0470e9a6bea006b96670b7725bbc811f92fc50473185e65f
+macos-aarch64 PASS fd_value grid__net$2 295.0 26aeda58004681ab7cea9424c2c215660234360e865845bb9ce1533df6ffe145
+macos-aarch64 REJECT profile No matching method
+macos-aarch64 REJECT run No matching method
+macos-aarch64 REJECT profile Ambiguous method
+macos-aarch64 REJECT run Ambiguous method
+macos-aarch64 REJECT profile project changed
+macos-aarch64 PASS two signed packages, exact dispatch, both rejections, recovery
+macos-aarch64 COMPANION jmax-pkg 0.2.0 6d258e2df60cde1801be1afd7618ece450cbf8565992d122202862289d2d525c
+macos-aarch64 ENGINE jmax 0.1.16 4d0dd61238cb3475ba68353fc580f1a4d073e926e9a99af898c6b2fe0017e574
+macos-aarch64 PASS upgrade 288 to 304 W and idempotent resolution
+macos-aarch64 REJECT lock dependency conflict
+macos-aarch64 REJECT lock incompatible platform
+macos-aarch64 REJECT lock incompatible platform or runtime
+macos-aarch64 PASS conflict, unsupported target and runtime leave both locks intact
+macos-aarch64 REJECT run revoked package
+macos-aarch64 REJECT bundle revoked package
+macos-aarch64 REJECT rollback revoked package
+macos-aarch64 PASS revoked upgrade blocked, previous lock restored, revoked rollback blocked
+macos-aarch64 REJECT verify revoked publisher key
+macos-aarch64 REJECT run untrusted publisher
+macos-aarch64 REJECT lock invalid package signature
+macos-aarch64 REJECT publish destination already exists
+macos-aarch64 REJECT lock untrusted publisher
+macos-aarch64 PASS publisher scopes, key revocation, signature and immutable version
+macos-aarch64 REJECT run project changed
+macos-aarch64 REJECT verify lock metadata mismatch
+macos-aarch64 REJECT run runtime hash
+macos-aarch64 REJECT run package hash mismatch
+macos-aarch64 PASS edited source, lock, engine and stored package rejected before run
+macos-aarch64 PASS semver backtracking, shared transitive package and platform filtering
+macos-aarch64 REJECT restore bundle hash mismatch
+macos-aarch64 REJECT restore revoked package
+macos-aarch64 REJECT restore restore needs a new directory
+macos-aarch64 PASS deterministic bundle, rejected wrong digest, revoked dependency and existing destination
+macos-aarch64 RESTORED 304.0 a762f23715d8a406b2ca5ce8e16184c086d9ab84e0f9875644aa080c912229a4 ab5f08658d0b3c67aa49ecc450498b8a6cf0eca58cbfd0bb5a145234dbe52425
+macos-aarch64 dd_slope 9cf56cc2d280345f8d5fb78b15f4a75b919c4fa94d986fbe6ed8aebbf56e4004 canonical profile
+macos-aarch64 dd_value e4de7a0c0a281fbfe62f27587189c2c4db487d27d524f77b0925c252ef3d26b9 canonical profile
+macos-aarch64 df_slope 8411e77f7d53b91678cdae9cc1482a526d22b7edf7301a68d17bcfda5a5470f3 canonical profile
+macos-aarch64 df_value 893e319c0bc248fd106cc55a992c74243b43ef6ffa565a4e21933be73def0f70 canonical profile
+macos-aarch64 fd_slope 36c755afef7407755433fca4392f8b2d0c2ca20baf99f91e097c55a6ba31ab3d canonical profile
+macos-aarch64 fd_value 7e2fe1c2d71f4a4fd0b364084d3621f0058c4d630aded6577800ddfa53b5fe67 canonical profile
+macos-x86_64 COMPANION jmax-pkg 0.2.0 f3b8674c33c98e071aef8ed3d8b752bd12c89a76e6776c6868866033689881b6
+macos-x86_64 ENGINE jmax 0.1.16 01d9079ead5cc8e8d473e63aa58e36a79b4bf4509162f21715c24b3d07dd86c1
+macos-x86_64 PASS dd_slope grid__net$0 1.0 e1be2ab7f4bcbea9a612fab4455c2cbbf61094995bc60df2b0b2226e48a08ed9
+macos-x86_64 REJECT source destination already exists
+macos-x86_64 REJECT profile revoked package
+macos-x86_64 REJECT source revoked package
+macos-x86_64 PASS dd_value grid__net$0 295.0 1224c081d2e3284412e3eb5cf4c1164a8c499432d434d48d44aaddf9880ae9ca
+macos-x86_64 PASS df_slope grid__net$1 1.625 deb57fb974dc41e95477a8be74348454d5f1ede756aa8be9ab018d71623123b6
+macos-x86_64 PASS df_value grid__net$1 295.0 2d55b3f004519860753beda00300548e1a4fcb7d73d2e3296c9b2cf31d2f7893
+macos-x86_64 PASS fd_slope grid__net$2 -0.875 acbfe5b8e292eeba0470e9a6bea006b96670b7725bbc811f92fc50473185e65f
+macos-x86_64 PASS fd_value grid__net$2 295.0 26aeda58004681ab7cea9424c2c215660234360e865845bb9ce1533df6ffe145
+macos-x86_64 REJECT profile No matching method
+macos-x86_64 REJECT run No matching method
+macos-x86_64 REJECT profile Ambiguous method
+macos-x86_64 REJECT run Ambiguous method
+macos-x86_64 REJECT profile project changed
+macos-x86_64 PASS two signed packages, exact dispatch, both rejections, recovery
+macos-x86_64 COMPANION jmax-pkg 0.2.0 f3b8674c33c98e071aef8ed3d8b752bd12c89a76e6776c6868866033689881b6
+macos-x86_64 ENGINE jmax 0.1.16 01d9079ead5cc8e8d473e63aa58e36a79b4bf4509162f21715c24b3d07dd86c1
+macos-x86_64 PASS upgrade 288 to 304 W and idempotent resolution
+macos-x86_64 REJECT lock dependency conflict
+macos-x86_64 REJECT lock incompatible platform
+macos-x86_64 REJECT lock incompatible platform or runtime
+macos-x86_64 PASS conflict, unsupported target and runtime leave both locks intact
+macos-x86_64 REJECT run revoked package
+macos-x86_64 REJECT bundle revoked package
+macos-x86_64 REJECT rollback revoked package
+macos-x86_64 PASS revoked upgrade blocked, previous lock restored, revoked rollback blocked
+macos-x86_64 REJECT verify revoked publisher key
+macos-x86_64 REJECT run untrusted publisher
+macos-x86_64 REJECT lock invalid package signature
+macos-x86_64 REJECT publish destination already exists
+macos-x86_64 REJECT lock untrusted publisher
+macos-x86_64 PASS publisher scopes, key revocation, signature and immutable version
+macos-x86_64 REJECT run project changed
+macos-x86_64 REJECT verify lock metadata mismatch
+macos-x86_64 REJECT run runtime hash
+macos-x86_64 REJECT run package hash mismatch
+macos-x86_64 PASS edited source, lock, engine and stored package rejected before run
+macos-x86_64 PASS semver backtracking, shared transitive package and platform filtering
+macos-x86_64 REJECT restore bundle hash mismatch
+macos-x86_64 REJECT restore revoked package
+macos-x86_64 REJECT restore restore needs a new directory
+macos-x86_64 PASS deterministic bundle, rejected wrong digest, revoked dependency and existing destination
+macos-x86_64 RESTORED 304.0 39c11303727136020fc66de01481cf47623bc42b96a9c37745c909e7395f1885 d52a1ef9dd2c4a821a44cd789b0a7ac717e9a8577491412458a27f792ac2a06b
+macos-x86_64 dd_slope 5ddd9abbd37efe68e1bbbc0855fa3e9e233f937467fa6874d0f3f0f25ae4b554 canonical profile
+macos-x86_64 dd_value 1ce6714bfd13da2d57064948c5ee1b9d750946a0ea0d46364a7e94a0273b1345 canonical profile
+macos-x86_64 df_slope 9cff7c4eed2934783abaf234e8c176863dad6e844ec6fc360d90823b9d61ba59 canonical profile
+macos-x86_64 df_value aab2acd584764e43a6c04dd55289710af57176dca8cde7484714378e019ad0b2 canonical profile
+macos-x86_64 fd_slope 753756c09da9d42e15b0a21ddc8a5f8a590797c8f2c452ac2b356beabf5d6353 canonical profile
+macos-x86_64 fd_value e26a09c8b41ed413e709e02757b51504f2a40c49adb2fc26c51f7775017bbdea canonical profile
+windows-x86_64 COMPANION jmax-pkg 0.2.0 edafc70300f84874912d225ff6b9b9c737cedc591c3d4cb71abd573fd673b6b2
+windows-x86_64 ENGINE jmax 0.1.16 56fcbaf71aaca3e10fbc1d5cb1f4b8ccc6688c4c7519561f7003baae55a66709
+windows-x86_64 PASS dd_slope grid__net$0 1.0 e1be2ab7f4bcbea9a612fab4455c2cbbf61094995bc60df2b0b2226e48a08ed9
+windows-x86_64 REJECT source destination already exists
+windows-x86_64 REJECT profile revoked package
+windows-x86_64 REJECT source revoked package
+windows-x86_64 PASS dd_value grid__net$0 295.0 1224c081d2e3284412e3eb5cf4c1164a8c499432d434d48d44aaddf9880ae9ca
+windows-x86_64 PASS df_slope grid__net$1 1.625 deb57fb974dc41e95477a8be74348454d5f1ede756aa8be9ab018d71623123b6
+windows-x86_64 PASS df_value grid__net$1 295.0 2d55b3f004519860753beda00300548e1a4fcb7d73d2e3296c9b2cf31d2f7893
+windows-x86_64 PASS fd_slope grid__net$2 -0.875 acbfe5b8e292eeba0470e9a6bea006b96670b7725bbc811f92fc50473185e65f
+windows-x86_64 PASS fd_value grid__net$2 295.0 26aeda58004681ab7cea9424c2c215660234360e865845bb9ce1533df6ffe145
+windows-x86_64 REJECT profile No matching method
+windows-x86_64 REJECT run No matching method
+windows-x86_64 REJECT profile Ambiguous method
+windows-x86_64 REJECT run Ambiguous method
+windows-x86_64 REJECT profile project changed
+windows-x86_64 PASS two signed packages, exact dispatch, both rejections, recovery
+windows-x86_64 COMPANION jmax-pkg 0.2.0 edafc70300f84874912d225ff6b9b9c737cedc591c3d4cb71abd573fd673b6b2
+windows-x86_64 ENGINE jmax 0.1.16 56fcbaf71aaca3e10fbc1d5cb1f4b8ccc6688c4c7519561f7003baae55a66709
+windows-x86_64 PASS upgrade 288 to 304 W and idempotent resolution
+windows-x86_64 REJECT lock dependency conflict
+windows-x86_64 REJECT lock incompatible platform
+windows-x86_64 REJECT lock incompatible platform or runtime
+windows-x86_64 PASS conflict, unsupported target and runtime leave both locks intact
+windows-x86_64 REJECT run revoked package
+windows-x86_64 REJECT bundle revoked package
+windows-x86_64 REJECT rollback revoked package
+windows-x86_64 PASS revoked upgrade blocked, previous lock restored, revoked rollback blocked
+windows-x86_64 REJECT verify revoked publisher key
+windows-x86_64 REJECT run untrusted publisher
+windows-x86_64 REJECT lock invalid package signature
+windows-x86_64 REJECT publish destination already exists
+windows-x86_64 REJECT lock untrusted publisher
+windows-x86_64 PASS publisher scopes, key revocation, signature and immutable version
+windows-x86_64 REJECT run project changed
+windows-x86_64 REJECT verify lock metadata mismatch
+windows-x86_64 REJECT run runtime hash
+windows-x86_64 REJECT run package hash mismatch
+windows-x86_64 PASS edited source, lock, engine and stored package rejected before run
+windows-x86_64 PASS semver backtracking, shared transitive package and platform filtering
+windows-x86_64 REJECT restore bundle hash mismatch
+windows-x86_64 REJECT restore revoked package
+windows-x86_64 REJECT restore restore needs a new directory
+windows-x86_64 PASS deterministic bundle, rejected wrong digest, revoked dependency and existing destination
+windows-x86_64 RESTORED 304.0 93be2916faa58be48bb813585a1f98ad88e1b9caf1795d8eb39d32d503192526 8850a6cc24a5a45bf227679962cee14a39944533ccbaeef173ec43a4c27d7032
+windows-x86_64 dd_slope 6f905185b6c25266a62fbeee4f9e93ed16598a6c5e81929e702a86c99dd3b48c canonical profile
+windows-x86_64 dd_value 9448fd7c78a053afcef4bae065c579c8af5bdc35fa7bd590788e6659560db256 canonical profile
+windows-x86_64 df_slope 93ce1a4e0d787f8cdc4d6f5af994d0dcae3a26e82f1ff67bececea112ad06083 canonical profile
+windows-x86_64 df_value df680091fa7532a1012bce23b8dea4669a85a1269bb843d2b3fa8381a6ed7bc6 canonical profile
+windows-x86_64 fd_slope ba3178581f276bdabe53dae676a3a4af503cb46d6782a5504c54554f9be48c58 canonical profile
+windows-x86_64 fd_value 129bd55810c792f5c460e1f84683b7360a7c244f2c2fa0b747349adab6ee58e6 canonical profile

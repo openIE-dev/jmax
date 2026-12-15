@@ -515,3 +515,11 @@ In four fresh containers the only inputs were the companion, runtime, policy and
 The Linux x86-64 replay also checked NumPy copies and ran the C client with address, undefined behavior and leak sanitizers. The sanitizer result covers the instrumented C client. The SDK uses copied buffers and supports dense real arrays and nullable numeric and text columns. Broader type interoperability and zero-copy sharing remain outside these measurements.
 
 [Review the output values](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/bridge-0.1.0.json) and [inspect ownership checks and archive hashes](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/bridge-0.1.0.log).
+
+## Numeric packages and Julia dispatch
+
+[Reproduce the S03 comparison](./composition.md) with a two-package solar calculation. The runtime and companion returned 295 W on five targets. Three argument combinations produce sensitivities of 1, 1.625 and −0.875. The outputs agree with Julia 1.11.9. Both systems rejected calls with missing or ambiguous methods.
+
+On one AMD Ryzen AI Max+ 395 Linux host, the joint derivative took a median of 7.234 µs and 144 allocation requests for a warm JMax interpretation. Julia took 0.060 µs and reported one allocation at its invocation boundary. JMax compilation plus first interpretation took 129.675 µs. Julia first invocation with specialization took 7,334.871 µs. Both exclude process launch and package loading. This example exposes a warm execution gap. The memory counters cover different allocators, and a single calculation cannot predict performance on larger studies.
+
+[Inspect the six cases and raw samples](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/composition-0.2.0.json) or [check artifact hashes and dispatch errors](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/composition-0.2.0.log).
