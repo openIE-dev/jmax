@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-ebc990b4.js";
+            window.path_to_searchindex_js = "../searchindex-3ee572ef.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-66ba242f.js"></script>
@@ -193,7 +193,7 @@ as well as the final result. For large signals, plot the data directly
 or return a scalar reduction. These limits cover selected evaluation paths.
 The full resource isolation criterion remains open.</p>
 <h2 id="native-mcp-preview"><a class="header" href="#native-mcp-preview">Native MCP preview</a></h2>
-<p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/mcp-limits-v1">transport replay and binary hashes</a>
+<p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/isolation-v1">transport replay and binary hashes</a>
 identify the updated Linux and Apple silicon builds. Run <code>jmax mcp</code> for
 newline-delimited JSON-RPC over standard input and output. The original
 0.1.33 installers predate these limits.</p>
@@ -205,6 +205,26 @@ The encoded response limit is 8 MiB. Larger replies return −32002.
 A request without an ID cannot launch a tool. Use a dedicated working
 environment with trusted inputs. The process retains the permissions of
 the user who launched it.</p>
+<h3 id="grant-access-to-a-specific-file"><a class="header" href="#grant-access-to-a-specific-file">Grant access to a specific file</a></h3>
+<p>The preview starts each MCP tool in a fresh working directory. By default
+it stages no user files and publishes no exports. Narrow the tool list
+when the assistant needs only one operation.</p>
+<pre><code class="language-sh">jmax mcp --allow-tool stats --read ./experiment/measurements.csv
+jmax mcp --allow-tool export --read ./study.jm --save ./results.json
+</code></pre>
+<p>Use only the basename in tool requests. Each read grant snapshots a regular
+file at startup. The combined input limit is 32 MiB and the server accepts
+at most 128 read and save grants with distinct portable names. Only inputs
+selected by that call enter its temporary directory. A save grant permits
+one new file. A later call cannot overwrite it. Restart the server to
+change grants or reread modified inputs. External Lean execution requires
+a trusted local <code>--lean-dir</code>. The launcher filters recognizable credentials
+in requests, staged data, tool responses and published files. Keep secrets
+out of source and data. These controls do not confine arbitrary processes.</p>
+<p>Studio asks before merging files whose includes would connect to existing
+code in either direction. Cancel to keep the current files unchanged.
+The import and study checks can withhold inputs containing common credential
+patterns. Project storage remains shared within the browser origin.</p>
 <h2 id="format-a-source-file"><a class="header" href="#format-a-source-file">Format a source file</a></h2>
 <p>In <a href="https://charlot-lang.dev/studio/">Studio</a>, open a JMax file and choose <strong>Format</strong> or press <strong>Alt + Shift + F</strong>. On macOS, Alt is Option. Undo restores all spacing in one step. Formatting does not execute a script. If the parser reports an error, fix it in the original source and try again.</p>
 <p>In JMax 0.1.33, try the same <a href="https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format">two-instrument calibration</a>. Run these commands from the example directory.</p>

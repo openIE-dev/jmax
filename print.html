@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-ebc990b4.js";
+            window.path_to_searchindex_js = "searchindex-3ee572ef.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-66ba242f.js"></script>
@@ -951,7 +951,7 @@ as well as the final result. For large signals, plot the data directly
 or return a scalar reduction. These limits cover selected evaluation paths.
 The full resource isolation criterion remains open.</p>
 <h2 id="native-mcp-preview"><a class="header" href="#native-mcp-preview">Native MCP preview</a></h2>
-<p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/mcp-limits-v1">transport replay and binary hashes</a>
+<p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/isolation-v1">transport replay and binary hashes</a>
 identify the updated Linux and Apple silicon builds. Run <code>jmax mcp</code> for
 newline-delimited JSON-RPC over standard input and output. The original
 0.1.33 installers predate these limits.</p>
@@ -963,6 +963,26 @@ The encoded response limit is 8 MiB. Larger replies return −32002.
 A request without an ID cannot launch a tool. Use a dedicated working
 environment with trusted inputs. The process retains the permissions of
 the user who launched it.</p>
+<h3 id="grant-access-to-a-specific-file"><a class="header" href="#grant-access-to-a-specific-file">Grant access to a specific file</a></h3>
+<p>The preview starts each MCP tool in a fresh working directory. By default
+it stages no user files and publishes no exports. Narrow the tool list
+when the assistant needs only one operation.</p>
+<pre><code class="language-sh">jmax mcp --allow-tool stats --read ./experiment/measurements.csv
+jmax mcp --allow-tool export --read ./study.jm --save ./results.json
+</code></pre>
+<p>Use only the basename in tool requests. Each read grant snapshots a regular
+file at startup. The combined input limit is 32 MiB and the server accepts
+at most 128 read and save grants with distinct portable names. Only inputs
+selected by that call enter its temporary directory. A save grant permits
+one new file. A later call cannot overwrite it. Restart the server to
+change grants or reread modified inputs. External Lean execution requires
+a trusted local <code>--lean-dir</code>. The launcher filters recognizable credentials
+in requests, staged data, tool responses and published files. Keep secrets
+out of source and data. These controls do not confine arbitrary processes.</p>
+<p>Studio asks before merging files whose includes would connect to existing
+code in either direction. Cancel to keep the current files unchanged.
+The import and study checks can withhold inputs containing common credential
+patterns. Project storage remains shared within the browser origin.</p>
 <h2 id="format-a-source-file"><a class="header" href="#format-a-source-file">Format a source file</a></h2>
 <p>In <a href="https://charlot-lang.dev/studio/">Studio</a>, open a JMax file and choose <strong>Format</strong> or press <strong>Alt + Shift + F</strong>. On macOS, Alt is Option. Undo restores all spacing in one step. Formatting does not execute a script. If the parser reports an error, fix it in the original source and try again.</p>
 <p>In JMax 0.1.33, try the same <a href="https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format">two-instrument calibration</a>. Run these commands from the example directory.</p>
@@ -2507,7 +2527,7 @@ python3 compare.py export measurements
 <ul>
 <li><strong>U01 · Verified · 100%</strong> — Verify failed inverses produce diagnostics and failing CLI exit codes. Preserve matrix shape and recover in both browser sizes. Verified on 0.1.31. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/native.txt#L95">native.txt</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/live-170cf7c93381.txt#L134">Production tests</a></li>
 <li><strong>U02 · Active · 0%</strong> — Enforce input size, recursion, allocation, compute and output limits with deterministic errors across CLI, browser and MCP. Eight evaluation limits exercised across the CLI, MCP and WebAssembly on Linux and Apple silicon. Session reuse also survives excessive source and token counts. Full recursion, intermediate memory and per-command input and output coverage remain open. <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/limits-v1/README.md">README.md</a> <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/limits-v1/limits.py">limits.py</a> <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/limits-v1/linux-x86_64-limits.json">linux-x86_64-limits.json</a> <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/limits-v1/macos-arm64-limits.json">macos-arm64-limits.json</a></li>
-<li><strong>U03 · Open · 0%</strong> — Verify project isolation, explicit permissions, least privilege, offline execution and secret redaction for data and assistant tools.</li>
+<li><strong>U03 · Active · 0%</strong> — Verify project isolation, explicit permissions, least privilege, offline execution and secret redaction for data and assistant tools. Native MCP grants, private staging, credential filters and Studio include consent exercised. Full confinement, persistence review and all tool paths remain open. <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/isolation-v1/README.md">README.md</a> <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/isolation-v1/grants.py">grants.py</a> <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/isolation-v1/privacy.mjs">privacy.mjs</a></li>
 <li><strong>U04 · Open · 0%</strong> — Run dependency and license review, signed provenance, software bill of materials, clean builds and remediation checks.</li>
 <li><strong>U05 · Verified · 100%</strong> — Test corruption recovery, migration, backups and rollback without losing a project or reusing stale numerical results. Verified on studio-542f8c5e94e9. Studio only. Legacy migration, checksum damage, previous save, manual backup, project rollback and recalculation. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project.json">Editor manifest</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-kernel.log">Compiler replay</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-candidate.log">Candidate checks</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-live.log">Live editor</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-replay.log">Study replay</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-regressions.log">Kernel regressions</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-storage.log">Storage faults</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-site.log">Deployed assets</a></li>
 </ul>
