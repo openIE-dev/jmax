@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-98f1c8c1.js";
+            window.path_to_searchindex_js = "../searchindex-d1bddf0a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3004ef0c.js"></script>
@@ -256,6 +256,23 @@ let margins = 105.0 - 10.0 - loss
 <h2 id="path-margins-and-alert-delivery"><a class="header" href="#path-margins-and-alert-delivery">Path margins and alert delivery</a></h2>
 <p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/links">link comparison</a> studies eight paths. Under the stated loss allowances, the ground, aerial and low-orbit paths retain positive margins in the stress case. The tunnel, underwater and optical paths cross from positive to negative. Medium and geostationary orbits start below zero. Try raising an allowance or reducing an excess loss and replay the notebook.</p>
 <p>A separate experiment compares radio, free-space optical, acoustic, JANUS baseline timing and guided fiber over 100 metres. Each carries 16 useful bits. Persistent blockage can defeat all three attempts. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/links.log">calculation record</a> includes active energy, delivery probability, airtime and expected delivered bits. These results use assumed probabilities. They do not demonstrate JANUS conformance or measured availability.</p>
+<h2 id="native-session-performance-on-two-linux-hosts"><a class="header" href="#native-session-performance-on-two-linux-hosts">Native session performance on two Linux hosts</a></h2>
+<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/baseline.py">measurement script</a> pins the client and JMax to CPU 8. It uses the same Linux x86-64 release executable on two AMD Ryzen AI Max+ 395 hosts. A cold sample starts a new process and waits for the first validated answer. It does not flush the operating system’s file cache. The warm session sends five untimed requests, then five batches of 64 requests each. Each timed request replaces the source with a different triangular sum and checks its exact answer. Startup and warm latency are medians. Throughput includes request construction and JSON exchange. Memory is the largest process high-water mark across the ten JMax processes.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Host and raw data</th><th>CPU governor</th><th style="text-align: right">Cold (ms)</th><th style="text-align: right">Warm (ms)</th><th style="text-align: right">Peak RSS (KiB)</th><th style="text-align: right">Replies/s</th><th style="text-align: right">Package energy (J)</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/frame-a.json">A</a></td><td>performance</td><td style="text-align: right">2.854</td><td style="text-align: right">0.798</td><td style="text-align: right">8,444</td><td style="text-align: right">1,168</td><td style="text-align: right">32.79</td></tr>
+<tr><td><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/frame-b.json">B</a></td><td>powersave</td><td style="text-align: right">3.037</td><td style="text-align: right">1.072</td><td style="text-align: right">8,540</td><td style="text-align: right">508</td><td style="text-align: right">43.21</td></tr>
+</tbody>
+</table>
+</div>
+<p>Package energy is the sum of five counter deltas over the timed batches. Each delta accounts for counter wrap. The measured totals include concurrent work and the client on these shared machines. They cannot establish JMax-only consumption or a governor effect. For an isolated energy claim, repeat on a dedicated machine with a matched idle control.</p>
+<p>Run with Python 3.11 or newer on Linux with a readable package counter, using a CPU in the allowed affinity set. Replace the binary path and host label as needed. Keep the same binary hash and affinity to compare with these runs.</p>
+<pre><code class="language-sh">python3 examples/conformance/baseline.py /path/to/jmax frame-a 8 &gt; frame-a.json
+</code></pre>
 <h2 id="numerical-boundaries"><a class="header" href="#numerical-boundaries">Numerical boundaries</a></h2>
 <p>Use the native 0.1.15 CLI for these examples. Each command accepts <code>--json</code>. Successful evaluations return <code>ok: true</code>. A numerical error returns a diagnostic, exits with code 2 and omits the result. CLI usage errors may print help on standard error.</p>
 <h3 id="integrate-through-an-endpoint-or-a-jump"><a class="header" href="#integrate-through-an-endpoint-or-a-jump">Integrate through an endpoint or a jump</a></h3>
