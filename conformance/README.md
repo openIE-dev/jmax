@@ -1,0 +1,20 @@
+# JMax acceptance ledger
+
+The [blueprint](../docs/src/reference/blueprint.md) defines the scoring policy. The [generated tracker](../docs/src/reference/completion.md) and CSV come from the same inputs.
+
+- `scope-v1.json` fixes 24 workstreams and 120 outcomes. Dependencies describe sequencing, not retroactive credit for upstream tasks.
+- `baseline.json` identifies the release, source revisions and SHA-256 hashes of the evidence files. The files contain selected terminal records from the release run. They are not independently signed attestations.
+- `results.json` maps verified criteria to required log fragments. Missing criteria are open. Use a state of `active`, `blocked` or `regressed` for incomplete work. Blocked and regressed entries require a reason.
+- Review every acceptance decision. The script checks integrity and required log text. Reviewers must still check that the test exercises the actual named behavior. Evidence links point to the first relevant line of each file. The ledger lists the remaining markers.
+- At a new baseline retain prior evidence directories, collect fresh receipts, change the version and hashes, and revalidate each result. Remove unsupported claims or mark them regressed. Do not transfer pass counts between versions merely because the code looks similar.
+- Change a scope only through a new version with a migration table and preserved prior score. Do not erase or split failed checks to change the score.
+
+Run on an approved build host with Python 3.11 or newer.
+
+```sh
+python3 conformance/track.py
+python3 conformance/track.py --check
+python3 conformance/test_track.py
+```
+
+The [reference scripts](../examples/conformance) reproduce the Julia, GNU Octave and R comparisons. Native test records also cover private Rust packages. A passing library test never certifies a full product workflow.

@@ -1,0 +1,71 @@
+# JMax completion blueprint
+
+**Scope v1 · 24 workstreams · 120 acceptance criteria**
+
+[View the percentage tracker](./completion.md) · [Open the architecture diagram](../architecture.html) · [Download the tracker](./completion.csv)
+
+A researcher should be able to take a measurement, explore a model, derive a result, check its assumptions and hand another person a study they can run again. A ThermoEdge engineer should be able to use the same tools to decide which design delivers the required signal within a power, cost and deployment budget.
+
+## What 100% means
+
+Every [criterion](./completion.md#acceptance-criteria) must pass in the declared scope. Each letter identifies a workstream. Each workstream contains five acceptance tests. A verified test earns one point, worth 20% of its workstream. Overall completion is the number of verified points divided by 120. Weights are equal across outcomes. Points measure accepted capabilities, not person-hours or feature counts.
+
+- **Open** means evidence is absent or incomplete. **Active** identifies current work. **Blocked** records an external dependency. **Regressed** reopens a previously accepted check. All four earn zero points.
+- **Verified** requires the named outcome, a relevant release, executable evidence or a recorded external verification, and review of the result. Scope determines the surface under test. A library result verifies only a library criterion. A user workflow requires the actual CLI or application, including failures and recovery.
+- Preserve the denominator when a tool, license, instrument or operating system is unavailable. Any material change to scope needs a new version, an explanation, and a mapping to the previous criteria. A regression immediately removes credit.
+- Track source compatibility, matching numerical outcomes, package interoperability and the interactive experience independently. A 100% score would certify this scope only. Claims of complete compatibility require an explicit versioned inventory and disclosure of exclusions.
+- The last point, X05, requires every earlier point, an independent report, no open critical defects and a verified public release. One unresolved criterion prevents 100%.
+
+## Architecture and contracts
+
+The [six-layer diagram](../architecture.html) shows the target architecture. These contracts guide the implementation and identify where two surfaces could silently diverge.
+
+| Layer | Responsibility | Required handoff |
+|---|---|---|
+| 1 · Data and measurements | Ingest tables, traces, signals and instrument records | Values, dimensions, units, times, reference planes, uncertainty, provenance and license |
+| 2 · Execution and verification | Evaluate the flowG graph on native Rust and WebAssembly. Check proof obligations separately | Typed values or explicit errors, residuals, execution backend, precision, proof state and measured or estimated resource costs |
+| 3 · Language and packages | Parse JMax, resolve types, shape rules, functions and environments | Stable syntax, source locations, versioned operations and a locked dependency set |
+| 4 · Domain libraries | Compose numerical, statistical, symbolic, simulation and communications methods | Documented domains, solver settings, tolerance policy and independent comparisons |
+| 5 · Workbench | Edit, inspect, debug, visualize and replay a study | Source, parameters, figures, datasets, dependency graph and a portable report |
+| 6 · Engineering applications | Translate studies into energy, signal and delivery decisions | Operating envelope, candidate ranking, limitations, deployment plan and testable predictions |
+
+The interactive evaluator and compiled scripts currently have distinct execution paths. A result that changes with the entry point is a defect unless the difference is explicit, such as a symbolic expression versus numeric roots. New array operations should share selection and bounds logic across both paths. A failed evaluation must leave the last valid state recoverable.
+
+## Delivery sequence
+
+The sequence follows dependency order. Independent checks can proceed in parallel. A phase closes only when every assigned criterion is verified.
+
+| Phase | Workstreams | Exit decision |
+|---|---|---|
+| 1 · Foundations | A, B, C, U, V | Language, arrays and solvers give reliable values and errors. Supported installations can be verified, updated and removed. |
+| 2 · Scientific workflows | D, E, F, H, I, K, L, M, N, O | Researchers can reproduce a numerical, statistical, symbolic or signal result from data to report. |
+| 3 · Extension and scale | G, J, P, R, S, T | Models, packages, compute backends and assistant tools compose under explicit resource and verification limits. |
+| 4 · Customer studies | Q, W | An independent user completes each customer study, explains the result and restores the project. |
+| 5 · Independent acceptance | X | A second environment reproduces the declared workload inventory and the final release. |
+
+## Reference studies
+
+| Study | Starting material | Completion evidence |
+|---|---|---|
+| Octave and MATLAB arrays | A non-square matrix, a strided signal, sparse and complex systems | Check indexing convention, orientation, shape, empty slices, invalid bounds, residuals and saved results. |
+| R statistics | A table with absent rows, categories, repeated observations and known coefficients | Compare retained rows, model matrix, estimates, uncertainty, predictions and diagnostics under named methods. |
+| MATLAB engineering | A common Touchstone file, calibration data and a specified operating band | Compare complex traces, phase, matching, tolerance sweeps, bandwidth and report values on the same grid. |
+| Simulink | A sampled controller and a continuous plant with feedback and events | Compare event order, solver convergence, sample times, state trajectories and deployable output. |
+| Mathematica | Equations, inequalities and integrals with explicit domains | Check excluded values, branch conditions, identities, counterexamples and equivalence after substitution. |
+| Julia | A clean environment with user-defined number types and multiple packages | Compare dispatch, extension behavior, solve accuracy, allocations, first-run time and steady-state performance. |
+| Python, notebooks and AI | A seeded study with a local dataset, notebook and tool calls | Restore the environment, rerun the notebook, trace each generated claim, reject unauthorized access and reproduce the report. |
+
+For each study, record the exact reference version, machine, seed, input digest and method. Choose tolerances and performance budgets before examining results. Discrete values, shapes, units and error categories must match exactly after explicit conversion. Use absolute and relative error for numeric values and normalized residuals for solves. For ill-conditioned problems, report conditioning and forward and backward errors. Record independent hardware measurements separately from simulated results.
+
+## ThermoEdge acceptance study
+
+1. **Energy** — Import weather or measured irradiance, harvesting curves, storage and duty cycles. Report daily energy, cold starts, storage shortfalls and sensitivity to environmental uncertainty.
+2. **Signals** — Import complex network data and topology. Configure the band, reference impedance, channel and receiver requirements. Resolve narrow peaks and both resonance edges. Show numerical ties, uncertainty and tolerance sensitivity.
+3. **Delivery** — Compare coverage, autonomy, cost and useful bits delivered across candidate media. Produce a deployment and replacement plan with assumptions and failure scenarios.
+4. **Reproduction** — Give an independent operator the model, source, inputs, environment, raw results and report. Verify that replay preserves the decision and its limits. Use the released marker design for the design study. Keep unmeasured physical performance pending.
+
+## Operating cycle
+
+Pick the first unmet dependency, preserve a failing case, implement the shared behavior and add independent comparisons. Run the relevant release suite, publish only verified artifacts, check production and update the [evidence ledger](https://github.com/openIE-dev/jmax/tree/main/conformance). Record the failing case and reopen the criterion whenever a later result contradicts it.
+
+The [scientific coverage page](./parity.md) records numerical details and reproducible comparisons. The [tracker](./completion.md) is the authoritative list of acceptance decisions.

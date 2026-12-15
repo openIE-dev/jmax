@@ -1,5 +1,7 @@
 # Scientific computing coverage
 
+[Completion blueprint](./blueprint.md) · [Percentage tracker](./completion.md)
+
 JMax 0.1.7 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
 
 ## Numerical checks

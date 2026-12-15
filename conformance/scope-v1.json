@@ -1,0 +1,394 @@
+[
+  {
+    "id": "A",
+    "area": "Language and types",
+    "reference": "Julia · MATLAB",
+    "phase": 1,
+    "uses": [],
+    "checks": {
+      "A01": "Evaluate variable bindings, functions and matrix expressions in a script with regression checks for matrix multiplication and symbolic output.",
+      "A02": "Dispatch a user-defined type through two methods and diagnose missing and ambiguous matches.",
+      "A03": "Implement closures, lexical scopes, recursion and exceptions with stack locations and reproducible error recovery.",
+      "A04": "Run comprehensions, iterators and generators without materializing a million-element range.",
+      "A05": "Round-trip modules through parse, format and reparse with stable semantics and source spans."
+    }
+  },
+  {
+    "id": "B",
+    "area": "Indexing and arrays",
+    "reference": "Octave · MATLAB · Julia",
+    "phase": 1,
+    "uses": [
+      "A"
+    ],
+    "checks": {
+      "B01": "Compare vector ranges, strides, reverse traversal, open ends, empty selections and bounds errors in scripts, eval and sessions.",
+      "B02": "Extract rows, columns and rectangular submatrices. Match Octave values and document orientation and rank rules.",
+      "B03": "Check tensor library broadcasting for the four arithmetic operations and contraction against matrix multiplication.",
+      "B04": "Expose N-dimensional reshape, permutation, masks, reductions and broadcasting through scripts. Compare ranks and missing axes against Julia.",
+      "B05": "Check copy, view and indexed assignment semantics, including duplicate indices, aliases and mutation during iteration."
+    }
+  },
+  {
+    "id": "C",
+    "area": "Dense and sparse algebra",
+    "reference": "Julia · Octave",
+    "phase": 1,
+    "uses": [
+      "B"
+    ],
+    "checks": {
+      "C01": "Compare 60 scaled inverses and 60 systems against Julia at 1e-10 relative error and residual limits. Reject singular and rectangular inverses.",
+      "C02": "Check sparse CSR products against dense results, singular LU rejection and a Lanczos eigenvector residual in Rust.",
+      "C03": "Compare complex Hermitian, rectangular least squares, rank-deficient and pivoted QR cases against two independent libraries.",
+      "C04": "Check SVD, generalized eigenvalues, decompositions and pseudoinverses using normalized residuals and documented rank cutoffs.",
+      "C05": "Expose sparse construction, factorization, preconditioners, conditioning warnings and iterative stopping reports in Studio and native scripts."
+    }
+  },
+  {
+    "id": "D",
+    "area": "Analysis and solvers",
+    "reference": "Julia SciML · MATLAB",
+    "phase": 2,
+    "uses": [
+      "C"
+    ],
+    "checks": {
+      "D01": "Compare gradients, Hessian-vector products and adjoints against finite differences using the existing independent tests.",
+      "D02": "Replay stiff and nonstiff initial value problems with events, tolerances, dense output and failure paths against analytic references.",
+      "D03": "Verify quadrature, interpolation, special functions and nonlinear roots at singularities, discontinuities and extrapolation boundaries.",
+      "D04": "Solve a constrained nonlinear problem with gradient checks, feasibility residuals, reproducible seeds and an infeasible case.",
+      "D05": "Run a mesh convergence study with boundary conditions and errors for thermal, electromagnetic and fluid equations."
+    }
+  },
+  {
+    "id": "E",
+    "area": "Tabular data and interchange",
+    "reference": "R · Python",
+    "phase": 2,
+    "uses": [
+      "B"
+    ],
+    "checks": {
+      "E01": "Replay a table workflow in Studio at both widths and reproduce the native notebook with fresh state.",
+      "E02": "Compare typed joins, pivots, grouped windows, categorical levels, dates and missing values with R on shared fixtures.",
+      "E03": "Round-trip nested types, nulls, units and metadata through CSV, JSON, Arrow and Parquet with Unicode and malformed input cases.",
+      "E04": "Read and write supported MAT, HDF5, NetCDF and R datasets with independently checked dimensions and explicit exclusions.",
+      "E05": "Prove bounded memory on an out-of-core query and verify SQL predicate and projection results against a local database."
+    }
+  },
+  {
+    "id": "F",
+    "area": "Inference and statistics",
+    "reference": "R · Octave",
+    "phase": 2,
+    "uses": [
+      "E"
+    ],
+    "checks": {
+      "F01": "Match six datasets across mean, median, sum, sample standard deviation and variance in R and Octave within 1e-10.",
+      "F02": "Compare formula-based least squares with R including interactions, categorical baselines, missing rows, predictions, intervals and residuals.",
+      "F03": "Match binomial and Poisson generalized linear models including offsets, convergence warnings, standard errors and diagnostics.",
+      "F04": "Cross-check exact and asymptotic tests, bootstrap intervals, multiplicity corrections, power and effect sizes with recorded seeds.",
+      "F05": "Reproduce survival, mixed-effects and Bayesian analyses with uncertainty diagnostics and a rendered report."
+    }
+  },
+  {
+    "id": "G",
+    "area": "Time series and learning",
+    "reference": "R · Julia · Python",
+    "phase": 3,
+    "uses": [
+      "F"
+    ],
+    "checks": {
+      "G01": "Test differenced ARIMA forecasts, zero-order agreement and finite moving-average results in the Rust library.",
+      "G02": "Match seasonal forecasts, irregular timestamps, gaps and prediction intervals against independent held-out predictions.",
+      "G03": "Train regression, classification and clustering pipelines with fold isolation, explicit seeds and reproducible metrics.",
+      "G04": "Export, import and execute a model with named features and verify prediction agreement and handling of invalid shapes.",
+      "G05": "Run a neural model with autodiff and compare gradients, calibration and held-out scores across CPU and accelerated execution."
+    }
+  },
+  {
+    "id": "H",
+    "area": "Computer algebra",
+    "reference": "Mathematica · Octave",
+    "phase": 2,
+    "uses": [
+      "A"
+    ],
+    "checks": {
+      "H01": "Separate matrix and polynomial dispatch. Check linear, repeated, two-root and no-real-root results and reject unsupported degrees.",
+      "H02": "Test integration by parts, partial fractions, substitution and refusal of unsupported integrals in the symbolic library.",
+      "H03": "Preserve domains, assumptions, singular points and conditional branches in simplification, inequalities and equation systems.",
+      "H04": "Compare exact rationals, arbitrary precision, complex roots, series, transforms and limits against independent high-precision references.",
+      "H05": "Reproduce a Mathematica study with conditional integration, piecewise identities, substitution checks and export of symbolic steps."
+    }
+  },
+  {
+    "id": "I",
+    "area": "Proof and reasoning",
+    "reference": "Lean · Aeneas · Charon",
+    "phase": 2,
+    "uses": [
+      "H"
+    ],
+    "checks": {
+      "I01": "Check domain preservation, an exact counterexample and proof generation from the original expression in the reasoner.",
+      "I02": "Run Lean on a corpus of valid and invalid claims. Bind results to the exact input, theorem, axioms, tool version and exit status.",
+      "I03": "Translate selected Rust arithmetic and bounds kernels through Charon and Aeneas. Check their Lean obligations without admitted claims.",
+      "I04": "Propagate units, intervals, assumptions and proof dependencies through a notebook and invalidate certificates after edits.",
+      "I05": "Reproduce an end-to-end proof bundle on a clean host with counterexamples, timeouts and unavailable-verifier states."
+    }
+  },
+  {
+    "id": "J",
+    "area": "AI scientific assistant",
+    "reference": "MCP · JMax",
+    "phase": 3,
+    "uses": [
+      "I",
+      "E"
+    ],
+    "checks": {
+      "J01": "Verify tool discovery, typed arguments, missing required inputs and rejection of hidden or unknown tools.",
+      "J02": "Turn a natural-language study request into editable JMax code with explicit units, datasets, assumptions and a repeatable run.",
+      "J03": "Trace every reported number to a cell, source and run. Refuse unsupported citations and distinguish hypotheses from verified facts.",
+      "J04": "Sandbox generated code, filesystem access, network and compute budgets. Demonstrate cancellation, denial and recovery.",
+      "J05": "Score a versioned set of unseen scientific tasks against reference answers with independent execution and failure analysis."
+    }
+  },
+  {
+    "id": "K",
+    "area": "Studio and debugging",
+    "reference": "MATLAB · Julia · RStudio",
+    "phase": 2,
+    "uses": [
+      "A"
+    ],
+    "checks": {
+      "K01": "Check failed edits preserve prior state, independent branches agree with fresh runs and changed dependencies invalidate cached results.",
+      "K02": "Run completion, type hints, help, rename, jump to definition and diagnostics on a multi-file project with Unicode paths.",
+      "K03": "Step through functions with conditional breakpoints, call stack, watches and variable inspection. Recover from a runtime failure.",
+      "K04": "Profile time, allocations, energy provenance and graph hotspots per cell with an exportable comparison.",
+      "K05": "Verify keyboard-only editing, screen reader labels, high contrast, zoom, small screens, offline restore and crash recovery."
+    }
+  },
+  {
+    "id": "L",
+    "area": "Notebooks and reports",
+    "reference": "Mathematica · Jupyter · Quarto",
+    "phase": 2,
+    "uses": [
+      "K"
+    ],
+    "checks": {
+      "L01": "Test cell reorder, cancellation, fresh replay, export and reload in desktop and mobile browsers.",
+      "L02": "Verify a notebook survives UTF-8 and marked UTF-16 encodings, invalid text rejection and native fresh versus cached replay.",
+      "L03": "Round-trip a notebook through source, Markdown, self-contained HTML and PDF with deterministic data, units and figure references.",
+      "L04": "Import and export supported Jupyter cells with explicit language boundaries and missing-kernel diagnostics.",
+      "L05": "Restore a collaborative project from history with conflict handling, permissions, provenance and a reproducible environment."
+    }
+  },
+  {
+    "id": "M",
+    "area": "Visualization",
+    "reference": "Makie · MATLAB · ggplot2",
+    "phase": 2,
+    "uses": [
+      "B"
+    ],
+    "checks": {
+      "M01": "Render RF planes, rotate the sphere, move markers and export CSV and SVG on desktop and mobile.",
+      "M02": "Create linked histograms, scatterplots, distributions and uncertainty bands from a typed table using composable layers and scales.",
+      "M03": "Explore 3D surfaces, volumes and vector fields with slicing, physical units, clipping, picking and deterministic camera export.",
+      "M04": "Compare high-dimensional Smith projections with reversible coordinates, uncertainty regions and linked frequency and power views.",
+      "M05": "Verify publication-quality SVG, PNG, PDF and accessible data tables plus interactive navigation at a million samples."
+    }
+  },
+  {
+    "id": "N",
+    "area": "Signals and communications",
+    "reference": "MATLAB · Octave",
+    "phase": 2,
+    "uses": [
+      "C"
+    ],
+    "checks": {
+      "N01": "Compare FFT magnitudes for five signal lengths and four matrix solves with Octave. Check inverse FFT round-trip in Rust.",
+      "N02": "Compare FIR and IIR synthesis, phase, group delay, windowing, PSD and multirate processing against trusted reference vectors.",
+      "N03": "Reproduce modulation, synchronization, equalization, coding and channel models with seeded BER, EVM and link-budget checks.",
+      "N04": "Stream timestamped IQ samples with drop counts, replay, calibration and spectrum or waterfall views under a documented latency budget.",
+      "N05": "Compare radio, free-space optical, acoustic, JANUS and wired channels on equivalent delivered-bit, energy and reliability metrics."
+    }
+  },
+  {
+    "id": "O",
+    "area": "RF networks and instruments",
+    "reference": "MATLAB RF Toolbox · ThermoEdge",
+    "phase": 2,
+    "uses": [
+      "N",
+      "M"
+    ],
+    "checks": {
+      "O01": "Verify Touchstone ordering, conversions, unequal references, multiport replay and rejection of incomplete instrument records.",
+      "O02": "Check fixture removal, cascade, Gram matrix export and one-port calibration across desktop and mobile.",
+      "O03": "Verify tolerance sweeps, two-sided half-power bounds, adaptive narrow resonances and uncertainty-aware tie handling on both widths.",
+      "O04": "Cross-check a complete MATLAB RF Toolbox workflow from instrument import through matching, bandwidth, uncertainty and exported results.",
+      "O05": "Compare calibrated VNA and spectrum data with predicted traces. Publish residuals, reference planes and uncertainty using approved measurements."
+    }
+  },
+  {
+    "id": "P",
+    "area": "Energy and harvesting",
+    "reference": "ThermoEdge · MATLAB",
+    "phase": 3,
+    "uses": [
+      "D",
+      "E"
+    ],
+    "checks": {
+      "P01": "Check SI energy, 1,001-point derivative estimates and invalid edit rollback on the native solar fixture.",
+      "P02": "Verify solar I-V curves, temperature, shading, MPPT losses and irradiance time series against published or measured curves.",
+      "P03": "Compare thermal, vibration, optical and RF harvester models with conversion efficiency, startup thresholds and uncertainty bounds.",
+      "P04": "Run a stateful storage and duty-cycle simulation including leakage, degradation, brownouts, outages and seasonal sensitivity.",
+      "P05": "Optimize cost, autonomy and delivered bits per joule with clear labels for modeled, estimated and measured power."
+    }
+  },
+  {
+    "id": "Q",
+    "area": "Engineering delivery",
+    "reference": "ThermoEdge · GIS",
+    "phase": 4,
+    "uses": [
+      "O",
+      "P"
+    ],
+    "checks": {
+      "Q01": "Compare ground, aerial, orbital, underground, underwater and optical link scenarios with declared path-loss and environmental assumptions.",
+      "Q02": "Run a site study with terrain, coverage, availability, backhaul, installation constraints and map exports.",
+      "Q03": "Replay the released marker design and spare replacement plan, producing a bill of materials and installation checklist with physical results marked pending.",
+      "Q04": "Export an executable device configuration, simulated fleet rollout, rollback and telemetry replay with version and unit checks.",
+      "Q05": "Demonstrate an emergency or smart-city deployment study from power and communications design through maintenance, replacement and cost report."
+    }
+  },
+  {
+    "id": "R",
+    "area": "Graphical modeling",
+    "reference": "MathWorks Simulink",
+    "phase": 3,
+    "uses": [
+      "D",
+      "K"
+    ],
+    "checks": {
+      "R01": "Build and save a typed block diagram with sources, gains, integrators, scopes, ports and unit errors. Reload without losing layout.",
+      "R02": "Simulate a multirate feedback loop and match an analytic solution and Simulink reference at sample and event times.",
+      "R03": "Exercise discrete state transitions, zero crossings, algebraic loops and solver diagnostics on a hybrid test model.",
+      "R04": "Round-trip hierarchical subsystems, parameter sets and model versions with equivalent script and graphical output.",
+      "R05": "Generate a deployable controller and compare software-in-loop, target and reference traces with documented error budgets."
+    }
+  },
+  {
+    "id": "S",
+    "area": "Packages and interoperation",
+    "reference": "Julia Pkg · R · Python",
+    "phase": 3,
+    "uses": [
+      "A"
+    ],
+    "checks": {
+      "S01": "Resolve packages and lock versions, hashes and platform requirements. Restore the same project on a clean offline host.",
+      "S02": "Publish and consume a signed extension with dependency conflict, revoked package and rollback tests.",
+      "S03": "Compose a user-defined numeric type and two packages in Julia and JMax, comparing dispatch, allocations and cold and warm execution.",
+      "S04": "Exchange arrays, tables and exceptions through Rust, C and Python bindings with ownership and lifetime checks.",
+      "S05": "Run migration suites for selected Octave and MATLAB scripts, R formulas, Julia projects and Wolfram expressions with unsupported syntax reports."
+    }
+  },
+  {
+    "id": "T",
+    "area": "Performance and scale",
+    "reference": "Julia · GPU computing",
+    "phase": 3,
+    "uses": [
+      "C",
+      "S"
+    ],
+    "checks": {
+      "T01": "Check sparse parallel multiplication determinism, tensor operations and bounded session cache eviction in the Rust library.",
+      "T02": "Record cold startup, warm latency, peak memory, throughput and energy on pinned hosts with raw, repeatable baselines.",
+      "T03": "Check CPU, Metal, WebGPU and CUDA results, fallbacks, error bounds and allocation limits on appropriate hardware.",
+      "T04": "Schedule parallel jobs with seeds, checkpoints, cancellation, recovery and reproducible reductions across machines.",
+      "T05": "Publish workload-specific comparisons against incumbents and reject unexplained regressions over the declared performance budget."
+    }
+  },
+  {
+    "id": "U",
+    "area": "Reliability and security",
+    "reference": "All targets",
+    "phase": 1,
+    "uses": [],
+    "checks": {
+      "U01": "Verify failed inverses produce diagnostics and failing CLI exit codes. Preserve matrix shape and recover in both browser sizes.",
+      "U02": "Enforce input size, recursion, allocation, compute and output limits with deterministic errors across CLI, browser and MCP.",
+      "U03": "Verify project isolation, explicit permissions, least privilege, offline execution and secret redaction for data and assistant tools.",
+      "U04": "Run dependency and license review, signed provenance, software bill of materials, clean builds and remediation checks.",
+      "U05": "Test corruption recovery, migration, backups and rollback without losing a project or reusing stale numerical results."
+    }
+  },
+  {
+    "id": "V",
+    "area": "Distribution and releases",
+    "reference": "All targets",
+    "phase": 1,
+    "uses": [
+      "U"
+    ],
+    "checks": {
+      "V01": "Verify nine native payload checksums and four Homebrew archives. Confirm 50 deployed files and 18 manual pages against the release build.",
+      "V02": "Execute Apple silicon and Intel builds on compatible hardware, validate signatures, notarization and clean install, update and removal.",
+      "V03": "Validate a signed Windows installer on clean hardware with install, update, repair, replay and removal.",
+      "V04": "Test Linux x64 and ARM64 packages on clean declared distributions including dependency resolution, upgrade and removal.",
+      "V05": "Publish reproducible installers, rollback artifacts, changelog, API compatibility and a versioned cross-platform acceptance matrix."
+    }
+  },
+  {
+    "id": "W",
+    "area": "Human workflows",
+    "reference": "All targets",
+    "phase": 4,
+    "uses": [
+      "G",
+      "J",
+      "L",
+      "Q",
+      "R"
+    ],
+    "checks": {
+      "W01": "Reproduce parameter sweeps, constrained Pareto choices, signed costs, operating ranges, pinned designs and project history at both widths.",
+      "W02": "Complete a statistical report from raw data with a scientist unfamiliar with JMax. Record task success, time and failure points.",
+      "W03": "Have an engineer reproduce a saved signal and power design from scratch, compare against a reference and explain the result.",
+      "W04": "Demonstrate a researcher moving from a symbolic derivation through independent proof, numerical validation and publication.",
+      "W05": "Verify reference guides, examples, tutorials and migration instructions by executing each published workflow on a clean environment."
+    }
+  },
+  {
+    "id": "X",
+    "area": "Independent acceptance",
+    "reference": "All targets",
+    "phase": 5,
+    "uses": [
+      "W",
+      "T",
+      "V"
+    ],
+    "checks": {
+      "X01": "Version the supported syntax, functions, toolboxes and workflows for each ecosystem. Record every exclusion and its reason.",
+      "X02": "Run the declared common workload set against each reference product with versions, inputs, expected outputs, tolerances and raw results.",
+      "X03": "Reproduce the entire release on a second host and verify reference parity, accessibility, performance and all previously passing regressions.",
+      "X04": "Resolve every documented critical defect and demonstrate production recovery and rollback on a clean installation.",
+      "X05": "Publish the final scope, evidence archive, remaining differences and independent acceptance report after every other criterion passes."
+    }
+  }
+]

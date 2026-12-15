@@ -1,5 +1,7 @@
 # JMax
 
+[Completion blueprint](docs/src/reference/blueprint.md) · [Percentage tracker](docs/src/reference/completion.md)
+
 **A math-native programming language for science, data, and visualization.**
 
 [![Release](https://github.com/openIE-dev/jmax/actions/workflows/release.yml/badge.svg)](https://github.com/openIE-dev/jmax/actions/workflows/release.yml)

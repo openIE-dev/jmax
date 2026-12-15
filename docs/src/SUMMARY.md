@@ -13,6 +13,8 @@
 - [Overview](./reference/index.md)
   - [Built-in functions](./reference/builtins.md)
   - [The jmax command line](./reference/cli.md)
+  - [Completion blueprint](./reference/blueprint.md)
+  - [Percentage tracker](./reference/completion.md)
   - [Scientific computing coverage](./reference/parity.md)
   - [Numerics](./reference/numerics.md)
   - [Simulation](./reference/simulation.md)
