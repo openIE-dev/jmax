@@ -1,0 +1,24 @@
+354669d682d9ada616d6b48f0759a53dde9bed43e1bb23a98746c6920e0f5bdc  examples/streaming_030/README.md
+10fc2cec4c80d403940b3c6b22b161dec58ec54d2b066df549b540d68fbe8089  examples/streaming_030/full.json
+199b9e3426563afc9b782c60ecd821cf8b038e33f16034918fc5d1f57603db1f  examples/streaming_030/measure.py
+e3f0d61cf0ece937330e79448cd1a4755a711273231ff41f8b1e745e9e928051  examples/streaming_030/power.csv
+f0681f541866b03a92123f66adcb52c6e9294c0bd90cf6199b2926a7254d6a56  examples/streaming_030/power.schema.json
+e37058616654da5d7e40cd99111bcc7362d7dc710c52e91d3814d4f81135785e  examples/streaming_030/small.json
+01a13aefe08cd947d27ce13e1da16aa54a63bdc78f84c2ae9b3b29b8365e5b2d  examples/streaming_030/stream.py
+22f040e76798a1d02c0f6e3b346a6af33a6aff18ef3e88cb417f97a88ab7d081  examples/streaming_030/verify_query.py
+x86_64-unknown-linux-gnu PASS 5 query cases, 11 rejections, metadata and MCP isolation 493932a85eb8119b95521cbdf06df462de03f908d4f5104396052e059f39e27a
+aarch64-unknown-linux-gnu PASS 5 query cases, 11 rejections, metadata and MCP isolation 2e3d19063393553282153a3e18525706a135c5094008a081bde11a8643980303
+aarch64-apple-darwin PASS 5 query cases, 11 rejections, metadata and MCP isolation c6b9ff0c5473da6c881bd74226d9631854ff9cbec5505b9a2197afc12e476220
+x86_64-apple-darwin PASS 5 query cases, 11 rejections, metadata and MCP isolation 0b1bea90f548865d1e84179ccd8a3924902b0eefce14f88602f9a85c458cd41b
+x86_64-pc-windows-msvc PASS 5 query cases, 11 rejections, metadata and MCP isolation 77b45039c0c24c4119ee1aed6ff73f386e692043141c430bf13a422cfa6e8277
+PASS small selected 1240 13808 KiB
+PASS small nulls 628 14132 KiB
+PASS small boundary 16 13828 KiB
+PASS small identifier 344 13832 KiB
+PASS small empty 0 13832 KiB
+PASS full selected 79867 15988 KiB
+PASS full nulls 40088 16008 KiB
+PASS full boundary 219184 16008 KiB
+PASS full identifier 22010 16008 KiB
+PASS full empty 0 16008 KiB
+PASS 10 SQLite comparisons under 128 MiB address-space limit

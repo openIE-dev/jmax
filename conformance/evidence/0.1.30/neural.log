@@ -1,0 +1,23 @@
+c01474b4f8d130784dd1242246e5a05c636ff86ba6d45d451edf07d2531d4836  examples/neural_030/README.md
+853a384fc69e3a680f4e30bbfc2988370ad1e24838f6fd66afa07d3f845bba98  examples/neural_030/input-20261215.json
+6aee43615e3b89be3af225de6d7e0564f46d717ba8a5242044c3398c56c61ab7  examples/neural_030/input-719.json
+6d3a8e2c880589b84ae3783379dede9ef071cbee3c52330b1e9f854f70bdd7a8  examples/neural_030/reference-20261215.json
+598624eded6dcf0217c2ad365afa24af5d8ec038c0aacc2cb4ccb6c76cf6e934  examples/neural_030/reference-719.json
+b9481edde6f449c90cabb4c6706a2cc745906c75458c8dba920a8eed629ba159  examples/neural_030/reference.py
+2c3415822ccf5affdcf00147bfda55b85abea6bd3b9046e47291b55ce36a06d8  examples/neural_030/render.py
+7244e4d9b9780d4e707169f1b9b2048ae250078a78cf2db22b732a93325c1d42  examples/neural_030/report.py
+4469969aec9dbe543055c4c8c7638228ba8daf2eb5fb494fb579b6c941157898  examples/neural_030/verify_network.py
+853a384fc69e3a680f4e30bbfc2988370ad1e24838f6fd66afa07d3f845bba98  input-20261215.json
+6aee43615e3b89be3af225de6d7e0564f46d717ba8a5242044c3398c56c61ab7  input-719.json
+6d3a8e2c880589b84ae3783379dede9ef071cbee3c52330b1e9f854f70bdd7a8  reference-20261215.json
+598624eded6dcf0217c2ad365afa24af5d8ec038c0aacc2cb4ccb6c76cf6e934  reference-719.json
+b9481edde6f449c90cabb4c6706a2cc745906c75458c8dba920a8eed629ba159  reference.py
+aarch64-apple-darwin PASS neural CPU 642 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite c6b9ff0c5473da6c881bd74226d9631854ff9cbec5505b9a2197afc12e476220
+aarch64-apple-darwin Metal Apple M3 Ultra PASS neural CPU+GPU 1884 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite c6b9ff0c5473da6c881bd74226d9631854ff9cbec5505b9a2197afc12e476220
+aarch64-unknown-linux-gnu PASS neural CPU 642 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite 2e3d19063393553282153a3e18525706a135c5094008a081bde11a8643980303
+x86_64-apple-darwin PASS neural CPU 642 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite 0b1bea90f548865d1e84179ccd8a3924902b0eefce14f88602f9a85c458cd41b
+x86_64-pc-windows-msvc PASS neural CPU 642 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite 77b45039c0c24c4119ee1aed6ff73f386e692043141c430bf13a422cfa6e8277
+x86_64-unknown-linux-gnu PASS neural CPU 642 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite 493932a85eb8119b95521cbdf06df462de03f908d4f5104396052e059f39e27a
+x86_64-unknown-linux-gnu Vulkan Radeon 8060S Graphics (RADV STRIX_HALO) PASS neural CPU+GPU 1884 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite 493932a85eb8119b95521cbdf06df462de03f908d4f5104396052e059f39e27a
+PASS calibration report 390 994453c2d5bbaa326970cd73f4e2e8fdd4ee134da17197431460af003ce2beca
+PASS calibration report 1280 994453c2d5bbaa326970cd73f4e2e8fdd4ee134da17197431460af003ce2beca

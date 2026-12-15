@@ -1,0 +1,14 @@
+873638aa9ea9b9aae3f2a37a27b7d32cb95b07bea48b679be3090292b460b6da  examples/exchange_030/README.md
+04409f625601bd55f25ef8364d2b3717e2fdab5f20bcfadc8be75ab6a62178c3  examples/exchange_030/fixtures.json
+ded6852f61ab397b1e4bf293ce19419f27c7be60c67d7f49b799caedc8878faf  examples/exchange_030/readings.json
+d7e22e817a17cb1cacbb643c42bfed092a9a1c504a08b884977aedd9e015d5ca  examples/exchange_030/reference.py
+a98e011533b490d503de496ba8c84f2186f9156f27452dbdbe65a7f7e930e845  examples/exchange_030/verify_exchange.py
+x86_64-unknown-linux-gnu PASS 3 typed round trips, 21 rejections, recovery and MCP isolation 493932a85eb8119b95521cbdf06df462de03f908d4f5104396052e059f39e27a
+aarch64-unknown-linux-gnu PASS 3 typed round trips, 21 rejections, recovery and MCP isolation 2e3d19063393553282153a3e18525706a135c5094008a081bde11a8643980303
+aarch64-apple-darwin PASS 3 typed round trips, 21 rejections, recovery and MCP isolation c6b9ff0c5473da6c881bd74226d9631854ff9cbec5505b9a2197afc12e476220
+x86_64-apple-darwin PASS 3 typed round trips, 21 rejections, recovery and MCP isolation 0b1bea90f548865d1e84179ccd8a3924902b0eefce14f88602f9a85c458cd41b
+x86_64-pc-windows-msvc PASS 3 typed round trips, 21 rejections, recovery and MCP isolation 77b45039c0c24c4119ee1aed6ff73f386e692043141c430bf13a422cfa6e8277
+PASS stations 6 rows across 16 format pairs
+PASS channels 4 rows across 16 format pairs
+PASS empty 0 rows across 16 format pairs
+PASS batches 2064 rows across 16 format pairs

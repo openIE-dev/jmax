@@ -1,0 +1,20 @@
+000ba5a982d61e4efada5ffff6bcc328535e16195b614bbcfb1ad0063a131ceb  SHA256SUMS
+e49527225213fdb08a787c6ab0e24fd04c19dfab94a445c41e70401718addc03  jmax-0.1.30-aarch64-apple-darwin.tar.gz
+e52fc4eaa0761c481e56719ca695e22cd3558d3af923694b852b67100e557038  jmax-0.1.30-aarch64-apple-darwin.tar.gz.sha256
+366987bd00fcb826a9946055a5f81049aa42e0b265424a5cb800b8f79cf4f502  jmax-0.1.30-aarch64-unknown-linux-gnu.tar.gz
+54cb9b32e28e8384028a995fc5ecb810661e8cba6b5d6781c959ee813e8b54b5  jmax-0.1.30-aarch64-unknown-linux-gnu.tar.gz.sha256
+3c0107ff7fa7610bda052f12824425f1bc19639118cc937e4e7965473a806f87  jmax-0.1.30-universal-macos.pkg
+246929480434868489d9aa071900164186681157e3e02de8ec3ee912fc4e7ec5  jmax-0.1.30-universal-macos.pkg.sha256
+dc8badfb45d0aa26fd3c739f5496be58291c74ee856405c04073848e32b2d0ee  jmax-0.1.30-x86_64-apple-darwin.tar.gz
+4fbd15a4bd74d258b6087092cd0ec24dbe275c1417694700f48b02dfd3048d3a  jmax-0.1.30-x86_64-apple-darwin.tar.gz.sha256
+dfcc99d7f685ddd776504d3110f2e626f43d31ba2706bc0993ea78c07b641527  jmax-0.1.30-x86_64-pc-windows-msvc.msi
+cd87783f2615833e98af07a116375593bf0e1ac69ed15242f9a767166d0c389f  jmax-0.1.30-x86_64-pc-windows-msvc.msi.sha256
+219c7029ef7b105bcb803ce8a8027dfaa363e384d666043424d32d9de9fd9c30  jmax-0.1.30-x86_64-pc-windows-msvc.zip
+840dbb4153fe4effec35bea4201d9ffa91a1cd27d9a134cba4ebea6f1dd7df7f  jmax-0.1.30-x86_64-pc-windows-msvc.zip.sha256
+1189d7edac3f0b238854437d6e18ee88cbfede01415f0cbe7fa4e6d63185e7c0  jmax-0.1.30-x86_64-unknown-linux-gnu.tar.gz
+d932c02e26214c527af249d1a3f7b4ca61b1725dff9f0ab222ee10294113409e  jmax-0.1.30-x86_64-unknown-linux-gnu.tar.gz.sha256
+6a5a8138c8c3c685374dba85ab042ca90401a4d0729fd6a9273f738384fba7c8  jmax_0.1.30_amd64.deb
+2d1ad60a6c4eb17e4a3ed3c3b0ef70dbe1f68d00db0db7895dc8ecdacd601cb3  jmax_0.1.30_amd64.deb.sha256
+712e6c7f78f661159e5247cb1a79e3a04516d09c0a413f8ad4aaaaf4115505a6  jmax_0.1.30_arm64.deb
+5f82edcde9194972fe41ea3707a6e8ea5b24f14d17f9dbd0306b731d2e968357  jmax_0.1.30_arm64.deb.sha256
+PASS all 19 release assets downloaded and byte-matched

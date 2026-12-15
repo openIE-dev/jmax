@@ -1,0 +1,16 @@
+Julia 1.11.9
+alias 1,9,7,4,1,9,7,4,1,2,3,4,9,7,4
+repeated 20,9,7,30
+overlap 20,20,9,7
+repeated_view 9,2,3,9,9,3
+live 1,8,3,1,8,3
+slab 1,2,9,8,5,42,7,8
+corrected 2,4,3,6,4,10,5,12
+original 2,4,3,0,4,10,5,0
+delta 0,0,0,6,0,0,0,12
+second 4,6,10,12
+GNU Octave 11.1.0
+copies 1,2,3,4,1,9,3,4,2,7,4
+repeated 20,9,7,30
+overlap 20,20,9,7
+snapshot 1,2,3,1,8,3

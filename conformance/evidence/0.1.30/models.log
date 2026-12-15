@@ -1,0 +1,13 @@
+89afce9d1863ee3744442ce420749758fa6b28658bf5be4908a4ba7f69c0545d  examples/models_030/README.md
+7cec38fda5076ecbe5c8210156b3b956bc4859e7951517b54faee2d3eabd5c63  examples/models_030/deployment.json
+a279fd34988ff613108e983a4999a9455114d03a0c2ba8ece134a5435616e1b6  examples/models_030/reference.R
+3cb869e4ea86d8a6d66f1141acc092e91b55ef26576ca8586e5fafe5cd7827ee  examples/models_030/reference.txt
+978ebeca705a3ea4ee0efda662b6696c2b3aa634de74a5cd06ed0aa42aa0deaf  examples/models_030/render.py
+7bca3c93f0793b720fba834c90290dde0e7b00a4911870faccd99556872630e2  examples/models_030/verify_models.py
+x86_64-unknown-linux-gnu PASS 19 R controls, 172 values, HTML tables, 24 rejections and recovery 493932a85eb8119b95521cbdf06df462de03f908d4f5104396052e059f39e27a
+aarch64-unknown-linux-gnu PASS 19 R controls, 172 values, HTML tables, 24 rejections and recovery 2e3d19063393553282153a3e18525706a135c5094008a081bde11a8643980303
+aarch64-apple-darwin PASS 19 R controls, 172 values, HTML tables, 24 rejections and recovery c6b9ff0c5473da6c881bd74226d9631854ff9cbec5505b9a2197afc12e476220
+x86_64-apple-darwin PASS 19 R controls, 172 values, HTML tables, 24 rejections and recovery 0b1bea90f548865d1e84179ccd8a3924902b0eefce14f88602f9a85c458cd41b
+x86_64-pc-windows-msvc PASS 19 R controls, 172 values, HTML tables, 24 rejections and recovery 77b45039c0c24c4119ee1aed6ff73f386e692043141c430bf13a422cfa6e8277
+PASS offline Chromium 390 5 analyses, 4 plots, 198 cells b942b84723cd246639590b79496a2c0893d206d143b6f4f4116192fd259c3c17
+PASS offline Chromium 1280 5 analyses, 4 plots, 198 cells b942b84723cd246639590b79496a2c0893d206d143b6f4f4116192fd259c3c17

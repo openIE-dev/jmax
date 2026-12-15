@@ -1,0 +1,17 @@
+113b7907211799e67aa42ac607c2441f6ddcdc171601d29800b051141c7490a2  examples/domains/README.md
+c654a69910d6e52862db292d999a8ffb1a133001c3ddc7b6ce939675cb062083  examples/domains/domains.json
+a6f8d3a5850681fcf7b153488c3e73a2022c639409aeda86417b72cf96f67ff6  examples/domains/reference.py
+4f1fd45ff3c34c30180f3c0d029fd3276aff4da5a4843a9209710b5fc17c444c  examples/domains/render.py
+9ee4daeacf145908f234b66fe1ecb28c499c1c820ef5cd885e483364747ac75f  examples/domains/report.py
+86d8572053898c3a781d30166e2860c109e8ce86360b102b15caf4f0de8be0d6  examples/domains/verify_domains.py
+13 rational cases, 12 assumption cases, 5 systems with SymPy 1.14.0
+13 rational cases, 12 assumption cases, 5 systems with SymPy 1.14.0
+c654a69910d6e52862db292d999a8ffb1a133001c3ddc7b6ce939675cb062083  reference.json
+a6f8d3a5850681fcf7b153488c3e73a2022c639409aeda86417b72cf96f67ff6  reference.py
+x86_64-unknown-linux-gnu PASS domains 30 controls, 16 rejections and recovery 493932a85eb8119b95521cbdf06df462de03f908d4f5104396052e059f39e27a
+aarch64-unknown-linux-gnu PASS domains 30 controls, 16 rejections and recovery 2e3d19063393553282153a3e18525706a135c5094008a081bde11a8643980303
+aarch64-apple-darwin PASS domains 30 controls, 16 rejections and recovery c6b9ff0c5473da6c881bd74226d9631854ff9cbec5505b9a2197afc12e476220
+x86_64-apple-darwin PASS domains 30 controls, 16 rejections and recovery 0b1bea90f548865d1e84179ccd8a3924902b0eefce14f88602f9a85c458cd41b
+x86_64-pc-windows-msvc PASS domains 30 controls, 16 rejections and recovery 77b45039c0c24c4119ee1aed6ff73f386e692043141c430bf13a422cfa6e8277
+PASS domains browser 390 30 cases edd18272d9a16b01dd8da8c8953e1fa659ea0821948289de87b84ce4b72ef7b6
+PASS domains browser 1280 30 cases edd18272d9a16b01dd8da8c8953e1fa659ea0821948289de87b84ce4b72ef7b6
