@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-52b49710.js";
+            window.path_to_searchindex_js = "searchindex-fc06fa88.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-66ba242f.js"></script>
@@ -941,6 +941,19 @@ convolve(x,h)
 <h1 id="the-jmax-command-line"><a class="header" href="#the-jmax-command-line">The <code>jmax</code> command line</a></h1>
 <p><a href="#numerical-boundaries">Check integration, interpolation, special functions and roots</a> with <code>quad</code>, <code>interp</code>, <code>scalar</code> and <code>root</code>. Use <code>--json</code> for machine-readable values and diagnostics.</p>
 <p>Use <code>jmax --help</code> to list commands and <code>jmax &lt;command&gt; --help</code> for their options.</p>
+<h2 id="native-mcp-preview"><a class="header" href="#native-mcp-preview">Native MCP preview</a></h2>
+<p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/mcp-limits-v1">transport replay and binary hashes</a>
+identify the updated Linux and Apple silicon builds. Run <code>jmax mcp</code> for
+newline-delimited JSON-RPC over standard input and output. The original
+0.1.33 installers predate these limits.</p>
+<p>A request may contain up to 1 MiB before the line feed. The server
+discards any excess through the end of that record and returns −32001.
+Malformed JSON or UTF-8 returns −32700. Each direct tool process has
+120 seconds and 2 MiB each for standard output and standard error.
+The encoded response limit is 8 MiB. Larger replies return −32002.
+A request without an ID cannot launch a tool. Use a dedicated working
+environment with trusted inputs. The process retains the permissions of
+the user who launched it.</p>
 <h2 id="format-a-source-file"><a class="header" href="#format-a-source-file">Format a source file</a></h2>
 <p>In <a href="https://charlot-lang.dev/studio/">Studio</a>, open a JMax file and choose <strong>Format</strong> or press <strong>Alt + Shift + F</strong>. On macOS, Alt is Option. Undo restores all spacing in one step. Formatting does not execute a script. If the parser reports an error, fix it in the original source and try again.</p>
 <p>In JMax 0.1.33, try the same <a href="https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format">two-instrument calibration</a>. Run these commands from the example directory.</p>
