@@ -296,6 +296,16 @@ The [link comparison](https://github.com/openIE-dev/jmax/tree/main/examples/link
 
 A separate experiment compares radio, free-space optical, acoustic, JANUS baseline timing and guided fiber over 100 metres. Each carries 16 useful bits. Persistent blockage can defeat all three attempts. The [calculation record](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/links.log) includes active energy, delivery probability, airtime and expected delivered bits. These results use assumed probabilities. They do not demonstrate JANUS conformance or measured availability.
 
+## Packet delivery across CPU and GPU
+
+[Open the packet delivery lab](./accelerators.html) and train the first sample. Switch to CPU, rerun it, then compare the downloaded reports. The model estimates the chance that a message arrives given signal margin, energy reserve and network load. These two synthetic datasets illustrate how to check a design before collecting field observations.
+
+The same Rust trainer uses native CPU, Metal, CUDA or browser WebGPU. A browser without a usable adapter can run WebAssembly on the CPU. Automatic mode reports a fallback. Explicit hardware requests fail when unavailable. A failed computation after device selection returns an error.
+
+Each seed checks 300 values against an independent reference and 21 gradients against finite differences. The numerical limits are absolute. CPU and WebAssembly allow 1e-9 for the reference and 1e-8 for finite differences. GPU paths allow 1e-5 for both. Temperature selection and accuracy must agree exactly. The acceptance check also runs 65,536 training rows and rejects oversized input, parameters, row count, batch output and compute work.
+
+[Replay the study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/accelerators) or [inspect the four records](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/accelerators-0.1.0). Native commands require the experimental builds. These results establish numerical agreement for this model. They do not establish speed, power savings or performance on a commercial network.
+
 ## Interactive performance
 
 **JMax returned the first answer fastest on all four tasks. Julia, R and GNU Octave answered repeated edits faster.** In the variance study, an edit that took 6.568 ms in JMax took 0.076 ms in Octave. This is a substantial difference for a parameter sweep.

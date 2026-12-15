@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>JMax • Packet delivery lab</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--navy:#102c46;--teal:#007686;--rule:#cbd9df;--paper:#f6fafb;--muted:#426175}
+body{margin:0;color:var(--navy);font:16px/1.55 system-ui,sans-serif;background:var(--paper)}
+main,nav{max-width:1150px;padding:0 clamp(18px,4vw,54px);margin:auto}
+header{background:var(--navy);color:white}nav{height:68px;display:flex;gap:16px;align-items:center}
+strong{font-size:23px;letter-spacing:-1px}nav span{color:#add8de}nav a{margin-left:auto;color:white}
+a{color:var(--teal);text-underline-offset:3px}h1,h2,p{margin:0}
+h1{letter-spacing:-.04em;font-size:clamp(33px,5vw,52px);line-height:1.1;margin:38px 0 13px}
+h2{font-size:21px;letter-spacing:-.02em}
+p{color:var(--muted);max-width:77ch}
+.grid{background:white;display:grid;grid-template-columns:285px minmax(0,1fr);border:1px solid var(--rule);margin:30px 0 22px}
+aside,section{min-width:0;padding:clamp(17px,3vw,30px)}aside{border-right:1px solid var(--rule)}
+label,small,#status,footer{font-size:14px;display:block}label{font-weight:650;margin:17px 0 6px}
+select,button,input{width:100%;min-width:0;font:inherit;color:inherit}button,select{cursor:pointer;border:1px solid #a7bbc7;background:white;padding:10px;border-radius:5px}
+input{font-size:13px}button{font-weight:650;margin-top:12px}button:disabled{opacity:.5;cursor:default}
+#run{background:var(--teal);color:white;border-color:transparent;margin-top:22px}
+#status{margin-top:20px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;color:var(--teal)}#status[data-error]{color:#a12920}
+small{margin-top:6px;color:var(--muted)}#plot{width:100%;display:block;margin:17px 0 15px}svg text{fill:var(--muted);font-size:15px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{border-top:1px solid var(--rule);padding:9px 2px;text-align:right}th:first-child,td:first-child{text-align:left}
+th{font-size:14px}#details{padding-top:14px}summary{cursor:pointer;font-weight:600}details p{padding-top:9px}footer{margin:18px 0 48px}
+@media(max-width:760px){.grid{grid-template-columns:100%}aside{border:0;border-bottom:1px solid var(--rule)}nav span{display:none}nav{height:57px}h1{margin-top:25px}td,th{font-size:13px}svg text{font-size:20px}}
+</style>
+<header><nav><strong>JMax</strong><span>Computational science</span><a href="./parity.html">Coverage guide</a></nav></header>
+<main>
+<h1>Packet delivery lab</h1>
+<p>Train a model to estimate whether a message will arrive given signal margin, energy reserve and network load. Compare its predictions with held-out outcomes.</p>
+<div class="grid">
+<aside>
+<h2>Training run</h2>
+<label for="data">Data source</label>
+<select id="data"><option value="719">Demo · seed 719</option><option value="20261215">Demo · seed 20261215</option><option value="custom">Local network file</option></select>
+<div id="pick" hidden><label for="file">Network JSON · 8 MiB max</label><input type="file" accept=".json" id="file"></div>
+<label for="backend">Compute device</label>
+<select id="backend"><option value="auto">Automatic</option><option value="cpu">CPU · WebAssembly</option><option value="webgpu">Require WebGPU</option></select>
+<small>Automatic tries a hardware adapter first. If unavailable, it uses the CPU.</small>
+<button id="run">Train model</button>
+<button id="export" disabled>Download report</button>
+<div id="status" role="status" aria-live="polite">Loading model…</div>
+</aside>
+<section>
+<h2>Training loss</h2>
+<small id="summary">Mean log loss by epoch</small>
+<svg id="plot" viewBox="0 0 620 238" role="img" aria-label="Training loss by epoch"></svg>
+<h2>Held-out performance</h2>
+<small id="sample">Lower scores are better.</small>
+<table aria-label="Calibration results">
+<thead><tr><th>Metric</th><th>Raw</th><th>Calibrated</th></tr></thead>
+<tbody id="scores"></tbody>
+</table>
+<small id="details"></small>
+</section>
+</div>
+<details><summary>How to interpret the results</summary>
+<p>The model learns from the training split. A separate validation split selects a temperature that rescales confidence. A temperature of 1 leaves the predictions unchanged. The final table uses only the test split.</p>
+<p>Log loss penalizes confident mistakes. The Brier score measures mean squared probability error. Calibration error compares mean confidence and observed delivery in each bin. A lower training loss alone cannot establish field reliability.</p>
+<p>The bundled examples are synthetic. Local files stay in this browser. Use a <a href="./compute/input-719.json" download>sample network file</a> as a template. Rust performs the same ordered reductions and scoring on each path. WebGPU computes per-example gradients in single precision.</p>
+</details>
+<footer><a href="./dashboard.html">Completion dashboard</a> &nbsp;·&nbsp; <a href="./calibration.html">Reference study</a></footer>
+</main>
+<script type="module" src="./compute/lab.js"></script>
+</html>

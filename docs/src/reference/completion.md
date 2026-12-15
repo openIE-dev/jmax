@@ -1,12 +1,12 @@
 # JMax completion tracker
 
-**83.3% verified** · 100 of 120 criteria · 20 remaining · 2026-12-15
+**84.2% verified** · 101 of 120 criteria · 19 remaining · 2026-12-15
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
 Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.
 
-2 workflows passed on 0.1.33. 12 additional workflows passed in Studio. 1 workflow passed in Notebook with offline replay. 3 workflows passed with Rust companions. 82 retain earlier evidence and await a new run. Each workflow counts once.
+2 workflows passed on 0.1.33. 12 additional workflows passed in Studio. 1 workflow passed in Notebook with offline replay. 3 workflows passed with Rust companions. 1 workflow passed across CPU, Metal, WebGPU and CUDA. 82 retain earlier evidence and await a new run. Each workflow counts once.
 
 ## Release history
 
@@ -63,8 +63,9 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [notebook-history-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/notebook-history-0.1.0) · Notebook and offline replay | 98/120 | 81.7% | [L05](#track-l) | — |
 | [migrate-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/migrate-0.1.0) · Rust companion | 99/120 | 82.5% | [S05](#track-s) | — |
 | [performance-0.1.33](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/performance-0.1.33) · Native performance | 100/120 | 83.3% | [T05](#track-t) | — |
+| [accelerators-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/accelerators-0.1.0) · Hardware replay | 101/120 | 84.2% | [T03](#track-t) | — |
 
-[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · [Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · [Compare interactive performance](./parity.md#interactive-performance) · [Migrate a study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) · [Restore a shared notebook](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history) · [Debug a radio budget](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger) · [Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · [Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · [Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · [Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
+[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · [Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · [Train a delivery model](./accelerators.html) · [Compare interactive performance](./parity.md#interactive-performance) · [Migrate a study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) · [Restore a shared notebook](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history) · [Debug a radio budget](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger) · [Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · [Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · [Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · [Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
 ## Delivery phases
 
@@ -72,7 +73,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 |---|---:|---:|
 | 1 · Foundations | 19/25 | 76% |
 | 2 · Scientific workflows | 47/50 | 94% |
-| 3 · Extension and scale | 28/30 | 93.3% |
+| 3 · Extension and scale | 29/30 | 96.7% |
 | 4 · Customer studies | 6/10 | 60% |
 | 5 · Independent acceptance | 0/5 | 0% |
 
@@ -99,7 +100,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [Q · Engineering delivery](#track-q) | ThermoEdge · GIS | 5/5 | 100% |
 | [R · Graphical modeling](#track-r) | MathWorks Simulink | 4/5 | 80% |
 | [S · Packages and interoperation](#track-s) | Julia Pkg · R · Python | 5/5 | 100% |
-| [T · Performance and scale](#track-t) | Julia · GPU computing | 4/5 | 80% |
+| [T · Performance and scale](#track-t) | Julia · GPU computing | 5/5 | 100% |
 | [U · Reliability and security](#track-u) | All targets | 2/5 | 40% |
 | [V · Distribution and releases](#track-v) | All targets | 2/5 | 40% |
 | [W · Human workflows](#track-w) | All targets | 1/5 | 20% |
@@ -338,13 +339,13 @@ Phase 3 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 
 <a id="track-t"></a>
 
-### T · Performance and scale — 80%
+### T · Performance and scale — 100%
 
 Phase 3 · Inputs from [C](#track-c), [S](#track-s) · [All workstreams](#workstreams)
 
 - **T01 · Verified · 100%** — Check sparse parallel multiplication determinism, tensor operations and bounded session cache eviction in the Rust library. Verified on 0.1.31. [native.txt](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/native.txt#L706)
 - **T02 · Verified · 100%** — Record cold startup, warm latency, peak memory, throughput and energy on pinned hosts with raw, repeatable baselines. Verified on 0.1.16. [frame-a.json](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/frame-a.json#L3) [frame-b.json](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/frame-b.json#L3) [baseline.py](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/baseline.py#L17) [payload.log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/payload.log#L1)
-- **T03 · Open · 0%** — Check CPU, Metal, WebGPU and CUDA results, fallbacks, error bounds and allocation limits on appropriate hardware.
+- **T03 · Verified · 100%** — Check CPU, Metal, WebGPU and CUDA results, fallbacks, error bounds and allocation limits on appropriate hardware. Verified on accelerators-0.1.0. Packet delivery model on CPU, Metal, browser WebGPU and CUDA. Both seeds passed all 300 values and 21 gradient checks per run. Includes CPU fallback, strict device requests, the 65,536-row case and five rejected limits. Native builds are experimental. [Manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/accelerators-0.1.0/manifest.json) [Linux CPU](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/accelerators-0.1.0/cpu.json) [Metal](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/accelerators-0.1.0/metal.json) [CUDA](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/accelerators-0.1.0/cuda.json) [WebGPU and WASM](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/accelerators-0.1.0/browser.json)
 - **T04 · Verified · 100%** — Schedule parallel jobs with seeds, checkpoints, cancellation, recovery and reproducible reductions across machines. Verified on batch-0.1.0. Rust companion for JMax 0.1.33. Matched 128 seeded scalar results and their reduction on two Linux x86-64 hosts, with cancellation, checkpoint repair and transfer. [Runner manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/batch-0.1.0/batch.json) [First host](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/batch-0.1.0/host-a.json) [Second host](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/batch-0.1.0/host-b.json) [Moved checkpoints](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/batch-0.1.0/migration.json)
 - **T05 · Verified · 100%** — Publish workload-specific comparisons against incumbents and reject unexplained regressions over the declared performance budget. Verified on performance-0.1.33. JMax 0.1.33 and 0.1.32, Julia, R and GNU Octave on one Linux CPU. All four workload budgets passed. JMax started faster and took longer on warm edits than all three references. Rejection tests cover a slowdown, missing data and a wrong answer. [Protocol manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/performance-0.1.33/manifest.json) [Raw samples](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/performance-0.1.33/raw.json) [Timing and memory](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/performance-0.1.33/report.json) [Rejection checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/performance-0.1.33/challenge.json)
 

@@ -1,5 +1,7 @@
 # JMax acceptance ledger
 
+[Train a packet delivery model](https://openie-dev.github.io/jmax/reference/accelerators.html) in your browser or [replay the independent checks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/accelerators) for CPU, Metal, WebGPU and CUDA. The lab accepts local JSON and exports a scored report.
+
 [Compare JMax with Julia, R and GNU Octave](https://openie-dev.github.io/jmax/reference/parity.html#interactive-performance) on four workloads. [Replay the regression check](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/performance) against the [raw timings and answers](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/performance-0.1.33).
 
 [Migrate a radio study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) from selected MATLAB, Octave, Julia, R and Wolfram inputs. The Rust companion reports unsupported syntax before execution. [View the two-platform results](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/migrate-0.1.0). Native MATLAB and Mathematica comparisons remain open.

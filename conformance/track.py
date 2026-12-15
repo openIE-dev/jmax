@@ -1157,6 +1157,9 @@ def history(base, current, partial=()):
         if version.startswith(("batch-", "certify-", "migrate-")):
             timeline.append((version, rows, " · Rust companion"))
             continue
+        if version.startswith("accelerators-"):
+            timeline.append((version, rows, " · Hardware replay"))
+            continue
         if version.startswith("performance-"):
             timeline.append((version, rows, " · Native performance"))
             continue
@@ -1181,7 +1184,7 @@ def history(base, current, partial=()):
                     suffix = f" · [{tag}]({REPO}/releases/tag/{tag})"
         gains = "Baseline" if prior is None else links(ids - prior)
         losses = "—" if prior is None else links(prior - ids)
-        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith(("studio-", "batch-", "certify-", "migrate-", "performance-", "notebook-history-"))
+        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith(("studio-", "batch-", "certify-", "migrate-", "performance-", "accelerators-", "notebook-history-"))
                 else f"{REPO}/releases/tag/v{version}")
         output.append(f"| [{version}]({link}){suffix} | {a}/{b} | {percent} | {gains} | {losses} |")
         prior = ids
@@ -1191,6 +1194,7 @@ def history(base, current, partial=()):
 def render(base=BASE):
     plan, meta, baseline = score(base)
     rows = [r.copy() for r in baseline]
+    import accelerator_evidence as devices
     import performance_evidence as perf
     import migration_evidence as migration
     import history_evidence as notebook_log
@@ -1416,6 +1420,16 @@ def render(base=BASE):
                    evidence=" ".join(f"{root}/{name}" for name in perf.LABELS))
         origins["T05"] = perf.ID
         partial.append((perf.ID, [r.copy() for r in rows], 1))
+        record = devices.check(base, load, digest)
+        date = max(date, record["tested"])
+        root = f"{REPO}/blob/main/conformance/evidence/{devices.ID}"
+        row = next(r for r in rows if r["id"] == "T03")
+        require(row["state"] == "open", "Conflicting accelerator study")
+        row.update(credit=1, completion="100%", state="verified",
+                   note="Packet delivery model on CPU, Metal, browser WebGPU and CUDA. Both seeds passed all 300 values and 21 gradient checks per run. Includes CPU fallback, strict device requests, the 65,536-row case and five rejected limits. Native builds are experimental.",
+                   evidence=" ".join(f"{root}/{name}" for name in devices.LABELS))
+        origins["T03"] = devices.ID
+        partial.append((devices.ID, [r.copy() for r in rows], 1))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
@@ -1424,11 +1438,13 @@ def render(base=BASE):
         studio = sum(v.startswith("studio-") for v in origins.values())
         companions = sum(v.startswith(("batch-", "certify-", "migrate-")) for v in origins.values())
         notebooks = sum(v.startswith("notebook-history-") for v in origins.values())
-        older = tally(rows)[0] - fresh - studio - companions - notebooks
+        hardware = sum(v == devices.ID for v in origins.values())
+        older = tally(rows)[0] - fresh - studio - companions - notebooks - hardware
         coverage = (f"{fresh} workflow{'' if fresh == 1 else 's'} passed on {latest}. "
                     f'{studio} additional workflows passed in Studio. '
                     f'{notebooks} workflow passed in Notebook with offline replay. '
                     f'{companions} workflows passed with Rust companions. '
+                    f'{hardware} workflow passed across CPU, Metal, WebGPU and CUDA. '
                     f'{older} retain earlier evidence and await a new run. Each workflow counts once.')
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(rows[0]), lineterminator="\n")
@@ -1448,6 +1464,7 @@ def render(base=BASE):
         *history(base, (meta["version"], baseline), partial), "",
         "[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · "
         "[Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · "
+        "[Train a delivery model](./accelerators.html) · "
         "[Compare interactive performance](./parity.md#interactive-performance) · "
         "[Migrate a study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) · "
         "[Restore a shared notebook](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history) · "
@@ -1483,6 +1500,8 @@ def render(base=BASE):
 
     def proof_link(url):
         file = url.rsplit("/", 1)[-1].split("#", 1)[0]
+        if f"/{devices.ID}/" in url:
+            return f"[{devices.LABELS[file]}]({url})"
         if f"/{perf.ID}/" in url:
             return f"[{perf.LABELS[file]}]({url})"
         if f"/{migration.ID}/" in url:

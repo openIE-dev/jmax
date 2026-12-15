@@ -506,7 +506,7 @@ class Coverage(unittest.TestCase):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["A03", "A05", "B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "Q02", "S05", "T04", "T05", "U05"])
+                          if int(r["credit"]) != b["credit"]], ["A03", "A05", "B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "Q02", "S05", "T03", "T04", "T05", "U05"])
         assignment = next(r for r in rows if r["id"] == "B05")
         self.assertEqual(assignment["note"], "Verified on 0.1.31.")
         self.assertIn("mutation-native.json", assignment["evidence"])
@@ -520,7 +520,7 @@ class Coverage(unittest.TestCase):
     def test_partial_release_cannot_double_count(self):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
-        verified.update(("A03", "A05", "C05", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "Q02", "S05", "T04", "T05", "U05"))
+        verified.update(("A03", "A05", "C05", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "Q02", "S05", "T03", "T04", "T05", "U05"))
         for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
@@ -1139,6 +1139,27 @@ class Coverage(unittest.TestCase):
         from performance_evidence import ID as performance_id
         measured = next(line for line in lines if line.startswith(f"| [{performance_id}]("))
         self.assertIn("Native performance | 100/120 | 83.3% | [T05](#track-t) | — |", measured)
+
+        from accelerator_evidence import ID as device_id
+        measured = next(line for line in lines if line.startswith(f"| [{device_id}]("))
+        self.assertIn("Hardware replay | 101/120 | 84.2% | [T03](#track-t) | — |", measured)
+
+    def test_hardware_requires_every_host_and_manifest(self):
+        from accelerator_evidence import check, ID, LABELS
+        from track import load, digest
+        rows = {r["id"]: r for r in csv.DictReader(io.StringIO(render(self.base)["completion.csv"]))}
+        self.assertEqual(rows["T03"]["state"], "verified")
+        self.assertIn(f"Verified on {ID}. Packet delivery", rows["T03"]["note"])
+        for name in LABELS:
+            with self.subTest(name=name):
+                path = self.base / "evidence" / ID / name
+                original = path.read_bytes()
+                try:
+                    path.write_bytes(original + b"changed")
+                    with self.assertRaisesRegex(ValueError, "Invalid accelerator"):
+                        check(self.base, load, digest)
+                finally:
+                    path.write_bytes(original)
 
     def test_performance_requires_protocol_and_complete_results(self):
         from performance_evidence import check, ID, LABELS
