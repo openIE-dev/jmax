@@ -1,0 +1,8 @@
+jmax 0.1.20
+PASS left join sample float [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]
+PASS left join station text ['001', '002', '001', '001', '002', '001', '003', '002']
+PASS left join day text ['2024-03-01', '2024-02-28', '2024-02-28', '2024-02-29', '2024-02-29', '2024-03-01', '2024-03-02', '2024-03-02']
+PASS left join band text ['mid', 'low', 'mid', 'low', 'mid', 'mid', 'low', 'low']
+PASS left join mw float [8.0, 3.0, 4.0, None, 7.0, 10.0, 12.0, 5.0]
+PASS left join label text ['North', 'Sud', 'North', 'North', 'Sud', 'North', None, 'Sud']
+Remaining comparisons require ordered factor levels, dates, grouped windows and a pivot.

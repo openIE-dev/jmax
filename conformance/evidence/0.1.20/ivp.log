@@ -1,0 +1,12 @@
+JMax SHA256 49707c944b0e46d76fb6c472fe7aec9ec97c0c2fba1651a6aba0cd057aa43797
+PASS rk45 rate=1 rtol=1e-05 dense=21 max_abs=4.972e-07
+PASS rk45 rate=1 rtol=1e-08 dense=21 max_abs=8.238e-10
+PASS rk45 terminal 0 to 3 at 0.3
+PASS rk45 terminal 1 to -2 at 0.7
+PASS rk45 9 invalid requests failed without a result
+PASS rosenbrock rate=1000 rtol=1e-05 dense=22 max_abs=2.372e-06
+PASS rosenbrock rate=1000 rtol=1e-08 dense=22 max_abs=2.2e-09
+PASS rosenbrock terminal 0 to 3 at 0.3
+PASS rosenbrock terminal 1 to -2 at 0.7
+PASS rosenbrock 9 invalid requests failed without a result
+PASS 8 analytic integrations and 20 rejected requests

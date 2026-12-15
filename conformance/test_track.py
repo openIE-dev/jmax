@@ -502,11 +502,16 @@ class Coverage(unittest.TestCase):
         meta["files"][name] = digest(p)
         manifest.write_text(json.dumps(meta))
 
-    def test_matrix_coverage_does_not_change_baseline(self):
+    def test_array_and_matrix_coverage_do_not_change_baseline(self):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["B04", "C05"])
+                          if int(r["credit"]) != b["credit"]], ["B04", "B05", "C05"])
+        assignment = next(r for r in rows if r["id"] == "B05")
+        self.assertEqual(assignment["note"], "Verified on 0.1.20.")
+        self.assertIn("mutation-native.json", assignment["evidence"])
+        self.assertIn("mutation-wasm.json", assignment["evidence"])
+        self.assertIn("mutation-browser.json", assignment["evidence"])
         row = next(r for r in rows if r["id"] == "C05")
         self.assertEqual(row["note"], "Verified on 0.1.17.")
         self.assertEqual(row["credit"], "1")
@@ -516,7 +521,7 @@ class Coverage(unittest.TestCase):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
         verified.add("C05")
-        for version in ("0.1.17", "0.1.18", "0.1.19"):
+        for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
         self.assertEqual(verified, {r["id"] for r in rows if int(r["credit"])})
@@ -525,9 +530,9 @@ class Coverage(unittest.TestCase):
                 continue
             version = row["note"].split()[2].rstrip(".")
             self.assertTrue(all(f"/{version}/" in url for url in row["evidence"].split()))
-        for key in ("C01","C02","C03","C04","C05","B04"):
+        for key in ("C01","C02","C03","C04","C05","B04","B05"):
             self.assertIn(key, verified)
-        latest = {r["id"] for r in rows if "Verified on 0.1.19." in r["note"]}
+        latest = {r["id"] for r in rows if "Verified on 0.1.20." in r["note"]}
         self.assertEqual(latest, {r["id"] for r in partial if r["credit"]})
 
     def test_assignment_receipt_must_match_platform(self):
@@ -558,6 +563,35 @@ class Coverage(unittest.TestCase):
         p.write_text(json.dumps(data))
         meta["files"][name] = digest(p)
         manifest.write_text(json.dumps(meta))
+
+    def alter_update(self, filename, change):
+        from track import digest
+        manifest = self.base / "partial/0.1.20/baseline.json"
+        meta = json.loads(manifest.read_text())
+        p = self.base / "evidence/0.1.20" / filename
+        data = json.loads(p.read_text())
+        change(data)
+        p.write_text(json.dumps(data))
+        meta["files"][filename] = digest(p)
+        manifest.write_text(json.dumps(meta))
+
+    def test_loop_update_must_observe_the_next_value(self):
+        self.alter_update("mutation-native.json", lambda d: d["live"].update(result=d["snapshot"]["result"]))
+        with self.assertRaisesRegex(ValueError, "live differs"):
+            render(self.base)
+
+    def test_repeated_view_write_reaches_all_aliases(self):
+        self.alter_update("mutation-wasm.json", lambda d: d["repeated_view"]["result"]["numeric"].__setitem__(4, 1))
+        with self.assertRaisesRegex(ValueError, "repeated_view differs"):
+            render(self.base)
+
+    def test_browser_copy_stays_independent(self):
+        def corrupt(d):
+            fields = d["live-390"]["repaired"]
+            fields["original"]["array"] = fields["corrected"]["array"]
+        self.alter_update("mutation-browser.json", corrupt)
+        with self.assertRaisesRegex(ValueError, "repair differs"):
+            render(self.base)
 
     def test_array_misaligned_broadcast(self):
         self.alter_array("arrays-wasm.json", lambda d:
@@ -659,14 +693,16 @@ class Coverage(unittest.TestCase):
 
     def test_history_includes_cumulative_partial_scores(self):
         lines = render(self.base)["completion.md"].splitlines()
-        def record(version):
+        def record(version, verified=40):
             found = [line for line in lines if line.startswith(f"| [{version}](")]
             self.assertEqual(len(found), 1)
-            self.assertIn("40 verified on this release", found[0])
+            self.assertIn(f"{verified} verified on this release", found[0])
             return [field.strip() for field in found[0].split("|")[2:-1]]
         self.assertEqual(record("0.1.17"), ["69/120", "57.5%", "[C05](#track-c)", "—"])
         self.assertEqual(record("0.1.18"), ["70/120", "58.3%", "[B04](#track-b)", "—"])
         self.assertEqual(record("0.1.19"), ["70/120", "58.3%", "—", "—"])
+
+        self.assertEqual(record("0.1.20", 41), ["71/120", "59.2%", "[B05](#track-b)", "—"])
 
     def test_history_is_recomputed(self):
         old = self.base/'history'/'0.1.7'/'results.json'

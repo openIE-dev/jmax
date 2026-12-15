@@ -81,3 +81,7 @@ The dashboard attributes each criterion to the newest accepted evidence from the
 ### Assignment diagnostics in 0.1.19
 
 The [0.1.19 replay](partial/0.1.19/) repeats 40 workflows. B04 uses the 0.1.18 comparison with only its required executable version changed. Its additional [assignment checks](../examples/conformance/development/indexed-writes/) must identify the same five binaries and pass recovery checks at both viewport widths before and after deployment. Rerun any 0.1.18 function that assigned to an array element with an explicit replacement value. B05 still requires mutation and aliasing semantics. Rejecting an unsupported operation earns no additional credit.
+
+### Indexed changes in 0.1.20
+
+The [0.1.20 replay](partial/0.1.20/) records B05 and repeats 40 previously accepted workflows. Its [executable study](../examples/arrays/) compares the values seen during iteration with both Julia 1.11.9 and GNU Octave 11.1.0. The final stored array alone cannot distinguish the two behaviors. The ledger checks independent snapshots, aliases, overlapping and repeated destinations, and the original, corrected and difference arrays exported from Studio at both widths. The five native executable hashes must match those recorded for B04. This evidence covers the named workflow. MATLAB equivalence and mutations across function boundaries remain unverified.

@@ -1040,11 +1040,14 @@ def score(base=BASE, snapshot=None):
                     validate_runtime(evidence["runtime-proofs.log"], meta["rust"])
                 if key in WEB_TESTS:
                     validate_web(evidence, meta, key)
-                if key == "B04":
+                if key in ("B04","B05"):
                     from array_reference import validate_arrays
                     for feature in ("L03", "L04"):
                         validate_web(evidence, meta, feature)
                     validate_arrays(base, meta, evidence, load, digest)
+                    if key == "B05":
+                        from array_reference import validate_updates
+                        validate_updates(base, meta, evidence, load, digest)
                 if key == "N04":
                     validate_iq(evidence, meta)
                 if key == "R01":
@@ -1146,7 +1149,7 @@ def render(base=BASE):
         study_labels = check_study(base, study, load, digest, validate_web)
         origins = {row["id"]:meta["version"] for row in rows if row["credit"]}
         # Only reviewed releases participate. A missing folder must stop generation.
-        releases = (study["version"], "0.1.18", "0.1.19")
+        releases = (study["version"], "0.1.18", "0.1.19", "0.1.20")
         for version in releases:
             folder = base / "partial" / version
             _, replay, checked = score(base, folder)
@@ -1163,7 +1166,9 @@ def render(base=BASE):
                               evidence=" ".join(f"{root}/{name}" for name in study_labels))
             else:
                 tag = replay["web"][:12]
-                study_labels.update({"writes.log":"Assignment checks", "arrays.log":"Platform checks", "arrays-native.json":"Native arrays",
+                study_labels.update({"mutation-native.json":"Native updates", "mutation-wasm.json":"WebAssembly updates",
+                                     "mutation-browser.json":"Receiver repairs", "comparisons.txt":"Julia and Octave",
+                                     "writes.log":"Assignment checks", "arrays.log":"Platform checks", "arrays-native.json":"Native arrays",
                                      "arrays-wasm.json":"WebAssembly arrays", "arrays-browser.json":"Receiver exports",
                                      f"web-{tag}.txt":"Candidate tests", f"live-{tag}.txt":"Production tests",
                                      f"site-{tag}.log":"Deployed files"})

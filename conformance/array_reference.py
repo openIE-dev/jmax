@@ -21,6 +21,10 @@ def validate_arrays(base, meta, logs, load, digest):
           "Mismatched array build")
     for name in ("bands.jm", "reference.jl", "reference.csv", "verify.py"):
         check(digest(source / name) + "  examples/arrays/" + name in lines, "Array study changed")
+    if version == "0.1.20":
+        replay = source / "verify_020.py"
+        check(replay.read_bytes() == (source / "verify.py").read_bytes().replace(b"0.1.18", b"0.1.20")
+              and digest(replay) + "  examples/arrays/verify_020.py" in lines, "Array replay changed")
     if version == "0.1.19":
         replay = source / "verify_019.py"
         check(replay.read_bytes() == (source / "verify.py").read_bytes().replace(b"0.1.18", b"0.1.19")
@@ -78,3 +82,47 @@ def validate_arrays(base, meta, logs, load, digest):
             fields = line.split(",")
             check(list(map(int,fields[:-1]))==[i%3,i//3%4,i//12]
                   and float(fields[-1])==reference["calibrated"]["values"][i], "Receiver CSV coordinate mismatch")
+
+
+def validate_updates(base, meta, logs, load, digest):
+    check = verify.check
+    version = meta["version"]
+    check(version == "0.1.20", "Unreviewed indexed assignment release")
+    path = base / "evidence" / version
+    lines = logs["arrays.log"]
+    for name in ("updates.jl", "updates.m", "updates.txt", "repair.jm", "verify_writes.py"):
+        check(digest(source / name) + "  examples/arrays/" + name in lines, "Mutation study changed")
+    check(logs["comparisons.txt"] == (source / "updates.txt").read_text().splitlines(),
+          "Mutation reference changed")
+    script = source / "verify_writes.py"
+    writes = [digest(script) + "  examples/arrays/verify_writes.py"]
+    for target in ("x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "aarch64-apple-darwin",
+                   "x86_64-apple-darwin", "x86_64-pc-windows-msvc"):
+        binary = next(row.split()[-1] for row in lines if row.startswith(target+" PASS 47 array scripts"))
+        writes.append(target+" PASS 9 mutation studies, 12 invalid writes, 3 function updates "+binary)
+    check(logs.get("writes.log") == writes, "Mutation receipts differ from tested binaries")
+    spec = spec_from_file_location("updates", script)
+    updates = module_from_spec(spec)
+    spec.loader.exec_module(updates)
+    check(len(updates.scripts()) == 9 and len(updates.INVALID) == 12, "Mutation inventory changed")
+    reference = updates.references()
+    check(reference["snapshot"] == [1,2,3,1,8,3] and reference["live"] == [1,8,3,1,8,3],
+          "Mutation iteration reference changed")
+    for engine in ("native", "wasm"):
+        updates.validate(load(path / f"mutation-{engine}.json"))
+    reports = load(path / "mutation-browser.json")
+    check(set(reports) == {"web-390","live-390","web-1350","live-1350"}, "Missing repair capture")
+    for name, row in reports.items():
+        stage, width = name.split("-")
+        log = logs[f'{stage}-{meta["web"][:12]}.txt']
+        check(log.count("Indexed, compound and slice writes, invalid target rejection and recovery PASS "+width)==1
+              and log.count(f"PASS repair {width} receiver corrections, shared window, original snapshot and delta")==1
+              and row["kernel"] == meta["kernel"], "Missing repair check")
+        captures = row["repaired"]
+        check(set(captures)=={"power","corrected","delta","second","original"}, "Incomplete repair exports")
+        for field, capture in captures.items():
+            dims = [4] if field == "second" else [2,4]
+            expected = reference["corrected" if field=="power" else field]
+            check(capture["name"] == field and capture["type"]=="ndarray" and
+                  capture["array"] == dict(ndims=len(dims),shape=dims,order="column-major",values=expected),
+                  "Receiver repair differs from Julia")
