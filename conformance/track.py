@@ -93,6 +93,33 @@ def validate_linux(evidence, version):
         require(len(set(hashes)) == 1, "Build, download and installed package disagree")
 
 
+def validate_replay(evidence, meta, key):
+    """Match the tested Linux executable to the downloaded archive and receipt."""
+    rows = evidence["payload.log"]
+    binary = rows[0].split()[0]
+    archive = f'jmax-{meta["version"]}-x86_64-unknown-linux-gnu.tar.gz'
+    require(len(binary) == 64 and rows[0] == binary + "  jmax"
+            and rows[1].endswith("  " + archive)
+            and rows[1] in evidence["download-revision.log"], "Wrong release payload")
+    if key == "C03":
+        log = evidence["complex.log"]
+        require(log[0] == "JMax SHA256 " + binary, "Wrong matrix executable")
+        entries = [line.split() for line in log if line.startswith("PASS ") and len(line.split()) == 4]
+        require([int(entry[1]) for entry in entries] == list(range(1,25))
+                and [sum(entry[2] == op for entry in entries) for op in ("eigh","qr","lstsq")] == [5,6,13],
+                "Incomplete comparison corpus")
+        require(0 <= float(log[-1].split()[-3]) <= 1e-10, "Matrix error exceeds tolerance")
+        return
+    log = evidence["offline.log"]
+    proof = json.loads("\n".join(evidence["proof.json"]))
+    validate_proof(proof, meta["version"])
+    require(proof["binary_sha256"] == binary and rows[0] in log, "Wrong verifier executable")
+    require(meta["files"]["proof.json"] + "  proof.json" in log, "Offline proof bundle differs")
+    require(meta["files"]["check-lean.py"] + "  check-lean.py" in log, "Wrong proof corpus")
+    require(sum(f"Verifier timeout test exit 2 after {n}s" in log for n in range(29,34)) == 1,
+            "Missing timeout within the deadline")
+
+
 def score(base=BASE, snapshot=None):
     plan = load(base / "scope-v1.json")
     folder = snapshot or base
@@ -131,6 +158,8 @@ def score(base=BASE, snapshot=None):
                         require(n is not None, f"{key} missing {line}")
                         positions.append(n)
                     links.append(f'{REPO}/blob/main/conformance/evidence/{meta["version"]}/{file}#L{min(positions)}')
+                if key in ("C03", "I05"):
+                    validate_replay(evidence, meta, key)
                 if key == "I02":
                     require("proof.json" in required, "Missing Lean receipts")
                     validate_proof(load(base / "evidence" / meta["version"] / "proof.json"), meta["version"])

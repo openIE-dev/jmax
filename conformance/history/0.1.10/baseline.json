@@ -1,0 +1,33 @@
+{
+  "scope": "eb92f72100449726a52b3ec05fce69963357081bfca93705587701be4fedd138",
+  "version": "0.1.10",
+  "tested": "2026-12-14",
+  "rust": "33527a186392626e3ba2d12381a52f9483015a32",
+  "web": "2ab45d545451109aa9bc7f48fef620c3e297711b",
+  "files": {
+    "checksums.log": "f667754ce0c326b833db57c009ad8f7af9e760973b5a73a98658520acec97655",
+    "compare.log": "30c4ac716ee773b580da5476dbb9083583cb05e970f6b28f530046c9ed344403",
+    "deadline.log": "9aa6462a8c08dd9853d7a055ed84758def37daabae7c5a5a9ea5a21183b31920",
+    "deb-amd64.log": "e016e10974af355def8c081d9c4cf4681f17a2ea0a041fac57c416a242d74413",
+    "deb-arm64.log": "a597ab4737cc61f0050cd661cf913674a180e89f0599ed21248b670c338e7031",
+    "docs-check.log": "8ae0faa606689fe95f39785e88607c2fee8f17e94afec94f185bb3acc5b8dfcb",
+    "download-revision.log": "3130ea2ae30c93f2107b79ec9e042846803e1abbc5fd7a12ffdb947e47889bc9",
+    "iteration.log": "b15893a59469101c4215706fae86dc4d91c2414c3452d608834daf9c16828da5",
+    "lean.log": "4f7074a776ab7a7aff04a196c519114a7a342ba97d71c646700c4d713648327a",
+    "linux-pack.log": "acd45f92621864ce14ab79a6611ed0bd5add76a9bf6b1bdb1d9594769cf6f0a7",
+    "live-browser.txt": "74cbe91bc1a7659d05ba6c64520484e393c443b55e51ef1bac2ee728bd1ccfdc",
+    "memory.log": "8f99640239b4605e91a9232eba3223741b6ac4d3b4bd056a595369f412178a7b",
+    "methods-julia.log": "fcf25480d45eb4000c1fd5fcbfc0c4e9ddac75053b164e571dd955df032eed4e",
+    "native.txt": "950c04d6fea50a401e711d5f1b1df7511356d17a080f9713c10f56064583a26f",
+    "proof.json": "7f0f24075030cfaa4e7fdd078e511922d5cc40a1d47e3295e5fd3d987a829ecc",
+    "rev-arm.log": "ac43d803de270d3763ca14e7f5d3314be009e2380269146047f8b72eb2763d8c",
+    "rev-fw1.log": "bc4a22f7963e0c2fbf697bfb9bec96046deb424b3d97af87dd18bb2d3f3ce7ad",
+    "runtime-proofs.log": "d329531c8d60426a6094f651d4131ca1e4740d878f24bf65012f52880ffc1491",
+    "site-check.log": "09a5ec0b906af2cc11e813cdf86976c3b6544d5a0f87b3dc6963334db90c9a51",
+    "spectrum.log": "08c0d8f1aaaa00f4b817d88d95cf6a05d42fdf789064967bbc2cb95919fa636b",
+    "tap-check.log": "94ec9b0b08bb15dead305988272a34880fca47194ab11cf74e6340174f293d23",
+    "verify.log": "f0a947eba4cbe83974a5ed4d354560a286e37f52a8594200b8ffa969aa6e2e36",
+    "wasm-result.log": "2568064dde767e7c76041198fbaf186ef0e5afb459aabf763ceae5ef18fece78",
+    "web-browser.txt": "b4c4c3b1b66b4438a6310fe8334cae80f94d8dd18b5e1d8e302afd1c4a90d5e3"
+  }
+}

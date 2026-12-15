@@ -96,6 +96,22 @@
       "lanczos::tests::eigenvector_residual_is_small"
     ]
   },
+  "C03": {
+    "native.txt": [
+      "test complex_eigen_qr_and_minimum_norm ... ok",
+      "test invalid_complex_requests_and_rank_data_fail_closed ... ok",
+      "pivot_extremes_and_validation ... ok"
+    ],
+    "complex.log": [
+      "mpmath 1.3.0 70 digits",
+      "Julia 1.11.9",
+      "PASS 24 complex matrices across Julia and mpmath"
+    ],
+    "payload.log": [
+      "  jmax",
+      "x86_64-unknown-linux-gnu.tar.gz"
+    ]
+  },
   "C04": {
     "spectrum.log": [
       "PASS 75 spectra, ranks and pseudoinverses vs Julia 1.11.9 including four Penrose identities"
@@ -201,6 +217,27 @@
       "PASS exact-fit rejection mutation failed its Lean obligation"
     ]
   },
+  "I05": {
+    "offline.log": [
+      "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "jmax 0.1.11",
+      "PASS missing verifier returned unverified and exit 2",
+      "PASS counterexample returned without verifier and exit 1",
+      "PASS deadline returned unverified and released temporary files",
+      "PASS Lean replay 6 checked theorems and 6 independently validated counterexamples"
+    ],
+    "native.txt": [
+      "test process_checks::deadline_interrupts_a_hung_process_and_cleans_the_claim ... ok",
+      "test process_checks::excessive_diagnostics_cannot_earn_a_receipt ... ok"
+    ],
+    "proof.json": [
+      "\"jmax\": \"jmax 0.1.11\"",
+      "\"binary_sha256\":"
+    ],
+    "payload.log": [
+      "  jmax"
+    ]
+  },
   "J01": {
     "native.txt": [
       "schema_types_scalar_array_and_flag",
@@ -297,15 +334,15 @@
   },
   "V01": {
     "checksums.log": [
-      "jmax-0.1.10-aarch64-apple-darwin.tar.gz: OK",
-      "jmax-0.1.10-aarch64-unknown-linux-gnu.tar.gz: OK",
-      "jmax-0.1.10-universal-macos.pkg: OK",
-      "jmax-0.1.10-x86_64-apple-darwin.tar.gz: OK",
-      "jmax-0.1.10-x86_64-pc-windows-msvc.msi: OK",
-      "jmax-0.1.10-x86_64-pc-windows-msvc.zip: OK",
-      "jmax-0.1.10-x86_64-unknown-linux-gnu.tar.gz: OK",
-      "jmax_0.1.10_amd64.deb: OK",
-      "jmax_0.1.10_arm64.deb: OK"
+      "jmax-0.1.11-aarch64-apple-darwin.tar.gz: OK",
+      "jmax-0.1.11-aarch64-unknown-linux-gnu.tar.gz: OK",
+      "jmax-0.1.11-universal-macos.pkg: OK",
+      "jmax-0.1.11-x86_64-apple-darwin.tar.gz: OK",
+      "jmax-0.1.11-x86_64-pc-windows-msvc.msi: OK",
+      "jmax-0.1.11-x86_64-pc-windows-msvc.zip: OK",
+      "jmax-0.1.11-x86_64-unknown-linux-gnu.tar.gz: OK",
+      "jmax_0.1.11_amd64.deb: OK",
+      "jmax_0.1.11_arm64.deb: OK"
     ],
     "docs-check.log": [
       "HTML byte matches 24 / 24"
@@ -315,10 +352,10 @@
     ],
     "tap-check.log": [
       "Syntax OK",
-      "Verified jmax-0.1.10-aarch64-apple-darwin.tar.gz",
-      "Verified jmax-0.1.10-x86_64-apple-darwin.tar.gz",
-      "Verified jmax-0.1.10-aarch64-unknown-linux-gnu.tar.gz",
-      "Verified jmax-0.1.10-x86_64-unknown-linux-gnu.tar.gz"
+      "Verified jmax-0.1.11-aarch64-apple-darwin.tar.gz",
+      "Verified jmax-0.1.11-x86_64-apple-darwin.tar.gz",
+      "Verified jmax-0.1.11-aarch64-unknown-linux-gnu.tar.gz",
+      "Verified jmax-0.1.11-x86_64-unknown-linux-gnu.tar.gz"
     ]
   },
   "V04": {
@@ -331,7 +368,7 @@
       "PASS amd64 debian:trixie new replay and purge",
       "PASS amd64 debian:trixie upgrade replay and purge",
       "PASS amd64 debian:bookworm rejected unmet libc6 dependency",
-      "PASS notices installed and 0.1.10 executable matches archive",
+      "PASS notices installed and 0.1.11 executable matches archive",
       "PASS proportional rows have rank 1"
     ],
     "deb-arm64.log": [
@@ -340,16 +377,16 @@
       "PASS arm64 debian:trixie new replay and purge",
       "PASS arm64 debian:trixie upgrade replay and purge",
       "PASS arm64 debian:bookworm rejected unmet libc6 dependency",
-      "PASS notices installed and 0.1.10 executable matches archive",
+      "PASS notices installed and 0.1.11 executable matches archive",
       "PASS proportional rows have rank 1"
     ],
     "rev-arm.log": [
-      "fbbd7cd25816c9284b1182a072f43e46253cd543b6993151c5b47102a0a42eea  jmax_0.1.10_amd64.deb",
-      "85bcac7ac5abd001594494a3998bbfd5ef49d5db816e88c5e8102417920231ef  jmax_0.1.10_arm64.deb"
+      "69eec6fcc42c6912630400e43701e55f92e7116f77bf27692a609bac60a40699  jmax_0.1.11_amd64.deb",
+      "af1e94bb9351d123aa962988d1adaec0d4f42fd64c8cac46a723cc17c2645654  jmax_0.1.11_arm64.deb"
     ],
     "rev-fw1.log": [
-      "fbbd7cd25816c9284b1182a072f43e46253cd543b6993151c5b47102a0a42eea  jmax_0.1.10_amd64.deb",
-      "85bcac7ac5abd001594494a3998bbfd5ef49d5db816e88c5e8102417920231ef  jmax_0.1.10_arm64.deb"
+      "69eec6fcc42c6912630400e43701e55f92e7116f77bf27692a609bac60a40699  jmax_0.1.11_amd64.deb",
+      "af1e94bb9351d123aa962988d1adaec0d4f42fd64c8cac46a723cc17c2645654  jmax_0.1.11_arm64.deb"
     ]
   },
   "W01": {

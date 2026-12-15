@@ -123,6 +123,25 @@ class Coverage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "installed package disagree"):
             validate_linux(records,"0.1.9")
 
+    def test_isolated_and_numerical_replay(self):
+        from track import validate_replay
+        path = self.base/'evidence/0.1.11'
+        meta = json.loads((self.base/'baseline.json').read_text())
+        if meta["version"] != "0.1.11":
+            meta = json.loads((self.base/'history/0.1.11/baseline.json').read_text())
+        records = {name:(path/name).read_text().splitlines() for name in meta["files"]}
+        for key, name, start in [
+            ("C03","complex.log","PASS 2 "), ("C03","complex.log","JMax SHA256 "),
+            ("I05","offline.log","Verifier timeout"), ("I05","offline.log",meta["files"]["proof.json"]),
+            ("I05","offline.log",meta["files"]["check-lean.py"]),
+            ("I05","download-revision.log",records["payload.log"][1])
+        ]:
+            with self.subTest(key=key, name=name, start=start):
+                validate_replay(records, meta, key)
+                altered = [line for line in records[name] if not line.startswith(start)]
+                with self.assertRaises(ValueError):
+                    validate_replay({**records, name:altered}, meta, key)
+
     def test_scope_change(self):
         (self.base/'scope-v1.json').write_text("[]")
         with self.assertRaises(ValueError):score(self.base)
