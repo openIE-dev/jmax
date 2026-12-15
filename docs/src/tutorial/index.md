@@ -67,21 +67,13 @@ Curve fitting is one command:
 jmax fit "a*exp(b*x)" data.csv --p0 1,0   # Levenberg–Marquardt, AD Jacobian
 ```
 
-## 5. Measure the energy
+## 5. Inspect an energy receipt
 
-Every solve prints an energy receipt: the exact FLOP count of the work, and what
-it cost. By default the joules are modelled and labelled `(est.)`.
-
-```bash
+```sh
 jmax heat --nx 700 --ny 700 --left 100 --right 0 --measure-energy
-# energy            : ≈ 7.5 GFLOP, 38.8 J (measured)
 ```
 
-With `--measure-energy` the joules come off the machine's own counters instead,
-minus an idle baseline, so the number is what the solve actually cost. A solve
-too short for the counters to resolve keeps its estimate rather than reporting a
-figure it cannot support. See
-[Measuring energy](../reference/simulation.md#measuring-energy).
+Check the label beside the joules. A valid hardware reading is marked `(measured)`. If the solve finishes too quickly or no supported counters are available, JMax keeps the `(est.)` value. See [Measuring energy](../reference/simulation.md#measuring-energy).
 
 ## Where to go next
 

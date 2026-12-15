@@ -1,45 +1,83 @@
-# Install
+# Install JMax 0.1.6
 
-JMax ships as a **self-contained prebuilt binary**: no toolchain, no compile step. The quickest path on macOS and Linux is Homebrew; otherwise grab the archive for your platform from the [latest GitHub Release](https://github.com/openIE-dev/jmax/releases/latest). Assets are named `jmax-<version>-<target>.tar.gz` (`.zip` on Windows), each with a `.sha256` checksum.
+[Download JMax for your platform](https://github.com/openIE-dev/jmax/releases/tag/v0.1.6).
+The archive contains the native command line program. No Rust toolchain is required.
+For an interactive editor, open [Studio](https://charlot-lang.dev/studio/)
+or the [Notebook](https://charlot-lang.dev/notebook/) in a browser.
 
-## Homebrew (macOS / Linux)
+## Native installers
 
-```bash
-brew install openie-dev/jmax/jmax
-jmax --version
-```
+Choose one installation method per computer to avoid shadowing the executable on your path. Verify the matching SHA-256 checksum on the [release page](https://github.com/openIE-dev/jmax/releases/tag/v0.1.6) before installation.
 
-## Download (macOS / Linux)
+- **macOS** — The [universal package](https://github.com/openIE-dev/jmax/releases/download/v0.1.6/jmax-0.1.6-universal-macos.pkg) installs both architectures at `/usr/local/bin/jmax`. It carries a Developer ID signature. Apple notarization is unconfirmed, so macOS may block installation.
+- **Windows** — The [x64 MSI](https://github.com/openIE-dev/jmax/releases/download/v0.1.6/jmax-0.1.6-x86_64-pc-windows-msvc.msi) installs to `C:\Program Files\JMax`. Run `& "$env:ProgramFiles\JMax\jmax.exe" --version` in PowerShell. The MSI is unsigned. The ZIP below is the portable option.
+- **Debian and Ubuntu** — Choose [amd64](https://github.com/openIE-dev/jmax/releases/download/v0.1.6/jmax_0.1.6_amd64.deb) or [arm64](https://github.com/openIE-dev/jmax/releases/download/v0.1.6/jmax_0.1.6_arm64.deb). Run `sudo apt install ./jmax_0.1.6_amd64.deb` with your downloaded filename. The package manager checks the C library requirement.
 
-```bash
-# Pick your target (see the list below); this example is Apple silicon.
-V=0.1.2
-T=aarch64-apple-darwin
-curl -fsSL "https://github.com/openIE-dev/jmax/releases/download/v$V/jmax-$V-$T.tar.gz" | tar xz
-sudo mv "jmax-$V-$T/jmax" /usr/local/bin/
-jmax --version
-```
+## macOS and Linux
 
-**Targets:**
+With Homebrew, install the release with `brew install openie-dev/jmax/jmax`.
+For an existing installation run `brew update` and `brew upgrade jmax`.
 
-| Platform | `<target>` |
+For a standalone installation, choose the target that matches your computer.
+
+| Platform | Target |
 |---|---|
-| macOS (Apple silicon) | `aarch64-apple-darwin` |
-| macOS (Intel) | `x86_64-apple-darwin` |
-| Linux x86-64 | `x86_64-unknown-linux-gnu` |
-| Linux arm64 | `aarch64-unknown-linux-gnu` |
-| Windows x86-64 | `x86_64-pc-windows-msvc` (`.zip`) |
+| macOS on Apple silicon | `aarch64-apple-darwin` |
+| macOS on Intel | `x86_64-apple-darwin` |
+| Linux on x86-64 | `x86_64-unknown-linux-gnu` |
+| Linux on ARM64 | `aarch64-unknown-linux-gnu` |
 
-## Windows
+This example installs the Apple silicon build for your user account.
+Set `target` to another value from the table as needed.
 
-Download the `x86_64-pc-windows-msvc` `.zip` from the [Releases page](https://github.com/openIE-dev/jmax/releases/latest), unzip it, and put `jmax.exe` somewhere on your `PATH`.
-
-## No install: run it in your browser
-
-[play.charlot-lang.dev](https://play.charlot-lang.dev) runs the JMax evaluator compiled to WebAssembly. Nothing leaves the page.
-
-## Verify
-
-```bash
-jmax --version
+```sh
+(
+  set -eu
+  version=0.1.6
+  target=aarch64-apple-darwin
+  name="jmax-$version-$target"
+  base="https://github.com/openIE-dev/jmax/releases/download/v$version"
+  work=$(mktemp -d)
+  cd "$work"
+  curl -fLO "$base/$name.tar.gz"
+  curl -fLO "$base/$name.tar.gz.sha256"
+  if command -v sha256sum >/dev/null; then
+    sha256sum -c "$name.tar.gz.sha256"
+  else
+    shasum -a 256 -c "$name.tar.gz.sha256"
+  fi
+  tar -xzf "$name.tar.gz"
+  mkdir -p "$HOME/.local/bin"
+  install -m 755 "$name/jmax" "$HOME/.local/bin/jmax"
+  "$HOME/.local/bin/jmax" --version
+)
 ```
+
+Add `$HOME/.local/bin` to your shell's `PATH` if needed.
+
+## Windows on x86-64
+
+Run these commands in PowerShell to download and verify the archive.
+The extracted folder contains `jmax.exe`.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$name = 'jmax-0.1.6-x86_64-pc-windows-msvc'
+$base = 'https://github.com/openIE-dev/jmax/releases/download/v0.1.6'
+Invoke-WebRequest "$base/$name.zip" -OutFile "$name.zip"
+Invoke-WebRequest "$base/$name.zip.sha256" -OutFile "$name.zip.sha256"
+$expected = (Get-Content "$name.zip.sha256" -Raw).Split(' ')[0]
+if ((Get-FileHash "$name.zip" -Algorithm SHA256).Hash -ne $expected) {
+  throw 'The downloaded archive failed verification.'
+}
+Expand-Archive "$name.zip" -DestinationPath .
+& ".\$name\jmax.exe" --version
+```
+
+Add the extracted directory to your user `Path` to use `jmax` from any folder.
+
+## First run
+
+`jmax --version` should print `jmax 0.1.6`. Run `jmax --help` to see the
+available commands. [Replay a notebook](./reference/cli.md#studio-and-notebooks)
+or [check an energy receipt](./reference/simulation.md#measuring-energy).

@@ -2,11 +2,19 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.6], 2026-12-14
 
-## [0.1.0] — 2026-07-05
+### Added
+- Replay notebooks with `jmax notebook`, run persistent sessions, import Touchstone files and generate symbolic reasoning packets.
+- Evaluate generated frequency bands and resolve narrow transmission-line resonances.
+- Request hardware energy readings on supported solvers with `--measure-energy`. Short windows, missing readings and software estimates stay labelled as estimates.
 
-First public release of the JMax binary — a single self-contained tool spanning symbolic math, numerics, simulation, statistics, and visualization (83 subcommands), pure Rust, no BLAS/LAPACK/SciPy.
+### Changed
+- License: MIT OR Apache-2.0 for the binaries, documentation and examples, replacing Business Source License 1.1.
+
+## [0.1.0], 2026-07-05
+
+First public release of the JMax binary, a single self-contained tool spanning symbolic math, numerics, simulation, statistics, and visualization (83 subcommands), pure Rust, no BLAS/LAPACK/SciPy.
 
 ### Added
 - **Numerical linear algebra**: dense LU/QR/Cholesky/SVD; symmetric, general (`eigvals`), sparse Lanczos + shift-invert (`eigs`), and generalized (`geneig`) eigenproblems; general eigenvectors; rank-revealing pivoted QR (`rrqr`); sparse direct solvers (`lusolve`); matrix functions `expm`/`sqrtm`/`logm`; `nmf`, `lowrank`.

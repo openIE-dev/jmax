@@ -23,18 +23,7 @@ WebGPU canvas — line, scatter, bar, histogram, density, heatmap, boxplot,
 violin, contour, polar, parallel-coordinates, 3-D scatter, and 3-D surface, plus
 PCA / t-SNE / UMAP projections.
 
-**Energy is a first-class observable.** Every solve reports a receipt carrying
-the exact FLOP count of the work it did. Run it with `--measure-energy` and the
-joules are read from the machine's own energy counters, minus an idle baseline,
-so what you get is the cost the computation actually caused.
-
-That distinction is the point. Pricing operations at a single modelled constant
-is off by orders of magnitude, because energy tracks the memory traffic around
-the arithmetic rather than the arithmetic itself: dense matrix multiply runs
-near 180 pJ per FLOP on the same machine where a sparse solve runs into the
-tens of thousands. A receipt that measures says something a receipt that
-estimates cannot. The same code runs on CPU, Apple-silicon Metal, or WebGPU,
-and reports what it cost.
+**Energy receipts distinguish estimates from measurements.** Two solvers with similar operation counts may have different costs because they move different amounts of data. The native CLI can sample hardware counters with `--measure-energy` and subtract an idle baseline. When a reading is unavailable or too short, the receipt identifies the estimate. See [Measuring energy](../reference/simulation.md#measuring-energy).
 
 ## What that buys you
 

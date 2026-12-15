@@ -9,7 +9,6 @@ src = "src"
 default-theme = "navy"
 preferred-dark-theme = "navy"
 git-repository-url = "https://github.com/openIE-dev/jmax"
-git-repository-icon = "fa-github"
 edit-url-template = "https://github.com/openIE-dev/jmax/edit/main/docs/{path}"
 site-url = "/jmax/"
 

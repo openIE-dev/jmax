@@ -5,28 +5,9 @@ sparse Krylov solvers, and a family of physics solvers, all pure Rust with no
 external BLAS, LAPACK, or PETSc. Every command below solves a real PDE on a
 generated mesh, prints diagnostics, and writes a publication-quality SVG.
 
-Every solve also reports an **energy receipt**: the exact floating-point
-operation count of the linear solve, alongside what that work cost in joules.
-This is the JoulesPerBit idea made routine, so the cost of a computation is
-visible next to its result.
+Solvers with an energy receipt report the algorithm’s operation count and an energy estimate. The `(est.)` label identifies a modelled value. With `--measure-energy`, a usable counter reading replaces the estimate in the displayed result and carries the `(measured)` label.
 
-The FLOP count is always exact. It is the real operation count of the
-algorithm, counted rather than sampled. The joules are modelled by default and
-say so:
-
-```
-energy            : ≈ 96.8 MFLOP, ~5.8 mJ (est.)
-```
-
-Pass `--measure-energy` and the joules are read from the machine's own energy
-counters instead, and the tag changes to match:
-
-```
-energy            : ≈ 7.5 GFLOP, 38.8 J (measured)
-```
-
-See [Measuring energy](#measuring-energy) for what that flag does and does not
-promise.
+See [Measuring energy](#measuring-energy) for the conditions required for a reading.
 
 ## Solid mechanics
 
@@ -131,49 +112,18 @@ for the heterogeneous-compute path.
 
 ## Measuring energy
 
-`--measure-energy` works on every command that prints a receipt. It reads the
-hardware energy counters across the solve (IOReport on Apple Silicon, RAPL on
-x86_64 Linux) and subtracts an idle baseline first, so the figure is the energy
-the solve *caused*, not the energy of the machine being switched on.
+JMax 0.1.6 can request a hardware energy reading for supported native solvers.
 
-```bash
+```sh
 jmax heat --nx 700 --ny 700 --left 100 --right 0 --measure-energy
+jmax energy --max-n 16
 ```
 
-Three things it deliberately will not do:
+For an individual solve, JMax samples idle power for 200 ms and subtracts the estimated background energy over the work interval. Solver time excludes the baseline. A reading requires at least one second of work, a supported counter, complete snapshots and positive energy after subtraction.
 
-**It is off by default.** Opening the telemetry backend and sampling a baseline
-costs about a second. A solve fast enough to mind that delay is also too short to
-measure, so paying it on every command would be a bad trade.
+Supported counters are IOReport on Apple silicon and accessible RAPL counters on Linux. If the window is too short or the backend uses a software power model, expect `(est.)`. The `energy` study can repeat a solve to fill a longer sampling window and reports per-solve energy and the source for each row.
 
-**A run too short to resolve reports no measurement at all.** The counters
-advance on a coarse internal cadence, so a sub-second window captures a fixed
-quantum rather than the true integral, over-reporting by orders of magnitude.
-Below one second the receipt keeps its modelled figure and its `(est.)` tag. A
-wrong number presented as a measurement would be worse than an honest estimate.
-
-**The reported solve time excludes the metering.** Timing the measurement
-apparatus along with the work would report a 47 ms solve as nearly two seconds.
-
-### Joules per FLOP is not a constant
-
-It is tempting to measure once, divide by the FLOP count, and reuse the result
-as a per-FLOP rate. That does not work, and the receipts do not do it. Measured
-on the same machine:
-
-| Workload | Roughly |
-|---|---|
-| Dense GEMM (compute-bound) | ~180 pJ/FLOP |
-| Sparse CG (memory-bound) | ~5,000–85,000 pJ/FLOP |
-
-Two orders of magnitude apart, because energy tracks the memory traffic around
-the arithmetic rather than the arithmetic itself. A single modelled constant
-cannot be right for both, which is the whole reason measuring is worth doing.
-
-Receipts therefore carry three separate things: the exact FLOP count, the
-modelled estimate, and the measurement when one was actually taken. They are
-never collapsed into each other. Summing a measured receipt with an unmeasured one yields an unmeasured
-total rather than a partial figure dressed up as a complete one.
+Other work on the same machine can change the readings. Repeat runs under comparable conditions before drawing conclusions from small differences. A solver’s FLOP count alone does not capture memory traffic, hardware utilization or clock speed.
 
 ## From the language
 

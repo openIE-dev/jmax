@@ -1,15 +1,27 @@
 # The `jmax` command line
 
-One binary spans the whole scientific-computing surface — symbolic math,
-automatic differentiation, optimization, differential equations, linear
-algebra, signal processing, statistics, dataframes, and units. Every command
-below is real and runs today. This page mirrors
-[api.charlot-lang.dev](https://api.charlot-lang.dev).
+Use `jmax --help` to list commands and `jmax <command> --help` for their options.
 
-## All commands
+## Studio and notebooks
 
-`jmax` exposes **83 subcommands** spanning symbolic math, numerics, simulation, statistics, and visualization — the whole surface of a MATLAB/NumPy/SciPy-class tool in one binary. Run `jmax <command> --help` for the full options of any one.
+Export a notebook from the [browser editor](https://charlot-lang.dev/notebook/) and save it as `study.jmnb`. A Studio sweep project (`.jmx`) opens in [Studio](https://charlot-lang.dev/studio/). Choose a notebook export for the native runner.
 
+```sh
+jmax notebook study.jmnb --json
+jmax notebook study.jmnb --fresh --json
+jmax reason "(x + 1)^2 == x^2 + 2*x + 1"
+```
+
+The first command prints one JSON report per executed cell. The second disables reuse of earlier values during evaluation. The last command produces a symbolic reasoning packet. Add `--lean` to request a separate check using a locally installed Lean 4 executable. A symbolic simplification alone does not verify a proof.
+
+Use `jmax session` for a persistent workspace. To import a two-port Touchstone file and replay it, run
+
+```sh
+jmax touchstone filter.s2p --notebook > filter.jmnb
+jmax notebook filter.jmnb --json
+```
+
+## Command reference
 
 ### Evaluate & run
 
@@ -27,7 +39,7 @@ below is real and runs today. This page mirrors
 | Command | What it does |
 |---|---|
 | `jmax verify` | Verify a symbolic identity `lhs == rhs` (CAS self-check + Lean proof) |
-| `jmax dsolve` | Solve an ODE symbolically: y' = <expr> (first order), or a y''+b y'+c y=0 |
+| `jmax dsolve` | Solve an ODE symbolically: y' = `<expr>` (first order), or a y''+b y'+c y=0 |
 
 ### Calculus & autodiff
 
@@ -35,7 +47,7 @@ below is real and runs today. This page mirrors
 |---|---|
 | `jmax grad` | Gradient of an expression at a point, by reverse-mode autodiff. Point values bind to the variables in alphabetical order |
 | `jmax hessian` | Hessian of an expression at a point, via second-order AD |
-| `jmax quad` | Numerically integrate <expr>(var) over [from, to] (adaptive Gauss-Kronrod) |
+| `jmax quad` | Numerically integrate `<expr>`(var) over [from, to] (adaptive Gauss-Kronrod) |
 | `jmax quad2` | Double integral ∫∫ f(x,y) over a rectangle, by tensored adaptive Gauss-Kronrod (SciPy dblquad) |
 | `jmax quad3` | Triple integral ∫∫∫ f(x,y,z) over a box, by tensored adaptive Gauss-Kronrod (SciPy tplquad) |
 
@@ -61,7 +73,7 @@ below is real and runs today. This page mirrors
 
 | Command | What it does |
 |---|---|
-| `jmax ode` | Integrate dy/dt = <expr>(t, y) from t0 to tf (RK45, or --stiff) |
+| `jmax ode` | Integrate dy/dt = `<expr>`(t, y) from t0 to tf (RK45, or --stiff) |
 | `jmax bvp` | Solve a two-point boundary value problem y''=f(x,y,yp) with y(a),y(b) fixed, by shooting (RK45+Newton) — MATLAB bvp4c / SciPy solve_bvp |
 | `jmax sde` | Integrate a stochastic ODE dX = drift dt + diffusion dW over many paths |
 
