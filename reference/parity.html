@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-25408e02.js";
+            window.path_to_searchindex_js = "../searchindex-f2101fbd.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-66ba242f.js"></script>
@@ -193,6 +193,17 @@
 </blockquote>
 <p><a href="./blueprint.html">Completion blueprint</a> · <a href="./completion.html">Percentage tracker</a></p>
 <p>JMax targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.</p>
+<h2 id="verify-a-notebook-calculation"><a class="header" href="#verify-a-notebook-calculation">Verify a notebook calculation</a></h2>
+<p>Open the <a href="https://charlot-lang.dev/notebook/?example=proof">power budget</a> and select <strong>Run fresh</strong>. Expand <strong>reserve</strong> in <strong>Proofs and bounds</strong>. The radio and auxiliary load use 32.25 J at their nominal settings, leaving 5.25 J. At the allowed high load and longest duration they use 37.942 J. The budget may be as low as 36 J, so the design can fall short by 1.942 J.</p>
+<p>To reproduce the shortfall, use 5.2 V, 0.22 A, 0.1 W auxiliary load, 30.5 seconds and a budget of 36 J. Change the numbers on the <code>let</code> lines. Keep the input annotations. Run fresh again. The proof panel flags changed inputs and affected descendants, including the reserve fraction. A new calculation does not renew the certificate. The unrelated temperature margin retains the same dependencies.</p>
+<p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified">Rust proof companion</a> takes a saved JMax notebook and creates a separate proof directory. It handles annotated scalar inputs, named intermediate quantities, addition, subtraction, multiplication and division away from zero. The checker verifies the numeric replay against exact nominal values, generates conditional rational bounds and dimension checks, then invokes Lean. Use the original notebook and trusted toolchain binaries to verify the <a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/certify-0.1.0">reference bundle</a>.</p>
+<p>With JMax 0.1.33 and Lean 4.36.0, set <code>JMAX</code> and <code>LEAN</code> to their executable paths. Run these commands from the companion folder.</p>
+<pre><code class="language-sh">cargo build --release --locked
+checker="$(printenv CARGO_TARGET_DIR || echo target)/release/jmax-certify"
+"$checker" issue "$JMAX" "$LEAN" power.jmnb power-proof
+"$checker" verify "$JMAX" "$LEAN" power.jmnb power-proof
+</code></pre>
+<p>Keep the exact source bytes. Even editing the prose invalidates the file binding. When sharing a study, include the notebook, Lean source, axiom list and certificate. The browser compares saved source with the selected receipt. A local receipt requires independent replay. The arithmetic guarantees are conditional on the assumed input domains and dimension labels. A formal proof of the physical model or binary64 rounding would need additional evidence.</p>
 <h2 id="questions-about-measurements"><a class="header" href="#questions-about-measurements">Questions about measurements</a></h2>
 <p>Open <strong>Study assistant</strong> in the <a href="https://charlot-lang.dev/studio/">Studio</a> Explorer. Use the Energy example to compute the energy from interval means, then open the script for editing. You can also ask about signal margin, pooled delivery rate, energy per delivery and descriptive statistics. A fresh worker evaluates both script and notebook. A saved receipt contains your data and records the source, cells, units, assumptions and execution identity. Treat interpretations as hypotheses. Replay can check consistency. It cannot authenticate the measurements.</p>
 <p>The planner recognizes a limited set of English expressions. On the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant">first held-out evaluation</a> it solved 28 of 48 valid tasks (58.3%) and declined 20. Unsupported wording, RMS, sample standard deviation, regression and loss fraction accounted for the declines. It rejected all eight invalid controls. The score applies only to these generated tasks. The underlying numerical language supports operations beyond the planner’s vocabulary.</p>
