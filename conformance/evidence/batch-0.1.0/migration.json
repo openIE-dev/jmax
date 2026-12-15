@@ -1,0 +1,13 @@
+{
+  "destination": "b",
+  "result": {
+    "batch": "c246435501438c99d6238c0b0b0d8236f54df6eebf2a0b1f428ba1731118c95c",
+    "count": 128,
+    "mean": 2.51089526922442,
+    "outputs": "1467baae48664083e19910225aef9b75a09a26a1ab35ed667842663a187ee2a6",
+    "sum": 321.3945944607258
+  },
+  "reused": 32,
+  "saved": 32,
+  "source": "a"
+}

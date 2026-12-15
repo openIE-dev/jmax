@@ -1,0 +1,24 @@
+{
+  "cancelled_after": 8,
+  "corrupted": 3,
+  "host": "a",
+  "platform": "Linux x86_64",
+  "reference": "Python math.fsum and binary64 SHA-256",
+  "rejected": 4,
+  "result": {
+    "batch": "c246435501438c99d6238c0b0b0d8236f54df6eebf2a0b1f428ba1731118c95c",
+    "count": 128,
+    "mean": 2.51089526922442,
+    "outputs": "1467baae48664083e19910225aef9b75a09a26a1ab35ed667842663a187ee2a6",
+    "sum": 321.3945944607258
+  },
+  "reused": 5,
+  "rust": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "workers": [
+    1,
+    6,
+    3,
+    4,
+    2
+  ]
+}

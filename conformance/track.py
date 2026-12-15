@@ -1154,6 +1154,9 @@ def history(base, current, partial=()):
         timeline.append((version, rows, ""))
     previous_version = timeline[-1][0]
     for version, rows, tested in partial:
+        if version.startswith("batch-"):
+            timeline.append((version, rows, " · Rust companion"))
+            continue
         if version.startswith("studio-"):
             timeline.append((version, rows, " · Studio only"))
             continue
@@ -1172,7 +1175,7 @@ def history(base, current, partial=()):
                     suffix = f" · [{tag}]({REPO}/releases/tag/{tag})"
         gains = "Baseline" if prior is None else links(ids - prior)
         losses = "—" if prior is None else links(prior - ids)
-        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith("studio-")
+        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith(("studio-", "batch-"))
                 else f"{REPO}/releases/tag/v{version}")
         output.append(f"| [{version}]({link}){suffix} | {a}/{b} | {percent} | {gains} | {losses} |")
         prior = ids
@@ -1327,15 +1330,41 @@ def render(base=BASE):
                        evidence=" ".join(f"{root}/{name}" for name in assistant.LABELS))
             origins[key] = assistant.ID
         partial.append((assistant.ID, [r.copy() for r in rows], 4))
+        import access_reference as access
+        record = access.check(base, load, digest)
+        date = max(date, record["tested"])
+        root = f"{REPO}/blob/main/conformance/evidence/{access.ID}"
+        study_labels.update(access.LABELS)
+        row = next(r for r in rows if r["id"] == "K05")
+        require(row["state"] == "open", "Conflicting Studio accessibility study")
+        row.update(credit=1, completion="100%", state="verified",
+                   note="Studio only. Chromium keyboard workflow, accessibility tree, contrast, zoom, three sizes, offline execution and renderer crash recovery. Spoken feedback remains untested.",
+                   evidence=" ".join(f"{root}/{name}" for name in access.LABELS))
+        origins["K05"] = access.ID
+        partial.append((access.ID, [r.copy() for r in rows], 1))
+        import batch_reference as batch
+        record = batch.check(base, load, digest)
+        date = max(date, record["tested"])
+        root = f"{REPO}/blob/main/conformance/evidence/{batch.ID}"
+        study_labels.update(batch.LABELS)
+        row = next(r for r in rows if r["id"] == "T04")
+        require(row["state"] == "open", "Conflicting batch result")
+        row.update(credit=1, completion="100%", state="verified",
+                   note="Rust companion for JMax 0.1.33. Matched 128 seeded scalar results and their reduction on two Linux x86-64 hosts, with cancellation, checkpoint repair and transfer.",
+                   evidence=" ".join(f"{root}/{name}" for name in batch.LABELS))
+        origins["T04"] = batch.ID
+        partial.append((batch.ID, [r.copy() for r in rows], 1))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
         latest = formatting.VERSION
         fresh = sum(v == latest for v in origins.values())
         studio = sum(v.startswith("studio-") for v in origins.values())
-        older = tally(rows)[0] - fresh - studio
+        companions = sum(v.startswith("batch-") for v in origins.values())
+        older = tally(rows)[0] - fresh - studio - companions
         coverage = (f'{fresh} workflow passed on {latest}. '
                     f'{studio} additional workflows passed in Studio. '
+                    f'{companions} workflow passed with the Rust companion. '
                     f'{older} retain earlier evidence and await a new run. Each workflow counts once.')
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(rows[0]), lineterminator="\n")
@@ -1353,6 +1382,8 @@ def render(base=BASE):
         "A library check earns credit only for the library behavior it names.", "",
         coverage, "",
         *history(base, (meta["version"], baseline), partial), "",
+        "[Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · "
+        "[Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · "
         "[Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · "
         "[Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · "
         "[Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · "

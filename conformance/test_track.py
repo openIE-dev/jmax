@@ -506,7 +506,7 @@ class Coverage(unittest.TestCase):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["A03", "A05", "B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "J02", "J03", "J04", "J05", "K02", "M03", "M04", "M05", "Q02", "U05"])
+                          if int(r["credit"]) != b["credit"]], ["A03", "A05", "B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "J02", "J03", "J04", "J05", "K02", "K05", "M03", "M04", "M05", "Q02", "T04", "U05"])
         assignment = next(r for r in rows if r["id"] == "B05")
         self.assertEqual(assignment["note"], "Verified on 0.1.31.")
         self.assertIn("mutation-native.json", assignment["evidence"])
@@ -520,7 +520,7 @@ class Coverage(unittest.TestCase):
     def test_partial_release_cannot_double_count(self):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
-        verified.update(("A03", "A05", "C05", "J02", "J03", "J04", "J05", "K02", "M03", "M04", "M05", "Q02", "U05"))
+        verified.update(("A03", "A05", "C05", "J02", "J03", "J04", "J05", "K02", "K05", "M03", "M04", "M05", "Q02", "T04", "U05"))
         for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
@@ -1111,6 +1111,48 @@ class Coverage(unittest.TestCase):
         from assistant_reference import ID as study_id
         study = next(line for line in lines if line.startswith(f"| [{study_id}]("))
         self.assertIn("Studio only | 93/120 | 77.5% | [J02](#track-j), [J03](#track-j), [J04](#track-j), [J05](#track-j) | — |", study)
+
+        from access_reference import ID as access_id
+        access = next(line for line in lines if line.startswith(f"| [{access_id}]("))
+        self.assertIn("Studio only | 94/120 | 78.3% | [K05](#track-k) | — |", access)
+
+        from batch_reference import ID as batch_id
+        batch = next(line for line in lines if line.startswith(f"| [{batch_id}]("))
+        self.assertIn("Rust companion | 95/120 | 79.2% | [T04](#track-t) | — |", batch)
+
+    def test_parallel_batch_requires_both_hosts_and_recovery(self):
+        from batch_reference import check, ID, LABELS
+        from track import load, digest
+        rows = {r["id"]: r for r in csv.DictReader(io.StringIO(render(self.base)["completion.csv"]))}
+        self.assertEqual(rows["T04"]["state"], "verified")
+        self.assertIn(f"Verified on {ID}. Rust companion", rows["T04"]["note"])
+        for name in LABELS:
+            with self.subTest(name=name):
+                path = self.base / "evidence" / ID / name
+                original = path.read_bytes()
+                try:
+                    path.write_bytes(original + b"changed")
+                    with self.assertRaisesRegex(ValueError, "Invalid batch"):
+                        check(self.base, load, digest)
+                finally:
+                    path.write_bytes(original)
+
+    def test_studio_access_requires_offline_recovery_and_labels(self):
+        from access_reference import check, ID, LABELS
+        from track import load, digest
+        rows = {r["id"]: r for r in csv.DictReader(io.StringIO(render(self.base)["completion.csv"]))}
+        self.assertEqual(rows["K05"]["state"], "verified")
+        self.assertIn(f"Verified on {ID}. Studio only.", rows["K05"]["note"])
+        for name in LABELS:
+            with self.subTest(name=name):
+                path = self.base / "evidence" / ID / name
+                original = path.read_bytes()
+                try:
+                    path.write_bytes(original + b"changed")
+                    with self.assertRaisesRegex(ValueError, "Invalid access"):
+                        check(self.base, load, digest)
+                finally:
+                    path.write_bytes(original)
 
     def test_assistant_requires_studies_receipts_and_benchmark(self):
         from assistant_reference import check, ID, LABELS

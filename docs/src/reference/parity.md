@@ -607,6 +607,18 @@ The JSON schema identifier is `jmax.diagram.v1`. The root contains `schema`, `na
 
 Limits are 128 KiB per file, 64 blocks, 128 wires, 16 scopes, 1–4096 steps and a duration from 1 ns through 10⁹ s. Layout coordinates span 0–3000 horizontally and 0–2000 vertically. Inputs may be disconnected in a draft. Connect them before running. The browser check covers saving, local restoration, reopening the file, moving blocks, correcting a unit error and comparing all 523 sample times across the three models. Independent cross-tool and hardware qualification remain open.
 
+## Use Studio offline
+
+In [Studio](https://charlot-lang.dev/studio/), open **Explorer → Workspace settings** or press **Alt + Shift + 0**. Select **Save offline** while connected. Wait for **Ready offline** and bookmark the Studio page. A disconnected visit loads the saved app and its WebAssembly engine. The offline copy indicator distinguishes it from a connected visit.
+
+Studio saves edits in this browser separately from the application. Download a project with **Ctrl or Command + S** before changing devices or clearing storage. **Remove copy** deletes the application cache. If the browser removes a file, reconnect and use **Save offline** again. **Restart engine** keeps source text and clears the active result. Rerun the script to recalculate.
+
+### Keyboard navigation
+
+Press Tab then Enter to skip to the editor. Hold Alt and Shift and use 1 for Files, 2 for Editor, 3 for Output, 4 for Figures and 5 for Variables. Use Ctrl or Command with Enter to run. Dismiss suggestions, then press Escape followed by Tab to leave the editor. Use arrow keys on the dividers to resize panes. Workspace settings includes high contrast and text sizes from 14 to 26 pixels.
+
+The [recovery study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) verifies keyboard operation, accessibility names, zoom and offline recovery in Chromium. Spoken feedback and other browsers need separate checks.
+
 ## Work with nested models
 
 Open **Block model → New… → Solar station · Project**. Select **Project → Subsystems → Harvester** to see where converter power leaves the subsystem. Use **Show on canvas** to highlight the selected branch. To reuse the branch, enter a new name and select **Copy branch**. The copy has new IDs, its own parameters and the same incoming connections. External destinations still use the original outputs.
@@ -676,3 +688,15 @@ The Linux x86-64 replay also checked NumPy copies and ran the C client with addr
 On one AMD Ryzen AI Max+ 395 Linux host, the joint derivative took a median of 7.234 µs and 144 allocation requests for a warm JMax interpretation. Julia took 0.060 µs and reported one allocation at its invocation boundary. JMax compilation plus first interpretation took 129.675 µs. Julia first invocation with specialization took 7,334.871 µs. Both exclude process launch and package loading. This example exposes a warm execution gap. The memory counters cover different allocators, and a single calculation cannot predict performance on larger studies.
 
 [Inspect the six cases and raw samples](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/composition-0.2.0.json) or [check artifact hashes and dispatch errors](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/composition-0.2.0.log).
+
+## Run a notebook across seeded jobs
+
+The [Rust batch companion](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) runs a scalar notebook for each seed. It passes a deterministic sample and seed into the template, starts a fresh JMax CLI for each job, then sums in seed order. Build the companion with Cargo and use a trusted, self-contained notebook. Assign one coordinator to each output folder.
+
+In the example directory, use the following command with the path to JMax 0.1.33 in `JMAX`. It runs 128 jobs starting at seed 128 with six workers.
+
+```sh
+cargo run --release --locked -- "$JMAX" radio.jmnb 128 128 6 ./run
+```
+
+Create `run/CANCEL` for cooperative cancellation. Current jobs finish before the coordinator stops. Copy the stopped folder to another machine with the same CLI binary and notebook. Remove the marker and repeat with the desired worker count. The recorded transfer reused 32 completed jobs and ran the other 96. Both Linux x86-64 machines returned 321.3945944607258 modeled joules and identical output hashes. This test uses synthetic durations. It does not validate physical radio performance.

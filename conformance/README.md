@@ -165,3 +165,11 @@ The [calibration project](../examples/conformance/development/project-editor/) e
 ### Study assistant
 
 The [assistant study](../examples/conformance/development/assistant) pins the WebAssembly kernel, five local datasets, editable scripts, notebook exports, candidate and production browser checks, replay, all site hashes, the native comparison and the full held-out score. Each of J02 through J05 depends on this bundle. The verifier checks per-result source and cell hashes, the original inputs, a fresh CLI run, denial and timeout recovery, and the unchanged benchmark denominator. A verified J05 means the scoring workflow ran. Version 1 answered 28 of 48 valid requests correctly and declined the remaining 20. All eight invalid controls were rejected. Use a fresh held-out set for the next evaluation.
+
+### Keyboard access and offline recovery
+
+The [K05 replay](../examples/conformance/development/studio-access/) checks the Chromium accessibility tree and keyboard workflow, contrast, text sizing, forced colors, zoom, layout and recovery. The test executes a script and a study offline. It crashes its own renderer, verifies unsent edits, repairs a missing engine and removes the saved copy. Candidate, production and separate browser runs share the same checked application package. Real screen reader speech, other engines and independent accessibility review remain open.
+
+### Parallel notebook jobs
+
+The [Rust batch runner](../examples/conformance/development/parallel/) runs on trusted scalar notebooks. The T04 evidence covers 128 seeded jobs on two Linux x86-64 machines. Both machines matched independent Python arithmetic and detected three damaged checkpoints. A separate run moved 32 completed jobs between hosts and finished the remaining 96. The runner ships as companion source. GPU parity and a distributed scheduler remain outside this evidence.

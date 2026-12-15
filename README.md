@@ -1,5 +1,9 @@
 # JMax
 
+[Run seeded notebooks in parallel](examples/conformance/development/parallel/). Build the Rust companion to checkpoint, cancel and resume a batch, including transfer to a second machine.
+
+[Use Studio offline](https://charlot-lang.dev/studio/). Open **Workspace settings** in Explorer or press Alt + Shift + 0. Choose **Save offline** while connected, then wait for **Ready offline**. [Keyboard guide and recovery test](examples/conformance/development/studio-access/).
+
 [Ask about measurements in Studio](https://charlot-lang.dev/studio/). Choose **Study assistant** in Explorer to turn a question and a CSV into editable code, notebook cells and a replayable receipt. [Examples and limitations](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant).
 
 [Format JMax code](https://openie-dev.github.io/jmax/reference/cli.html#format-a-source-file) in Studio or with `jmax fmt`. [Replay the 56 modules](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format).

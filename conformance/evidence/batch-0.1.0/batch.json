@@ -1,0 +1,22 @@
+{
+  "archive_sha256": "a45b901d85c0f7ab108d0be73131fee070cbcceaaa397d26ca3252450a753879",
+  "cli": "0.1.33",
+  "criteria": [
+    "T04"
+  ],
+  "files": {
+    "Cargo.lock": "589121b8f05a49d1b338473209d4ec88c5ca7cfba513da9ecdaf3b8bea8ca6b6",
+    "Cargo.toml": "625f3078f98f3ea0c1e1d51bc31692d8ab0d9060817fb8153c8579165afec098",
+    "README.md": "5e9f07ce35cbc40b163d02cdfec4c7d0534c31a77d583b79954684f2d574a273",
+    "radio.jmnb": "08b87b3cc5c89f8b8743390e13b6b1aad54a5a914993f86ac957f88383ace052",
+    "src/main.rs": "7ec6ae35a1eca0cd7b4820f67e8737d99567ea78a41a9c786705e5f5c33b49d0",
+    "transfer.py": "50a75b831912e016a3fb5aaf5b4021b5ec49252cf343a1b7986549c77fad195a",
+    "verify.py": "c24b6b52b16ea9ae6395af85bbff78e030e5ac88151fa40bb954a0dcd5a5a2d6"
+  },
+  "logs": {
+    "host-a.json": "1cd12193ec7a252cafe11ef945eeedf593fac9963ec81b7f77959e3b72cf09f1",
+    "host-b.json": "d9ba14e2c11dd1c1d4bee19a88972f30b017ed59e750299e2fc852bac95e53bd",
+    "migration.json": "ca4c7eedcf41dff3fcac68efa27b84967468e2f072006a6f573fa9916c8fc7dd"
+  },
+  "tested": "2026-12-15"
+}

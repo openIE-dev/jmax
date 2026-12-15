@@ -1,0 +1,56 @@
+{
+  "labels": [
+    "JMax workspace",
+    "Project explorer",
+    "Source editor untitled.jm",
+    "Run",
+    "Calculation output",
+    "Evaluate in console",
+    "File mode",
+    "Workspace settings"
+  ],
+  "contrast": [
+    17.168764493463655,
+    21,
+    21
+  ],
+  "viewports": [
+    [
+      1350,
+      920
+    ],
+    [
+      640,
+      400
+    ],
+    [
+      320,
+      568
+    ]
+  ],
+  "copy": {
+    "name": "jmax-studio-shell-728e312d36a036917f8819137503889b52593dcee3fb854c879eb7a5175e008e",
+    "paths": [
+      "/studio/__saved/studio/index.html",
+      "/studio/__saved/favicon.svg",
+      "/studio/__saved/studio-kernel.4e22aaf7b39d14e15426.js",
+      "/studio/__saved/fonts/inter-latin.woff2",
+      "/studio/__saved/fonts/jetbrains-mono-latin.woff2",
+      "/studio/__saved/wasm/jmax_wasm.js",
+      "/studio/__saved/wasm/jmax_wasm_bg.wasm",
+      "/studio/__saved/_astro/chart.BGVuOiZK-v3.css",
+      "/studio/__saved/_astro/chart.CO6h2BVY.js",
+      "/studio/__saved/_astro/studio.BVlJLOGj-v3.css",
+      "/studio/__saved/_astro/studio.CujSIJuP-v3.css",
+      "/studio/__saved/_astro/studio.astro_astro_type_script_index_0_lang.DD-uYyh4.js",
+      "/studio/__saved/_astro/study-worker-BgewPtTA.js",
+      "/studio/__saved/_astro/index.BNg4IUk7.js",
+      "/studio/__saved/wasm/jmax_wasm.0632903f7302.js",
+      "/studio/__saved/wasm/jmax_wasm_bg.29e20bbecd91.wasm"
+    ]
+  },
+  "results": [
+    42,
+    63
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "criteria": [
+    "K05"
+  ],
+  "evidence": {
+    "access-candidate.log": "99d7acc9c80183326c78755b3ce9df4187e6f4ea8a9798f3219f9ff3c9408d3f",
+    "access-live.log": "99d7acc9c80183326c78755b3ce9df4187e6f4ea8a9798f3219f9ff3c9408d3f",
+    "access-replay.log": "99d7acc9c80183326c78755b3ce9df4187e6f4ea8a9798f3219f9ff3c9408d3f",
+    "access-results.json": "3d6591512e441cb61655ad0fd157dc1f5b3ad629a2034b87f345a873401fdb60",
+    "access-site.log": "69ef4a675b022683388d4f336659b1713cc71db5770ba78d5306f9ca5c2d96e5"
+  },
+  "examples": {
+    "README.md": "af7d39eb82f547a3c0e87a1674d5df0ba48154d372043be9abd362e3811af436",
+    "access.mjs": "58b782d567ada78155665ed24a56050f5b2107c9cee3d8514c91fb885c2c1325",
+    "run.mjs": "93cbc0cbad643c75ea6a01acabc73a8c219f1473e352ab4863f2c93ad22c49d2"
+  },
+  "tested": "2026-12-15",
+  "web": "8bb7870b10e528e3f822d6648df5a0c429194505"
+}

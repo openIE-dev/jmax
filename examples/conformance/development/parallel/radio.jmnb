@@ -1,0 +1,7 @@
+{
+  "schema":"jmax.notebook.v1",
+  "cells":[
+    {"type":"md","source":"A synthetic four-burst allocation. Each job draws a transmission duration using a distinct seed."},
+    {"type":"code","source":"let run_id = {{seed}}.0\nlet tx_seconds = 0.25 + {{sample}}.0 / 67108864.0\nlet watts = 1.5\nlet bursts = 4.0\nlet wake_j = 0.0625\nbursts * (tx_seconds * watts + wake_j)"}
+  ]
+}

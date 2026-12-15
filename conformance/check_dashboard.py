@@ -177,6 +177,22 @@ with sync_playwright() as tool:
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
    assert all("/0.1.33/" in link for link in row["evidence"].split())
    check()
+   page.fill("#query","T04")
+   item=page.locator("#T04")
+   assert item.is_visible() and "128 seeded" in item.locator(".note").inner_text()
+   row=next(r for r in data["rows"] if r["id"]=="T04")
+   assert row["state"]=="verified" and row["credit"]==1
+   assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
+   assert "migration.json" in row["evidence"] and "host-b.json" in row["evidence"]
+   check()
+   page.fill("#query","K05")
+   item=page.locator("#K05")
+   assert item.is_visible() and "renderer crash" in item.locator(".note").inner_text()
+   row=next(r for r in data["rows"] if r["id"]=="K05")
+   assert row["state"]=="verified" and row["credit"]==1
+   assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
+   assert "access-results.json" in row["evidence"] and "access-site.log" in row["evidence"]
+   check()
    for key in ("J02","J03","J04","J05"):
     page.fill("#query",key)
     item=page.locator("#"+key)
