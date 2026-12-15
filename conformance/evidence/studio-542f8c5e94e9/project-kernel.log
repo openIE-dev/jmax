@@ -1,0 +1,3 @@
+WASM 2a030c5bfacd95904114ce3994856cae42be73acf69bb5a8c560e2df96a8be9c
+PROJECT dfb7f89ad062f6bdb03886088b025842ede627efbf1c41c187bc7af43a8b0f1f
+PASS Unicode paths, 3 files, 3 references, 20 W, 15 W isolated, 45 W recalibrated, 6 diagnostics and 5 rename guards

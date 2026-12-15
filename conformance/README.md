@@ -157,3 +157,7 @@ The [A03 study](../examples/conformance/development/exceptions/) adds one criter
 ## Formatting in 0.1.33
 
 The [module study](../examples/conformance/development/format/) adds A05. `format_reference.py` validates the [record](evidence/0.1.33/format.json), exact input file set, module hashes, counts of token locations and whitespace edits, five native logs, two viewport widths and published runtime. The CLI verifier compares each input and output hash with the browser log. The browser verifier also checks 257 generated inputs against a direct arithmetic calculation. Only the formatting workflow receives new credit.
+
+## Studio project editing and recovery
+
+The [calibration project](../examples/conformance/development/project-editor/) exercises K02 and U05. The editor uses the Rust lexer and parser and resolves nested paths inside one Studio project. Two browser widths cover navigation, signatures, rename, diagnostics, migration, backup, damage and rollback. The checks enforce fresh results after dependency edits and restore. The native CLI, desktop session recovery and cross-device synchronization are outside this Studio evidence. The [validator](editor_reference.py) checks pinned examples, evidence, kernel and deployed assets.

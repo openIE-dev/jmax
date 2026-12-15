@@ -1,0 +1,10 @@
+{
+ "schema":"jmax.studio.v1",
+ "active":0,
+ "files":[
+  {"name":"实验/功率.jm","mode":"code","source":"include(\"校准/convert.jm\")\nlet label = \"📡 gain(5.0)\"\nlet measured = gain(5.0)\nconvert(measured) # gain(9.0)"},
+  {"name":"实验/校准/convert.jm","mode":"code","source":"include(\"增益.jm\")\n# Convert calibrated watts to the pair total.\nfn convert(x:f64)->f64:\n    return gain(x)"},
+  {"name":"实验/校准/增益.jm","mode":"code","source":"# Combine two equal channels in watts.\nfn gain(x:f64)->f64:\n    return x*2.0"},
+  {"name":"separate.jm","mode":"code","source":"fn gain(x:f64)->f64:\n    return x*3.0\ngain(5.0)"}
+ ]
+}

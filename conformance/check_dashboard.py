@@ -177,6 +177,15 @@ with sync_playwright() as tool:
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
    assert all("/0.1.33/" in link for link in row["evidence"].split())
    check()
+   for key in ("K02","U05"):
+    page.fill("#query",key)
+    item=page.locator("#"+key)
+    assert item.is_visible() and "Studio only." in item.locator(".note").inner_text()
+    row=next(r for r in data["rows"] if r["id"]==key)
+    assert row["state"]=="verified" and row["credit"]==1
+    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
+    assert "project-live.log" in row["evidence"] and "project.json" in row["evidence"]
+    check()
    page.fill("#query","Q02")
    item=page.locator("#Q02")
    assert item.is_visible() and "Studio only." in item.locator(".note").inner_text()

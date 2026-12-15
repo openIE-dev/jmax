@@ -1,12 +1,12 @@
 # JMax completion tracker
 
-**72.5% verified** · 87 of 120 criteria · 33 remaining · 2026-12-15
+**74.2% verified** · 89 of 120 criteria · 31 remaining · 2026-12-15
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
 Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.
 
-1 workflow passed on 0.1.33. 4 additional workflows passed in Studio. 82 retain earlier evidence and await a new run. Each workflow counts once.
+1 workflow passed on 0.1.33. 6 additional workflows passed in Studio. 82 retain earlier evidence and await a new run. Each workflow counts once.
 
 ## Release history
 
@@ -54,15 +54,16 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [studio-ae2007af1ab8](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-ae2007af1ab8) · Studio only | 85/120 | 70.8% | [Q02](#track-q) | — |
 | [0.1.32](https://github.com/openIE-dev/jmax/releases/tag/v0.1.32) · 1 verified on this release | 86/120 | 71.7% | [A03](#track-a) | — |
 | [0.1.33](https://github.com/openIE-dev/jmax/releases/tag/v0.1.33) · 1 verified on this release | 87/120 | 72.5% | [A05](#track-a) | — |
+| [studio-542f8c5e94e9](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-542f8c5e94e9) · Studio only | 89/120 | 74.2% | [K02](#track-k), [U05](#track-u) | — |
 
-[Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
+[Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · [Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
 ## Delivery phases
 
 | Phase | Verified | Progress |
 |---|---:|---:|
-| 1 · Foundations | 18/25 | 72% |
-| 2 · Scientific workflows | 42/50 | 84% |
+| 1 · Foundations | 19/25 | 76% |
+| 2 · Scientific workflows | 43/50 | 86% |
 | 3 · Extension and scale | 21/30 | 70% |
 | 4 · Customer studies | 6/10 | 60% |
 | 5 · Independent acceptance | 0/5 | 0% |
@@ -81,7 +82,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [H · Computer algebra](#track-h) | Mathematica · Octave | 4/5 | 80% |
 | [I · Proof and reasoning](#track-i) | Lean · Aeneas · Charon | 4/5 | 80% |
 | [J · AI scientific assistant](#track-j) | MCP · JMax | 1/5 | 20% |
-| [K · Studio and debugging](#track-k) | MATLAB · Julia · RStudio | 2/5 | 40% |
+| [K · Studio and debugging](#track-k) | MATLAB · Julia · RStudio | 3/5 | 60% |
 | [L · Notebooks and reports](#track-l) | Mathematica · Jupyter · Quarto | 4/5 | 80% |
 | [M · Visualization](#track-m) | Makie · MATLAB · ggplot2 | 5/5 | 100% |
 | [N · Signals and communications](#track-n) | MATLAB · Octave | 5/5 | 100% |
@@ -91,7 +92,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [R · Graphical modeling](#track-r) | MathWorks Simulink | 4/5 | 80% |
 | [S · Packages and interoperation](#track-s) | Julia Pkg · R · Python | 4/5 | 80% |
 | [T · Performance and scale](#track-t) | Julia · GPU computing | 2/5 | 40% |
-| [U · Reliability and security](#track-u) | All targets | 1/5 | 20% |
+| [U · Reliability and security](#track-u) | All targets | 2/5 | 40% |
 | [V · Distribution and releases](#track-v) | All targets | 2/5 | 40% |
 | [W · Human workflows](#track-w) | All targets | 1/5 | 20% |
 | [X · Independent acceptance](#track-x) | All targets | 0/5 | 0% |
@@ -221,12 +222,12 @@ Phase 3 · Inputs from [I](#track-i), [E](#track-e) · [All workstreams](#workst
 
 <a id="track-k"></a>
 
-### K · Studio and debugging — 40%
+### K · Studio and debugging — 60%
 
 Phase 2 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 
 - **K01 · Verified · 100%** — Check failed edits preserve prior state, independent branches agree with fresh runs and changed dependencies invalidate cached results. Verified on 0.1.31. [native.txt](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/native.txt#L1057)
-- **K02 · Open · 0%** — Run completion, type hints, help, rename, jump to definition and diagnostics on a multi-file project with Unicode paths.
+- **K02 · Verified · 100%** — Run completion, type hints, help, rename, jump to definition and diagnostics on a multi-file project with Unicode paths. Verified on studio-542f8c5e94e9. Studio only. Nested Unicode paths, signature completion, help, jump, safe function rename and diagnostics. [Editor manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project.json) [Compiler replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-kernel.log) [Candidate checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-candidate.log) [Live editor](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-live.log) [Study replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-replay.log) [Kernel regressions](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-regressions.log) [Storage faults](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-storage.log) [Deployed assets](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-site.log)
 - **K03 · Open · 0%** — Step through functions with conditional breakpoints, call stack, watches and variable inspection. Recover from a runtime failure.
 - **K04 · Verified · 100%** — Profile time, allocations, energy provenance and graph hotspots per cell with an exportable comparison. Verified on 0.1.16. [Cell measurements](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/profile-8530533018db.json#L9) [Kernel and trace checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/profile-8530533018db.log#L15) [Candidate tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/web-8530533018db.txt#L18) [Production tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/live-8530533018db.txt#L18) [Deployed files](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/site-8530533018db.log#L34)
 - **K05 · Open · 0%** — Verify keyboard-only editing, screen reader labels, high contrast, zoom, small screens, offline restore and crash recovery.
@@ -341,7 +342,7 @@ Phase 3 · Inputs from [C](#track-c), [S](#track-s) · [All workstreams](#workst
 
 <a id="track-u"></a>
 
-### U · Reliability and security — 20%
+### U · Reliability and security — 40%
 
 Phase 1 · Inputs from None · [All workstreams](#workstreams)
 
@@ -349,7 +350,7 @@ Phase 1 · Inputs from None · [All workstreams](#workstreams)
 - **U02 · Open · 0%** — Enforce input size, recursion, allocation, compute and output limits with deterministic errors across CLI, browser and MCP.
 - **U03 · Open · 0%** — Verify project isolation, explicit permissions, least privilege, offline execution and secret redaction for data and assistant tools.
 - **U04 · Open · 0%** — Run dependency and license review, signed provenance, software bill of materials, clean builds and remediation checks.
-- **U05 · Open · 0%** — Test corruption recovery, migration, backups and rollback without losing a project or reusing stale numerical results.
+- **U05 · Verified · 100%** — Test corruption recovery, migration, backups and rollback without losing a project or reusing stale numerical results. Verified on studio-542f8c5e94e9. Studio only. Legacy migration, checksum damage, previous save, manual backup, project rollback and recalculation. [Editor manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project.json) [Compiler replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-kernel.log) [Candidate checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-candidate.log) [Live editor](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-live.log) [Study replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-replay.log) [Kernel regressions](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-regressions.log) [Storage faults](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-storage.log) [Deployed assets](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-site.log)
 
 <a id="track-v"></a>
 

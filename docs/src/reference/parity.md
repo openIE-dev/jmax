@@ -12,6 +12,14 @@
 
 JMax targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
 
+## Multi-file projects in Studio
+
+Download [the calibration project](https://raw.githubusercontent.com/openIE-dev/jmax/main/examples/conformance/development/project-editor/calibration.jmx) and open it in [Studio](https://charlot-lang.dev/studio/). The main script combines two identical stages, each multiplying its input by two. With a 5 W synthetic input the result is 20 W.
+
+Choose **Symbols** to see the function signature and its comment. Select a path to jump to a declaration. Rename `gain` to `amplify` and change the factor in `增益.jm` to three. Run the main script again and expect 45 W. **Files → Backups → Restore before rename** restores the earlier source. Run again to recover the original 20 W result. The separate script keeps its own `gain` function throughout.
+
+Use `include("folder/file.jm")` for declarations in another Studio file. Only project-relative paths are supported. Export a `.jmx` copy before clearing browser storage. See [the replay guide](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) for backup limits, diagnostic tests and the differences from the native CLI.
+
 ## Gateway planning in Studio
 
 [Compare three gateway alternatives](./site.md) using terrain profiles, a radio budget, outage windows, capacity, energy, access and costs. The [replay](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/site) includes an independent calculation and a GIS reader. All service figures are modeled. Field checks remain pending.

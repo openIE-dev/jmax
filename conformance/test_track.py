@@ -506,7 +506,7 @@ class Coverage(unittest.TestCase):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["A03", "A05", "B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "M03", "M04", "M05", "Q02"])
+                          if int(r["credit"]) != b["credit"]], ["A03", "A05", "B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "K02", "M03", "M04", "M05", "Q02", "U05"])
         assignment = next(r for r in rows if r["id"] == "B05")
         self.assertEqual(assignment["note"], "Verified on 0.1.31.")
         self.assertIn("mutation-native.json", assignment["evidence"])
@@ -520,7 +520,7 @@ class Coverage(unittest.TestCase):
     def test_partial_release_cannot_double_count(self):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
-        verified.update(("A03", "A05", "C05", "M03", "M04", "M05", "Q02"))
+        verified.update(("A03", "A05", "C05", "K02", "M03", "M04", "M05", "Q02", "U05"))
         for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
@@ -1103,6 +1103,27 @@ class Coverage(unittest.TestCase):
         self.assertEqual(record("0.1.32", 1), ["86/120", "71.7%", "[A03](#track-a)", "—"])
 
         self.assertEqual(record("0.1.33", 1), ["87/120", "72.5%", "[A05](#track-a)", "—"])
+
+        from editor_reference import ID as editor_id
+        editor = next(line for line in lines if line.startswith(f"| [{editor_id}]("))
+        self.assertIn("Studio only | 89/120 | 74.2% | [K02](#track-k), [U05](#track-u) | — |", editor)
+
+    def test_project_editor_requires_both_widths_and_unmodified_evidence(self):
+        from editor_reference import check, ID, LABELS
+        from track import load, digest
+        rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
+        for key in ("K02", "U05"):
+            row = next(r for r in rows if r["id"] == key)
+            self.assertEqual((row["credit"], row["completion"], row["state"]), ("1", "100%", "verified"))
+            self.assertIn(f"Verified on {ID}. Studio only.", row["note"])
+        for name in LABELS:
+            with self.subTest(name=name):
+                path = self.base / "evidence" / ID / name
+                original = path.read_bytes()
+                path.write_bytes(original.replace(b"390", b"391") + b"changed")
+                with self.assertRaisesRegex(ValueError, "Invalid project"):
+                    check(self.base, load, digest)
+                path.write_bytes(original)
 
     def test_format_study_requires_original_evidence(self):
         from format_reference import check, VERSION, LABELS

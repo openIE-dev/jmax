@@ -1295,6 +1295,21 @@ def render(base=BASE):
                         evidence=f"{REPO}/tree/v0.1.33/examples/conformance/0.1.33")
         origins["A05"] = formatting.VERSION
         partial.append((formatting.VERSION, [r.copy() for r in rows], 1))
+        import editor_reference as editor
+        record = editor.check(base, load, digest)
+        date = max(date, record["tested"])
+        root = f"{REPO}/blob/main/conformance/evidence/{editor.ID}"
+        study_labels.update(editor.LABELS)
+        for key, note in (
+            ("K02", "Nested Unicode paths, signature completion, help, jump, safe function rename and diagnostics."),
+            ("U05", "Legacy migration, checksum damage, previous save, manual backup, project rollback and recalculation."),
+        ):
+            row = next(r for r in rows if r["id"] == key)
+            require(row["state"] == "open", f"Conflicting Studio project study for {key}")
+            row.update(credit=1, completion="100%", state="verified", note="Studio only. " + note,
+                       evidence=" ".join(f"{root}/{name}" for name in editor.LABELS))
+            origins[key] = editor.ID
+        partial.append((editor.ID, [r.copy() for r in rows], 2))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
@@ -1321,6 +1336,7 @@ def render(base=BASE):
         "A library check earns credit only for the library behavior it names.", "",
         coverage, "",
         *history(base, (meta["version"], baseline), partial), "",
+        "[Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · "
         "[Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · "
         "[Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · "
         "[Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)", "",

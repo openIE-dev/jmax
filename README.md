@@ -83,6 +83,8 @@ JMax combines Rust numerical kernels, symbolic mathematics, plotting and enginee
 
 Use [Studio](https://charlot-lang.dev/studio/) to explore designs in the browser. Export a notebook to run the same cells with the native CLI. The [Playground](https://charlot-lang.dev/playground/) runs single expressions.
 
+Try the [four-file calibration project](examples/conformance/development/project-editor/) in Studio. Follow a call through two libraries, rename the function, change the calibration and restore the original project from Backups. The [walkthrough](https://openie-dev.github.io/jmax/reference/parity.html#multi-file-projects-in-studio) includes the expected results.
+
 ## Status
 
 > Release binaries + examples + documentation. JMax is a free and open research project, released under MIT OR Apache-2.0 (see [COPYRIGHT](./COPYRIGHT)).
