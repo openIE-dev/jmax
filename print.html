@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-3ee572ef.js";
+            window.path_to_searchindex_js = "searchindex-5c08f157.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-66ba242f.js"></script>
@@ -318,15 +318,15 @@ spectrum, and return its determinant.</p>
   let eigenvalues = eig(A) # symmetric eigenvalues
   det(A)                   # the program's result → 5.0
 </code></pre>
-<p>Run it:</p>
+<p>Save the code as <code>hello.jmax</code>. In the same directory run the following command.</p>
 <pre><code class="language-bash">jmax run hello.jmax
 # → 5.0
 </code></pre>
-<p>Or evaluate an expression directly, no file:</p>
+<p>You can also evaluate the determinant directly.</p>
 <pre><code class="language-bash">jmax eval "det([[2,1],[1,3]])"   # → 5
 </code></pre>
-<p>Or open a REPL:</p>
-<pre><code class="language-bash">jmax repl
+<p>For an interactive session, open the REPL. Enter <code>det([[2,1],[1,3]])</code> and send an end-of-file character to finish.</p>
+<pre><code class="language-bash">jmax
 </code></pre>
 <p>No imports, no project scaffold, no numerics package to install — <code>A \ b</code> and
 <code>eig</code> and <code>det</code> are part of the language.</p>
@@ -337,9 +337,10 @@ spectrum, and return its determinant.</p>
 <a href="https://github.com/openIE-dev/jmax/tree/main/examples"><code>examples/</code></a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="tutorial"><a class="header" href="#tutorial">Tutorial</a></h1>
-<p>A hands-on tour of JMax — from a one-line expression to a fitted model with a
-plot. Everything here runs in the <a href="https://play.charlot-lang.dev">browser playground</a>
-if you’d rather not install anything yet.</p>
+<p>Solve a linear system, check a gradient and fit a model using the
+<a href="#install-jmax-0133">native command line</a>. The <a href="https://charlot-lang.dev/playground/">browser playground</a>
+accepts numerical scripts. Run the shell commands in a terminal.
+Use an empty directory for the files in this tutorial.</p>
 <h2 id="1-evaluate-an-expression"><a class="header" href="#1-evaluate-an-expression">1. Evaluate an expression</a></h2>
 <p>JMax is math-native: matrices, vectors, and scalars are first-class values, and
 the operators mean what they do in mathematics.</p>
@@ -349,7 +350,7 @@ the operators mean what they do in mathematics.</p>
 <p><code>\</code> is the solve operator, <code>*</code> multiplies matrices, and <code>'</code> transposes. No
 imports, no setup.</p>
 <h2 id="2-write-a-program"><a class="header" href="#2-write-a-program">2. Write a program</a></h2>
-<p>Put a computation in a <code>.jmax</code> file. The last expression is the result.</p>
+<p>Save the following program as <code>model.jmax</code>. The last expression is the result.</p>
 <pre><code class="language-jmax">fn main() -&gt; float:
   let A = [[2.0, 1.0], [1.0, 3.0]]
   let b = [5.0, 10.0]
@@ -358,7 +359,7 @@ imports, no setup.</p>
   det(A)
 </code></pre>
 <pre><code class="language-bash">jmax run model.jmax
-# → 5.0      (det of A; energy-receipted)
+# → 5.0      (determinant)
 </code></pre>
 <h2 id="3-differentiate-and-optimize--exactly"><a class="header" href="#3-differentiate-and-optimize--exactly">3. Differentiate and optimize — exactly</a></h2>
 <p>JMax does both <em>symbolic</em> calculus and <em>automatic</em> differentiation, and feeds
@@ -368,16 +369,25 @@ jmax grad "x^2*y + sin(x)" 1.3 0.7      # reverse-mode AD gradient
 jmax minimize "(1-x)^2 + 100*(y-x^2)^2" -1.2 1 --newton   # Rosenbrock → (1, 1)
 </code></pre>
 <h2 id="4-fit-data-and-plot"><a class="header" href="#4-fit-data-and-plot">4. Fit data and plot</a></h2>
-<p>Plots are <em>statements</em>, not a separate library.</p>
+<p>Save this as <code>signal.jmax</code>. The comprehension generates one amplitude for every time sample.</p>
 <pre><code class="language-jmax">fn main():
   let xs = linspace(0.0, 10.0, 100)
-  let ys = map(xs, \x -&gt; sin(x) * exp(-0.1 * x))
+  let ys = [sin(x) * exp(-0.1 * x) for x in xs]
   plot line xs, ys, title="damped sine", xlabel="t", ylabel="amplitude"
 </code></pre>
-<pre><code class="language-bash">jmax plot signal.jmax     # writes an SVG (and opens it)
+<pre><code class="language-bash">jmax plot signal.jmax     # writes plot_0.svg
 </code></pre>
-<p>Curve fitting is one command:</p>
-<pre><code class="language-bash">jmax fit "a*exp(b*x)" data.csv --p0 1,0   # Levenberg–Marquardt, AD Jacobian
+<p>Open <code>plot_0.svg</code> and check the title and both axis labels.
+For the fit, save the following synthetic samples as <code>fit.csv</code>.
+The first column is time and the second is the observed value. Use no header.</p>
+<pre><code class="language-csv">0,2
+1,2.568050833375483
+2,3.2974425414002564
+3,4.23400003322535
+4,5.43656365691809
+</code></pre>
+<p>Fit the exponential and check that <code>a</code> is close to 2 and <code>b</code> is close to 0.25.</p>
+<pre><code class="language-bash">jmax fit "a*exp(b*x)" fit.csv --p0 1,0   # Levenberg–Marquardt, AD Jacobian
 </code></pre>
 <h2 id="5-inspect-an-energy-receipt"><a class="header" href="#5-inspect-an-energy-receipt">5. Inspect an energy receipt</a></h2>
 <pre><code class="language-sh">jmax heat --nx 700 --ny 700 --left 100 --right 0 --measure-energy
@@ -385,7 +395,7 @@ jmax minimize "(1-x)^2 + 100*(y-x^2)^2" -1.2 1 --newton   # Rosenbrock → (1, 1
 <p>Check the label beside the joules. A valid hardware reading is marked <code>(measured)</code>. If the solve finishes too quickly or no supported counters are available, JMax keeps the <code>(est.)</code> value. See <a href="#measuring-energy">Measuring energy</a>.</p>
 <h2 id="where-to-go-next"><a class="header" href="#where-to-go-next">Where to go next</a></h2>
 <ul>
-<li>The full <strong><a href="#built-in-functions">built-in function reference</a></strong> — 113 functions.</li>
+<li>The full <strong><a href="#built-in-functions">built-in function reference</a></strong>.</li>
 <li>The <strong><a href="#the-jmax-command-line"><code>jmax</code> command line</a></strong> — every subcommand.</li>
 <li>The <strong><a href="#cookbook">cookbook</a></strong> — task-oriented recipes.</li>
 <li>Runnable code in <a href="https://github.com/openIE-dev/jmax/tree/main/examples"><code>examples/</code></a>.</li>
@@ -941,6 +951,13 @@ convolve(x,h)
 <h1 id="the-jmax-command-line"><a class="header" href="#the-jmax-command-line">The <code>jmax</code> command line</a></h1>
 <p><a href="#numerical-boundaries">Check integration, interpolation, special functions and roots</a> with <code>quad</code>, <code>interp</code>, <code>scalar</code> and <code>root</code>. Use <code>--json</code> for machine-readable values and diagnostics.</p>
 <p>Use <code>jmax --help</code> to list commands and <code>jmax &lt;command&gt; --help</code> for their options.</p>
+<h2 id="offline-figures"><a class="header" href="#offline-figures">Offline figures</a></h2>
+<p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/manual-v1">manual replay</a>
+found five HTML exports in 0.1.33 that needed a separate viewer package.
+Check the rendered figure even when the command exits successfully.
+The preview supplies an offline SVG viewer and companion JSON.
+Open the exported <code>index.html</code> with the other files in the same directory.
+Use Shift and drag to zoom in, arrow keys to pan and Home to reset.</p>
 <h2 id="evaluation-limits-in-the-research-builds"><a class="header" href="#evaluation-limits-in-the-research-builds">Evaluation limits in the research builds</a></h2>
 <p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/limits-v1">limit table and replay</a>
 identify the newer builds by hash. They check source length, syntax complexity,
@@ -2549,7 +2566,7 @@ python3 compare.py export measurements
 <li><strong>W02 · Open · 0%</strong> — Complete a statistical report from raw data with a scientist unfamiliar with JMax. Record task success, time and failure points.</li>
 <li><strong>W03 · Open · 0%</strong> — Have an engineer reproduce a saved signal and power design from scratch, compare against a reference and explain the result.</li>
 <li><strong>W04 · Open · 0%</strong> — Demonstrate a researcher moving from a symbolic derivation through independent proof, numerical validation and publication.</li>
-<li><strong>W05 · Open · 0%</strong> — Verify reference guides, examples, tutorials and migration instructions by executing each published workflow on a clean environment.</li>
+<li><strong>W05 · Active · 0%</strong> — Verify reference guides, examples, tutorials and migration instructions by executing each published workflow on a clean environment. Nine chapters and two example guides exercised on Linux x86-64 and Apple silicon. Preview passed 141 of 141 commands per host. Release 0.1.33 passed 136 with five missing viewers. Full clean-machine and migration coverage remains open. <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/manual-v1/README.md">README.md</a> <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/manual-v1/replay.py">replay.py</a> <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/manual-v1/viewer.json">viewer.json</a></li>
 </ul>
 <p><a id="track-x"></a></p>
 <h3 id="x--independent-acceptance--20"><a class="header" href="#x--independent-acceptance--20">X · Independent acceptance — 20%</a></h3>
@@ -3197,6 +3214,11 @@ pinv(a)
 <p>Create <code>run/CANCEL</code> for cooperative cancellation. Current jobs finish before the coordinator stops. Copy the stopped folder to another machine with the same CLI binary and notebook. Remove the marker and repeat with the desired worker count. The recorded transfer reused 32 completed jobs and ran the other 96. Both Linux x86-64 machines returned 321.3945944607258 modeled joules and identical output hashes. This test uses synthetic durations. It does not validate physical radio performance.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="numerics"><a class="header" href="#numerics">Numerics</a></h1>
+<p>For reproducible inputs, save <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/manual-v1/inputs.py">inputs.py</a>
+in a new directory and run <code>python3 inputs.py</code> there. It writes synthetic
+matrix, signal, time-series and table files used below. Run the commands
+from that directory. The solver examples use a positive definite 3×3
+matrix and a right-hand side with solution <code>[1,2,3]</code>.</p>
 <p>See <a href="#inspect-multidimensional-arrays">multidimensional arrays</a> for axis order, broadcasting and reductions. As of 0.1.18, <code>linspace</code> preserves integer coordinates when its two integer endpoints lie within ±2⁵³ and the interval divides evenly. Recompute equality masks or generated indices that depended on earlier floating-point interpolation.</p>
 <p>JMax includes special functions, interpolation, polynomials, matrix decompositions, regression and signal processing. See the <a href="#scientific-computing-coverage">numerical checks</a> for current results and differences between interactive and script execution.</p>
 <pre><code class="language-bash">jmax eval "gamma(0.5)"              # 1.7724538509  (sqrt(pi))
@@ -3364,7 +3386,7 @@ jmax einsum "ij-&gt;ji" A.dat            # transpose
 <p><code>jmax lowrank</code> compresses a matrix to its best rank-<code>k</code> approximation by
 truncated SVD (Eckart–Young); <code>--report</code> shows the singular values, the retained
 energy, the Frobenius error <code>‖A − Aₖ‖</code>, and the storage ratio:</p>
-<pre><code class="language-bash">jmax lowrank data.dat --rank 5 --report    # rank-5 approximation + compression stats
+<pre><code class="language-bash">jmax lowrank counts.dat --rank 5 --report    # rank-5 approximation + compression stats
 </code></pre>
 <p>Where SVD gives signed orthogonal factors, <code>jmax nmf</code> gives <em>non-negative</em> ones
 — <code>A ≈ W H</code> with <code>W, H ≥ 0</code> — so the factors read as additive, interpretable
@@ -3593,17 +3615,23 @@ jmax df data.csv --groupby region --value sales --plot bar.svg   # grouped bar c
 <p>The simulation commands likewise render their fields (<code>jmax heat --out heat.svg</code>,
 and so on); see the <a href="#simulation">Simulation</a> reference.</p>
 <h3 id="interactive-output"><a class="header" href="#interactive-output">Interactive output</a></h3>
-<p><code>jmax plot</code>, <code>quad</code>, <code>ode</code>, <code>fit</code>, and <code>interp</code> also accept <code>--html &lt;dir&gt;</code>, which
-writes a self-contained interactive bundle (an <code>index.html</code>, the figure as
-<code>viz.json</code>, and the WebGPU viewer) instead of a static SVG. The same figure is
-rendered on a canvas you can drag to pan, scroll to zoom, shift-drag to brush,
-and double-click to reset:</p>
+<p>The native preview writes a portable SVG explorer for <code>--html</code> when
+the optional WebGPU viewer is absent. Open the generated <code>index.html</code>
+inside its folder. Keep the sibling SVG and JSON files with it.
+Use + and − to zoom, drag to pan, Shift-drag to enlarge a region
+and Home to reset. Download the data to inspect individual samples.</p>
+<p>The original 0.1.33 archives require a separately built WebGPU viewer.
+Without that package the command can write an incomplete page and
+return success. For that version set <code>JMAX_VIZ_PKG</code> to the viewer
+directory containing <code>jmax_viz_web.js</code> and <code>jmax_viz_web_bg.wasm</code>
+and serve the folder over a local HTTP connection. In the preview
+an explicitly configured viewer still selects the WebGPU path.</p>
 <pre><code class="language-bash">jmax plot "sin(x)/x" --from -20 --to 20 --html playground
-cd playground &amp;&amp; python3 -m http.server   # then open the page
+
 </code></pre>
-<p><code>jmax df --html</code> writes a multi-canvas facet of interactive column histograms (or
+<p><code>jmax df --html</code> writes a set of interactive column histograms (or
 an interactive bar chart for a <code>--groupby</code> result). <code>jmax spectrogram --html</code>
-writes an interactive viridis heatmap, and <code>jmax minimize --contour --html</code> writes
+writes an interactive heatmap, and <code>jmax minimize --contour --html</code> writes
 an interactive contour of the objective with the descent path overlaid (the same
 <code>--contour</code> also writes a static SVG). All support drag-pan, wheel-zoom, and
 double-click reset:</p>
@@ -3734,17 +3762,14 @@ jmax energy --max-n 16
 <p>Supported counters are IOReport on Apple silicon and accessible RAPL counters on Linux. If the window is too short or the backend uses a software power model, expect <code>(est.)</code>. The <code>energy</code> study can repeat a solve to fill a longer sampling window and reports per-solve energy and the source for each row.</p>
 <p>Other work on the same machine can change the readings. Repeat runs under comparable conditions before drawing conclusions from small differences. A solver’s FLOP count alone does not capture memory traffic, hardware utilization or clock speed.</p>
 <h2 id="from-the-language"><a class="header" href="#from-the-language">From the language</a></h2>
-<p>Several solvers are callable directly from JMax source (<code>jmax eval</code> and
-<code>jmax run</code>), composing with the linear-algebra surface:</p>
-<pre><code class="language-jmax"># Sparse solve on the GPU (falls back to CPU if no adapter); residual ~ 0.
-norm([[4.0,1.0],[1.0,3.0]] * gpu_solve([[4.0,1.0],[1.0,3.0]], [1.0,2.0]) - [1.0,2.0])
-
-# Steady heat on a grid returns a matrix of temperatures.
-max(poisson_grid(24, 100.0))      # -&gt; ~7.37 (the 0.0737*f result)
-
-# Natural frequencies of a cantilever as a vector.
-modal_freqs(40, 12, 4)
+<p>Use the native expression evaluator for these solvers. In 0.1.33
+the script runner does not resolve the same set of function names.</p>
+<pre><code class="language-bash">jmax eval "norm([[4.0,1.0],[1.0,3.0]] * gpu_solve([[4.0,1.0],[1.0,3.0]], [1.0,2.0]) - [1.0,2.0])"
+jmax eval "max(poisson_grid(24,100.0))"
+jmax eval "modal_freqs(40,12,4)"
 </code></pre>
+<p>Check a residual near zero, a maximum near 7.35708 and four increasing
+frequencies beginning near 53.25 Hz. The solve can fall back to CPU.</p>
 <p>Available builtins: <code>cg_solve</code>, <code>bicgstab_solve</code>, <code>gmres_solve</code>, <code>heat_grid</code>,
 <code>poisson_grid</code>, <code>modal_freqs</code>, <code>gpu_solve</code>, <code>stokes_lid</code>.</p>
 <h2 id="how-it-is-built"><a class="header" href="#how-it-is-built">How it is built</a></h2>
@@ -3780,8 +3805,9 @@ published to <a href="https://crates.io/crates/jmax">crates.io</a>.</p>
 <p>Full embedding API: <a href="https://docs.rs/jmax">docs.rs/jmax</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="cookbook"><a class="header" href="#cookbook">Cookbook</a></h1>
-<p>Task-oriented recipes. Each one is a few lines you can paste into the
-<a href="https://play.charlot-lang.dev">playground</a> or a <code>.jmax</code> file.</p>
+<p>Use <code>jmax run recipe.jm</code> for a numerical script saved as <code>recipe.jm</code>.
+Run commands beginning with <code>jmax</code> in a terminal. Start in a fresh folder.
+The final expression supplies the printed value.</p>
 <h2 id="solve-a-linear-system"><a class="header" href="#solve-a-linear-system">Solve a linear system</a></h2>
 <pre><code class="language-jmax">let A = [[2.0, 1.0], [1.0, 3.0]]
 let b = [5.0, 10.0]
@@ -3795,37 +3821,58 @@ inv(A)           # inverse (Gauss–Jordan)
 </code></pre>
 <h2 id="summary-statistics"><a class="header" href="#summary-statistics">Summary statistics</a></h2>
 <pre><code class="language-jmax">let x = [4.0, 8.0, 15.0, 16.0, 23.0, 42.0]
-mean(x); std(x); median(x); percentile(x, 0.9)
+# For six sorted samples the 90th percentile lies at zero-based index 4.5.
+let p90 = x[4] + 0.5 * (x[5] - x[4])
+[mean(x), std(x), median(x), p90]
 </code></pre>
+<p>Expect 18, 13.49073756, 15.5 and 32.5. For unsorted data use the
+general function <code>percentile(x,0.9)</code> in the current Studio kernel or
+the native preview. The 0.1.33 release script runner lacks that function.</p>
 <h2 id="fit-a-line"><a class="header" href="#fit-a-line">Fit a line</a></h2>
 <pre><code class="language-jmax">let xs = [1.0, 2.0, 3.0, 4.0, 5.0]
 let ys = [2.1, 3.9, 6.2, 7.8, 10.1]
 linear_regression(xs, ys)    # → [intercept, slope, r_squared]
 </code></pre>
 <h2 id="fft-of-a-signal"><a class="header" href="#fft-of-a-signal">FFT of a signal</a></h2>
-<pre><code class="language-jmax">let t = linspace(0.0, 1.0, 256)
-let sig = map(t, \x -&gt; sin(2.0 * 3.14159 * 5.0 * x))
-fft(sig)          # magnitude spectrum — peak at 5 Hz
+<pre><code class="language-jmax"># One second at 256 Hz. Exclude the duplicate endpoint.
+let sig = [sin(2.0*3.141592653589793*5.0*i/256.0) for i in 0..256]
+let mag = fft(sig)
+[mag[5], mag[251]]
 </code></pre>
+<p>The positive and negative frequency bins both have magnitude 128
+up to floating-point rounding. The transform is unnormalized.</p>
 <h2 id="symbolic-calculus"><a class="header" href="#symbolic-calculus">Symbolic calculus</a></h2>
-<pre><code class="language-jmax">diff(sin(x) * x^2, x)      # exact derivative
-integrate(x^2, x)          # → x^3/3
-simplify((x + 1)^2 - x^2)  # → 1 + 2*x
-solve(x^2 - 1, x)          # → x = 1, x = -1
+<p>Use the symbolic evaluator so that <code>x</code> remains a free variable.</p>
+<pre><code class="language-bash">jmax eval "d/dx (sin(x)*x^2)"
+jmax eval "integrate(x^2,x)"
+jmax eval "expand((x+1)^2-x^2)"
+jmax eval "solve(x^2-1,x)"
 </code></pre>
+<p>The derivative is <code>2*x*sin(x) + cos(x)*x^2</code>. The integral is <code>x^3/3</code>
+up to an additive constant. Expansion gives <code>1+2*x</code> and the two roots
+of the final equation are ±1.</p>
 <h2 id="gradient-based-optimization"><a class="header" href="#gradient-based-optimization">Gradient-based optimization</a></h2>
-<pre><code class="language-jmax"># Minimize the Rosenbrock function with the AD-Hessian Newton method
-minimize("(1-x)^2 + 100*(y-x^2)^2", [-1.2, 1.0], --newton)   # → (1, 1)
+<p>Use the Newton solver on the Rosenbrock function. Both coordinates
+should converge to 1.</p>
+<pre><code class="language-bash">jmax minimize "(1-x)^2 + 100*(y-x^2)^2" -1.2 1 --newton
 </code></pre>
 <h2 id="blackscholes-option-price"><a class="header" href="#blackscholes-option-price">Black–Scholes option price</a></h2>
 <pre><code class="language-jmax">black_scholes_call(100.0, 105.0)   # S=100, K=105, T=1yr, r=5%, σ=20%
 </code></pre>
 <h2 id="a-dataframe-group-by-cli"><a class="header" href="#a-dataframe-group-by-cli">A dataframe group-by (CLI)</a></h2>
+<p>Save this table as <code>sales.csv</code>. The repeated NY rows should sum to 210.</p>
+<pre><code class="language-csv">city,revenue
+NY,120
+LA,200
+NY,90
+SF,150
+</code></pre>
 <pre><code class="language-bash">jmax df sales.csv --groupby city --value revenue --agg sum
 </code></pre>
 <h2 id="plot-a-chart"><a class="header" href="#plot-a-chart">Plot a chart</a></h2>
-<pre><code class="language-jmax">let cats = ["NY", "LA", "SF", "CHI"]
-let vals = [120.0, 200.0, 90.0, 150.0]
+<p>Save as <code>revenue.jm</code> and run <code>jmax plot revenue.jm</code>. The bars use
+one-based row labels in <code>plot_0.svg</code>.</p>
+<pre><code class="language-jmax">let vals = [120.0, 200.0, 90.0, 150.0]
 plot bar vals, title="revenue"
 </code></pre>
 <p>JMax plots <code>line</code>, <code>scatter</code>, <code>bar</code>, <code>histogram</code>, <code>density</code>, <code>heatmap</code>,
@@ -3835,6 +3882,9 @@ plot bar vals, title="revenue"
 <pre><code class="language-bash">jmax convert 60 km/hour m/s     # → 16.667 m/s
 </code></pre>
 <h2 id="verify-an-identity"><a class="header" href="#verify-an-identity">Verify an identity</a></h2>
+<p>Install Lean 4 and put <code>lean</code> on PATH. A successful proof prints both
+a zero residual and <code>Lean "verified"</code>. With Lean unavailable a CAS
+residual of zero alone leaves the proof unverified.</p>
 <pre><code class="language-bash">jmax verify "(x+1)^2 == x^2 + 2*x + 1"   # CAS self-check + emitted Lean 4 theorem
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>

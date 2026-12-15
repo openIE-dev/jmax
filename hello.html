@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-3ee572ef.js";
+            window.path_to_searchindex_js = "searchindex-5c08f157.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-66ba242f.js"></script>
@@ -190,15 +190,15 @@ spectrum, and return its determinant.</p>
   let eigenvalues = eig(A) # symmetric eigenvalues
   det(A)                   # the program's result → 5.0
 </code></pre>
-<p>Run it:</p>
+<p>Save the code as <code>hello.jmax</code>. In the same directory run the following command.</p>
 <pre><code class="language-bash">jmax run hello.jmax
 # → 5.0
 </code></pre>
-<p>Or evaluate an expression directly, no file:</p>
+<p>You can also evaluate the determinant directly.</p>
 <pre><code class="language-bash">jmax eval "det([[2,1],[1,3]])"   # → 5
 </code></pre>
-<p>Or open a REPL:</p>
-<pre><code class="language-bash">jmax repl
+<p>For an interactive session, open the REPL. Enter <code>det([[2,1],[1,3]])</code> and send an end-of-file character to finish.</p>
+<pre><code class="language-bash">jmax
 </code></pre>
 <p>No imports, no project scaffold, no numerics package to install — <code>A \ b</code> and
 <code>eig</code> and <code>det</code> are part of the language.</p>

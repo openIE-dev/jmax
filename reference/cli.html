@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-3ee572ef.js";
+            window.path_to_searchindex_js = "../searchindex-5c08f157.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-66ba242f.js"></script>
@@ -183,6 +183,13 @@
                         <h1 id="the-jmax-command-line"><a class="header" href="#the-jmax-command-line">The <code>jmax</code> command line</a></h1>
 <p><a href="./parity.html#numerical-boundaries">Check integration, interpolation, special functions and roots</a> with <code>quad</code>, <code>interp</code>, <code>scalar</code> and <code>root</code>. Use <code>--json</code> for machine-readable values and diagnostics.</p>
 <p>Use <code>jmax --help</code> to list commands and <code>jmax &lt;command&gt; --help</code> for their options.</p>
+<h2 id="offline-figures"><a class="header" href="#offline-figures">Offline figures</a></h2>
+<p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/manual-v1">manual replay</a>
+found five HTML exports in 0.1.33 that needed a separate viewer package.
+Check the rendered figure even when the command exits successfully.
+The preview supplies an offline SVG viewer and companion JSON.
+Open the exported <code>index.html</code> with the other files in the same directory.
+Use Shift and drag to zoom in, arrow keys to pan and Home to reset.</p>
 <h2 id="evaluation-limits-in-the-research-builds"><a class="header" href="#evaluation-limits-in-the-research-builds">Evaluation limits in the research builds</a></h2>
 <p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/limits-v1">limit table and replay</a>
 identify the newer builds by hash. They check source length, syntax complexity,

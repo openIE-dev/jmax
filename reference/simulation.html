@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-3ee572ef.js";
+            window.path_to_searchindex_js = "../searchindex-5c08f157.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-66ba242f.js"></script>
@@ -302,17 +302,14 @@ jmax energy --max-n 16
 <p>Supported counters are IOReport on Apple silicon and accessible RAPL counters on Linux. If the window is too short or the backend uses a software power model, expect <code>(est.)</code>. The <code>energy</code> study can repeat a solve to fill a longer sampling window and reports per-solve energy and the source for each row.</p>
 <p>Other work on the same machine can change the readings. Repeat runs under comparable conditions before drawing conclusions from small differences. A solver’s FLOP count alone does not capture memory traffic, hardware utilization or clock speed.</p>
 <h2 id="from-the-language"><a class="header" href="#from-the-language">From the language</a></h2>
-<p>Several solvers are callable directly from JMax source (<code>jmax eval</code> and
-<code>jmax run</code>), composing with the linear-algebra surface:</p>
-<pre><code class="language-jmax"># Sparse solve on the GPU (falls back to CPU if no adapter); residual ~ 0.
-norm([[4.0,1.0],[1.0,3.0]] * gpu_solve([[4.0,1.0],[1.0,3.0]], [1.0,2.0]) - [1.0,2.0])
-
-# Steady heat on a grid returns a matrix of temperatures.
-max(poisson_grid(24, 100.0))      # -&gt; ~7.37 (the 0.0737*f result)
-
-# Natural frequencies of a cantilever as a vector.
-modal_freqs(40, 12, 4)
+<p>Use the native expression evaluator for these solvers. In 0.1.33
+the script runner does not resolve the same set of function names.</p>
+<pre><code class="language-bash">jmax eval "norm([[4.0,1.0],[1.0,3.0]] * gpu_solve([[4.0,1.0],[1.0,3.0]], [1.0,2.0]) - [1.0,2.0])"
+jmax eval "max(poisson_grid(24,100.0))"
+jmax eval "modal_freqs(40,12,4)"
 </code></pre>
+<p>Check a residual near zero, a maximum near 7.35708 and four increasing
+frequencies beginning near 53.25 Hz. The solve can fall back to CPU.</p>
 <p>Available builtins: <code>cg_solve</code>, <code>bicgstab_solve</code>, <code>gmres_solve</code>, <code>heat_grid</code>,
 <code>poisson_grid</code>, <code>modal_freqs</code>, <code>gpu_solve</code>, <code>stokes_lid</code>.</p>
 <h2 id="how-it-is-built"><a class="header" href="#how-it-is-built">How it is built</a></h2>

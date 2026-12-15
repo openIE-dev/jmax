@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-3ee572ef.js";
+            window.path_to_searchindex_js = "../searchindex-5c08f157.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-66ba242f.js"></script>
@@ -181,6 +181,11 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="numerics"><a class="header" href="#numerics">Numerics</a></h1>
+<p>For reproducible inputs, save <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/manual-v1/inputs.py">inputs.py</a>
+in a new directory and run <code>python3 inputs.py</code> there. It writes synthetic
+matrix, signal, time-series and table files used below. Run the commands
+from that directory. The solver examples use a positive definite 3×3
+matrix and a right-hand side with solution <code>[1,2,3]</code>.</p>
 <p>See <a href="./arrays.html">multidimensional arrays</a> for axis order, broadcasting and reductions. As of 0.1.18, <code>linspace</code> preserves integer coordinates when its two integer endpoints lie within ±2⁵³ and the interval divides evenly. Recompute equality masks or generated indices that depended on earlier floating-point interpolation.</p>
 <p>JMax includes special functions, interpolation, polynomials, matrix decompositions, regression and signal processing. See the <a href="./parity.html">numerical checks</a> for current results and differences between interactive and script execution.</p>
 <pre><code class="language-bash">jmax eval "gamma(0.5)"              # 1.7724538509  (sqrt(pi))
@@ -348,7 +353,7 @@ jmax einsum "ij-&gt;ji" A.dat            # transpose
 <p><code>jmax lowrank</code> compresses a matrix to its best rank-<code>k</code> approximation by
 truncated SVD (Eckart–Young); <code>--report</code> shows the singular values, the retained
 energy, the Frobenius error <code>‖A − Aₖ‖</code>, and the storage ratio:</p>
-<pre><code class="language-bash">jmax lowrank data.dat --rank 5 --report    # rank-5 approximation + compression stats
+<pre><code class="language-bash">jmax lowrank counts.dat --rank 5 --report    # rank-5 approximation + compression stats
 </code></pre>
 <p>Where SVD gives signed orthogonal factors, <code>jmax nmf</code> gives <em>non-negative</em> ones
 — <code>A ≈ W H</code> with <code>W, H ≥ 0</code> — so the factors read as additive, interpretable
@@ -577,17 +582,23 @@ jmax df data.csv --groupby region --value sales --plot bar.svg   # grouped bar c
 <p>The simulation commands likewise render their fields (<code>jmax heat --out heat.svg</code>,
 and so on); see the <a href="./simulation.html">Simulation</a> reference.</p>
 <h3 id="interactive-output"><a class="header" href="#interactive-output">Interactive output</a></h3>
-<p><code>jmax plot</code>, <code>quad</code>, <code>ode</code>, <code>fit</code>, and <code>interp</code> also accept <code>--html &lt;dir&gt;</code>, which
-writes a self-contained interactive bundle (an <code>index.html</code>, the figure as
-<code>viz.json</code>, and the WebGPU viewer) instead of a static SVG. The same figure is
-rendered on a canvas you can drag to pan, scroll to zoom, shift-drag to brush,
-and double-click to reset:</p>
+<p>The native preview writes a portable SVG explorer for <code>--html</code> when
+the optional WebGPU viewer is absent. Open the generated <code>index.html</code>
+inside its folder. Keep the sibling SVG and JSON files with it.
+Use + and − to zoom, drag to pan, Shift-drag to enlarge a region
+and Home to reset. Download the data to inspect individual samples.</p>
+<p>The original 0.1.33 archives require a separately built WebGPU viewer.
+Without that package the command can write an incomplete page and
+return success. For that version set <code>JMAX_VIZ_PKG</code> to the viewer
+directory containing <code>jmax_viz_web.js</code> and <code>jmax_viz_web_bg.wasm</code>
+and serve the folder over a local HTTP connection. In the preview
+an explicitly configured viewer still selects the WebGPU path.</p>
 <pre><code class="language-bash">jmax plot "sin(x)/x" --from -20 --to 20 --html playground
-cd playground &amp;&amp; python3 -m http.server   # then open the page
+
 </code></pre>
-<p><code>jmax df --html</code> writes a multi-canvas facet of interactive column histograms (or
+<p><code>jmax df --html</code> writes a set of interactive column histograms (or
 an interactive bar chart for a <code>--groupby</code> result). <code>jmax spectrogram --html</code>
-writes an interactive viridis heatmap, and <code>jmax minimize --contour --html</code> writes
+writes an interactive heatmap, and <code>jmax minimize --contour --html</code> writes
 an interactive contour of the objective with the descent path overlaid (the same
 <code>--contour</code> also writes a static SVG). All support drag-pan, wheel-zoom, and
 double-click reset:</p>
