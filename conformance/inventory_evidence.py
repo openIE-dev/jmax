@@ -54,3 +54,26 @@ def check_references(base, load, digest):
     check = SOURCE.parent / "science-v1/check.py"
     run = subprocess.run([sys.executable, "-B", check], capture_output=True, text=True, timeout=20)
     require(run.returncode == 0 and run.stdout.count("115 inputs matched") == 4, "reference replay")
+
+
+def check_limits(base, load, digest):
+    """Verify a fixed partial study without certifying all entry points."""
+    path = base / "evidence/limits-v1/manifest.json"
+    require(path.is_file() and digest(path) == "5c54611eb9ec632561133ebef8ce93d87d5c42bff5bd21f36416fcd12e411711", "limits manifest")
+    info = load(path)
+    require(info["criterion"] == "U02" and info["complete"] is False and
+            info["credit"] == 0 and info["missing"], "limits scope")
+    folder = SOURCE.parent / "limits-v1"
+    for name, sha in info["inputs"].items():
+        require((folder/name).is_file() and digest(folder/name) == sha, name)
+    engines = set()
+    for platform in ("macos-arm64", "linux-x86_64"):
+        run = load(folder / f"{platform}-limits.json")
+        transport = load(folder / f"{platform}.json")
+        require(run["native"] == transport["executable"] and transport["final_ping"] is True,
+                "limits executable")
+        require(len(set(run["cases"])) == run["cli_recovered"] == run["mcp_recovered"] == 8
+                and run["session_reused"] == 10 and run["oversized_file"] == ["fmt", "run"],
+                "limits recovery")
+        engines.add((run["wasm"], run["bindings"]))
+    require(len(engines) == 1, "different browser builds")

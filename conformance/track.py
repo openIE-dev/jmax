@@ -1444,6 +1444,13 @@ def render(base=BASE):
                    evidence=" ".join(f"{root}/{name}" for name in inventory.LABELS))
         origins["X01"] = inventory.ID
         partial.append((inventory.ID, [r.copy() for r in rows], 1))
+        inventory.check_limits(base, load, digest)
+        row = next(r for r in rows if r["id"] == "U02")
+        require(row["state"] == "open" and not row["credit"], "Conflicting resource study")
+        study = f"{REPO}/blob/main/examples/conformance/limits-v1"
+        row.update(state="active",
+                   note="Eight evaluation limits exercised across the CLI, MCP and WebAssembly on Linux and Apple silicon. Session reuse also survives excessive source and token counts. Full recursion, intermediate memory and per-command input and output coverage remain open.",
+                   evidence=f"{study}/README.md {study}/limits.py {study}/linux-x86_64-limits.json {study}/macos-arm64-limits.json")
         inventory.check_references(base, load, digest)
         row = next(r for r in rows if r["id"] == "X02")
         require(row["state"] == "open" and not row["credit"], "Conflicting common workload evidence")
@@ -1524,6 +1531,8 @@ def render(base=BASE):
 
     def proof_link(url):
         file = url.rsplit("/", 1)[-1].split("#", 1)[0]
+        if "/limits-v1/" in url:
+            return f"[{file}]({url})"
         if f"/{inventory.ID}/" in url:
             return f"[{inventory.LABELS[file]}]({url})"
         if f"/{devices.ID}/" in url:

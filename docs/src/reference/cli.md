@@ -4,6 +4,17 @@
 
 Use `jmax --help` to list commands and `jmax <command> --help` for their options.
 
+## Evaluation limits in the research builds
+
+The [limit table and replay](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/limits-v1)
+identify the newer builds by hash. They check source length, syntax complexity,
+signal window lengths, dense products and result sizes. Try `jmax eval 'hann(-1)'`
+followed by `jmax eval 'sum(hann(1))'`. The first command should report a
+length error and the second should return one. Workspaces count bindings
+as well as the final result. For large signals, plot the data directly
+or return a scalar reduction. These limits cover selected evaluation paths.
+The full resource isolation criterion remains open.
+
 ## Native MCP preview
 
 The [transport replay and binary hashes](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/mcp-limits-v1)

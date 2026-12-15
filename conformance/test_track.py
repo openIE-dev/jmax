@@ -1148,6 +1148,17 @@ class Coverage(unittest.TestCase):
         measured = next(line for line in lines if line.startswith(f"| [{inventory_id}]("))
         self.assertIn("Compatibility inventory | 102/120 | 85% | [X01](#track-x) | — |", measured)
 
+    def test_partial_limits_require_intact_recovery_evidence(self):
+        from inventory_evidence import check_limits
+        from track import load, digest
+        rows = {r["id"]: r for r in csv.DictReader(io.StringIO(render(self.base)["completion.csv"]))}
+        self.assertEqual((rows["U02"]["state"], rows["U02"]["credit"]), ("active", "0"))
+        self.assertIn("limits.py", rows["U02"]["evidence"])
+        path = self.base / "evidence/limits-v1/manifest.json"
+        path.write_text("{}")
+        with self.assertRaisesRegex(ValueError, "limits manifest"):
+            check_limits(self.base, load, digest)
+
     def test_common_workload_replay_earns_no_partial_credit(self):
         from inventory_evidence import check_references
         from track import load, digest

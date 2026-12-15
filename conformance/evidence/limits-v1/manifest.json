@@ -1,0 +1,22 @@
+{
+  "criterion": "U02",
+  "complete": false,
+  "credit": 0,
+  "inputs": {
+    "README.md": "d806b7c8fb72ddb2c152bb3f3ad20c32fb4c03ecb6feee5337ebe977e9f7a8f4",
+    "check.py": "4b028d41ff31e9fa77dea95119b77847d71e9ef584cd55355a8e6faa658c6c9d",
+    "limits.py": "7afe10bd57fda1a533e832003b26f05c5c32f86358d6b6a0d32a6d9ce5e586c5",
+    "linux-x86_64-limits.json": "1e6561bb19c537e5f679c0488c1edbe5953f708b5d13e106eec1f5ec53232063",
+    "linux-x86_64-science.json": "b4e0b6e7ebf20b59e343abbd77721b4c17408dc7efa7f64f27616cdc4ddad165",
+    "linux-x86_64.json": "5a044d829913a772295e17a86e5d94b9cbdb7b29ac46dbb2540a84e233db8320",
+    "macos-arm64-limits.json": "f235c895a95849842e567ae80cafb4c92053f33fa83a2048668912ea59f265ab",
+    "macos-arm64-science.json": "221d6739e8684cbb5a01fb4abfe41ace97a5d4570e2c972293ca216fc12575fc",
+    "macos-arm64.json": "8e62e925d70a16cec71d155a1b9b7ac8a5639fbdcc832a190a03c8723f8bb779"
+  },
+  "missing": [
+    "all intermediate allocations",
+    "all recursive paths",
+    "all session inputs",
+    "all tools and serialized outputs"
+  ]
+}
