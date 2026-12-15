@@ -249,7 +249,7 @@ class Coverage(unittest.TestCase):
 
     def test_boundary_receipts(self):
         from track import validate_boundaries
-        path = self.base / "evidence/0.1.14"
+        path = self.base / "evidence" / self.version
         lines = (path / "boundary.log").read_text().splitlines()
         binary = lines[0].split()[1]
         validate_boundaries(lines, binary)
@@ -268,7 +268,7 @@ class Coverage(unittest.TestCase):
 
     def test_mesh_receipts(self):
         from track import validate_mesh
-        path = self.base / "evidence/0.1.14"
+        path = self.base / "evidence" / self.version
         from track import digest
         meta = {"files": {p.name: digest(p) for p in path.glob("mesh-*")}}
         for arch in ("x64", "arm", "apple"):

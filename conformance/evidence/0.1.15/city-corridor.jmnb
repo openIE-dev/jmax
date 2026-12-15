@@ -1,0 +1,61 @@
+{
+  "schema": "jmax.notebook.v1",
+  "cells": [
+    {
+      "type": "md",
+      "source": "# City weather corridor\n\nEight roadside markers deliver weather observations to a local receiver. This planning exercise uses the released sign-back housing as a digital reference and the modeled C3 Pro, weather and radar configuration. The readings, losses, prices and service policy are illustrative inputs. Physical qualification is pending.\n\nThe city needs one report per site every five minutes. Compare a direct link with an alternate receiver location. A site must sustain a twelve-hour loss of generation and keep a 24 Wh reserve. Keep one cold spare at the depot."
+    },
+    {
+      "type": "md",
+      "source": "## Power and reserve\n\nOne marker uses a 350 mW base allowance, 5500 mW compute, 85 mW weather and 240 mW radar. The spare stays off. The baseline starts at 100 usable Wh. Stress cases start at 90 Wh or add 10% to the active load. Results are active watts, daily fleet kWh and three reserve margins in Wh. A negative margin fails."
+    },
+    {
+      "type": "code",
+      "source": "let sites = 8.0\nlet spares = 1.0\nlet watts = (350.0 + 5500.0 + 85.0 + 240.0) / 1000.0\nlet outage_h = 12.0\nlet reserve_wh = 24.0\nlet available_wh = 100.0\nlet margin_wh = available_wh - reserve_wh - watts * outage_h\nlet low_wh = 90.0 - reserve_wh - watts * outage_h\nlet stress_wh = available_wh - reserve_wh - watts * 1.1 * outage_h\nlet daily_kwh = sites * watts * 24.0 / 1000.0\n[watts,daily_kwh,margin_wh,low_wh,stress_wh]"
+    },
+    {
+      "type": "md",
+      "source": "## Supply options\n\nSize every site for the higher load. Compare three equivalent full-sun hours with one hour, assuming a 75 W panel and 0.8 net conversion. The panel contributes nothing during the simulated outage. Results are minimum usable storage in Wh, daily balance for the nominal and dim cases in Wh, and the panel watts required for a one-hour day at the higher load."
+    },
+    {
+      "type": "code",
+      "source": "let peak_w = 75.0\nlet conversion = 0.8\nlet design_w = watts * 1.1\nlet minimum_wh = reserve_wh + outage_h * design_w\nlet sunny_wh = peak_w * conversion * 3.0 - design_w * 24.0\nlet dim_wh = peak_w * conversion - design_w * 24.0\nlet dim_panel_w = design_w * 24.0 / conversion\n[minimum_wh,sunny_wh,dim_wh,dim_panel_w]"
+    },
+    {
+      "type": "md",
+      "source": "## Receiver placement\n\nThe assumed signal budget before path loss is 105 dB. Reserve another 10 dB for fading. Each location has eight synthetic path losses in dB. Nonnegative remaining margin is required at every site. The plot compares the direct path with a second, separately powered receiver at an alternate location. A link budget alone cannot establish service."
+    },
+    {
+      "type": "code",
+      "source": "let site = [1,2,3,4,5,6,7,8]\nlet direct_loss = [82,84,86,90,91,94,96,99]\nlet alternate_loss = [82,84,86,90,91,86,88,90]\nlet budget_db = 105.0\nlet fade_db = 10.0\nlet direct = budget_db - fade_db - direct_loss\nlet alternate = budget_db - fade_db - alternate_loss\nplot line site, direct, alternate, title=\"Margin after fade allowance\", xlabel=\"Site\", ylabel=\"dB\"\nlet weakest_direct = direct[0]\nlet weakest_alternate = alternate[0]\nfor d in direct:\n  weakest_direct = min(weakest_direct,d)\nfor a in alternate:\n  weakest_alternate = min(weakest_alternate,a)\n[weakest_direct,weakest_alternate]"
+    },
+    {
+      "type": "md",
+      "source": "## Shared channel\n\nEach report has a 48 byte payload and 32 bytes of overhead. Budget two attempts per report on an assumed 9600 bit/s shared link. The exercise allows one percent airtime. Results are fleet reports per day, payload bytes per day, airtime percent and percentage points remaining. This omits contention and assumes the second path uses a separate channel."
+    },
+    {
+      "type": "code",
+      "source": "let period_min = 5.0\nlet payload = 48.0\nlet overhead = 32.0\nlet attempts = 2.0\nlet rate_bps = 9600.0\nlet reports = sites * 1440.0 / period_min\nlet share_pct = 100.0 * sites * (payload + overhead) * 8.0 * attempts / (period_min * 60.0 * rate_bps)\n[reports,reports * payload,share_pct,1.0 - share_pct]"
+    },
+    {
+      "type": "md",
+      "source": "## Service and replacement\n\nUse the separate marker inspection checklist before any trial. Budget four planned visits per site per year, two technicians per visit and 45 minutes on site. Assume one replacement each year. Allow 30 minutes for travel, 4 minutes for a modeled swap and 6 minutes to confirm delivery. The uninterrupted-service goal is at most two missed intervals per incident. Results are yearly maintenance person-hours, worst-case missed reports with a dispatched spare and with a spare already on site."
+    },
+    {
+      "type": "code",
+      "source": "let visits = 4.0\nlet crew = 2.0\nlet labor_h = sites * visits * crew * 0.75\nlet travel_min = 30.0\nlet swap_min = 4.0\nlet confirm_min = 6.0\nlet lost = ceil((travel_min + swap_min + confirm_min) / period_min)\nlet local_lost = ceil((swap_min + confirm_min) / period_min)\n[labor_h,lost,local_lost]"
+    },
+    {
+      "type": "md",
+      "source": "## Three-year cost in illustrative USD\n\nEach equipped site costs 900 for electronics, 240 for the panel, 260 for storage sized to the stress case and 200 for installation. Each independently powered receiver costs 650. The depot holds one configured spare. The on-site alternative keeps a spare at each site instead. Labor is 60 per person-hour. Each swap uses 120 in repair parts, 45 for travel and paid time for the crew. Annual service per site is 72. Retirement costs 50 per installed site. No grid purchases, taxes or discounting are included. The dim-day panel upgrade is unpriced and excluded."
+    },
+    {
+      "type": "code",
+      "source": "let years = 3.0\nlet rate = 60.0\nlet equipment = 900.0 + 240.0 + 260.0\nlet capital = sites * (equipment + 200.0) + spares * 900.0 + 2.0 * 650.0\nlet maintenance = years * (labor_h * rate + sites * 72.0)\nlet replacements = years * (120.0 + 45.0 + crew * rate * (travel_min + swap_min + confirm_min) / 60.0)\nlet retirement = sites * 50.0\nlet depot = capital + maintenance + replacements + retirement\nlet local_cost = depot + (sites - spares) * 900.0\n[capital,maintenance,replacements,retirement,depot,local_cost]"
+    },
+    {
+      "type": "md",
+      "source": "## Baseline decision\n\nThe direct route misses the margin at sites 7 and 8. The alternate route clears the assumed margin at all eight sites. The depot-only option misses the service goal. Local spares meet it only if a trained crew is already present. The higher-cost scenario assumes that existing staffing and retains the same travel allowance for replenishment.\n\nHold field deployment. Confirm local receiver availability, measured path loss, shading, seasonal charging, owner-approved fit and staffing. Obtain a new cost estimate for low-sun sites. Record setup and rollback on the fixture, including failed attempts. Revisit this interpretation whenever inputs change."
+    }
+  ]
+}

@@ -2,6 +2,16 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.15](https://github.com/openIE-dev/jmax/releases/tag/v0.1.15), 2026-12-15
+
+JMax 0.1.15 fixes repeated work when a saved user function result feeds multiple expressions. A stored sum over 700,000 terms can now be used three times without spending the iteration budget three times. Independent calls still count separately, and each comprehension item recomputes its own result.
+
+The release includes [energy](https://github.com/openIE-dev/jmax/tree/v0.1.15/examples/energy), [solar](https://github.com/openIE-dev/jmax/tree/v0.1.15/examples/solar) and [communications](https://github.com/openIE-dev/jmax/tree/v0.1.15/examples/links) studies with executable comparison scripts. Their assumptions are modeled. No physical qualification is claimed.
+
+[Installation and checksum instructions](https://openie-dev.github.io/jmax/install.html) · [Verification tracker](https://openie-dev.github.io/jmax/reference/dashboard.html)
+
+The Mac package has a Developer ID signature and no notarization ticket. The Intel slice was cross-compiled. Windows files are unsigned. Linux requires glibc 2.39 or newer.
+
 ## [0.1.14](https://github.com/openIE-dev/jmax/releases/tag/v0.1.14), 2026-12-15
 
 Check what happens at an endpoint, a discontinuity or a pole before trusting a numerical result.

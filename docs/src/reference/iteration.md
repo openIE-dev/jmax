@@ -56,7 +56,17 @@ let a = triangular(700000)
 [a,a,a]
 ```
 
-The browser returns 245000350000 three times. The native 0.1.14 executable can reject this example with an iteration limit error because it repeats the call for each use. On that release, placing the sum directly in the binding avoids the extra evaluations. This distinction is covered by the [browser replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/function-reuse.log).
+The browser and JMax 0.1.15 return 245000350000 three times. The native 0.1.14 executable can reject this example with an iteration limit error because it repeats the call for each use. On that release, placing the sum directly in the binding avoids the extra evaluations. This distinction is covered by the [native and browser replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/function-reuse.log).
+
+### Reproduce the comparison
+
+On one shared Linux x86-64 host, the 27-design [energy study](https://github.com/openIE-dev/jmax/tree/main/examples/energy) took a median of 11.81 s with 0.1.14 and 1.30 s with 0.1.15. All six runs returned identical parsed output, including chart data and intermediate variables. Each timing starts a fresh process and includes reading the notebook and writing JSON. This is a single-host observation for one workload. Host load and operating-system caches can vary.
+
+The [measurement log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/shared-timing.log) records the inputs, binary hashes and all timings. Run from the root of the [examples repository](https://github.com/openIE-dev/jmax) with both executables available.
+
+```sh
+python3 examples/conformance/compare-shared.py /path/to/0.1.14/jmax /path/to/0.1.15/jmax examples/energy/energy.jmnb
+```
 
 ## Choose a method by type
 

@@ -1,0 +1,17 @@
+Linux x86_64
+AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+Previous SHA256 1ec7ea12e0dfbe303ad68f5a0b7e0bc8d6fb6b51a55380ba6c875265f4acdb87
+Current SHA256 eff2bbae2bed5d83c8bf326420c9b186e74576801d4f91efcff5ee6d9fcc907f
+Study SHA256 d240f781f52b672dfedb3f0d5d8118a041d18342fd2deb5b20ac88e049885702
+jmax 0.1.14
+jmax 0.1.15
+PASS saved calls recovered and independent calls still bounded
+Time 0 11.808682
+Time 1 1.252388
+Time 1 1.301182
+Time 0 12.058400
+Time 0 10.165828
+Time 1 1.434821
+PASS six identical notebook replays
+Median seconds from 3 processes per build 11.808682 1.301182
+Time ratio 9.075

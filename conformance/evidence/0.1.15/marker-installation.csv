@@ -1,0 +1,12 @@
+stage,check,status,evidence
+Review,"Record the site owner and approved fixture, drawing revision, instrument, date and evidence reference.",pending,
+Acceptance,"Agree on the service, outage limit, swap limit and energy reserve. Four minutes is a design target only.",pending,
+Inventory,Record distinct primary and spare IDs. Verify each part and the approved software revision against owner records.,pending,
+Primary,Compare the housing and opening measurements against the approved drawing. Record exceptions.,pending,
+Spare,Repeat the independent measurements and interface review for the spare.,pending,
+Installation,Use the owner-approved installation procedure on the approved fixture. Record installer sign-off.,pending,
+Baseline,Record a timestamped weather reading and its arrival at the local receiver. Leave unavailable evidence blank.,pending,
+Replacement,"Use the approved swap procedure. Record the start, service interruption, restoration and any failed attempts.",pending,
+Recovery,Check a fresh weather reading and local delivery after the swap. Record reserve and exceptions.,pending,
+Rollback,"If acceptance fails, follow the owner recovery plan and record the outcome separately.",pending,
+Disposition,Retain every observation and request independent review before field use.,pending,
