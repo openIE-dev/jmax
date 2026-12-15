@@ -63,6 +63,8 @@ jmax notebook filter.jmnb --json
 
 | Command | What it does |
 |---|---|
+| `jmax lm` | Fit [linear models](./parity.md#regression-models) from JSON and predict with confidence and prediction intervals. |
+| `jmax glm` | Fit binary or count models with an optional offset and convergence diagnostics. |
 | `jmax minimize` | Minimize an expression from a starting point (gradient descent + AD). Start values bind to the variables in alphabetical order |
 | `jmax lsq` | Nonlinear least squares: minimize ½Σrᵢ² over arbitrary residual expressions (';'-separated) — SciPy least_squares / MATLAB lsqnonlin. Handles overdetermined systems |
 | `jmax fit` | Fit a model to (x, y) data by Levenberg-Marquardt (Jacobian via AD) |

@@ -1,17 +1,19 @@
 # Scientific computing coverage
 
-> **Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.** Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.12 and rerun the original inputs. [Review the numerical checks](https://openie-dev.github.io/jmax/reference/parity.html).
+> **Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.** Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.13 and rerun the original inputs. [Review the numerical checks](https://openie-dev.github.io/jmax/reference/parity.html).
 
-> **Recompute studies that used loops in 0.1.8.** A four-term range sum could return 1 instead of 10. Upgrade to 0.1.12 and rerun the original inputs. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
+> **Recompute studies that used loops in 0.1.8.** A four-term range sum could return 1 instead of 10. Upgrade to 0.1.13 and rerun the original inputs. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
 
 [Completion blueprint](./blueprint.md) · [Percentage tracker](./completion.md)
 
-JMax 0.1.12 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
+JMax 0.1.13 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
 
 ## Numerical checks
 
 | Acceptance set | Passed | Coverage |
 |---|---:|---:|
+| R 4.5.2 formula-based least squares | 21 / 21 | 100% |
+| R 4.5.2 logistic and Poisson fits | 4 / 4 | 100% |
 | Scalar initial value problems and error handling | 28 / 28 | 100% |
 | Seeded constrained projections | 8 / 8 | 100% |
 | Julia and mpmath complex matrices | 24 / 24 | 100% |
@@ -27,13 +29,13 @@ JMax 0.1.12 targets reproducible scientific workflows in Rust. We track evidence
 
 The [iteration and dispatch checks](./iteration.md) compare four method calls across nine input pairs in two definition orders. Additional tests reject a missing method and an ambiguous call. Three regression groups exercise nominal types and four exercise iteration and failure recovery.
 
-For a separate Linux x86-64 measurement, GNU time reported [these peak resident memory values](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.12/memory.log) in KiB. This run launched the binary directly from Bash to avoid including a Python parent process in the recorded peak. Each million-term workload had a growth budget below 4 MiB relative to 1,000 terms. Small differences between processes can reflect startup and paging. The filter returns at most ten integers. The result does not bound memory for an unfiltered output vector.
+For a separate Linux x86-64 measurement, GNU time reported [these peak resident memory values](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/memory.log) in KiB. This run launched the binary directly from Bash to avoid including a Python parent process in the recorded peak. Each million-term workload had a growth budget below 4 MiB relative to 1,000 terms. Small differences between processes can reflect startup and paging. The filter returns at most ten integers. The result does not bound memory for an unfiltered output vector.
 
 | Workload | 1,000 inputs | 1,000,000 inputs |
 |---|---:|---:|
-| Generator sum | 7,804 | 7,452 |
-| Accumulator loop | 7,476 | 7,764 |
-| Filtered comprehension | 7,524 | 7,944 |
+| Generator sum | 7,696 | 7,692 |
+| Accumulator loop | 7,660 | 7,412 |
+| Filtered comprehension | 7,772 | 7,712 |
 
 The Julia matrix comparison uses a fixed random seed, real matrices of orders 2, 3, 5 and 8, three row rotations per order and five scales from 10⁻¹⁰⁰ to 10¹⁰⁰. It compares the entries against Julia, checks output dimensions and verifies both residuals. The largest error across those checks was 1.776 × 10⁻¹⁵ with a tolerance of 10⁻¹⁰. The sample does not establish accuracy on arbitrary ill-conditioned inputs.
 
@@ -64,7 +66,7 @@ If you previously used JMax 0.1.6 to invert a matrix, repeat the calculation. A 
 | Reference | Evidence needed for the next milestone | Status |
 |---|---|---|
 | GNU Octave | Compare higher-rank indexing, broadcasting and sparse or complex systems | Open |
-| R | Reproduce a formula model with missing data, intervals and residuals | Open |
+| R | Compare survival, mixed-effects and Bayesian inference with diagnostics | Open |
 | MATLAB | Compare an instrument file through complex transforms, matching and bandwidth reporting | Open |
 | MathWorks Simulink | Reproduce a feedback model with multiple sample rates and timed events | Open |
 | Mathematica | Check domains, conditional roots, exclusions and assumptions | Open |
@@ -74,13 +76,13 @@ Equivalent results, source compatibility, package support and interactive toolin
 
 ## Proof replay
 
-JMax 0.1.12 and Lean 4.36.0 verified six polynomial identities over commutative rings. Each of six false identities had a concrete integer counterexample. The [replay script](https://github.com/openIE-dev/jmax/tree/main/examples/conformance#replay-the-lean-corpus) checked that each theorem preserved its input, ran Lean on all twelve statements and checked the counterexamples independently. The [proof records](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.12/proof.json) name the axioms used. This corpus does not cover division, floating point or general symbolic reasoning.
+JMax 0.1.13 and Lean 4.36.0 verified six polynomial identities over commutative rings. Each of six false identities had a concrete integer counterexample. The [replay script](https://github.com/openIE-dev/jmax/tree/main/examples/conformance#replay-the-lean-corpus) checked that each theorem preserved its input, ran Lean on all twelve statements and checked the counterexamples independently. The [proof records](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/proof.json) name the axioms used. This corpus does not cover division, floating point or general symbolic reasoning.
 
-The [isolated replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.12/offline.log) uses a clean, read-only Linux container with networking disabled. It receives the executable, Lean toolchain and proof script as read-only inputs. The proof bundle must match the original byte for byte. A missing verifier and a deliberately stalled verifier both return unverified with exit 2. A counterexample returns exit 1. The timeout is 30 seconds. Check the result field as well as the exit status before accepting any claim.
+The [isolated replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/offline.log) uses a clean, read-only Linux container with networking disabled. It receives the executable, Lean toolchain and proof script as read-only inputs. The proof bundle must match the original byte for byte. A missing verifier and a deliberately stalled verifier both return unverified with exit 2. A counterexample returns exit 1. The timeout is 30 seconds. Check the result field as well as the exit status before accepting any claim.
 
 ## Rust verification
 
-Charon and Aeneas translated the selected Rust kernels from the 0.1.12 engine revision into Lean models. Lean checked 144 distinct theorem reports. These include ten integer arithmetic obligations, four graph bounds obligations and the session admission rule. The latter accepts an exact fit. Changing the comparison to reject an exact fit caused the proof to fail in a separate copy. See the [source digests, tool versions and axiom reports](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.12/runtime-proofs.log).
+Charon and Aeneas translated the selected Rust kernels from the 0.1.13 engine revision into Lean models. Lean checked 144 distinct theorem reports. These include ten integer arithmetic obligations, four graph bounds obligations and the session admission rule. The latter accepts an exact fit. Changing the comparison to reject an exact fit caused the proof to fail in a separate copy. See the [source digests, tool versions and axiom reports](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/runtime-proofs.log).
 
 The models abstract unused graph payloads and omit serialization and diagnostic attributes. The session theorem assumes the caller supplied the correct charge. These proofs do not establish the correctness of floating-point operations, allocation estimates, translation tools, compiled binaries or the entire runtime. Rebuilding them requires access to the private engine sources.
 
@@ -95,7 +97,7 @@ pinv(a)
 
 For real finite matrices the language returns exactly `min(rows, columns)` singular values in descending order. The Rust decomposition API retains its original padded wide shape for existing callers. The script and WebAssembly paths rotate scaled columns using one-sided Jacobi sweeps. The native matrix evaluator uses a direct factorization from faer. The default cutoff for both is the larger dimension times binary64 machine epsilon times the largest singular value. Values at or below it are excluded from rank and reciprocal calculations. Near the cutoff, compare results under plausible perturbations.
 
-The [Julia suite](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-spectrum.jl) uses 75 inputs with five shapes, five scales from 10⁻¹⁰⁰ to 10¹⁰⁰, and full-rank, deficient and zero cases. The [largest observed error](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.12/spectrum.log) was 3.716 × 10⁻¹⁴. The suite checks rank, the spectrum, the pseudoinverse and the four Moore–Penrose identities. The acceptance limit is 10⁻¹⁰ for each Frobenius error divided by the norm of the reference, with a floor of the smallest positive normal binary64 value. The [Rust tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.12/native.txt) check QR and Cholesky reconstruction, generalized symmetric-definite eigenpairs and mass orthogonality at 10⁻¹¹. The generalized tests assume symmetric inputs and a positive definite mass matrix. They exclude general nonsymmetric pencils, complex Hermitian problems and singular mass matrices.
+The [Julia suite](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-spectrum.jl) uses 75 inputs with five shapes, five scales from 10⁻¹⁰⁰ to 10¹⁰⁰, and full-rank, deficient and zero cases. The [largest observed error](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/spectrum.log) was 3.716 × 10⁻¹⁴. The suite checks rank, the spectrum, the pseudoinverse and the four Moore–Penrose identities. The acceptance limit is 10⁻¹⁰ for each Frobenius error divided by the norm of the reference, with a floor of the smallest positive normal binary64 value. The [Rust tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt) check QR and Cholesky reconstruction, generalized symmetric-definite eigenpairs and mass orthogonality at 10⁻¹¹. The generalized tests assume symmetric inputs and a positive definite mass matrix. They exclude general nonsymmetric pencils, complex Hermitian problems and singular mass matrices.
 
 ## Complex matrices and least squares
 
@@ -115,7 +117,7 @@ This example asks for the shortest vector satisfying x₁ + i x₂ = 2. Expect x
 
 The solver retains singular values strictly above `rcond` times the largest singular value. The default is binary64 epsilon times the larger matrix dimension. Vary `rcond` between 0 and 1 to check sensitivity. Excluding a positive singular value changes the problem to a truncated approximation. The implementation scales matrices before factorization. Very different scales within one input can still cause loss of precision. The CLI limits each dimension to 1,024 and each request to 8 MiB. Check the exit status before using output. Studio does not yet read this JSON format.
 
-The [comparison program](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-complex.py) uses Julia LinearAlgebra and 70-digit mpmath. It checks unitary columns, eigenpair residuals, independent column selection, QR reconstruction, minimum-norm solutions and residuals. The corpus includes repeated eigenvalues, tall and wide matrices, dependence, a zero matrix, two right-hand sides and scales from 10⁻¹⁸⁰ to 10¹⁸⁰. The error limit is 10⁻¹⁰ relative to the reference norm, scaled by the input norm for eigenpair and least-squares residuals. Zero scales use an absolute tolerance. [Review the 24 results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.12/complex.log).
+The [comparison program](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-complex.py) uses Julia LinearAlgebra and 70-digit mpmath. It checks unitary columns, eigenpair residuals, independent column selection, QR reconstruction, minimum-norm solutions and residuals. The corpus includes repeated eigenvalues, tall and wide matrices, dependence, a zero matrix, two right-hand sides and scales from 10⁻¹⁸⁰ to 10¹⁸⁰. The error limit is 10⁻¹⁰ relative to the reference norm, scaled by the input norm for eigenpair and least-squares residuals. Zero scales use an absolute tolerance. [Review the 24 results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/complex.log).
 
 ## Solver replay
 
@@ -131,7 +133,7 @@ The output uses `jmax.ode.v1`. Read each pair as time followed by state. The las
 
 Use `--method rk45` for explicit integration and `--method rosenbrock` for stiff problems. The former uses a quartic interpolant and the latter uses cubic Hermite interpolation. Both check the signs at the ends of each accepted step, then bisect a crossing on the interpolant. An initial zero is ignored. A zero plateau fires once on entry. A tangency or multiple crossings inside one step can be missed. A solver may evaluate the right-hand side beyond an event while computing the enclosing step. The separate backward Euler mode `--stiff` cannot be combined with these adaptive controls.
 
-The [analytic replay](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/check-ivp.py) compares y = exp(−kt) at k = 1 and 1,000, and checks the half-life against ln(2)/k. At relative tolerances 10⁻⁵ and 10⁻⁸, the maximum absolute state error and the time error multiplied by k must each be below 25 times the requested relative tolerance. This is a regression threshold for these examples. Local integration tolerances do not bound global error. The corpus also checks forward and backward terminal events, a tiny rescaling of the event function and 20 invalid requests. A Rust test checks a coupled state vector with separate fast and slow decay rates at 2,001 times. [See the CLI results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.12/ivp.log).
+The [analytic replay](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/check-ivp.py) compares y = exp(−kt) at k = 1 and 1,000, and checks the half-life against ln(2)/k. At relative tolerances 10⁻⁵ and 10⁻⁸, the maximum absolute state error and the time error multiplied by k must each be below 25 times the requested relative tolerance. This is a regression threshold for these examples. Local integration tolerances do not bound global error. The corpus also checks forward and backward terminal events, a tiny rescaling of the event function and 20 invalid requests. A Rust test checks a coupled state vector with separate fast and slow decay rates at 2,001 times. [See the CLI results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/ivp.log).
 
 ### Checking a constrained optimum
 
@@ -151,4 +153,42 @@ Expect (0.6, 0.8) with objective 16. The `jmax.constrained.v1` response lists va
 
 Require exit 0 and `converged=true` before using a result. Exit 1 indicates an invalid expression or numerical failure. For a finite candidate that fails a convergence check, exit 2 includes diagnostics. For example, `x<=0;x>=1` forces a violation of at least 0.5. Failure to converge by itself cannot prove infeasibility. Passing first-order checks cannot establish a global optimum.
 
-The [projection replay](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/check-constrained.py) uses four seeded starting points with both an interior and exterior target. It compares positions and multipliers to the analytic solution, verifies the gradient independently, recomputes the residuals and requires an identical repeat. It also covers mixed constraints, contradictory bounds and four invalid requests. [See the results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.12/constrained.log).
+The [projection replay](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/check-constrained.py) uses four seeded starting points with both an interior and exterior target. It compares positions and multipliers to the analytic solution, verifies the gradient independently, recomputes the residuals and requires an identical repeat. It also covers mixed constraints, contradictory bounds and four invalid requests. [See the results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/constrained.log).
+
+## Regression models
+
+The native `lm` and `glm` commands take a JSON file and write one JSON object to standard output. Both examples below are synthetic. They carry no evidence about physical hardware.
+
+### Compare two mounting configurations
+
+Download [lm-example.json](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/lm-example.json) and run `jmax lm lm-example.json`. Each input column lists observations in the same order. Light is in W/m², and the response is electrical power in watts. The formula `watts ~ light * mount` includes the light level, the mount and their interaction. The interaction lets the slope vary by mount.
+
+The first declared level, `post`, is the reference. The model estimates a separate intercept change and slope change for `wall`. Row 9 lacks a light measurement and appears in `omitted_rows`. At 500 W/m² the example returns the following estimates.
+
+| Mount | Mean power | 95% confidence interval for mean | 95% prediction interval for one observation |
+|---|---:|---:|---:|
+| Post | 5.175 W | 4.860 to 5.490 W | 4.471 to 5.879 W |
+| Wall | 3.675 W | 3.360 to 3.990 W | 2.971 to 4.379 W |
+
+The individual interval includes observation noise. Both intervals assume a correctly specified linear mean and independent normal errors of equal variance. The model uses an unweighted direct SVD with positive residual degrees of freedom. Rank-deficient designs fail explicitly. Review the condition number and the data range before extrapolating.
+
+### Count events with unequal observation time
+
+Download [glm-example.json](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/glm-example.json). Run `jmax glm glm-example.json` to fit a Poisson count model with a log link. The offset column stores the natural logarithm of observation hours. An offset enters the linear predictor with coefficient one. The two prediction rows use the same temperature and 1 or 2 hours. Expect about 2.546 and 5.091 events.
+
+The other supported family is `binomial` with a logit link and one binary observation per row. Standard errors assume dispersion one and use the inverse expected information. The output includes link-scale and response-scale predictions, residual deviance, deviance residuals, Pearson's chi-squared statistic and the maximum absolute score component. The solver uses iteratively reweighted least squares with step halving. Its stopping threshold is 10⁻⁹ on the maximum absolute proposed coefficient update. The default iteration budget is 30 and `max_iter` accepts 1 through 200.
+
+Check the exit code and `warnings`. An exhausted iteration budget, detected complete separation or a failed line search can produce a diagnostic candidate with exit 2. Invalid input or a singular weighted design yields exit 1. Extreme probabilities can make estimation unreliable even if the algorithm stops. This implementation cannot diagnose every case of separation.
+
+### Input contract and limits
+
+- Supply `formula` and equal-length `data` columns. Provide optional `newdata` columns for predictions. The formula accepts simple identifiers, an intercept, addition, two-way interactions with `:`, and two-way expansion with `*`. For example, `x * site` expands to `x + site + x:site`. There is always an intercept.
+- For each categorical predictor, list all allowed strings in `factors`. The first string is the reference level. Unknown levels fail even at prediction time. Other predictors and the response must be numeric.
+- Use JSON `null` for missing values. The fit drops rows missing a required training value, with one-based `used_rows` and `omitted_rows`. Fitted values and residuals follow the retained order. Predictions preserve row positions and return `null` when a required predictor or offset is missing. With no new data the command predicts on the input rows, including those missing only the response.
+- For `lm`, `level` defaults to 0.95. For `glm`, specify `family` and optionally name a numeric `offset` column in both datasets. The limits are 8 MiB per request, 100,000 rows, 256 expanded columns and two million design entries. The commands exclude arbitrary R code, weighted fits, random effects, custom contrasts and package-defined transformations.
+
+### Comparisons with R
+
+The [linear comparison](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-lm.py) uses R 4.5.2 with three interval levels, two categorical baselines and missing predictors and responses. It checks coefficient labels, row selection, coefficients, standard errors, fitted values, residuals, degrees of freedom, residual scale, Student t critical values and both interval types. The [generalized comparison](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-glm.py) checks 75 values per fit, including standard errors and model diagnostics, with and without offsets. It exercises deliberately shortened iteration budgets and a separated dataset.
+
+Numeric error is the absolute difference divided by the larger of one and the absolute reference value. The limits are 10⁻⁹ for linear fits and 10⁻⁶ for generalized fits. Review the [linear results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/lm.log) and [generalized results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/glm-release.log) for this release.

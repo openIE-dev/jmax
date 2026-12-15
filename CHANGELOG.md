@@ -2,6 +2,19 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.13](https://github.com/openIE-dev/jmax/releases/tag/v0.1.13), 2026-12-14
+
+Two native commands fit statistical models from named JSON columns.
+
+- `jmax lm study.json` fits ordinary least squares with named factors, two-way interactions, explicit reference levels, missing row reports and intervals for means and individual observations.
+- `jmax glm study.json` fits binary logistic or Poisson regression with an optional offset. Check the convergence flag and warnings. Exit 2 means the fit is diagnostic only.
+
+[Run the examples](https://openie-dev.github.io/jmax/reference/parity.html#regression-models) · [Acceptance dashboard](https://openie-dev.github.io/jmax/reference/dashboard.html) · [Reproduce the R comparisons](https://github.com/openIE-dev/jmax/tree/v0.1.13/examples/conformance)
+
+These commands implement a limited formula grammar. They do not run R source or load R packages.
+
+The macOS binaries and installer are Developer ID signed. Apple notarization remains unconfirmed. The Intel build was cross-compiled. Windows downloads are unsigned. Linux requires glibc 2.39 or newer. Verify SHA256SUMS before installation.
+
 ## [0.1.12](https://github.com/openIE-dev/jmax/releases/tag/v0.1.12), 2026-12-14
 
 This release fixes two ways a solver could give a misleading answer.
