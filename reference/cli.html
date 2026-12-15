@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-17976509.js";
+            window.path_to_searchindex_js = "../searchindex-7006cf2f.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-ec7f17a1.js"></script>
@@ -183,6 +183,34 @@
                         <h1 id="the-jmax-command-line"><a class="header" href="#the-jmax-command-line">The <code>jmax</code> command line</a></h1>
 <p><a href="./parity.html#numerical-boundaries">Check integration, interpolation, special functions and roots</a> with <code>quad</code>, <code>interp</code>, <code>scalar</code> and <code>root</code>. Use <code>--json</code> for machine-readable values and diagnostics.</p>
 <p>Use <code>jmax --help</code> to list commands and <code>jmax &lt;command&gt; --help</code> for their options.</p>
+<h2 id="typed-table-conversion"><a class="header" href="#typed-table-conversion">Typed table conversion</a></h2>
+<p>Move a typed table between CSV, JSON, Arrow IPC and Parquet with <code>jmax transcode</code>. Keep units, nested records and missing measurements together.</p>
+<p>Download <a href="https://github.com/openIE-dev/jmax/blob/v0.1.22/examples/exchange/readings.json">readings.json</a> and run these commands in a new directory.</p>
+<pre><code class="language-sh">jmax transcode readings.json sample.parquet
+jmax transcode sample.parquet sample.arrow
+jmax transcode sample.arrow sample.csv
+jmax transcode sample.csv recovered.json
+</code></pre>
+<p>Each command needs a new output path. The last command reads both <code>sample.csv</code> and <code>sample.schema.json</code>. Keep these files together when moving the data. The converter refuses to overwrite either destination. The CSV header follows the schema order. Each cell contains one JSON value with standard CSV quoting. This lets the text <code>"001"</code> keep its leading zeros and distinguishes a missing value (<code>null</code>), an empty string (<code>""</code>) and the literal string <code>"null"</code>. Ordinary CSV imports in Studio use a separate format.</p>
+<p>The six rows include one absent record and another record with two missing fields. Inspect the <code>samples</code> entries in the recovered document. An absent list, an empty list and a list with a single missing element have different meanings. The first sample retains its milliwatt unit in the field metadata.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Representation</th><th>Supported data</th></tr>
+</thead>
+<tbody>
+<tr><td>JSON</td><td>One object with <code>metadata</code>, ordered <code>fields</code> and an array of <code>rows</code>. Each record includes every key, including missing values.</td></tr>
+<tr><td>CSV</td><td>The same schema in a companion JSON file without <code>rows</code>. The CSV stores only column headings and values.</td></tr>
+<tr><td>Arrow</td><td>IPC file with schema and field metadata. Batches are combined in file order.</td></tr>
+<tr><td>Parquet</td><td>Arrow-compatible columns. Reads include Snappy and uncompressed inputs. Round trips preserve logical values and metadata. Compression, page boundaries and row group sizes can change.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="schema-and-limits"><a class="header" href="#schema-and-limits">Schema and limits</a></h3>
+<p>Each field has a unique <code>name</code> among its siblings, a <code>type</code>, a boolean <code>nullable</code> and optional string-to-string <code>metadata</code>. Store a unit such as <code>mW</code> under the key <code>unit</code>. A list has one child field in <code>children</code>. A struct has a nonempty ordered list of children. Use <code>bool</code>, <code>utf8</code>, <code>int32</code>, <code>int64</code> and finite <code>float64</code> for leaves. Use <code>int64</code> for large integer identifiers. Integer literals outside ±2⁵³ are rejected for <code>float64</code>.</p>
+<p>The native command accepts regular files up to 32 MiB, 100,000 rows, 256 fields across 12 levels, and one million value slots. Null struct children still occupy slots. Decoded strings and field names in binary input have a separate 32 MiB budget. Work on trusted local files. This in-memory command is excluded from the MCP tool list.</p>
+<p>Unsupported inputs include Arrow streams, dictionary-typed Arrow fields, timestamps, decimals, maps, unsigned integers and nonfinite numbers. Use <code>jmax convert</code> for unit arithmetic. Transcoding preserves the unit label and leaves the measurement unchanged.</p>
+<p><a href="https://github.com/openIE-dev/jmax/tree/v0.1.22/examples/exchange">Reproduce the comparison with PyArrow</a>.</p>
 <h2 id="studio-and-notebooks"><a class="header" href="#studio-and-notebooks">Studio and notebooks</a></h2>
 <p>Export a notebook from the <a href="https://charlot-lang.dev/notebook/">browser editor</a> and save it as <code>study.jmnb</code>. A Studio sweep project (<code>.jmx</code>) opens in <a href="https://charlot-lang.dev/studio/">Studio</a>. Choose a notebook export for the native runner.</p>
 <pre><code class="language-sh">jmax notebook study.jmnb --json
