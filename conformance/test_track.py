@@ -516,7 +516,7 @@ class Coverage(unittest.TestCase):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
         verified.add("C05")
-        for version in ("0.1.17","0.1.18"):
+        for version in ("0.1.17", "0.1.18", "0.1.19"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
         self.assertEqual(verified, {r["id"] for r in rows if int(r["credit"])})
@@ -527,8 +527,26 @@ class Coverage(unittest.TestCase):
             self.assertTrue(all(f"/{version}/" in url for url in row["evidence"].split()))
         for key in ("C01","C02","C03","C04","C05","B04"):
             self.assertIn(key, verified)
-        latest = {r["id"] for r in rows if "Verified on 0.1.18." in r["note"]}
+        latest = {r["id"] for r in rows if "Verified on 0.1.19." in r["note"]}
         self.assertEqual(latest, {r["id"] for r in partial if r["credit"]})
+
+    def test_assignment_receipt_must_match_platform(self):
+        from track import digest
+        manifest = self.base / "partial/0.1.19/baseline.json"
+        meta = json.loads(manifest.read_text())
+        path = self.base / "evidence/0.1.19/writes.log"
+        lines = path.read_text().splitlines()
+        lines[-1] = lines[-1].rsplit(" ", 1)[0] + " " + lines[-2].split()[-1]
+        path.write_text("\n".join(lines) + "\n")
+        meta["files"][path.name] = digest(path)
+        manifest.write_text(json.dumps(meta))
+        with self.assertRaisesRegex(ValueError, "Assignment checks"):
+            render(self.base)
+
+    def test_assignment_fix_does_not_close_mutation(self):
+        rows = score(self.base, self.base / "partial/0.1.19")[2]
+        assignment = next(row for row in rows if row["id"] == "B05")
+        self.assertEqual(assignment["credit"], 0)
 
     def alter_array(self, name, mutate):
         from track import digest

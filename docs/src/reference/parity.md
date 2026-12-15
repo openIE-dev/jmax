@@ -1,8 +1,8 @@
 # Scientific computing coverage
 
-> **Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.** Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.18 and rerun the original inputs. [Review the numerical checks](https://openie-dev.github.io/jmax/reference/parity.html).
+> **Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.** Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.19 and rerun the original inputs. [Review the numerical checks](https://openie-dev.github.io/jmax/reference/parity.html).
 
-> **Recompute studies that used loops in 0.1.8.** A four-term range sum could return 1 instead of 10. Upgrade to 0.1.18 and rerun the original inputs. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
+> **Recompute studies that used loops in 0.1.8.** A four-term range sum could return 1 instead of 10. Upgrade to 0.1.19 and rerun the original inputs. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
 
 [Completion blueprint](./blueprint.md) · [Percentage tracker](./completion.md)
 
@@ -10,7 +10,9 @@ JMax targets reproducible scientific workflows in Rust. We track evidence for in
 
 ## Multidimensional data
 
-Run the [receiver array](./arrays.md) on 0.1.18. The reference checks the 53 returned arrays from 47 scripts against Julia 1.11.9, including axis alignment, shape, rank and every numeric element. JMax also rejects 19 invalid requests. Indexed mutation and views remain separate work.
+Run the [receiver array](./arrays.md) on 0.1.19. The reference checks the 53 returned arrays from 47 scripts against Julia 1.11.9, including axis alignment, shape, rank and every numeric element. JMax also rejects 19 invalid requests. Indexed mutation and views remain open.
+
+In 0.1.19, JMax rejects unsupported assignments inside functions. Rerun affected 0.1.18 studies with an explicit replacement value. The [assignment examples](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes) include independent runs in Julia and GNU Octave. When the next sample changed during iteration, Julia read the new value and Octave read the original value.
 
 ## Dense and sparse algebra
 

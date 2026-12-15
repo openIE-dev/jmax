@@ -1,0 +1,117 @@
+JMax 5d4bf1aa416290f0324ac83a9753bff1e98389f147958405753b9dabf3199825 mpmath 1.3.0 digits 80
+CHECK {"args": ["quad", "1/sqrt(x)", "--tol", "1e-10"], "fields": {}, "reference": "2", "scaled": 2.1273538486354937e-11, "tolerance": 1e-10, "value": 1.999999999957453}
+CHECK {"args": ["quad", "log(x)", "--tol", "1e-10"], "fields": {}, "reference": "-1", "scaled": 1.2614465028093491e-11, "tolerance": 1e-10, "value": -0.9999999999873855}
+CHECK {"args": ["quad", "exp(-x*x)", "--tol", "1e-10"], "fields": {}, "reference": "0.74682413281242702539946743613185300535449968681260632902765449895860532756177283", "scaled": 2.3684308367931814e-15, "tolerance": 1e-10, "value": 0.7468241328124247}
+CHECK {"args": ["quad", "sign(x-0.3)", "--breaks", "0.3"], "fields": {"segments": 2}, "reference": "0.4", "scaled": 1.254552017826427e-15, "tolerance": 5e-12, "value": 0.39999999999999875}
+CHECK {"args": ["quad", "sign(x-0.3)", "--breaks", "0.3", "--from", "1", "--to", "0"], "fields": {"segments": 2}, "reference": "-0.4", "scaled": 1.254552017826427e-15, "tolerance": 5e-12, "value": -0.39999999999999875}
+CHECK {"args": ["quad", "abs(x-0.2)+abs(x-0.8)", "--breaks", "0.8,0.2"], "fields": {"segments": 3}, "reference": "0.68", "scaled": 2.0605739337042904e-15, "tolerance": 5e-12, "value": 0.6799999999999979}
+CHECK {"args": ["quad", "x*x", "--method", "gl"], "fields": {}, "reference": "0.33333333333333333333333333333333333333333333333333333333333333333333333333333333", "scaled": 2.590520390792032e-16, "tolerance": 5e-12, "value": 0.3333333333333336}
+CHECK {"args": ["quad", "x*x", "--method", "simpson"], "fields": {}, "reference": "0.33333333333333333333333333333333333333333333333333333333333333333333333333333333", "scaled": 1.850371707708594e-17, "tolerance": 5e-12, "value": 0.3333333333333333}
+REJECT {"args": ["quad", "1/(x-0.5)"], "error": "nonfinite value at x=0.5", "status": 2}
+REJECT {"args": ["quad", "1/x"], "error": "integrand returned a non-finite value", "status": 2}
+REJECT {"args": ["quad", "x", "--breaks", "0.3,0.3"], "error": "duplicate breakpoint", "status": 2}
+REJECT {"args": ["quad", "x", "--breaks", "1"], "error": "expected at most 1024 finite interior breakpoints", "status": 2}
+REJECT {"args": ["quad", "x", "--method", "bad"], "error": "expected gk, simpson or gl with 1 to 512 points", "status": 2}
+REJECT {"args": ["quad", "sqrt(-x)"], "error": "nonfinite value at x=0.5", "status": 2}
+REJECT {"args": ["quad", "x", "--tol", "0"], "error": "expected finite endpoints, interval width and positive tolerance", "status": 2}
+REJECT {"args": ["quad", "x", "--method", "gl", "--points", "0"], "error": "expected gk, simpson or gl with 1 to 512 points", "status": 2}
+CHECK {"args": ["interp", "data.csv", "--method", "linear", "--at", "-0.01"], "fields": {"clamped": true}, "reference": "0", "scaled": 0.0, "tolerance": 5e-12, "value": 0.0}
+CHECK {"args": ["interp", "data.csv", "--method", "linear", "--at", "0"], "fields": {"clamped": false}, "reference": "0", "scaled": 0.0, "tolerance": 5e-12, "value": 0.0}
+CHECK {"args": ["interp", "data.csv", "--method", "linear", "--at", "0.5"], "fields": {"clamped": false}, "reference": "0.5", "scaled": 0.0, "tolerance": 5e-12, "value": 0.5}
+CHECK {"args": ["interp", "data.csv", "--method", "linear", "--at", "1"], "fields": {"clamped": false}, "reference": "1", "scaled": 0.0, "tolerance": 5e-12, "value": 1.0}
+CHECK {"args": ["interp", "data.csv", "--method", "linear", "--at", "1.5"], "fields": {"clamped": false}, "reference": "0.5", "scaled": 0.0, "tolerance": 5e-12, "value": 0.5}
+CHECK {"args": ["interp", "data.csv", "--method", "linear", "--at", "2"], "fields": {"clamped": false}, "reference": "0", "scaled": 0.0, "tolerance": 5e-12, "value": 0.0}
+CHECK {"args": ["interp", "data.csv", "--method", "linear", "--at", "2.01"], "fields": {"clamped": true}, "reference": "0", "scaled": 0.0, "tolerance": 5e-12, "value": 0.0}
+REJECT {"args": ["interp", "data.csv", "--method", "linear", "--at", "-0.001", "--outside", "error"], "error": "query outside [0, 2]", "input": "x,y\n2,0\n1,1\n0,0\n", "status": 2}
+REJECT {"args": ["interp", "data.csv", "--method", "linear", "--at", "2.001", "--outside", "error"], "error": "query outside [0, 2]", "input": "x,y\n2,0\n1,1\n0,0\n", "status": 2}
+CHECK {"args": ["interp", "data.csv", "--method", "nearest", "--at", "-0.01"], "fields": {"clamped": true}, "reference": "0", "scaled": 0.0, "tolerance": 5e-12, "value": 0.0}
+CHECK {"args": ["interp", "data.csv", "--method", "nearest", "--at", "0"], "fields": {"clamped": false}, "reference": "0", "scaled": 0.0, "tolerance": 5e-12, "value": 0.0}
+CHECK {"args": ["interp", "data.csv", "--method", "nearest", "--at", "0.5"], "fields": {"clamped": false}, "reference": "1", "scaled": 0.0, "tolerance": 5e-12, "value": 1.0}
+CHECK {"args": ["interp", "data.csv", "--method", "nearest", "--at", "1"], "fields": {"clamped": false}, "reference": "1", "scaled": 0.0, "tolerance": 5e-12, "value": 1.0}
+CHECK {"args": ["interp", "data.csv", "--method", "nearest", "--at", "1.5"], "fields": {"clamped": false}, "reference": "0", "scaled": 0.0, "tolerance": 5e-12, "value": 0.0}
+CHECK {"args": ["interp", "data.csv", "--method", "nearest", "--at", "2"], "fields": {"clamped": false}, "reference": "0", "scaled": 0.0, "tolerance": 5e-12, "value": 0.0}
+CHECK {"args": ["interp", "data.csv", "--method", "nearest", "--at", "2.01"], "fields": {"clamped": true}, "reference": "0", "scaled": 0.0, "tolerance": 5e-12, "value": 0.0}
+REJECT {"args": ["interp", "data.csv", "--method", "nearest", "--at", "-0.001", "--outside", "error"], "error": "query outside [0, 2]", "input": "x,y\n2,0\n1,1\n0,0\n", "status": 2}
+REJECT {"args": ["interp", "data.csv", "--method", "nearest", "--at", "2.001", "--outside", "error"], "error": "query outside [0, 2]", "input": "x,y\n2,0\n1,1\n0,0\n", "status": 2}
+CHECK {"args": ["interp", "data.csv", "--method", "spline", "--at", "-0.01"], "fields": {"clamped": true}, "reference": "0", "scaled": 0.0, "tolerance": 5e-12, "value": 0.0}
+CHECK {"args": ["interp", "data.csv", "--method", "spline", "--at", "0"], "fields": {"clamped": false}, "reference": "0", "scaled": 0.0, "tolerance": 5e-12, "value": 0.0}
+CHECK {"args": ["interp", "data.csv", "--method", "spline", "--at", "0.5"], "fields": {"clamped": false}, "reference": "0.6875", "scaled": 0.0, "tolerance": 5e-12, "value": 0.6875}
+CHECK {"args": ["interp", "data.csv", "--method", "spline", "--at", "1"], "fields": {"clamped": false}, "reference": "1", "scaled": 0.0, "tolerance": 5e-12, "value": 1.0}
+CHECK {"args": ["interp", "data.csv", "--method", "spline", "--at", "1.5"], "fields": {"clamped": false}, "reference": "0.6875", "scaled": 0.0, "tolerance": 5e-12, "value": 0.6875}
+CHECK {"args": ["interp", "data.csv", "--method", "spline", "--at", "2"], "fields": {"clamped": false}, "reference": "0", "scaled": 0.0, "tolerance": 5e-12, "value": 0.0}
+CHECK {"args": ["interp", "data.csv", "--method", "spline", "--at", "2.01"], "fields": {"clamped": true}, "reference": "0", "scaled": 0.0, "tolerance": 5e-12, "value": 0.0}
+REJECT {"args": ["interp", "data.csv", "--method", "spline", "--at", "-0.001", "--outside", "error"], "error": "query outside [0, 2]", "input": "x,y\n2,0\n1,1\n0,0\n", "status": 2}
+REJECT {"args": ["interp", "data.csv", "--method", "spline", "--at", "2.001", "--outside", "error"], "error": "query outside [0, 2]", "input": "x,y\n2,0\n1,1\n0,0\n", "status": 2}
+CHECK {"args": ["interp", "data.csv", "--method", "pchip", "--at", "-0.01"], "fields": {"clamped": true}, "reference": "0", "scaled": 0.0, "tolerance": 5e-12, "value": 0.0}
+CHECK {"args": ["interp", "data.csv", "--method", "pchip", "--at", "0"], "fields": {"clamped": false}, "reference": "0", "scaled": 0.0, "tolerance": 5e-12, "value": 0.0}
+CHECK {"args": ["interp", "data.csv", "--method", "pchip", "--at", "0.5"], "fields": {"clamped": false}, "reference": "0.75", "scaled": 0.0, "tolerance": 5e-12, "value": 0.75}
+CHECK {"args": ["interp", "data.csv", "--method", "pchip", "--at", "1"], "fields": {"clamped": false}, "reference": "1", "scaled": 0.0, "tolerance": 5e-12, "value": 1.0}
+CHECK {"args": ["interp", "data.csv", "--method", "pchip", "--at", "1.5"], "fields": {"clamped": false}, "reference": "0.75", "scaled": 0.0, "tolerance": 5e-12, "value": 0.75}
+CHECK {"args": ["interp", "data.csv", "--method", "pchip", "--at", "2"], "fields": {"clamped": false}, "reference": "0", "scaled": 0.0, "tolerance": 5e-12, "value": 0.0}
+CHECK {"args": ["interp", "data.csv", "--method", "pchip", "--at", "2.01"], "fields": {"clamped": true}, "reference": "0", "scaled": 0.0, "tolerance": 5e-12, "value": 0.0}
+REJECT {"args": ["interp", "data.csv", "--method", "pchip", "--at", "-0.001", "--outside", "error"], "error": "query outside [0, 2]", "input": "x,y\n2,0\n1,1\n0,0\n", "status": 2}
+REJECT {"args": ["interp", "data.csv", "--method", "pchip", "--at", "2.001", "--outside", "error"], "error": "query outside [0, 2]", "input": "x,y\n2,0\n1,1\n0,0\n", "status": 2}
+REJECT {"args": ["interp", "data.csv", "--at", "1"], "error": "xs must be strictly ascending; failed at index 1", "input": "0,1\n1,2\n0,1\n", "status": 2}
+REJECT {"args": ["interp", "data.csv", "--at", "1"], "error": "line 3 requires exactly two finite numbers", "input": "0,1\n1,2\nabc\n", "status": 2}
+REJECT {"args": ["interp", "data.csv", "--at", "1"], "error": "line 3 requires exactly two finite numbers", "input": "0,1\n1,2\nNaN,4\n", "status": 2}
+REJECT {"args": ["interp", "data.csv", "--at", "1"], "error": "line 3 requires exactly two finite numbers", "input": "0,1\n1,2\n3,inf\n", "status": 2}
+REJECT {"args": ["interp", "data.csv", "--at", "1"], "error": "line 3 requires exactly two finite numbers", "input": "0,1\n1,2\n3,,5\n", "status": 2}
+REJECT {"args": ["interp", "data.csv", "--at", "1"], "error": "line 3 requires exactly two finite numbers", "input": "0,1\n1,2\n3,4,5\n", "status": 2}
+CHECK {"args": ["scalar", "gamma(x)", "--at", "-2.9103830456733704e-11"], "fields": {}, "reference": "-34359738368.577215664930318178607522070082769314735372888478909143286285872436107", "scaled": 1.8021889461887134e-16, "tolerance": 5e-12, "value": -34359738368.57721}
+CHECK {"args": ["scalar", "lgamma(x)", "--at", "-2.9103830456733704e-11"], "fields": {}, "reference": "24.260151319614885016452085935240115891125680504405186759435768139563696281768507", "scaled": 2.7156394133516712e-17, "tolerance": 5e-12, "value": 24.260151319614884}
+CHECK {"args": ["scalar", "digamma(x)", "--at", "-2.9103830456733704e-11"], "fields": {}, "reference": "34359738367.422784335050593257198413481556274048696924653427945224959223566420351", "scaled": 6.919714771088164e-17, "tolerance": 5e-12, "value": 34359738367.422787}
+CHECK {"args": ["scalar", "gamma(x)", "--at", "2.9103830456733704e-11"], "fields": {}, "reference": "34359738367.422784335127252457392960560565195647530048071295507029770000069381359", "scaled": 1.0683956388139429e-15, "tolerance": 5e-12, "value": 34359738367.42282}
+CHECK {"args": ["scalar", "lgamma(x)", "--at", "2.9103830456733704e-11"], "fields": {}, "reference": "24.260151319581286642755555880182925329690482365833155246578999188439938963204644", "scaled": 1.341430858643226e-16, "tolerance": 5e-12, "value": 24.26015131958129}
+CHECK {"args": ["scalar", "digamma(x)", "--at", "2.9103830456733704e-11"], "fields": {}, "reference": "-34359738368.577215664853658978413474025323980207255123616865022044946651739245659", "scaled": 4.182794137879516e-17, "tolerance": 5e-12, "value": -34359738368.57722}
+REJECT {"args": ["scalar", "gamma(x)", "--at", "0"], "error": "nonfinite value at x=0", "status": 2}
+REJECT {"args": ["scalar", "lgamma(x)", "--at", "0"], "error": "nonfinite value at x=0", "status": 2}
+REJECT {"args": ["scalar", "digamma(x)", "--at", "0"], "error": "nonfinite value at x=0", "status": 2}
+CHECK {"args": ["scalar", "gamma(x)", "--at", "-1.0000000000291038"], "fields": {}, "reference": "34359738367.577215664942622822214794870891344002690012438699071854663219257627382", "scaled": 7.079591669746761e-16, "tolerance": 5e-12, "value": 34359738367.57724}
+CHECK {"args": ["scalar", "lgamma(x)", "--at", "-1.0000000000291038"], "fields": {}, "reference": "24.260151319585781185995775748100453573994118792815423637644629025160868789168396", "scaled": 1.1928594286934648e-16, "tolerance": 5e-12, "value": 24.260151319585784}
+CHECK {"args": ["scalar", "digamma(x)", "--at", "-1.0000000000291038"], "fields": {}, "reference": "34359738368.422784335021489426742526810890222447132705536774519463828975886914221", "scaled": 4.1824307719334604e-17, "tolerance": 5e-12, "value": 34359738368.42278}
+CHECK {"args": ["scalar", "gamma(x)", "--at", "-0.9999999999708962"], "fields": {}, "reference": "-34359738368.422784335139557101002625111926037520396954923302796299106697141495301", "scaled": 7.079615587078061e-16, "tolerance": 5e-12, "value": -34359738368.42276}
+CHECK {"args": ["scalar", "lgamma(x)", "--at", "-0.9999999999708962"], "fields": {}, "reference": "24.260151319610390473212713100269841947161112758656004877485359851121674389932827", "scaled": 1.2299286053163607e-17, "tolerance": 5e-12, "value": 24.26015131961039}
+CHECK {"args": ["scalar", "digamma(x)", "--at", "-0.9999999999708962"], "fields": {}, "reference": "-34359738367.577215664824555147955893288763420005012766420280609531279620649421878", "scaled": 6.919351405092194e-17, "tolerance": 5e-12, "value": -34359738367.577213}
+REJECT {"args": ["scalar", "gamma(x)", "--at", "-1"], "error": "nonfinite value at x=-1", "status": 2}
+REJECT {"args": ["scalar", "lgamma(x)", "--at", "-1"], "error": "nonfinite value at x=-1", "status": 2}
+REJECT {"args": ["scalar", "digamma(x)", "--at", "-1"], "error": "nonfinite value at x=-1", "status": 2}
+CHECK {"args": ["scalar", "gamma(x)", "--at", "-4.000000000029104"], "fields": {}, "reference": "-1431655765.27057843048524425674308077383729188324076794409329172689724096983053", "scaled": 5.317909416269765e-16, "tolerance": 5e-12, "value": -1431655765.2705777}
+CHECK {"args": ["scalar", "lgamma(x)", "--at", "-4.000000000029104"], "fields": {}, "reference": "21.082097489206306416687552040839642407720048284699329455390925603190978157156399", "scaled": 9.589094692584378e-17, "tolerance": 5e-12, "value": 21.08209748920631}
+CHECK {"args": ["scalar", "digamma(x)", "--at", "-4.000000000029104"], "fields": {}, "reference": "34359738369.506117668342494054118644269263996660379766622856856209562359529319908", "scaled": 3.219091939965141e-17, "tolerance": 5e-12, "value": 34359738369.50612}
+CHECK {"args": ["scalar", "gamma(x)", "--at", "-3.999999999970896"], "fields": {}, "reference": "1431655765.3960882361878942961371852725444205479871654995980534098694556773714232", "scaled": 5.784366035564337e-16, "tolerance": 5e-12, "value": 1431655765.3960874}
+CHECK {"args": ["scalar", "lgamma(x)", "--at", "-3.999999999970896"], "fields": {}, "reference": "21.082097489293974003227412417504476409025278926497475575462250909264386519465928", "scaled": 5.681505423335974e-17, "tolerance": 5e-12, "value": 21.082097489293975}
+CHECK {"args": ["scalar", "digamma(x)", "--at", "-3.999999999970896"], "fields": {}, "reference": "-34359738366.493882331478893108665043109272834183301385353511670265799088048167711", "scaled": 1.4320802355212373e-16, "tolerance": 5e-12, "value": -34359738366.493877}
+REJECT {"args": ["scalar", "gamma(x)", "--at", "-4"], "error": "nonfinite value at x=-4", "status": 2}
+REJECT {"args": ["scalar", "lgamma(x)", "--at", "-4"], "error": "nonfinite value at x=-4", "status": 2}
+REJECT {"args": ["scalar", "digamma(x)", "--at", "-4"], "error": "nonfinite value at x=-4", "status": 2}
+CHECK {"args": ["scalar", "gamma(x)", "--at", "-12.000000000029104"], "fields": {}, "reference": "-71.73199080227290469766784847492240842692348992732404154305861180775640295245143", "scaled": 2.3897468617146432e-15, "tolerance": 5e-12, "value": -71.73199080227273}
+CHECK {"args": ["scalar", "lgamma(x)", "--at", "-12.000000000029104"], "fields": {}, "reference": "4.2729368238626835494852171525925121941556921654546377364572731319993331494857883", "scaled": 2.2522684086282543e-16, "tolerance": 5e-12, "value": 4.272936823862683}
+CHECK {"args": ["scalar", "digamma(x)", "--at", "-12.000000000029104"], "fields": {}, "reference": "34359738370.525995013215724653124288644729050433970742645337688778164002787175193", "scaled": 4.848837141706151e-17, "tolerance": 5e-12, "value": 34359738370.52599}
+CHECK {"args": ["scalar", "gamma(x)", "--at", "-11.999999999970896"], "fields": {}, "reference": "71.731990812819821506752182849076511424858370984097371477158159377526696174328166", "scaled": 1.8530264247536126e-15, "tolerance": 5e-12, "value": 71.73199081281969}
+CHECK {"args": ["scalar", "lgamma(x)", "--at", "-11.999999999970896"], "fields": {}, "reference": "4.2729368240097158106890254754947977862080041018426203584006255803884781149990802", "scaled": 1.439930095336856e-16, "tolerance": 5e-12, "value": 4.272936824009715}
+CHECK {"args": ["scalar", "digamma(x)", "--at", "-11.999999999970896"], "fields": {}, "reference": "-34359738365.474004986597433952980896880841898641071322526513816063326118412840515", "scaled": 4.849380922444148e-17, "tolerance": 5e-12, "value": -34359738365.474007}
+REJECT {"args": ["scalar", "gamma(x)", "--at", "-12"], "error": "nonfinite value at x=-12", "status": 2}
+REJECT {"args": ["scalar", "lgamma(x)", "--at", "-12"], "error": "nonfinite value at x=-12", "status": 2}
+REJECT {"args": ["scalar", "digamma(x)", "--at", "-12"], "error": "nonfinite value at x=-12", "status": 2}
+CHECK {"args": ["scalar", "erf(1.5)"], "fields": {}, "reference": "0.96610514647531072706697626164594785868141047925763678044996784644213285442375073", "scaled": 3.3867031441680696e-17, "tolerance": 5e-12, "value": 0.9661051464753108}
+CHECK {"args": ["scalar", "erfc(3)"], "fields": {}, "reference": "0.000022090496998585441372776129582320379847707087399249657238954842942456683620132268", "scaled": 3.543765568620636e-21, "tolerance": 5e-12, "value": 2.2090496998585438e-05}
+CHECK {"args": ["scalar", "beta(2,3)"], "fields": {}, "reference": "0.083333333333333333333333333333333333333333333333333333333333333333333333333333333", "scaled": 2.1741867565575981e-16, "tolerance": 5e-12, "value": 0.08333333333333355}
+REJECT {"args": ["scalar", "erf(1,2)"], "error": "erf needs one argument", "status": 2}
+REJECT {"args": ["scalar", "1/0"], "error": "nonfinite value at =0", "status": 2}
+REJECT {"args": ["scalar", "min(0,sqrt(-1))"], "error": "nonfinite value at =0", "status": 2}
+REJECT {"args": ["scalar", "sqrt(x)"], "error": "unknown variable 'x' (the integration variable is '')", "status": 2}
+REJECT {"args": ["scalar", "1; 2"], "error": "expected one scalar expression", "status": 2}
+CHECK {"args": ["root", "x*x-2", "1"], "fields": {"method": "newton"}, "reference": "1.414213562373095048801688724209698078569671875376948073176679737990732478462107", "scaled": 6.835808657661923e-17, "tolerance": 5e-12, "value": 1.4142135623730951}
+CHECK {"args": ["root", "x*x-2", "--bracket", "0", "2"], "fields": {"method": "bisection"}, "reference": "1.414213562373095048801688724209698078569671875376948073176679737990732478462107", "scaled": 2.253673324449967e-16, "tolerance": 5e-12, "value": 1.4142135623730954}
+CHECK {"args": ["root", "cos(x)-x", "--bracket", "0", "1"], "fields": {}, "reference": "0.73908513321516064165531208767387340401341175890075746496568063577328465488354759", "scaled": 1.9140680781186856e-16, "tolerance": 5e-12, "value": 0.7390851332151605}
+CHECK {"args": ["root", "x+2", "--bracket", "-2", "1"], "fields": {}, "reference": "-2", "scaled": 0.0, "tolerance": 5e-12, "value": -2.0}
+CHECK {"args": ["root", "sqrt(x)-1", "--bracket", "0", "4"], "fields": {}, "reference": "1", "scaled": 0.0, "tolerance": 5e-12, "value": 1.0}
+CHECK {"args": ["root", "erf(x)-0.5", "--bracket", "0", "2"], "fields": {}, "reference": "0.47693627620446987338141835364313055980896974905947064470388269591938344777464673", "scaled": 1.06599605630732e-16, "tolerance": 5e-12, "value": 0.47693627620446977}
+REJECT {"args": ["root", "1/x", "--bracket", "-1", "1"], "error": "nonfinite value at x=0", "status": 2}
+REJECT {"args": ["root", "1/(x-0.31)", "--bracket", "0", "1"], "error": "nonfinite value at x=0.31", "status": 2}
+REJECT {"args": ["root", "sign(x-0.31)", "--bracket", "0", "1"], "error": "bracket did not converge to a small residual, check for a jump or pole", "status": 2}
+REJECT {"args": ["root", "x*x+1", "--bracket", "-1", "1"], "error": "no sign change across bracket", "status": 2}
+REJECT {"args": ["root", "x*x+1", "0"], "error": "Newton iteration did not converge", "status": 2}
+REJECT {"args": ["root", "x", "--bracket", "1", "-1"], "error": "expected two finite increasing endpoints", "status": 2}
+PASS boundary comparisons {'quad': 8, 'interp': 28, 'scalar': 27, 'root': 6} rejections 45
+Maximum scaled errors {'quad': 2.1273538486354937e-11, 'interp': 0, 'scalar': 2.3897468617146432e-15, 'root': 2.253673324449967e-16}

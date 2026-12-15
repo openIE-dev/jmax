@@ -1,0 +1,6 @@
+jmax 0.1.19 x86_64
+PASS 4 loop regressions in functions and at top level
+PASS runaway loop and zero stride rejected without partial output
+PASS generator 1000000 terms. Peak RSS 7856 -> 7752 KiB (1000 vs 1000000).
+PASS iterator 1000000 terms. Peak RSS 8012 -> 7656 KiB (1000 vs 1000000).
+PASS comprehension 1000000 terms. Peak RSS 7772 -> 8132 KiB (1000 vs 1000000).

@@ -1,0 +1,11 @@
+Julia 1.11.9
+alias [1, 9, 3, 4] copy [1, 2, 3, 4] view [9, 3, 4]
+write [1, 9, 7, 4]
+repeat [20, 9, 7, 30]
+overlap [20, 20, 9, 7]
+iteration [1, 8, 3]
+GNU Octave 11.1.0
+original [1 2 3 4] copy [1 9 3 4] slice [2 7 4]
+repeat [20 9 7 30]
+overlap [20 20 9 7]
+iteration [1 2 3] final [1 8 3]

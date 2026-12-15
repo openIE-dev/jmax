@@ -1141,7 +1141,7 @@ def render(base=BASE):
         study_labels = check_study(base, study, load, digest, validate_web)
         origins = {row["id"]:meta["version"] for row in rows if row["credit"]}
         # Only reviewed releases participate. A missing folder must stop generation.
-        releases = (study["version"], "0.1.18")
+        releases = (study["version"], "0.1.18", "0.1.19")
         for version in releases:
             folder = base / "partial" / version
             _, replay, checked = score(base, folder)
@@ -1158,7 +1158,7 @@ def render(base=BASE):
                               evidence=" ".join(f"{root}/{name}" for name in study_labels))
             else:
                 tag = replay["web"][:12]
-                study_labels.update({"arrays.log":"Platform checks", "arrays-native.json":"Native arrays",
+                study_labels.update({"writes.log":"Assignment checks", "arrays.log":"Platform checks", "arrays-native.json":"Native arrays",
                                      "arrays-wasm.json":"WebAssembly arrays", "arrays-browser.json":"Receiver exports",
                                      f"web-{tag}.txt":"Candidate tests", f"live-{tag}.txt":"Production tests",
                                      f"site-{tag}.log":"Deployed files"})

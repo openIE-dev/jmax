@@ -48,6 +48,6 @@ Use `+`, `-`, `.*` and `./` for elementwise operations with shaped arrays. The f
 
 ## Limits and verification
 
-JMax 0.1.18 supports real arrays up to 16 axes. The product of extents, counting each zero as 1 for resource checks, may be at most 262,144. Shape and broadcast limits apply before result allocation. A rank-zero shape `[]` holds one value. A zero-length axis holds no elements. Empty sums return zero and empty products return one. Mean and extrema reject an empty reduced axis. Duplicate axes, nonfinite outputs and nonbinary masks are errors.
+JMax 0.1.19 supports real arrays up to 16 axes. The product of extents, counting each zero as 1 for resource checks, may be at most 262,144. Shape and broadcast limits apply before result allocation. A rank-zero shape `[]` holds one value. A zero-length axis holds no elements. Empty sums return zero and empty products return one. Mean and extrema reject an empty reduced axis. Duplicate axes, nonfinite outputs and nonbinary masks are errors.
 
 The [replay kit](https://github.com/openIE-dev/jmax/tree/v0.1.19/examples/arrays) compares shapes and values against Julia 1.11.9. These checks cover value operations. Shared mutable views, aliasing and indexed assignment have a separate [acceptance criterion](./completion.md#track-b).

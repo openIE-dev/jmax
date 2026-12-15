@@ -1,0 +1,6 @@
+9b62d6a3c6401869bc6187c0d16d7d4d6b39ae072a316e52cabdcb92e4b7f787  examples/conformance/development/indexed-writes/verify_writes.py
+x86_64-unknown-linux-gnu PASS four invalid writes and scalar update in script and notebook 5d4bf1aa416290f0324ac83a9753bff1e98389f147958405753b9dabf3199825
+aarch64-unknown-linux-gnu PASS four invalid writes and scalar update in script and notebook 0706463439920b970458b28be20f340df7c5f777f78b8e53bf97ead890a88598
+aarch64-apple-darwin PASS four invalid writes and scalar update in script and notebook 2573628de8ae5483ec16e98bf36aa4d08bacd36b429cae02f66078bc016cfa6f
+x86_64-apple-darwin PASS four invalid writes and scalar update in script and notebook 07ffc4608df105167d5ab1aa7243a8a9e5e498c512c42bfea2782de8e2e2b47c
+x86_64-pc-windows-msvc PASS four invalid writes and scalar update in script and notebook 57878378dd24d33dd89e9cc89666fd85c9fb8fda3a440e2964792590927eb29d

@@ -21,6 +21,12 @@ def validate_arrays(base, meta, logs, load, digest):
           "Mismatched array build")
     for name in ("bands.jm", "reference.jl", "reference.csv", "verify.py"):
         check(digest(source / name) + "  examples/arrays/" + name in lines, "Array study changed")
+    if version == "0.1.19":
+        replay = source / "verify_019.py"
+        check(replay.read_bytes() == (source / "verify.py").read_bytes().replace(b"0.1.18", b"0.1.19")
+              and digest(replay) + "  examples/arrays/verify_019.py" in lines, "Array replay changed")
+        script = "examples/conformance/development/indexed-writes/verify_writes.py"
+        writes = [digest(source.parents[1] / script) + "  " + script]
     targets = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "aarch64-apple-darwin",
                "x86_64-apple-darwin", "x86_64-pc-windows-msvc"]
     binaries = set()
@@ -34,11 +40,19 @@ def validate_arrays(base, meta, logs, load, digest):
         check(len(hashes)==1 and re.fullmatch("[a-f0-9]{64}", hashes[0]), "Missing array binary")
         if target == targets[0]:
             check(logs["payload.log"] == [hashes[0]+"  jmax", matches[0]], "Wrong array payload")
+        if version == "0.1.19":
+            writes.append(target + " PASS four invalid writes and scalar update in script and notebook " + hashes[0])
         binaries.add(hashes[0])
     check(len(binaries)==5, "Duplicate array binary")
     tag = meta["web"][:12]
     check("PASS " + meta["wasm"] + " https://charlot-lang.dev/wasm/jmax_wasm_bg.wasm" in logs[f"site-{tag}.log"],
           "Unpublished array kernel")
+    if version == "0.1.19":
+        check(logs.get("writes.log") == writes, "Assignment checks do not match the tested binaries")
+        for stage in ("web", "live"):
+            for width in ("390", "1350"):
+                line = "Unsupported writes rejected and simple assignment recovered PASS " + width
+                check(logs[f"{stage}-{tag}.txt"].count(line) == 1, "Missing assignment recovery")
     reference = verify.references()
     check(len(reference)==53 and len(verify.script_cases())==47 and len(verify.INVALID)==19,
           "Array case inventory changed")

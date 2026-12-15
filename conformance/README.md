@@ -77,3 +77,7 @@ The [0.1.18 replay](partial/0.1.18/) includes B04 and 39 repeated checks. The [r
 Run the tracker from a checkout containing both examples/arrays and examples/matrix. The checker recomputes the comparison from native Linux and WebAssembly output, validates the platform binary hashes and archive receipts, checks both Studio deployments at both widths, and verifies every CSV coordinate against Julia. Intel macOS ran under translation. Indexed mutation and shared views remain separate in B05.
 
 The dashboard attributes each criterion to the newest accepted evidence from the full baseline and ordered partial releases. Missing required evidence stops publication. Explicit failures withdraw credit. The release history compares full baselines only. To qualify a new full release, replay the complete inventory, including the partial studies.
+
+### Assignment diagnostics in 0.1.19
+
+The [0.1.19 replay](partial/0.1.19/) repeats 40 workflows. B04 uses the 0.1.18 comparison with only its required executable version changed. Its additional [assignment checks](../examples/conformance/development/indexed-writes/) must identify the same five binaries and pass recovery checks at both viewport widths before and after deployment. Rerun any 0.1.18 function that assigned to an array element with an explicit replacement value. B05 still requires mutation and aliasing semantics. Rejecting an unsupported operation earns no additional credit.
