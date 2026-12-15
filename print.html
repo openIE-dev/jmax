@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-34f3a462.js";
+            window.path_to_searchindex_js = "searchindex-52b49710.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-66ba242f.js"></script>
@@ -594,6 +594,41 @@ A[::2,1:]
 or the Rust library expose the same operation. See <a href="#scientific-computing-coverage">measured coverage</a>
 for tested cases and <a href="#matrix-decompositions">matrix decompositions</a>
 for the factor outputs.</p>
+<h2 id="receiver-power-from-sampled-data"><a class="header" href="#receiver-power-from-sampled-data">Receiver power from sampled data</a></h2>
+<p>Use the <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/science-v1/receiver.jmnb">receiver notebook</a>
+with the current Studio kernel or the matching native preview. These
+synthetic codes each represent a quarter second. Calculate energy from
+the original power to avoid bias from the filter’s initial zero history.</p>
+<pre><code class="language-text">let codes = [2,5,3,6,4,2,1,3]
+let watts = polyval([0.25,0.5,0.0625],codes)
+let filtered = fir_filter(watts,[0.5,0.25,0.25])
+let smooth = sma(filtered,3)
+let reference_w = [2.0,3.5,4.0,4.5,3.0,2.5]
+let energy_j = sum(watts) * 0.25
+[energy_j, percentile(smooth,0.9), variance(smooth), cov(smooth,reference_w), corr(smooth,reference_w)]
+</code></pre>
+<p>Expect 5.375 J, 3.5859375 W, 0.5173583984375 W², approximately
+0.6596354167 W² and a correlation of 0.9804019969. These are the
+<a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/science-v1">reference results</a>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Function</th><th>Convention</th></tr>
+</thead>
+<tbody>
+<tr><td><code>polyval(c,x)</code></td><td>Constant coefficient first, unlike Octave’s descending order. The query can be a scalar or vector.</td></tr>
+<tr><td><code>fir_filter(x,b)</code></td><td>Causal, zero initial history, one output for each input. The first tap multiplies the current sample.</td></tr>
+<tr><td><code>sma(x,w)</code></td><td>Complete windows only. An integer width from 1 to n gives n−w+1 results.</td></tr>
+<tr><td><code>variance(x)</code>, <code>cov(x,y)</code>, <code>covariance(x,y)</code></td><td>Sample statistic with divisor n−1. Supply at least two values and equal lengths for paired data.</td></tr>
+<tr><td><code>corr(x,y)</code>, <code>correlation(x,y)</code>, <code>pearson(x,y)</code></td><td>Pearson correlation. Constant samples are undefined. For <code>corr(matrix)</code> put observations in rows.</td></tr>
+<tr><td><code>percentile(x,q)</code></td><td>Use 0 to 1, including endpoints. Interpolate between adjacent sorted values at zero-based index (n−1)q.</td></tr>
+<tr><td><code>cross(a,b)</code></td><td>Right-handed cross product of two real three-element vectors.</td></tr>
+<tr><td><code>erf(x)</code>, <code>erfc(x)</code></td><td>Use <code>erfc</code> directly for small upper tails, including <code>erfc(8)</code> near 1.12243e−29.</td></tr>
+<tr><td><code>ln(x)</code>, <code>gamma(x)</code>, <code>lgamma(x)</code>, <code>ln_gamma(x)</code></td><td>The latter two compute the natural logarithm of the absolute gamma value. Poles and results outside the finite real domain raise an error.</td></tr>
+<tr><td><code>factorial(n)</code></td><td>Integer argument from 0 to 170. The result is floating point.</td></tr>
+</tbody>
+</table>
+</div>
 <h2 id="linear-algebra"><a class="header" href="#linear-algebra">Linear Algebra</a></h2>
 <p><a href="#solve-and-inspect-a-sparse-network">Inspect matrix factors and sparse solves</a> in Studio or JMax scripts from 0.1.17.</p>
 <div class="table-wrapper">
@@ -2479,7 +2514,7 @@ python3 compare.py export measurements
 <p>Phase 5 · Inputs from <a href="#track-w">W</a>, <a href="#track-t">T</a>, <a href="#track-v">V</a> · <a href="#workstreams">All workstreams</a></p>
 <ul>
 <li><strong>X01 · Verified · 100%</strong> — Version the supported syntax, functions, toolboxes and workflows for each ecosystem. Record every exclusion and its reason. Verified on inventory-v1. Versioned scope covering 11 ecosystem profiles, 120 workflows, 99 commands, 92 MCP schemas, 17 WebAssembly declarations, syntax and 576 function names. The inventory distinguishes declared names, rejected calls and numerical evidence. X02 through X05 remain separate. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/manifest.json">Inventory manifest</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/catalog.json">Scope and exclusions</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/controls.json">Inputs</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/native.json">Native results</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/browser.json">Browser results</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/interfaces.json">CLI and MCP</a></li>
-<li><strong>X02 · Open · 0%</strong> — Run the declared common workload set against each reference product with versions, inputs, expected outputs, tolerances and raw results.</li>
+<li><strong>X02 · Active · 0%</strong> — Run the declared common workload set against each reference product with versions, inputs, expected outputs, tolerances and raw results. Linux x86-64, Apple silicon and WebAssembly match 115 fixed numerical examples and a receiver energy study against GNU Octave, R and Julia. The study identifies formula equivalents. Full workload replay including MATLAB, Simulink and Mathematica remains open. <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/science-v1/README.md">README.md</a> <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/science-v1/comparison.csv">comparison.csv</a> <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/science-v1/receiver.jmnb">receiver.jmnb</a> <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/science-v1/reference.txt">reference.txt</a></li>
 <li><strong>X03 · Open · 0%</strong> — Reproduce the entire release on a second host and verify reference parity, accessibility, performance and all previously passing regressions.</li>
 <li><strong>X04 · Open · 0%</strong> — Resolve every documented critical defect and demonstrate production recovery and rollback on a clean installation.</li>
 <li><strong>X05 · Open · 0%</strong> — Publish the final scope, evidence archive, remaining differences and independent acceptance report after every other criterion passes.</li>
@@ -2489,7 +2524,7 @@ python3 compare.py export measurements
 <blockquote>
 <p><strong>Recheck 0.1.33 results that used <code>clamp</code>.</strong> The notebook and browser kernel ignored the upper bound in <code>clamp(8,1,4)</code> and returned 1. The corrected builds return 4. <a href="reference/inventory.html">Inspect the compatibility inventory</a> for syntax, examples, numerical differences and exclusions across interfaces.</p>
 </blockquote>
-<p><a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/common-v1">Compare 115 numerical examples in GNU Octave, R, Julia and JMax</a>. The corrected kernels match 100 and reject 15. The study identifies equivalent formulas separately from library calls. Native MATLAB, Simulink and Mathematica runs remain open.</p>
+<p><a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/science-v1">Compare 115 numerical examples in GNU Octave, R, Julia and JMax</a>. The latest native research builds and Studio kernel match all 115 inputs. The original release matched 89. The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/science-v1/receiver.jmnb">receiver notebook</a> combines calibration, filtering, energy and statistics. Native MATLAB, Simulink and Mathematica comparisons remain open.</p>
 <p><a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration">Migrate a radio study</a> from selected MATLAB, Octave, Julia, R and Wolfram inputs. The Rust companion reports unsupported syntax before execution. <a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/migrate-0.1.0">View the two-platform results</a>. Native MATLAB and Mathematica comparisons remain open.</p>
 <p><a href="https://openie-dev.github.io/jmax/reference/cli.html#format-a-source-file">Format JMax code</a> in Studio or with <code>jmax fmt</code>. <a href="https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format">Replay the 56 modules</a>.</p>
 <blockquote>
