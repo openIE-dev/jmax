@@ -161,3 +161,7 @@ The [module study](../examples/conformance/development/format/) adds A05. `forma
 ## Studio project editing and recovery
 
 The [calibration project](../examples/conformance/development/project-editor/) exercises K02 and U05. The editor uses the Rust lexer and parser and resolves nested paths inside one Studio project. Two browser widths cover navigation, signatures, rename, diagnostics, migration, backup, damage and rollback. The checks enforce fresh results after dependency edits and restore. The native CLI, desktop session recovery and cross-device synchronization are outside this Studio evidence. The [validator](editor_reference.py) checks pinned examples, evidence, kernel and deployed assets.
+
+### Study assistant
+
+The [assistant study](../examples/conformance/development/assistant) pins the WebAssembly kernel, five local datasets, editable scripts, notebook exports, candidate and production browser checks, replay, all site hashes, the native comparison and the full held-out score. Each of J02 through J05 depends on this bundle. The verifier checks per-result source and cell hashes, the original inputs, a fresh CLI run, denial and timeout recovery, and the unchanged benchmark denominator. A verified J05 means the scoring workflow ran. Version 1 answered 28 of 48 valid requests correctly and declined the remaining 20. All eight invalid controls were rejected. Use a fresh held-out set for the next evaluation.

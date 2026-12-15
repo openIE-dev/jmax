@@ -1,0 +1,7 @@
+[
+ {"request":{"question":"What is the energy harvested from solar in J?","dataset":"solar.csv","columns":[{"name":"solar","unit":"mW","values":[1000,2000,3000]},{"name":"duration","unit":"s","values":[1,2,4]}]},"expected":[17]},
+ {"request":{"question":"What is the signal margin above -100 dBm?","dataset":"link.csv","columns":[{"name":"signal","unit":"dBm","values":[-105,-90,-84]}]},"expected":[-5,7,16]},
+ {"request":{"question":"Show delivery rate and energy per delivery","dataset":"relay.csv","columns":[{"name":"sent","unit":"count","values":[25,50,25]},{"name":"delivered","unit":"count","values":[5,35,10]},{"name":"energy","unit":"mJ","values":[125,125,250]}]},"expected":[50,0.01]},
+ {"request":{"question":"Give me the mean, median and range of voltage in V","dataset":"sensor.csv","columns":[{"name":"voltage","unit":"mV","values":[500,1200,2800]}]},"expected":[1.5,1.2,2.3]},
+ {"request":{"question":"Compute total energy from solar in J cite field.csv","dataset":"field.csv","columns":[{"name":"solar","unit":"mW","values":[2300,4750,500]},{"name":"duration","unit":"s","values":[5,1,2]}]},"expected":[17.25]}
+]

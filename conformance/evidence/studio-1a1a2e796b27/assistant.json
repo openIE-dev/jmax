@@ -1,0 +1,41 @@
+{
+  "criteria": [
+    "J02",
+    "J03",
+    "J04",
+    "J05"
+  ],
+  "engine": "29e20bbecd91f6ef281df7acd3d65047b389770bab451bc1dcf53540c290ae50",
+  "evidence": {
+    "assistant-candidate.log": "52875da94c2eb257a0ccce9bdbb9efb8e41099edb5d361fc4aeb5c004a29d91f",
+    "assistant-kernel.log": "a87a267948c888f8e4fb29b7e509fceadd06c45606788544232bd812a0a15492",
+    "assistant-live.log": "52875da94c2eb257a0ccce9bdbb9efb8e41099edb5d361fc4aeb5c004a29d91f",
+    "assistant-receipts.json": "a4b0acab04367f4ce8f42edc045bab22368158feb5c91fd693de774f7b3dc0f9",
+    "assistant-replay.log": "52875da94c2eb257a0ccce9bdbb9efb8e41099edb5d361fc4aeb5c004a29d91f",
+    "assistant-score.json": "d6aed70cb045ab32364b4003a6ad221ff51dd4d67f97819552220ad34d4928a6",
+    "assistant-site.log": "3267745fc9588dc1a0eeee7d0382874a1cfe485d8f1e9a424d5260de829db4df"
+  },
+  "examples": {
+    "README.md": "151e7c97a3e01a8399fe5150d4d12c3cbc00faebb6c861f504132db5d7b080e2",
+    "cases.json": "15708012f21a7072c39940a96ed821dfc9d8946d60da780540f9ae96e2a103ba",
+    "check.mjs": "fdb07ff433c1f418f27e9e86d620dbd650a87c03f08001e52eed7b51d4f2b627",
+    "holdout.mjs": "6f651baa937d96ebc45c6a06a47de4a265109c27ce7f8841e39862c8c63d584a",
+    "holdout.py": "3de210628e33dc84817f263ff532593cd02d03a6883991a7327e3d5e273e7d13",
+    "run.mjs": "7630911baaf3dd9db090ce4f57389e28eec50e04a29f3186defb15162d13f47c",
+    "study-0.jmnb": "d7e488df7d313872acc97d95f608abd8741550ed97c54f873d7da827b0c6ce94",
+    "study-1.jmnb": "e6513a5d6ea16df2a12087cce7e4b89730dd128ce21d2526cea3fca1e5391171",
+    "study-2.jmnb": "f4564312f1fbe47057c4211b5f461bf7169fbffea6fc90187dd3f2496eeb721d",
+    "study-3.jmnb": "45f29e7942e7a0ed257676f107314dba389efb24e9d4afafa4642879f323ffec",
+    "study-4.jmnb": "bc6eb465c9c2e637ce5a428dd688fea24a92becab7b4ae9f680fed614ca93484",
+    "study.mjs": "5d61d678a1f6314efc6eb7e5a45af541d4e2b424b346ed75871e3b922c80410d",
+    "verify.py": "05d84333ff02af48873660577b3b1ab7bd81b9d8b0a6f752184546a90bdcc19e"
+  },
+  "loader": "0632903f73021bd3a6c2c19f287fcc3237b6a086644e7eec60c6ac42077edf05",
+  "rust": "53815f96390e7e88734fcf29bad6bce8ca4de086",
+  "tested": "2026-12-15",
+  "urls": {
+    "engine": "https://charlot-lang.dev/wasm/jmax_wasm_bg.29e20bbecd91.wasm",
+    "loader": "https://charlot-lang.dev/wasm/jmax_wasm.0632903f7302.js"
+  },
+  "web": "1a1a2e796b27bb14344151b49e70e04c9d5c0352"
+}

@@ -506,7 +506,7 @@ class Coverage(unittest.TestCase):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["A03", "A05", "B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "K02", "M03", "M04", "M05", "Q02", "U05"])
+                          if int(r["credit"]) != b["credit"]], ["A03", "A05", "B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "J02", "J03", "J04", "J05", "K02", "M03", "M04", "M05", "Q02", "U05"])
         assignment = next(r for r in rows if r["id"] == "B05")
         self.assertEqual(assignment["note"], "Verified on 0.1.31.")
         self.assertIn("mutation-native.json", assignment["evidence"])
@@ -520,7 +520,7 @@ class Coverage(unittest.TestCase):
     def test_partial_release_cannot_double_count(self):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
-        verified.update(("A03", "A05", "C05", "K02", "M03", "M04", "M05", "Q02", "U05"))
+        verified.update(("A03", "A05", "C05", "J02", "J03", "J04", "J05", "K02", "M03", "M04", "M05", "Q02", "U05"))
         for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
@@ -1107,6 +1107,29 @@ class Coverage(unittest.TestCase):
         from editor_reference import ID as editor_id
         editor = next(line for line in lines if line.startswith(f"| [{editor_id}]("))
         self.assertIn("Studio only | 89/120 | 74.2% | [K02](#track-k), [U05](#track-u) | — |", editor)
+
+        from assistant_reference import ID as study_id
+        study = next(line for line in lines if line.startswith(f"| [{study_id}]("))
+        self.assertIn("Studio only | 93/120 | 77.5% | [J02](#track-j), [J03](#track-j), [J04](#track-j), [J05](#track-j) | — |", study)
+
+    def test_assistant_requires_studies_receipts_and_benchmark(self):
+        from assistant_reference import check, ID, LABELS
+        from track import load, digest
+        rows = {r["id"]: r for r in csv.DictReader(io.StringIO(render(self.base)["completion.csv"]))}
+        for key in ("J02", "J03", "J04", "J05"):
+            self.assertEqual(rows[key]["state"], "verified")
+            self.assertIn(f"Verified on {ID}. Studio only.", rows[key]["note"])
+        self.assertIn("28 of 48", rows["J05"]["note"])
+        for name in LABELS:
+            with self.subTest(name=name):
+                path = self.base / "evidence" / ID / name
+                original = path.read_bytes()
+                try:
+                    path.write_bytes(original + b"changed")
+                    with self.assertRaisesRegex(ValueError, "Invalid assistant"):
+                        check(self.base, load, digest)
+                finally:
+                    path.write_bytes(original)
 
     def test_project_editor_requires_both_widths_and_unmodified_evidence(self):
         from editor_reference import check, ID, LABELS

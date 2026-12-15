@@ -1,0 +1,14 @@
+jmax-0.1.33-x86_64-unknown-linux-gnu.tar.gz: OK
+jmax 0.1.33
+WASM 29e20bbecd91f6ef281df7acd3d65047b389770bab451bc1dcf53540c290ae50
+PASS script 0 solar.csv f1330d9d837edeb2dc0d1062fe7055805b14b11ecf486b9a0a8c7e1bb167d9c7 [17]
+PASS script 1 link.csv 821edd5cafa5ed7f1cd905cd0e86603019e4788de6a6b5bf830d4c2e15f09c13 [-5,7,16]
+PASS script 2 relay.csv afce2fb25b79d7b603253fa9b3f97d3e3b58b658040bcc643298ac24638c01ae [50,0.01]
+PASS script 3 sensor.csv 8596b8d9ab1956dd3c46ebcf5a493349d25fe8afa68968285eb7271a6da00e81 [1.5,1.2,2.3000000000000003]
+PASS script 4 field.csv b236cebed5a7837038933028bd84469433136ccd350fb233d885650fd9a7941b [17.25]
+PASS 9 unsupported requests rejected and fresh recovery
+PASS notebook 0 d7e488df7d313872acc97d95f608abd8741550ed97c54f873d7da827b0c6ce94 [17.0]
+PASS notebook 1 e6513a5d6ea16df2a12087cce7e4b89730dd128ce21d2526cea3fca1e5391171 [-5, 7, 16]
+PASS notebook 2 f4564312f1fbe47057c4211b5f461bf7169fbffea6fc90187dd3f2496eeb721d [50.0, 0.01]
+PASS notebook 3 45f29e7942e7a0ed257676f107314dba389efb24e9d4afafa4642879f323ffec [1.5, 1.2, 2.3]
+PASS notebook 4 bc6eb465c9c2e637ce5a428dd688fea24a92becab7b4ae9f680fed614ca93484 [17.25]

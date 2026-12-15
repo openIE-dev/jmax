@@ -1,12 +1,12 @@
 # JMax completion tracker
 
-**74.2% verified** · 89 of 120 criteria · 31 remaining · 2026-12-15
+**77.5% verified** · 93 of 120 criteria · 27 remaining · 2026-12-15
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
 Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.
 
-1 workflow passed on 0.1.33. 6 additional workflows passed in Studio. 82 retain earlier evidence and await a new run. Each workflow counts once.
+1 workflow passed on 0.1.33. 10 additional workflows passed in Studio. 82 retain earlier evidence and await a new run. Each workflow counts once.
 
 ## Release history
 
@@ -55,8 +55,9 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [0.1.32](https://github.com/openIE-dev/jmax/releases/tag/v0.1.32) · 1 verified on this release | 86/120 | 71.7% | [A03](#track-a) | — |
 | [0.1.33](https://github.com/openIE-dev/jmax/releases/tag/v0.1.33) · 1 verified on this release | 87/120 | 72.5% | [A05](#track-a) | — |
 | [studio-542f8c5e94e9](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-542f8c5e94e9) · Studio only | 89/120 | 74.2% | [K02](#track-k), [U05](#track-u) | — |
+| [studio-1a1a2e796b27](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-1a1a2e796b27) · Studio only | 93/120 | 77.5% | [J02](#track-j), [J03](#track-j), [J04](#track-j), [J05](#track-j) | — |
 
-[Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · [Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
+[Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · [Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · [Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
 ## Delivery phases
 
@@ -64,7 +65,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 |---|---:|---:|
 | 1 · Foundations | 19/25 | 76% |
 | 2 · Scientific workflows | 43/50 | 86% |
-| 3 · Extension and scale | 21/30 | 70% |
+| 3 · Extension and scale | 25/30 | 83.3% |
 | 4 · Customer studies | 6/10 | 60% |
 | 5 · Independent acceptance | 0/5 | 0% |
 
@@ -81,7 +82,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [G · Time series and learning](#track-g) | R · Julia · Python | 5/5 | 100% |
 | [H · Computer algebra](#track-h) | Mathematica · Octave | 4/5 | 80% |
 | [I · Proof and reasoning](#track-i) | Lean · Aeneas · Charon | 4/5 | 80% |
-| [J · AI scientific assistant](#track-j) | MCP · JMax | 1/5 | 20% |
+| [J · AI scientific assistant](#track-j) | MCP · JMax | 5/5 | 100% |
 | [K · Studio and debugging](#track-k) | MATLAB · Julia · RStudio | 3/5 | 60% |
 | [L · Notebooks and reports](#track-l) | Mathematica · Jupyter · Quarto | 4/5 | 80% |
 | [M · Visualization](#track-m) | Makie · MATLAB · ggplot2 | 5/5 | 100% |
@@ -210,15 +211,15 @@ Phase 2 · Inputs from [H](#track-h) · [All workstreams](#workstreams)
 
 <a id="track-j"></a>
 
-### J · AI scientific assistant — 20%
+### J · AI scientific assistant — 100%
 
 Phase 3 · Inputs from [I](#track-i), [E](#track-e) · [All workstreams](#workstreams)
 
 - **J01 · Verified · 100%** — Verify tool discovery, typed arguments, missing required inputs and rejection of hidden or unknown tools. Verified on 0.1.31. [native.txt](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/native.txt#L83)
-- **J02 · Open · 0%** — Turn a natural-language study request into editable JMax code with explicit units, datasets, assumptions and a repeatable run.
-- **J03 · Open · 0%** — Trace every reported number to a cell, source and run. Refuse unsupported citations and distinguish hypotheses from verified facts.
-- **J04 · Open · 0%** — Sandbox generated code, filesystem access, network and compute budgets. Demonstrate cancellation, denial and recovery.
-- **J05 · Open · 0%** — Score a versioned set of unseen scientific tasks against reference answers with independent execution and failure analysis.
+- **J02 · Verified · 100%** — Turn a natural-language study request into editable JMax code with explicit units, datasets, assumptions and a repeatable run. Verified on studio-1a1a2e796b27. Studio only. Five local question-to-script studies, editable cells, units, assumptions and fresh CLI replay. [Assistant manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant.json) [Candidate runs](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-candidate.log) [Live assistant](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-live.log) [Browser replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-replay.log) [Independent notebooks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-kernel.log) [Runtime fingerprints](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-site.log) [Held-out results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-score.json) [Cell receipts](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-receipts.json)
+- **J03 · Verified · 100%** — Trace every reported number to a cell, source and run. Refuse unsupported citations and distinguish hypotheses from verified facts. Verified on studio-1a1a2e796b27. Studio only. Per-result data and cell provenance, run IDs, hypothesis limits, unsupported citation and changed-result rejection. [Assistant manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant.json) [Candidate runs](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-candidate.log) [Live assistant](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-live.log) [Browser replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-replay.log) [Independent notebooks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-kernel.log) [Runtime fingerprints](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-site.log) [Held-out results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-score.json) [Cell receipts](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-receipts.json)
+- **J04 · Verified · 100%** — Sandbox generated code, filesystem access, network and compute budgets. Demonstrate cancellation, denial and recovery. Verified on studio-1a1a2e796b27. Studio only. Dedicated worker for generated studies, closed expressions, I/O denial, resource ceilings, stop, timeout and retry. [Assistant manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant.json) [Candidate runs](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-candidate.log) [Live assistant](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-live.log) [Browser replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-replay.log) [Independent notebooks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-kernel.log) [Runtime fingerprints](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-site.log) [Held-out results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-score.json) [Cell receipts](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-receipts.json)
+- **J05 · Verified · 100%** — Score a versioned set of unseen scientific tasks against reference answers with independent execution and failure analysis. Verified on studio-1a1a2e796b27. Studio only. Held-out evaluation v1. Solved 28 of 48 valid tasks (58.3%), declined 20 and rejected 8 invalid controls. Credit is for scoring and failure analysis. [Assistant manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant.json) [Candidate runs](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-candidate.log) [Live assistant](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-live.log) [Browser replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-replay.log) [Independent notebooks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-kernel.log) [Runtime fingerprints](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-site.log) [Held-out results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-score.json) [Cell receipts](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-1a1a2e796b27/assistant-receipts.json)
 
 <a id="track-k"></a>
 

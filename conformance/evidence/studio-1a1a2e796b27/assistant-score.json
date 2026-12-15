@@ -1,0 +1,984 @@
+{
+  "version": "study-holdout-v1",
+  "rust": "53815f96390e7e88734fcf29bad6bce8ca4de086",
+  "seed": "6017195675950677640",
+  "corpus_sha256": "91476e3b338cfc079582a5f7839c61cb94c8ecbeda4c3790cf767ea06302c420",
+  "results": [
+    {
+      "id": "variable-7",
+      "expected": [
+        2.07986
+      ],
+      "units": [
+        "J"
+      ],
+      "outcome": "correct",
+      "script": [
+        2.07986
+      ],
+      "notebook": [
+        2.07986
+      ],
+      "actual_units": [
+        "J"
+      ],
+      "source_sha256": "2547570b1d560ad14dcd0bd518f840755b9345d034bb1b3018551c28ae21fb8e"
+    },
+    {
+      "id": "periodic-7",
+      "expected": [
+        32.89222222222222
+      ],
+      "units": [
+        "mWh"
+      ],
+      "outcome": "correct",
+      "script": [
+        32.89222222222222
+      ],
+      "notebook": [
+        32.89222222222222
+      ],
+      "actual_units": [
+        "mWh"
+      ],
+      "source_sha256": "508efd55a9b6cc1e398bce54514423d1bd6db4db417dcaa7cfe1b85f91e7c172"
+    },
+    {
+      "id": "conversational-7",
+      "expected": [
+        2.07986
+      ],
+      "units": [
+        "J"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “much” here. Rephrase or split the question."
+    },
+    {
+      "id": "threshold-7",
+      "expected": [
+        -0.5,
+        19.785714285714292,
+        32.5
+      ],
+      "units": [
+        "dB",
+        "dB",
+        "dB"
+      ],
+      "outcome": "correct",
+      "script": [
+        -0.5,
+        19.785714285714292,
+        32.5
+      ],
+      "notebook": [
+        -0.5,
+        19.785714285714292,
+        32.5
+      ],
+      "actual_units": [
+        "dB",
+        "dB",
+        "dB"
+      ],
+      "source_sha256": "1c48500dc43b89813196d84d7588c5f2a0dbb4f52dbc03365f9189ce9f966b13"
+    },
+    {
+      "id": "pooled-7",
+      "expected": [
+        70.254110612855,
+        0.0028276595744680852
+      ],
+      "units": [
+        "%",
+        "J/delivery"
+      ],
+      "outcome": "correct",
+      "script": [
+        70.254110612855,
+        0.002827659574468085
+      ],
+      "notebook": [
+        70.254110612855,
+        0.002827659574468085
+      ],
+      "actual_units": [
+        "%",
+        "J/delivery"
+      ],
+      "source_sha256": "c74dd42b762ac6998698aeb376e49a55f088a3972a765a63c230630493d0beb3"
+    },
+    {
+      "id": "frequency-7",
+      "expected": [
+        0.443,
+        3.538
+      ],
+      "units": [
+        "MHz",
+        "MHz"
+      ],
+      "outcome": "correct",
+      "script": [
+        0.443,
+        3.5380000000000003
+      ],
+      "notebook": [
+        0.443,
+        3.5380000000000003
+      ],
+      "actual_units": [
+        "MHz",
+        "MHz"
+      ],
+      "source_sha256": "613d2fec7e4b058dc12ae21244787dddc3fd8c512d3c25f6bef481f0680c85b7"
+    },
+    {
+      "id": "signed-7",
+      "expected": [
+        -2.027,
+        5.804
+      ],
+      "units": [
+        "A",
+        "A"
+      ],
+      "outcome": "correct",
+      "script": [
+        -2.027,
+        5.804
+      ],
+      "notebook": [
+        -2.027,
+        5.804
+      ],
+      "actual_units": [
+        "A",
+        "A"
+      ],
+      "source_sha256": "7b3c81f427f2c05e9f76b9bce4fd2086831ecad84c815b23ce4c2cdf5e5d5e65"
+    },
+    {
+      "id": "distance-7",
+      "expected": [
+        37.172428571428576,
+        5.682,
+        77.508
+      ],
+      "units": [
+        "km",
+        "km",
+        "km"
+      ],
+      "outcome": "correct",
+      "script": [
+        37.17242857142857,
+        5.682,
+        77.508
+      ],
+      "notebook": [
+        37.17242857142857,
+        5.682,
+        77.508
+      ],
+      "actual_units": [
+        "km",
+        "km",
+        "km"
+      ],
+      "source_sha256": "f66e2298e4d2eda9cda71e5433d9e9ec54b56c21c1ba6ec6b6408030db7cf477"
+    },
+    {
+      "id": "rms-7",
+      "expected": [
+        2.643220600490459
+      ],
+      "units": [
+        "A"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “root” here. Rephrase or split the question."
+    },
+    {
+      "id": "dispersion-7",
+      "expected": [
+        1214.035262687052
+      ],
+      "units": [
+        "kHz"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “sample” here. Rephrase or split the question."
+    },
+    {
+      "id": "regression-7",
+      "expected": [
+        -15.162017261100134
+      ],
+      "units": [
+        "A/s"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “linear” here. Rephrase or split the question."
+    },
+    {
+      "id": "loss-7",
+      "expected": [
+        0.29745889387144997
+      ],
+      "units": [
+        "1"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “failed” here. Rephrase or split the question."
+    },
+    {
+      "id": "bad_units-7",
+      "expected": null,
+      "units": [],
+      "outcome": "correct refusal",
+      "reason": "Cannot convert kHz to V."
+    },
+    {
+      "id": "bad_source-7",
+      "expected": null,
+      "units": [],
+      "outcome": "correct refusal",
+      "reason": "Unsupported citation. Only the supplied dataset can be cited."
+    },
+    {
+      "id": "variable-12",
+      "expected": [
+        1.175861
+      ],
+      "units": [
+        "J"
+      ],
+      "outcome": "correct",
+      "script": [
+        1.1758609999999998
+      ],
+      "notebook": [
+        1.1758609999999998
+      ],
+      "actual_units": [
+        "J"
+      ],
+      "source_sha256": "a69cc0578efb0c30bdcdeb5673c623877deb234c83416a89beab1ace11240479"
+    },
+    {
+      "id": "periodic-12",
+      "expected": [
+        12.018611111111111
+      ],
+      "units": [
+        "mWh"
+      ],
+      "outcome": "correct",
+      "script": [
+        12.018611111111113
+      ],
+      "notebook": [
+        12.018611111111113
+      ],
+      "actual_units": [
+        "mWh"
+      ],
+      "source_sha256": "0e9c033433a15a60357bc4938a1c4ac39b9430bcb4e705f1794f8dd0bd4479be"
+    },
+    {
+      "id": "conversational-12",
+      "expected": [
+        1.175861
+      ],
+      "units": [
+        "J"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “much” here. Rephrase or split the question."
+    },
+    {
+      "id": "threshold-12",
+      "expected": [
+        -14.5,
+        0.3333333333333286,
+        20.5
+      ],
+      "units": [
+        "dB",
+        "dB",
+        "dB"
+      ],
+      "outcome": "correct",
+      "script": [
+        -14.5,
+        0.3333333333333286,
+        20.5
+      ],
+      "notebook": [
+        -14.5,
+        0.3333333333333286,
+        20.5
+      ],
+      "actual_units": [
+        "dB",
+        "dB",
+        "dB"
+      ],
+      "source_sha256": "de74f1092224dbca574fb68833608498d36bd570113d2d37464c00213e306dab"
+    },
+    {
+      "id": "pooled-12",
+      "expected": [
+        47.71386430678466,
+        0.00294435857805255
+      ],
+      "units": [
+        "%",
+        "J/delivery"
+      ],
+      "outcome": "correct",
+      "script": [
+        47.71386430678466,
+        0.0029443585780525505
+      ],
+      "notebook": [
+        47.71386430678466,
+        0.0029443585780525505
+      ],
+      "actual_units": [
+        "%",
+        "J/delivery"
+      ],
+      "source_sha256": "4a0527da610fa6cbb1cf02495a5eabf6b5c01e14931dfec335d6e83d32f97f3f"
+    },
+    {
+      "id": "frequency-12",
+      "expected": [
+        0.479,
+        4.734
+      ],
+      "units": [
+        "MHz",
+        "MHz"
+      ],
+      "outcome": "correct",
+      "script": [
+        0.47900000000000004,
+        4.734
+      ],
+      "notebook": [
+        0.47900000000000004,
+        4.734
+      ],
+      "actual_units": [
+        "MHz",
+        "MHz"
+      ],
+      "source_sha256": "202a437bdb6cdba15b6283bd4035061fe4954b54206220b489e3dbc38711b388"
+    },
+    {
+      "id": "signed-12",
+      "expected": [
+        -3.361,
+        7.648
+      ],
+      "units": [
+        "A",
+        "A"
+      ],
+      "outcome": "correct",
+      "script": [
+        -3.3609999999999998,
+        7.648000000000001
+      ],
+      "notebook": [
+        -3.3609999999999998,
+        7.648000000000001
+      ],
+      "actual_units": [
+        "A",
+        "A"
+      ],
+      "source_sha256": "71010e555cb3253d294f312f20c24005a1e322b636ca7142ddeefb0a03edc805"
+    },
+    {
+      "id": "distance-12",
+      "expected": [
+        43.82791666666667,
+        0.859,
+        95.089
+      ],
+      "units": [
+        "km",
+        "km",
+        "km"
+      ],
+      "outcome": "correct",
+      "script": [
+        43.827916666666674,
+        0.859,
+        95.089
+      ],
+      "notebook": [
+        43.827916666666674,
+        0.859,
+        95.089
+      ],
+      "actual_units": [
+        "km",
+        "km",
+        "km"
+      ],
+      "source_sha256": "b6f91029e69b2c916ad20154ea2b34335e268db24e40adfaa78fb6c812e57415"
+    },
+    {
+      "id": "rms-12",
+      "expected": [
+        4.128227151776737
+      ],
+      "units": [
+        "A"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “root” here. Rephrase or split the question."
+    },
+    {
+      "id": "dispersion-12",
+      "expected": [
+        1466.2272215286125
+      ],
+      "units": [
+        "kHz"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “sample” here. Rephrase or split the question."
+    },
+    {
+      "id": "regression-12",
+      "expected": [
+        -22.06740918107752
+      ],
+      "units": [
+        "A/s"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “linear” here. Rephrase or split the question."
+    },
+    {
+      "id": "loss-12",
+      "expected": [
+        0.5228613569321534
+      ],
+      "units": [
+        "1"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “failed” here. Rephrase or split the question."
+    },
+    {
+      "id": "bad_units-12",
+      "expected": null,
+      "units": [],
+      "outcome": "correct refusal",
+      "reason": "Cannot convert kHz to V."
+    },
+    {
+      "id": "bad_source-12",
+      "expected": null,
+      "units": [],
+      "outcome": "correct refusal",
+      "reason": "Unsupported citation. Only the supplied dataset can be cited."
+    },
+    {
+      "id": "variable-29",
+      "expected": [
+        8.690163
+      ],
+      "units": [
+        "J"
+      ],
+      "outcome": "correct",
+      "script": [
+        8.690163
+      ],
+      "notebook": [
+        8.690163
+      ],
+      "actual_units": [
+        "J"
+      ],
+      "source_sha256": "2fd93d97aae57521cac0bc80d6f0dee4fc7b9940ff55842e81d7d2eb412e76c1"
+    },
+    {
+      "id": "periodic-29",
+      "expected": [
+        119.91194444444444
+      ],
+      "units": [
+        "mWh"
+      ],
+      "outcome": "correct",
+      "script": [
+        119.91194444444446
+      ],
+      "notebook": [
+        119.91194444444446
+      ],
+      "actual_units": [
+        "mWh"
+      ],
+      "source_sha256": "3df9233f69b0f6d75fb52877d5121be867370191c3b2ca9e9c776a2fc91af8a1"
+    },
+    {
+      "id": "conversational-29",
+      "expected": [
+        8.690163
+      ],
+      "units": [
+        "J"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “much” here. Rephrase or split the question."
+    },
+    {
+      "id": "threshold-29",
+      "expected": [
+        -19.5,
+        2.5,
+        30.5
+      ],
+      "units": [
+        "dB",
+        "dB",
+        "dB"
+      ],
+      "outcome": "correct",
+      "script": [
+        -19.5,
+        2.5,
+        30.5
+      ],
+      "notebook": [
+        -19.5,
+        2.5,
+        30.5
+      ],
+      "actual_units": [
+        "dB",
+        "dB",
+        "dB"
+      ],
+      "source_sha256": "5ffd06a50e88df71cda554f26d64e1db009a3f392b109583cf8e1c6355e8f768"
+    },
+    {
+      "id": "pooled-29",
+      "expected": [
+        62.03190013869626,
+        0.003152040245947457
+      ],
+      "units": [
+        "%",
+        "J/delivery"
+      ],
+      "outcome": "correct",
+      "script": [
+        62.03190013869626,
+        0.003152040245947457
+      ],
+      "notebook": [
+        62.03190013869626,
+        0.003152040245947457
+      ],
+      "actual_units": [
+        "%",
+        "J/delivery"
+      ],
+      "source_sha256": "5154761a17824a61f8c3ee7dab0b68493a3d0cc5c7d554ad40af398246e273b2"
+    },
+    {
+      "id": "frequency-29",
+      "expected": [
+        0.247,
+        4.797
+      ],
+      "units": [
+        "MHz",
+        "MHz"
+      ],
+      "outcome": "correct",
+      "script": [
+        0.247,
+        4.797
+      ],
+      "notebook": [
+        0.247,
+        4.797
+      ],
+      "actual_units": [
+        "MHz",
+        "MHz"
+      ],
+      "source_sha256": "6e9aa163230dc0d3bc5c9d3d95e46dfe62caf32329fa149bc0b68c43cb81cff9"
+    },
+    {
+      "id": "signed-29",
+      "expected": [
+        -1.582,
+        8.521
+      ],
+      "units": [
+        "A",
+        "A"
+      ],
+      "outcome": "correct",
+      "script": [
+        -1.582,
+        8.521
+      ],
+      "notebook": [
+        -1.582,
+        8.521
+      ],
+      "actual_units": [
+        "A",
+        "A"
+      ],
+      "source_sha256": "6b5ca2d4d5e4f9219e2bc40be3234321a06785064eae34fb1b66b35d124f19dd"
+    },
+    {
+      "id": "distance-29",
+      "expected": [
+        45.34924137931035,
+        1.962,
+        97.863
+      ],
+      "units": [
+        "km",
+        "km",
+        "km"
+      ],
+      "outcome": "correct",
+      "script": [
+        45.34924137931034,
+        1.962,
+        97.863
+      ],
+      "notebook": [
+        45.34924137931034,
+        1.962,
+        97.863
+      ],
+      "actual_units": [
+        "km",
+        "km",
+        "km"
+      ],
+      "source_sha256": "b3d89e41bdbb694959ccb3d0630a5012923db54486ae5268a44abc031b8fc0bd"
+    },
+    {
+      "id": "rms-29",
+      "expected": [
+        3.0497450543531874
+      ],
+      "units": [
+        "A"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “root” here. Rephrase or split the question."
+    },
+    {
+      "id": "dispersion-29",
+      "expected": [
+        1274.366590466241
+      ],
+      "units": [
+        "kHz"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “sample” here. Rephrase or split the question."
+    },
+    {
+      "id": "regression-29",
+      "expected": [
+        6.219235672418534
+      ],
+      "units": [
+        "A/s"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “linear” here. Rephrase or split the question."
+    },
+    {
+      "id": "loss-29",
+      "expected": [
+        0.3796809986130375
+      ],
+      "units": [
+        "1"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “failed” here. Rephrase or split the question."
+    },
+    {
+      "id": "bad_units-29",
+      "expected": null,
+      "units": [],
+      "outcome": "correct refusal",
+      "reason": "Cannot convert kHz to V."
+    },
+    {
+      "id": "bad_source-29",
+      "expected": null,
+      "units": [],
+      "outcome": "correct refusal",
+      "reason": "Unsupported citation. Only the supplied dataset can be cited."
+    },
+    {
+      "id": "variable-41",
+      "expected": [
+        8.207433
+      ],
+      "units": [
+        "J"
+      ],
+      "outcome": "correct",
+      "script": [
+        8.207433
+      ],
+      "notebook": [
+        8.207433
+      ],
+      "actual_units": [
+        "J"
+      ],
+      "source_sha256": "7804bfe5beb1986f268b6c5f6b7ac941eab660bc9dad05619ab44fd094de5202"
+    },
+    {
+      "id": "periodic-41",
+      "expected": [
+        114.53944444444444
+      ],
+      "units": [
+        "mWh"
+      ],
+      "outcome": "correct",
+      "script": [
+        114.53944444444444
+      ],
+      "notebook": [
+        114.53944444444444
+      ],
+      "actual_units": [
+        "mWh"
+      ],
+      "source_sha256": "94ab907cf1f059a0f181284349695c7eba9a24a2985fb1b0352ccdde49a1a2df"
+    },
+    {
+      "id": "conversational-41",
+      "expected": [
+        8.207433
+      ],
+      "units": [
+        "J"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “much” here. Rephrase or split the question."
+    },
+    {
+      "id": "threshold-41",
+      "expected": [
+        -19.5,
+        8.012195121951223,
+        32.5
+      ],
+      "units": [
+        "dB",
+        "dB",
+        "dB"
+      ],
+      "outcome": "correct",
+      "script": [
+        -19.5,
+        8.012195121951223,
+        32.5
+      ],
+      "notebook": [
+        -19.5,
+        8.012195121951223,
+        32.5
+      ],
+      "actual_units": [
+        "dB",
+        "dB",
+        "dB"
+      ],
+      "source_sha256": "e572baec2d02af79ea589f601c56844e7395b557321d44719f1c493e52baa4bc"
+    },
+    {
+      "id": "pooled-41",
+      "expected": [
+        46.857650455252056,
+        0.0029374407582938387
+      ],
+      "units": [
+        "%",
+        "J/delivery"
+      ],
+      "outcome": "correct",
+      "script": [
+        46.857650455252056,
+        0.002937440758293839
+      ],
+      "notebook": [
+        46.857650455252056,
+        0.002937440758293839
+      ],
+      "actual_units": [
+        "%",
+        "J/delivery"
+      ],
+      "source_sha256": "2bb584129ae0b19abab3841f27e4c70396839e64be42220d886616f8660bcf75"
+    },
+    {
+      "id": "frequency-41",
+      "expected": [
+        0.32,
+        4.836
+      ],
+      "units": [
+        "MHz",
+        "MHz"
+      ],
+      "outcome": "correct",
+      "script": [
+        0.32,
+        4.836
+      ],
+      "notebook": [
+        0.32,
+        4.836
+      ],
+      "actual_units": [
+        "MHz",
+        "MHz"
+      ],
+      "source_sha256": "39185457a6f2716692d3776507e0317f0d753a37cf32371687307e24d767420f"
+    },
+    {
+      "id": "signed-41",
+      "expected": [
+        -2.76,
+        8.451
+      ],
+      "units": [
+        "A",
+        "A"
+      ],
+      "outcome": "correct",
+      "script": [
+        -2.7600000000000002,
+        8.451
+      ],
+      "notebook": [
+        -2.7600000000000002,
+        8.451
+      ],
+      "actual_units": [
+        "A",
+        "A"
+      ],
+      "source_sha256": "48cf0f8cb73fc3d12d7773b4e596d01342952a0c54c96654de05f644985a0eb2"
+    },
+    {
+      "id": "distance-41",
+      "expected": [
+        54.43375609756097,
+        0.772,
+        99.244
+      ],
+      "units": [
+        "km",
+        "km",
+        "km"
+      ],
+      "outcome": "correct",
+      "script": [
+        54.43375609756098,
+        0.772,
+        99.244
+      ],
+      "notebook": [
+        54.43375609756098,
+        0.772,
+        99.244
+      ],
+      "actual_units": [
+        "km",
+        "km",
+        "km"
+      ],
+      "source_sha256": "161bb51dd8a65c0635de831e9e255262e772fd29100411cbc7f9c0e23915d1cb"
+    },
+    {
+      "id": "rms-41",
+      "expected": [
+        3.518184107552381
+      ],
+      "units": [
+        "A"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “root” here. Rephrase or split the question."
+    },
+    {
+      "id": "dispersion-41",
+      "expected": [
+        1332.520770899294
+      ],
+      "units": [
+        "kHz"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “sample” here. Rephrase or split the question."
+    },
+    {
+      "id": "regression-41",
+      "expected": [
+        -2.935260394018328
+      ],
+      "units": [
+        "A/s"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “linear” here. Rephrase or split the question."
+    },
+    {
+      "id": "loss-41",
+      "expected": [
+        0.5314234954474795
+      ],
+      "units": [
+        "1"
+      ],
+      "outcome": "declined",
+      "reason": "I cannot interpret “failed” here. Rephrase or split the question."
+    },
+    {
+      "id": "bad_units-41",
+      "expected": null,
+      "units": [],
+      "outcome": "correct refusal",
+      "reason": "Cannot convert kHz to V."
+    },
+    {
+      "id": "bad_source-41",
+      "expected": null,
+      "units": [],
+      "outcome": "correct refusal",
+      "reason": "Unsupported citation. Only the supplied dataset can be cited."
+    }
+  ]
+}

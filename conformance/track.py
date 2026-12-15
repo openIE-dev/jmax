@@ -1310,6 +1310,23 @@ def render(base=BASE):
                        evidence=" ".join(f"{root}/{name}" for name in editor.LABELS))
             origins[key] = editor.ID
         partial.append((editor.ID, [r.copy() for r in rows], 2))
+        import assistant_reference as assistant
+        record = assistant.check(base, load, digest)
+        date = max(date, record["tested"])
+        root = f"{REPO}/blob/main/conformance/evidence/{assistant.ID}"
+        study_labels.update(assistant.LABELS)
+        for key, note in (
+            ("J02", "Five local question-to-script studies, editable cells, units, assumptions and fresh CLI replay."),
+            ("J03", "Per-result data and cell provenance, run IDs, hypothesis limits, unsupported citation and changed-result rejection."),
+            ("J04", "Dedicated worker for generated studies, closed expressions, I/O denial, resource ceilings, stop, timeout and retry."),
+            ("J05", "Held-out evaluation v1. Solved 28 of 48 valid tasks (58.3%), declined 20 and rejected 8 invalid controls. Credit is for scoring and failure analysis."),
+        ):
+            row = next(r for r in rows if r["id"] == key)
+            require(row["state"] == "open", f"Conflicting assistant study for {key}")
+            row.update(credit=1, completion="100%", state="verified", note="Studio only. " + note,
+                       evidence=" ".join(f"{root}/{name}" for name in assistant.LABELS))
+            origins[key] = assistant.ID
+        partial.append((assistant.ID, [r.copy() for r in rows], 4))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
@@ -1336,6 +1353,7 @@ def render(base=BASE):
         "A library check earns credit only for the library behavior it names.", "",
         coverage, "",
         *history(base, (meta["version"], baseline), partial), "",
+        "[Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · "
         "[Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · "
         "[Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · "
         "[Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · "

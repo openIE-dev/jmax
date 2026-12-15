@@ -12,6 +12,12 @@
 
 JMax targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
 
+## Questions about measurements
+
+Open **Study assistant** in the [Studio](https://charlot-lang.dev/studio/) Explorer. Use the Energy example to compute the energy from interval means, then open the script for editing. You can also ask about signal margin, pooled delivery rate, energy per delivery and descriptive statistics. A fresh worker evaluates both script and notebook. A saved receipt contains your data and records the source, cells, units, assumptions and execution identity. Treat interpretations as hypotheses. Replay can check consistency. It cannot authenticate the measurements.
+
+The planner recognizes a limited set of English expressions. On the [first held-out evaluation](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) it solved 28 of 48 valid tasks (58.3%) and declined 20. Unsupported wording, RMS, sample standard deviation, regression and loss fraction accounted for the declines. It rejected all eight invalid controls. The score applies only to these generated tasks. The underlying numerical language supports operations beyond the planner’s vocabulary.
+
 ## Multi-file projects in Studio
 
 Download [the calibration project](https://raw.githubusercontent.com/openIE-dev/jmax/main/examples/conformance/development/project-editor/calibration.jmx) and open it in [Studio](https://charlot-lang.dev/studio/). The main script combines two identical stages, each multiplying its input by two. With a 5 W synthetic input the result is 20 W.
