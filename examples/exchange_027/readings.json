@@ -1,0 +1,105 @@
+{
+  "fields": [
+    {
+      "metadata": {},
+      "name": "station",
+      "nullable": false,
+      "type": "utf8"
+    },
+    {
+      "metadata": {},
+      "name": "label",
+      "nullable": true,
+      "type": "utf8"
+    },
+    {
+      "children": [
+        {
+          "metadata": {
+            "unit": "mW"
+          },
+          "name": "mw",
+          "nullable": true,
+          "type": "float64"
+        },
+        {
+          "children": [
+            {
+              "metadata": {},
+              "name": "element",
+              "nullable": true,
+              "type": "float64"
+            }
+          ],
+          "metadata": {
+            "unit": "mW"
+          },
+          "name": "samples",
+          "nullable": true,
+          "type": "list"
+        }
+      ],
+      "metadata": {},
+      "name": "reading",
+      "nullable": true,
+      "type": "struct"
+    }
+  ],
+  "metadata": {
+    "schema": "jmax.telemetry.v1",
+    "source": "München · 東京"
+  },
+  "rows": [
+    {
+      "label": "雪, \\ \"Ω\"\nΔ",
+      "reading": {
+        "mw": 0.0,
+        "samples": [
+          1.25,
+          null,
+          -3.5
+        ]
+      },
+      "station": "001"
+    },
+    {
+      "label": "",
+      "reading": {
+        "mw": null,
+        "samples": []
+      },
+      "station": "002"
+    },
+    {
+      "label": null,
+      "reading": null,
+      "station": "003"
+    },
+    {
+      "label": "null",
+      "reading": {
+        "mw": 2.5,
+        "samples": null
+      },
+      "station": "004"
+    },
+    {
+      "label": "é",
+      "reading": {
+        "mw": null,
+        "samples": [
+          null
+        ]
+      },
+      "station": "005"
+    },
+    {
+      "label": "é",
+      "reading": {
+        "mw": null,
+        "samples": null
+      },
+      "station": "006"
+    }
+  ]
+}

@@ -4,9 +4,34 @@
 
 Use `jmax --help` to list commands and `jmax <command> --help` for their options.
 
+## Seasonal forecasts
+
+How much power will a receiver draw after its logger comes back online? [Download the forecasting study](https://github.com/openIE-dev/jmax/tree/v0.1.27/examples/seasonal). Run the native CLI from the example directory.
+
+```sh
+jmax forecast window.json --model seasonal --out predictions.json --plot power.svg
+```
+
+The example supplies 84 timestamped rows. Eleven readings are missing, including the last two. JMax fits 73 observed values and predicts the six requested future times. Open `power.svg` to see individual observations, predicted means and pointwise prediction intervals. Hover over a point for its timestamp and value. The JSON response goes to standard output. Both file options are optional and require new paths.
+
+Use `jmax.seasonal.v1` in the `schema` field of the request. All fields below are required.
+
+| Field | Meaning |
+|---|---|
+| `time` and `values` | Strictly increasing integer Unix seconds and matching measurements. Use `null` for a missing reading. Keep one unit throughout. |
+| `at` | Increasing Unix seconds after the last input row. Supply times only, so the fit cannot use future measurements. |
+| `period_seconds` | Positive integer cycle length. For daily demand use 86400. |
+| `harmonics` | Number of sine and cosine pairs, from 1 to 16. Start with one for a single daily peak. Test a second pair when intraday structure repeats. |
+| `half_life_seconds` | Positive residual correlation half-life from 1e−6 to 1e12 seconds. At one half-life the residual correlation is 0.5. Choose it from earlier data before evaluating a holdout. |
+| `level` | Pointwise prediction level from 0.5 through 0.999999. A value of 0.95 gives a 95% interval for each future observation. |
+
+The coefficients are the intercept, the change per cycle and sine/cosine pairs in order. The phase origin is the first usable timestamp. The fit includes a linear trend and one seasonal period. Correlation decays with elapsed time between actual readings. No missing measurement is filled with zero. Standard errors account for future process variation and uncertainty in the fitted coefficients, conditional on the chosen period and half-life.
+
+The request may contain up to 100,000 rows and 10,000 future times within 4 MiB. The number of observed values must exceed 2 + 2 × `harmonics`. Sample multiple phases of the cycle to distinguish the terms. The model rejects duplicated timestamps, unresolved seasonal terms and regular-grid options such as `--steps`. For an equally spaced file of values, the existing `ar`, `arima` and `hw` models still accept those options.
+
 ## Receiver reliability and power
 
-[Download the model study](https://github.com/openIE-dev/jmax/tree/v0.1.26/examples/models). From that directory, run the native CLI twice to produce a JSON file for analysis and a standalone report for review.
+[Download the model study](https://github.com/openIE-dev/jmax/tree/v0.1.27/examples/models_027). From that directory, run the native CLI twice to produce a JSON file for analysis and a standalone report for review.
 
 ```sh
 jmax infer deployment.json > results.json
@@ -37,7 +62,7 @@ Use up to 100,000 trials, prior shapes between 0.25 and 10,000, and between 1 an
 
 ## Statistical inference
 
-Does a receiver redesign save power? [Download the study](https://github.com/openIE-dev/jmax/tree/v0.1.26/examples/inference_026) and run it from the example directory with the native CLI.
+Does a receiver redesign save power? [Download the study](https://github.com/openIE-dev/jmax/tree/v0.1.27/examples/inference_027) and run it from the example directory with the native CLI.
 
 ```sh
 jmax infer paired.json
@@ -70,7 +95,7 @@ One request accepts 1 to 64 named analyses in a regular JSON file up to 4 MiB. S
 
 ## Streaming SQL queries
 
-Download [power.csv](https://github.com/openIE-dev/jmax/blob/v0.1.26/examples/streaming_026/power.csv) and [power.schema.json](https://github.com/openIE-dev/jmax/blob/v0.1.26/examples/streaming_026/power.schema.json) to the same directory. Find readings of at least 8.25 mW from stations other than 003.
+Download [power.csv](https://github.com/openIE-dev/jmax/blob/v0.1.27/examples/streaming_027/power.csv) and [power.schema.json](https://github.com/openIE-dev/jmax/blob/v0.1.27/examples/streaming_027/power.schema.json) to the same directory. Find readings of at least 8.25 mW from stations other than 003.
 
 ```sh
 jmax query power.csv selected.csv --sql "SELECT seq, station, mw AS power FROM power WHERE mw >= 8.25 AND station <> '003'"
@@ -94,7 +119,7 @@ Use `query` for a single [typed CSV](#typed-table-conversion) with its companion
 
 ## Scientific datasets
 
-Keep the axes of a receiver sweep intact while moving it between tools. Download [receiver.json](https://github.com/openIE-dev/jmax/blob/v0.1.26/examples/datasets_026/receiver.json). Each of the three frequencies has a power reading for two receivers and one time slot.
+Keep the axes of a receiver sweep intact while moving it between tools. Download [receiver.json](https://github.com/openIE-dev/jmax/blob/v0.1.27/examples/datasets_027/receiver.json). Each of the three frequencies has a power reading for two receivers and one time slot.
 
 ```sh
 jmax dataset receiver.json sweep.mat
@@ -124,7 +149,7 @@ Only array names, logical dimensions and finite binary64 values travel between f
 
 Move a typed table between CSV, JSON, Arrow IPC and Parquet with `jmax transcode`. Keep units, nested records and missing measurements together.
 
-Download [readings.json](https://github.com/openIE-dev/jmax/blob/v0.1.26/examples/exchange_026/readings.json) and run these commands in a new directory.
+Download [readings.json](https://github.com/openIE-dev/jmax/blob/v0.1.27/examples/exchange_027/readings.json) and run these commands in a new directory.
 
 ```sh
 jmax transcode readings.json sample.parquet
@@ -152,7 +177,7 @@ The native command accepts regular files up to 32 MiB, 100,000 rows, 256 fields 
 
 Unsupported inputs include Arrow streams, dictionary-typed Arrow fields, timestamps, decimals, maps, unsigned integers and nonfinite numbers. Use `jmax convert` for unit arithmetic. Transcoding preserves the unit label and leaves the measurement unchanged.
 
-[Reproduce the comparison with PyArrow](https://github.com/openIE-dev/jmax/tree/v0.1.26/examples/exchange_026).
+[Reproduce the comparison with PyArrow](https://github.com/openIE-dev/jmax/tree/v0.1.27/examples/exchange_027).
 
 ## Studio and notebooks
 
@@ -292,7 +317,7 @@ jmax notebook filter.jmnb --json
 | `jmax friedman` | Friedman test from a matrix file (rows = blocks, columns = treatments) |
 | `jmax levene` | Levene's test for equality of variances — one data file per group |
 | `jmax df` | Inspect a CSV dataframe (shape, head, describe), or group-by aggregate |
-| `jmax forecast` | Time-series forecasting: fit AR / ARIMA / Holt-Winters and forecast ahead |
+| `jmax forecast` | [Forecast irregular data](#seasonal-forecasts) or fit AR, ARIMA and Holt-Winters models |
 | `jmax kalman` | Kalman filter + RTS smoother: 1-D constant-velocity position tracking from noisy measurements |
 
 ### Simulation — FEM / CFD (2-D & 3-D)

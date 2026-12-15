@@ -2,6 +2,11 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.27, 2026-12-15
+
+- [Forecast seasonal changes](examples/seasonal/) at explicit timestamps, including missing observations and irregular gaps.
+- Export mean forecasts and prediction intervals as JSON and SVG. Existing output paths are protected in seasonal mode.
+
 ## 0.1.26, 2026-12-15
 
 - [Model receiver reliability and power](examples/models/) with Kaplan–Meier curves, random-intercept models and beta-binomial forecasts.

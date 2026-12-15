@@ -1,6 +1,6 @@
 # Irregular receiver forecasts
 
-G02 remains open. These controls establish the expected results independently of JMax. All observations are synthetic. The response is receiver power in milliwatts. The clock uses Unix seconds. Daily cycles, a slow trend, missing readings and two logger outages make the elapsed time between usable readings variable.
+For G02 release results see [the receiver study](../../../seasonal/). These controls establish the expected results independently of JMax. All observations are synthetic. The response is receiver power in milliwatts. The clock uses Unix seconds. Daily cycles, a slow trend, missing readings and two logger outages make the elapsed time between usable readings variable.
 
 Reproduce with R 4.5.2 and nlme 3.1-168 in a working copy of this folder. The simulation is deterministic.
 

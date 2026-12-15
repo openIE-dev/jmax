@@ -1,0 +1,34 @@
+{
+  "sqlite": "3.53.1",
+  "rows": 8192,
+  "bytes": 8814910,
+  "queries": {
+    "selected": "SELECT station, seq, mw FROM readings WHERE mw >= 8.25 AND station <> '003'",
+    "nulls": "SELECT seq, station FROM readings WHERE mw IS NULL OR station = '003'",
+    "boundary": "SELECT mw, seq FROM readings WHERE (seq < 17 OR seq >= 65535) AND mw < 0",
+    "identifier": "SELECT station, mw FROM readings WHERE station = '001' AND mw IS NOT NULL",
+    "empty": "SELECT station FROM readings WHERE seq < 0"
+  },
+  "expected": {
+    "selected": {
+      "count": 1240,
+      "sha256": "b093f783f0ca69c0c1f7d46fc505da92bf207e63c54315c0fc3e36c399e7f0e7"
+    },
+    "nulls": {
+      "count": 628,
+      "sha256": "bf0fe59c874f1d215c9f0aafe391a3eaa912efae2c516b2cd7b26e135d8b90a5"
+    },
+    "boundary": {
+      "count": 16,
+      "sha256": "7698601d570705f3e05998988a4f17c2b089267984638b4155f1460e38539c27"
+    },
+    "identifier": {
+      "count": 344,
+      "sha256": "f568846547f4886892130cbcf5232d2bd5f56774176972f5d24919eaf44a3880"
+    },
+    "empty": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

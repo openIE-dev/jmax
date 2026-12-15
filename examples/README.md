@@ -1,5 +1,7 @@
 # jmax examples
 
+[Seasonal forecasting](seasonal/) uses irregular receiver measurements and three held-out windows.
+
 [Receiver models](models/) compares time to first outage, power by site and Bayesian transmission forecasts with R.
 
 [Statistical inference](inference/) compares two receiver designs and checks the results against base R.

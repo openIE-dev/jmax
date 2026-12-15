@@ -1,5 +1,7 @@
 # Introduction
 
+Forecast seasonal changes across gaps in a time series. Export predicted values, standard errors and an SVG with prediction intervals. [Forecast receiver power](./reference/cli.md#seasonal-forecasts).
+
 Model time to failure, site effects and transmission reliability. Export the estimates and uncertainty diagnostics as an offline HTML report. [Create a model report](./reference/cli.md#receiver-reliability-and-power).
 
 Compare paired measurements, estimate power and reproduce bootstrap intervals with `jmax infer`. [Analyze a receiver redesign](./reference/cli.md#statistical-inference).
@@ -12,7 +14,7 @@ Move a typed table between CSV, JSON, Arrow IPC and Parquet with `jmax transcode
 
 [Analyze station telemetry in Studio](https://charlot-lang.dev/studio/?example=telemetry). Compare eight simulated readings across a leap day, including missing values and repeated dates. [Read the walkthrough](./reference/parity.md#station-telemetry).
 
-> **Recompute results that used indexed writes inside functions.** JMax 0.1.18 could ignore an assignment such as `x[0] = 9` and return the old value. Version 0.1.19 rejects this operation. Upgrade to 0.1.26 and rerun the original script. [Reproduce the issue and verify the fix](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
+> **Recompute results that used indexed writes inside functions.** JMax 0.1.18 could ignore an assignment such as `x[0] = 9` and return the old value. Version 0.1.19 rejects this operation. Upgrade to 0.1.27 and rerun the original script. [Reproduce the issue and verify the fix](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
 
 [Interactive dashboard](./reference/dashboard.html) · [Completion blueprint](./reference/blueprint.md) · [Percentage tracker](./reference/completion.md)
 
