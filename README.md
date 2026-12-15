@@ -1,5 +1,7 @@
 # JMax
 
+[Use JMax in C, Rust or Python](examples/interop/) with the [native SDK](https://github.com/openIE-dev/jmax/releases/tag/sdk-v0.1.0). Exchange arrays and nullable tables, fit a model and predict from reordered columns.
+
 [Restore a JMax project offline](examples/packages/) with the [jmax-pkg companion](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.1.0). Resolve signed source packages, pin the runtime and roll back a withdrawn release.
 
 [Train and reuse a solar model](examples/learning/) in [Studio](https://charlot-lang.dev/studio/). Compare regression, classification and clustering on held-out observations and reopen the model with reordered feature columns.

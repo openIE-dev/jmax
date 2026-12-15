@@ -88,6 +88,8 @@ Add the extracted directory to your user `Path` to use `jmax` from any folder.
 
 ## Package companion
 
+[Download the native SDK](./reference/interop.md) for C, Rust and Python. It includes its own library.
+
 [Install jmax-pkg](./reference/packages.md) separately to resolve signed source libraries and restore projects offline.
 
 ## First run

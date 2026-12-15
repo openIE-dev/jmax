@@ -2,6 +2,10 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## JMax native SDK 0.1.0, 2026-12-15
+
+The [SDK](examples/interop/) includes C, Rust and Python interfaces to JMax tensors, nullable tables and portable learning models. Its tensor library preserves zero-length axes when broadcasting with a singleton. The standalone runtime remains at 0.1.16.
+
 ## jmax-pkg 0.1.0, 2026-12-15
 
 A [separate package companion](examples/packages/) for JMax 0.1.16 supports local signed source catalogs, version constraints, locked offline restores, explicit trust policies and rollback. Downloads cover Linux and macOS on ARM64 and x86-64, plus Windows x86-64.
