@@ -2,6 +2,11 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.30, 2026-12-15
+
+- Reject polynomial solves that could hide invalid roots by canceling variable denominators or negative powers. Recheck affected results from 0.1.29.
+- Add [real algebra](examples/domains/) with exact inequality boundaries, domain-aware simplification and rank-dependent solutions of two linear equations.
+
 ## 0.1.29, 2026-12-15
 
 - Add [precision mode](examples/precision/) to `jmax eval`. Use `--digits 80` for exact fractions and interval-checked real values. Ordinary integer division still truncates.

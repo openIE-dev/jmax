@@ -1,0 +1,250 @@
+{
+  "schema": "jmax.inference.v1",
+  "analyses": {
+    "paired": {
+      "x": [
+        10,
+        12,
+        11,
+        13,
+        9,
+        20,
+        12,
+        9,
+        14,
+        10,
+        15,
+        12
+      ],
+      "y": [
+        8,
+        11,
+        14,
+        10,
+        10,
+        15,
+        10,
+        8,
+        10,
+        12,
+        13,
+        11
+      ],
+      "method": "paired_t"
+    },
+    "welch": {
+      "x": [
+        10,
+        12,
+        11,
+        13,
+        9,
+        20,
+        12,
+        9,
+        14,
+        10,
+        15,
+        12
+      ],
+      "y": [
+        8,
+        11,
+        14,
+        10,
+        10,
+        15,
+        10,
+        8,
+        10,
+        12,
+        13,
+        11
+      ],
+      "method": "welch_t"
+    },
+    "signed_rank": {
+      "x": [
+        10,
+        12,
+        11,
+        13,
+        9,
+        20,
+        12,
+        9,
+        14,
+        10,
+        15,
+        12
+      ],
+      "y": [
+        8,
+        11,
+        14,
+        10,
+        10,
+        15,
+        10,
+        8,
+        10,
+        12,
+        13,
+        11
+      ],
+      "method": "wilcoxon"
+    },
+    "binomial": {
+      "method": "binomial",
+      "successes": 8,
+      "trials": 11,
+      "null": 0.35
+    },
+    "fisher": {
+      "method": "fisher",
+      "table": [
+        [
+          1,
+          9
+        ],
+        [
+          11,
+          3
+        ]
+      ]
+    },
+    "pearson": {
+      "method": "pearson",
+      "observed": [
+        25,
+        35,
+        40
+      ],
+      "probabilities": [
+        0.2,
+        0.5,
+        0.3
+      ]
+    },
+    "adjust": {
+      "method": "adjust",
+      "p": [
+        0.02,
+        0.045,
+        0.001,
+        0.02,
+        0.9,
+        1,
+        0
+      ]
+    },
+    "power_paired_8": {
+      "method": "t_power",
+      "design": "paired",
+      "n": 8,
+      "effect": 0.65,
+      "alpha": 0.05
+    },
+    "power_two.sample_8": {
+      "method": "t_power",
+      "design": "two_sample",
+      "n": 8,
+      "effect": 0.65,
+      "alpha": 0.05
+    },
+    "power_paired_20": {
+      "method": "t_power",
+      "design": "paired",
+      "n": 20,
+      "effect": 0.65,
+      "alpha": 0.05
+    },
+    "power_two.sample_20": {
+      "method": "t_power",
+      "design": "two_sample",
+      "n": 20,
+      "effect": 0.65,
+      "alpha": 0.05
+    },
+    "power_paired_80": {
+      "method": "t_power",
+      "design": "paired",
+      "n": 80,
+      "effect": 0.65,
+      "alpha": 0.05
+    },
+    "power_two.sample_80": {
+      "method": "t_power",
+      "design": "two_sample",
+      "n": 80,
+      "effect": 0.65,
+      "alpha": 0.05
+    },
+    "percentile_20261215": {
+      "x": [
+        10,
+        12,
+        11,
+        13,
+        9,
+        20,
+        12,
+        9,
+        14,
+        10,
+        15,
+        12
+      ],
+      "y": [
+        8,
+        11,
+        14,
+        10,
+        10,
+        15,
+        10,
+        8,
+        10,
+        12,
+        13,
+        11
+      ],
+      "method": "bootstrap",
+      "seed": 20261215,
+      "resamples": 4096
+    },
+    "percentile_19": {
+      "x": [
+        10,
+        12,
+        11,
+        13,
+        9,
+        20,
+        12,
+        9,
+        14,
+        10,
+        15,
+        12
+      ],
+      "y": [
+        8,
+        11,
+        14,
+        10,
+        10,
+        15,
+        10,
+        8,
+        10,
+        12,
+        13,
+        11
+      ],
+      "method": "bootstrap",
+      "seed": 19,
+      "resamples": 4096
+    }
+  }
+}

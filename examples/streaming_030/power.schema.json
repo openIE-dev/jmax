@@ -1,0 +1,8 @@
+{
+  "metadata": {"source": "synthetic receiver sample"},
+  "fields": [
+    {"name": "station", "type": "utf8", "nullable": false},
+    {"name": "seq", "type": "int64", "nullable": false},
+    {"name": "mw", "type": "float64", "nullable": true, "metadata": {"unit": "mW"}}
+  ]
+}

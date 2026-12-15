@@ -1,16 +1,22 @@
 # Scientific computing coverage
 
-> **Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.** Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.29 and rerun the original inputs. [Review the numerical checks](https://openie-dev.github.io/jmax/reference/parity.html).
+> **Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.** Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.30 and rerun the original inputs. [Review the numerical checks](https://openie-dev.github.io/jmax/reference/parity.html).
 
-> **Recompute studies that used loops in 0.1.8.** A four-term range sum could return 1 instead of 10. Upgrade to 0.1.29 and rerun the original inputs. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
+> **Recompute studies that used loops in 0.1.8.** A four-term range sum could return 1 instead of 10. Upgrade to 0.1.30 and rerun the original inputs. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
 
 [Completion blueprint](./blueprint.md) · [Percentage tracker](./completion.md)
 
 JMax targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
 
+## Real domains and conditional solutions
+
+[Explore the solutions](./domains.html) · [Run the examples](./cli.md#real-algebra)
+
+The independent SymPy 1.14.0 reference was recorded before implementation. Thirteen rational examples check full interval sets, including excluded points. Twelve function examples check domains and signed simplification under real, positive and negative assumptions. Five systems check all parameter regions and substitute rational samples in both original equations. The native replay also rejects 16 invalid or unsafe requests and then solves a regular linear equation. Rational sampling supplements exact interval comparisons. It cannot prove equivalence for arbitrary inputs.
+
 ## Precision comparisons
 
-[Explore the recorded calculations](./precision.html) · [Reproduce on a native installation](./cli.md#precision-mode) · [Download the verifier](https://github.com/openIE-dev/jmax/tree/v0.1.29/examples/precision)
+[Explore the recorded calculations](./precision.html) · [Reproduce on a native installation](./cli.md#precision-mode) · [Download the verifier](https://github.com/openIE-dev/jmax/tree/v0.1.30/examples/precision_030)
 
 The study includes three rational calculations, six real constants or functions, five complex polynomial systems in one variable, four Taylor series, four Laplace transforms and five limits. The independent generator uses SymPy 1.14.0 for exact results and 90-digit values. It also checks the six real cases with mpmath 1.3.0 at 200 decimal places.
 
@@ -20,7 +26,7 @@ For polynomial roots, JMax separates repeated factors with exact polynomial GCDs
 
 ## Neural calibration comparisons
 
-[Run the network](./cli.md#neural-classification) or [inspect the independent controls](https://github.com/openIE-dev/jmax/tree/v0.1.29/examples/neural_029).
+[Run the network](./cli.md#neural-classification) or [inspect the independent controls](https://github.com/openIE-dev/jmax/tree/v0.1.30/examples/neural_030).
 
 Both studies use synthetic packet delivery data. Each takes 32 updates on 128 training examples, selects among seven temperatures on 48 validation examples and scores 64 held-out examples. The independent reference uses Python 3.12, NumPy 2.2.4 and Autograd 1.8.0.
 
@@ -35,7 +41,7 @@ The replay checks every initial and final gradient, weight, training loss, tempe
 
 ## Seasonal forecast comparisons
 
-[Run the power example](./cli.md#seasonal-forecasts) or [repeat the comparison](https://github.com/openIE-dev/jmax/tree/v0.1.29/examples/seasonal_029). The verifier compares 103 values against R 4.5.2 and nlme 3.1-168 with absolute and relative tolerances of 1e−9. It checks the plotted positions of every reading, predicted mean and interval endpoint.
+[Run the power example](./cli.md#seasonal-forecasts) or [repeat the comparison](https://github.com/openIE-dev/jmax/tree/v0.1.30/examples/seasonal_030). The verifier compares 103 values against R 4.5.2 and nlme 3.1-168 with absolute and relative tolerances of 1e−9. It checks the plotted positions of every reading, predicted mean and interval endpoint.
 
 The simulated dataset has a daily cycle, irregular readings, missing measurements and two logging outages. Each fit sees only its training window and six future timestamps. R computes forecasts using a dense covariance matrix. JMax processes consecutive observed values with a continuous-time correlation model and solves the resulting regression using QR rotations.
 
@@ -49,19 +55,19 @@ The first window missed one observation. Each window uses a different holdout. T
 
 ## Receiver model comparisons
 
-[Run the model report](./cli.md#receiver-reliability-and-power) or [inspect the R references](https://github.com/openIE-dev/jmax/tree/v0.1.29/examples/models_029). The study compares 172 numbers in 19 control groups. Time-to-event and beta-binomial checks use 1e−10 absolute and relative tolerances. The mixed model uses 2e−6 for the independent variance optimizers. The comparison covers one right-censored curve with ties, one unbalanced Gaussian random-intercept model, and three conjugate prior settings. A separate offline browser check reads all 198 displayed cells at two widths and compares them with the JSON results.
+[Run the model report](./cli.md#receiver-reliability-and-power) or [inspect the R references](https://github.com/openIE-dev/jmax/tree/v0.1.30/examples/models_030). The study compares 172 numbers in 19 control groups. Time-to-event and beta-binomial checks use 1e−10 absolute and relative tolerances. The mixed model uses 2e−6 for the independent variance optimizers. The comparison covers one right-censored curve with ties, one unbalanced Gaussian random-intercept model, and three conjugate prior settings. A separate offline browser check reads all 198 displayed cells at two widths and compares them with the JSON results.
 
 These checks do not cover covariate-dependent hazards, multilevel random slopes or general posterior sampling.
 
 ## Statistical inference
 
-[Run the receiver study](./cli.md#statistical-inference) and [inspect the R controls](https://github.com/openIE-dev/jmax/tree/v0.1.29/examples/inference_029). The verifier compares 20 named groups against R 4.5.2 with absolute and relative tolerances of 1e−10. Each native replay also checks the digest of 98,304 resampling indices. The Linux x86-64 comparison regenerates the inputs in Python and checks all 8,192 replicate means against R. The two 95% bootstrap intervals differ at the lower bound, 0 versus −0.0833 mW. Record the seed with the result.
+[Run the receiver study](./cli.md#statistical-inference) and [inspect the R controls](https://github.com/openIE-dev/jmax/tree/v0.1.30/examples/inference_030). The verifier compares 20 named groups against R 4.5.2 with absolute and relative tolerances of 1e−10. Each native replay also checks the digest of 98,304 resampling indices. The Linux x86-64 comparison regenerates the inputs in Python and checks all 8,192 replicate means against R. The two 95% bootstrap intervals differ at the lower bound, 0 versus −0.0833 mW. Record the seed with the result.
 
 The comparison covers the stated methods and sample sizes. Broader R package compatibility, arbitrary formulas, extreme-tail accuracy and equivalence of random streams across languages remain separate questions. See the R documentation for [power](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.t.test.html), [multiplicity](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html) and [exact binomial tests](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/binom.test.html).
 
 ## Streaming queries
 
-[Filter a power trace](./cli.md#streaming-sql-queries) or [repeat the SQLite comparison](https://github.com/openIE-dev/jmax/tree/v0.1.29/examples/streaming_029). The Linux x86-64 study runs five projections and predicates on 8,192 and 524,288 rows. For each query the operating system caps the JMax address space at 128 MiB. The large CSV occupies 565,160,097 bytes. SQLite reads a separate local database and supplies expected counts and SHA-256 digests over ordered rows. Generating input, reading the database and comparing outputs happen outside the measured child process.
+[Filter a power trace](./cli.md#streaming-sql-queries) or [repeat the SQLite comparison](https://github.com/openIE-dev/jmax/tree/v0.1.30/examples/streaming_030). The Linux x86-64 study runs five projections and predicates on 8,192 and 524,288 rows. For each query the operating system caps the JMax address space at 128 MiB. The large CSV occupies 565,160,097 bytes. SQLite reads a separate local database and supplies expected counts and SHA-256 digests over ordered rows. Generating input, reading the database and comparing outputs happen outside the measured child process.
 
 | Predicate | Rows selected from 524,288 | Peak RSS on 8,192 rows | Peak RSS on 524,288 rows |
 |---|---:|---:|---:|
@@ -77,11 +83,11 @@ This measurement covers one forward scan on the stated platform. The [release le
 
 ## Scientific datasets
 
-[Convert a receiver sweep](./cli.md#scientific-datasets) or [repeat the independent checks](https://github.com/openIE-dev/jmax/tree/v0.1.29/examples/datasets_029). Nine files from SciPy, h5py, NetCDF4, rdata, R and Octave each pass through five output formats. The reference checks all 2,880 coordinates across the 45 results, including singleton dimensions and asymmetric four-dimensional arrays. It reads the output through independent libraries. Octave and R also read a set exported from an Octave HDF5 input. No licensed MATLAB execution or comparison of application-specific metadata is implied.
+[Convert a receiver sweep](./cli.md#scientific-datasets) or [repeat the independent checks](https://github.com/openIE-dev/jmax/tree/v0.1.30/examples/datasets_030). Nine files from SciPy, h5py, NetCDF4, rdata, R and Octave each pass through five output formats. The reference checks all 2,880 coordinates across the 45 results, including singleton dimensions and asymmetric four-dimensional arrays. It reads the output through independent libraries. Octave and R also read a set exported from an Octave HDF5 input. No licensed MATLAB execution or comparison of application-specific metadata is implied.
 
 ## Typed file exchange
 
-The [CLI example](./cli.md#typed-table-conversion) follows a measurement through four file types. The [independent verifier](https://github.com/openIE-dev/jmax/tree/v0.1.29/examples/exchange_029) generates every input with Python and PyArrow 19.0.1 and reads the resulting JMax files. It checks all 16 ordered pairs on six station records, a second schema with lists of channel records, an empty table and a 2,064-row batch test. Comparisons cover schema metadata, exact numeric values, Unicode code points, nested nulls and row order.
+The [CLI example](./cli.md#typed-table-conversion) follows a measurement through four file types. The [independent verifier](https://github.com/openIE-dev/jmax/tree/v0.1.30/examples/exchange_030) generates every input with Python and PyArrow 19.0.1 and reads the resulting JMax files. It checks all 16 ordered pairs on six station records, a second schema with lists of channel records, an empty table and a 2,064-row batch test. Comparisons cover schema metadata, exact numeric values, Unicode code points, nested nulls and row order.
 
 ## Station telemetry
 
@@ -103,13 +109,13 @@ pivot(joined, "station", "band", "mw", "mean")
 
 Download JSON to retain the types, declared levels and missing values. CSV carries the displayed columns as data and leaves missing fields empty. Importing CSV requires you to specify the date and category types again. The comparison covers calendar days, fixed row windows and ordered categories. Time zones, elapsed-time windows and preservation of type metadata across file formats remain outside this test.
 
-[Replay the R 4.5.2 reference and native study](https://github.com/openIE-dev/jmax/tree/v0.1.29/examples/stations). The verifier checks missing positions, ordering, labels and levels exactly. It uses absolute and relative tolerances of 1e-12 for numeric results.
+[Replay the R 4.5.2 reference and native study](https://github.com/openIE-dev/jmax/tree/v0.1.30/examples/stations). The verifier checks missing positions, ordering, labels and levels exactly. It uses absolute and relative tolerances of 1e-12 for numeric results.
 
 ## Multidimensional data
 
-Run the [receiver array](./arrays.md) on 0.1.29. The reference checks the 53 returned arrays from 47 scripts against Julia 1.11.9, including axis alignment, shape, rank and every numeric element. JMax also rejects 19 invalid requests. The [repair study](./arrays.md#repair-readings-without-losing-the-original) covers indexed mutation, copies and views.
+Run the [receiver array](./arrays.md) on 0.1.30. The reference checks the 53 returned arrays from 47 scripts against Julia 1.11.9, including axis alignment, shape, rank and every numeric element. JMax also rejects 19 invalid requests. The [repair study](./arrays.md#repair-readings-without-losing-the-original) covers indexed mutation, copies and views.
 
-Rerun affected 0.1.18 studies using 0.1.29. Use a normal loop for a snapshot or `live(a)` to read the latest values. The [assignment examples](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes) include independent runs in Julia and GNU Octave. When the next sample changed during iteration, Julia read the new value and Octave read the original value.
+Rerun affected 0.1.18 studies using 0.1.30. Use a normal loop for a snapshot or `live(a)` to read the latest values. The [assignment examples](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes) include independent runs in Julia and GNU Octave. When the next sample changed during iteration, Julia read the new value and Octave read the original value.
 
 ## Dense and sparse algebra
 
