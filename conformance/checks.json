@@ -96,6 +96,24 @@
       "lanczos::tests::eigenvector_residual_is_small"
     ]
   },
+  "C04": {
+    "spectrum.log": [
+      "PASS 75 spectra, ranks and pseudoinverses vs Julia 1.11.9 including four Penrose identities"
+    ],
+    "native.txt": [
+      "test wide_direct_svd_and_rank_cutoff ... ok",
+      "test normalized_decomposition_and_pencil_residuals ... ok",
+      "test wide_spectrum_respects_rank_and_scale ... ok",
+      "test spectral_files_reject_silent_data_loss ... ok"
+    ],
+    "wasm-result.log": [
+      "PASS rank-deficient wide SVD, pseudoinverse and failure recovery"
+    ],
+    "live-browser.txt": [
+      "Wide matrix rank, scaled singular values and pseudoinverse PASS 390",
+      "Wide matrix rank, scaled singular values and pseudoinverse PASS 1350"
+    ]
+  },
   "D01": {
     "native.txt": [
       "autodiff::tests::agrees_with_finite_differences",
@@ -279,15 +297,15 @@
   },
   "V01": {
     "checksums.log": [
-      "jmax-0.1.9-aarch64-apple-darwin.tar.gz: OK",
-      "jmax-0.1.9-aarch64-unknown-linux-gnu.tar.gz: OK",
-      "jmax-0.1.9-universal-macos.pkg: OK",
-      "jmax-0.1.9-x86_64-apple-darwin.tar.gz: OK",
-      "jmax-0.1.9-x86_64-pc-windows-msvc.msi: OK",
-      "jmax-0.1.9-x86_64-pc-windows-msvc.zip: OK",
-      "jmax-0.1.9-x86_64-unknown-linux-gnu.tar.gz: OK",
-      "jmax_0.1.9_amd64.deb: OK",
-      "jmax_0.1.9_arm64.deb: OK"
+      "jmax-0.1.10-aarch64-apple-darwin.tar.gz: OK",
+      "jmax-0.1.10-aarch64-unknown-linux-gnu.tar.gz: OK",
+      "jmax-0.1.10-universal-macos.pkg: OK",
+      "jmax-0.1.10-x86_64-apple-darwin.tar.gz: OK",
+      "jmax-0.1.10-x86_64-pc-windows-msvc.msi: OK",
+      "jmax-0.1.10-x86_64-pc-windows-msvc.zip: OK",
+      "jmax-0.1.10-x86_64-unknown-linux-gnu.tar.gz: OK",
+      "jmax_0.1.10_amd64.deb: OK",
+      "jmax_0.1.10_arm64.deb: OK"
     ],
     "docs-check.log": [
       "HTML byte matches 24 / 24"
@@ -297,15 +315,15 @@
     ],
     "tap-check.log": [
       "Syntax OK",
-      "Verified jmax-0.1.9-aarch64-apple-darwin.tar.gz",
-      "Verified jmax-0.1.9-x86_64-apple-darwin.tar.gz",
-      "Verified jmax-0.1.9-aarch64-unknown-linux-gnu.tar.gz",
-      "Verified jmax-0.1.9-x86_64-unknown-linux-gnu.tar.gz"
+      "Verified jmax-0.1.10-aarch64-apple-darwin.tar.gz",
+      "Verified jmax-0.1.10-x86_64-apple-darwin.tar.gz",
+      "Verified jmax-0.1.10-aarch64-unknown-linux-gnu.tar.gz",
+      "Verified jmax-0.1.10-x86_64-unknown-linux-gnu.tar.gz"
     ]
   },
   "V04": {
     "download-revision.log": [
-      "PASS all 23 release assets downloaded and byte-matched"
+      "PASS all 19 release assets downloaded and byte-matched"
     ],
     "deb-amd64.log": [
       "PASS amd64 ubuntu:24.04 new replay and purge",
@@ -313,7 +331,8 @@
       "PASS amd64 debian:trixie new replay and purge",
       "PASS amd64 debian:trixie upgrade replay and purge",
       "PASS amd64 debian:bookworm rejected unmet libc6 dependency",
-      "PASS notices installed and 0.1.9 executable preserved"
+      "PASS notices installed and 0.1.10 executable matches archive",
+      "PASS proportional rows have rank 1"
     ],
     "deb-arm64.log": [
       "PASS arm64 ubuntu:24.04 new replay and purge",
@@ -321,15 +340,16 @@
       "PASS arm64 debian:trixie new replay and purge",
       "PASS arm64 debian:trixie upgrade replay and purge",
       "PASS arm64 debian:bookworm rejected unmet libc6 dependency",
-      "PASS notices installed and 0.1.9 executable preserved"
+      "PASS notices installed and 0.1.10 executable matches archive",
+      "PASS proportional rows have rank 1"
     ],
     "rev-arm.log": [
-      "d3bd0cf94b46eeb211d9483d6155a7b2eede5d1969f7dd935b2c52a9d054dd51  jmax_0.1.9-1_amd64.deb",
-      "77f88aaf45c7fd77cebd4495d592253c9e4026750d1556fa43eb203a8bf54719  jmax_0.1.9-1_arm64.deb"
+      "fbbd7cd25816c9284b1182a072f43e46253cd543b6993151c5b47102a0a42eea  jmax_0.1.10_amd64.deb",
+      "85bcac7ac5abd001594494a3998bbfd5ef49d5db816e88c5e8102417920231ef  jmax_0.1.10_arm64.deb"
     ],
     "rev-fw1.log": [
-      "d3bd0cf94b46eeb211d9483d6155a7b2eede5d1969f7dd935b2c52a9d054dd51  jmax_0.1.9-1_amd64.deb",
-      "77f88aaf45c7fd77cebd4495d592253c9e4026750d1556fa43eb203a8bf54719  jmax_0.1.9-1_arm64.deb"
+      "fbbd7cd25816c9284b1182a072f43e46253cd543b6993151c5b47102a0a42eea  jmax_0.1.10_amd64.deb",
+      "85bcac7ac5abd001594494a3998bbfd5ef49d5db816e88c5e8102417920231ef  jmax_0.1.10_arm64.deb"
     ]
   },
   "W01": {

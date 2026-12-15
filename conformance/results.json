@@ -1,6 +1,6 @@
 {
   "A01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "native.txt": [
         "test interpret_function_call ... ok",
@@ -11,7 +11,7 @@
     }
   },
   "A02": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "live-browser.txt": [
         "Typed methods and missing signature recovery PASS 390",
@@ -31,7 +31,7 @@
     }
   },
   "A04": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "iteration.log": [
         "PASS 4 loop regressions",
@@ -57,7 +57,7 @@
     }
   },
   "B01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "compare.log": [
         "PASS Octave selections 19/19 exact values and nested shapes"
@@ -74,7 +74,7 @@
     }
   },
   "B02": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "compare.log": [
         "PASS Octave selections 19/19 exact values and nested shapes"
@@ -89,7 +89,7 @@
     }
   },
   "B03": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "native.txt": [
         "broadcasting_add",
@@ -99,7 +99,7 @@
     }
   },
   "C01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "linux-pack.log": [
         "PASS 60 inverses and 60 solves"
@@ -111,7 +111,7 @@
     }
   },
   "C02": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "native.txt": [
         "csr_matvec_matches_dense",
@@ -120,8 +120,29 @@
       ]
     }
   },
+  "C04": {
+    "version": "0.1.10",
+    "evidence": {
+      "spectrum.log": [
+        "PASS 75 spectra, ranks and pseudoinverses vs Julia 1.11.9 including four Penrose identities"
+      ],
+      "native.txt": [
+        "test wide_direct_svd_and_rank_cutoff ... ok",
+        "test normalized_decomposition_and_pencil_residuals ... ok",
+        "test wide_spectrum_respects_rank_and_scale ... ok",
+        "test spectral_files_reject_silent_data_loss ... ok"
+      ],
+      "wasm-result.log": [
+        "PASS rank-deficient wide SVD, pseudoinverse and failure recovery"
+      ],
+      "live-browser.txt": [
+        "Wide matrix rank, scaled singular values and pseudoinverse PASS 390",
+        "Wide matrix rank, scaled singular values and pseudoinverse PASS 1350"
+      ]
+    }
+  },
   "D01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "native.txt": [
         "autodiff::tests::agrees_with_finite_differences",
@@ -131,7 +152,7 @@
     }
   },
   "E01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "live-browser.txt": [
         "Table workflow PASS 390",
@@ -143,7 +164,7 @@
     }
   },
   "F01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "compare.log": [
         "PASS R 30/30",
@@ -152,7 +173,7 @@
     }
   },
   "G01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "native.txt": [
         "arima_d1_forecast_continues_linear_trend",
@@ -162,7 +183,7 @@
     }
   },
   "H01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "live-browser.txt": [
         "Scientific result and failure recovery PASS 390",
@@ -174,7 +195,7 @@
     }
   },
   "H02": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "native.txt": [
         "by_parts_log_x",
@@ -185,7 +206,7 @@
     }
   },
   "I01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "native.txt": [
         "never_clear_a_denominator_or_hide_a_domain",
@@ -195,7 +216,7 @@
     }
   },
   "I02": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "lean.log": [
         "PASS Lean replay 6 checked theorems and 6 independently validated counterexamples"
@@ -211,7 +232,7 @@
     }
   },
   "I03": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "runtime-proofs.log": [
         "'arithmetic.narrow_exact' depends on axioms:",
@@ -235,7 +256,7 @@
     }
   },
   "J01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "native.txt": [
         "schema_types_scalar_array_and_flag",
@@ -246,7 +267,7 @@
     }
   },
   "K01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "native.txt": [
         "failed_edits_leave_previous_snapshot_intact",
@@ -256,7 +277,7 @@
     }
   },
   "L01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "live-browser.txt": [
         "Notebook edits, fresh run, reorder, stop, export and reload PASS 390",
@@ -265,7 +286,7 @@
     }
   },
   "L02": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "native.txt": [
         "notebook_encodings_preserve_unicode_and_reject_truncation",
@@ -274,7 +295,7 @@
     }
   },
   "M01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "live-browser.txt": [
         "RF plane, sphere rotation, marker, match, solve, CSV and SVG PASS 390",
@@ -283,7 +304,7 @@
     }
   },
   "N01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "compare.log": [
         "PASS Octave 39/39"
@@ -294,7 +315,7 @@
     }
   },
   "O01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "live-browser.txt": [
         "Network notebook, DB angles, 12_21 order, marker and replay PASS 390",
@@ -307,7 +328,7 @@
     }
   },
   "O02": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "live-browser.txt": [
         "Line power, tolerance search, CSV, tune rollback, Smith sphere and one-port SOL PASS 390",
@@ -318,7 +339,7 @@
     }
   },
   "O03": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "live-browser.txt": [
         "Two-sided bandwidth export and restoration PASS phase 390",
@@ -333,7 +354,7 @@
     }
   },
   "P01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "native.txt": [
         "Finite differences, SI energy and failed edit rollback PASS 1001 points"
@@ -341,7 +362,7 @@
     }
   },
   "T01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "native.txt": [
         "parallel_spmv_is_deterministic_and_correct",
@@ -352,7 +373,7 @@
     }
   },
   "U01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "live-browser.txt": [
         "Scientific result and failure recovery PASS 390",
@@ -365,18 +386,18 @@
     }
   },
   "V01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "checksums.log": [
-        "jmax-0.1.9-aarch64-apple-darwin.tar.gz: OK",
-        "jmax-0.1.9-aarch64-unknown-linux-gnu.tar.gz: OK",
-        "jmax-0.1.9-universal-macos.pkg: OK",
-        "jmax-0.1.9-x86_64-apple-darwin.tar.gz: OK",
-        "jmax-0.1.9-x86_64-pc-windows-msvc.msi: OK",
-        "jmax-0.1.9-x86_64-pc-windows-msvc.zip: OK",
-        "jmax-0.1.9-x86_64-unknown-linux-gnu.tar.gz: OK",
-        "jmax_0.1.9_amd64.deb: OK",
-        "jmax_0.1.9_arm64.deb: OK"
+        "jmax-0.1.10-aarch64-apple-darwin.tar.gz: OK",
+        "jmax-0.1.10-aarch64-unknown-linux-gnu.tar.gz: OK",
+        "jmax-0.1.10-universal-macos.pkg: OK",
+        "jmax-0.1.10-x86_64-apple-darwin.tar.gz: OK",
+        "jmax-0.1.10-x86_64-pc-windows-msvc.msi: OK",
+        "jmax-0.1.10-x86_64-pc-windows-msvc.zip: OK",
+        "jmax-0.1.10-x86_64-unknown-linux-gnu.tar.gz: OK",
+        "jmax_0.1.10_amd64.deb: OK",
+        "jmax_0.1.10_arm64.deb: OK"
       ],
       "docs-check.log": [
         "HTML byte matches 24 / 24"
@@ -386,18 +407,18 @@
       ],
       "tap-check.log": [
         "Syntax OK",
-        "Verified jmax-0.1.9-aarch64-apple-darwin.tar.gz",
-        "Verified jmax-0.1.9-x86_64-apple-darwin.tar.gz",
-        "Verified jmax-0.1.9-aarch64-unknown-linux-gnu.tar.gz",
-        "Verified jmax-0.1.9-x86_64-unknown-linux-gnu.tar.gz"
+        "Verified jmax-0.1.10-aarch64-apple-darwin.tar.gz",
+        "Verified jmax-0.1.10-x86_64-apple-darwin.tar.gz",
+        "Verified jmax-0.1.10-aarch64-unknown-linux-gnu.tar.gz",
+        "Verified jmax-0.1.10-x86_64-unknown-linux-gnu.tar.gz"
       ]
     }
   },
   "V04": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "download-revision.log": [
-        "PASS all 23 release assets downloaded and byte-matched"
+        "PASS all 19 release assets downloaded and byte-matched"
       ],
       "deb-amd64.log": [
         "PASS amd64 ubuntu:24.04 new replay and purge",
@@ -405,7 +426,8 @@
         "PASS amd64 debian:trixie new replay and purge",
         "PASS amd64 debian:trixie upgrade replay and purge",
         "PASS amd64 debian:bookworm rejected unmet libc6 dependency",
-        "PASS notices installed and 0.1.9 executable preserved"
+        "PASS notices installed and 0.1.10 executable matches archive",
+        "PASS proportional rows have rank 1"
       ],
       "deb-arm64.log": [
         "PASS arm64 ubuntu:24.04 new replay and purge",
@@ -413,20 +435,21 @@
         "PASS arm64 debian:trixie new replay and purge",
         "PASS arm64 debian:trixie upgrade replay and purge",
         "PASS arm64 debian:bookworm rejected unmet libc6 dependency",
-        "PASS notices installed and 0.1.9 executable preserved"
+        "PASS notices installed and 0.1.10 executable matches archive",
+        "PASS proportional rows have rank 1"
       ],
       "rev-arm.log": [
-        "d3bd0cf94b46eeb211d9483d6155a7b2eede5d1969f7dd935b2c52a9d054dd51  jmax_0.1.9-1_amd64.deb",
-        "77f88aaf45c7fd77cebd4495d592253c9e4026750d1556fa43eb203a8bf54719  jmax_0.1.9-1_arm64.deb"
+        "fbbd7cd25816c9284b1182a072f43e46253cd543b6993151c5b47102a0a42eea  jmax_0.1.10_amd64.deb",
+        "85bcac7ac5abd001594494a3998bbfd5ef49d5db816e88c5e8102417920231ef  jmax_0.1.10_arm64.deb"
       ],
       "rev-fw1.log": [
-        "d3bd0cf94b46eeb211d9483d6155a7b2eede5d1969f7dd935b2c52a9d054dd51  jmax_0.1.9-1_amd64.deb",
-        "77f88aaf45c7fd77cebd4495d592253c9e4026750d1556fa43eb203a8bf54719  jmax_0.1.9-1_arm64.deb"
+        "fbbd7cd25816c9284b1182a072f43e46253cd543b6993151c5b47102a0a42eea  jmax_0.1.10_amd64.deb",
+        "85bcac7ac5abd001594494a3998bbfd5ef49d5db816e88c5e8102417920231ef  jmax_0.1.10_arm64.deb"
       ]
     }
   },
   "W01": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "evidence": {
       "live-browser.txt": [
         "Tradeoff constraints, Pareto set, refinement and replay PASS 390",
@@ -441,5 +464,9 @@
         "Sweep project replay PASS 1350"
       ]
     }
+  },
+  "I05": {
+    "state": "active",
+    "reason": "The 0.1.10 Linux CLI detected a missing verifier and a counterexample. A stalled verifier exceeded the 30-second deadline. An external guard stopped the process after 34 seconds."
   }
 }

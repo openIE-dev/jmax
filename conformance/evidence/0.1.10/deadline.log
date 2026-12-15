@@ -1,0 +1,5 @@
+jmax 0.1.10
+PASS missing verifier returned unverified and exit 2
+PASS counterexample returned without verifier and exit 1
+Verifier timeout test exit 124 after 34s
+OPEN outer limit expired before JMax returned a timeout verdict
