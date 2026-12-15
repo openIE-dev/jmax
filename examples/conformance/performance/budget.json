@@ -1,0 +1,11 @@
+{
+  "protocol": "jmax-interactive-v1",
+  "cpu": 8,
+  "rounds": 11,
+  "warmups": 3,
+  "requests": 21,
+  "max_ratio": {"cold_ns": 1.25, "warm_ns": 1.15, "tail_ns": 1.30, "peak_kib": 1.10},
+  "tolerance": {"rel_tol": 1e-10, "abs_tol": 1e-10},
+  "workloads": {"harvest": 1440, "projection": 4096, "delivery": 8192, "variance": 16384},
+  "roles": ["baseline", "candidate", "julia", "r", "octave"]
+}
