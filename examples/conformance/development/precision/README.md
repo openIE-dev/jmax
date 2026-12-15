@@ -14,3 +14,9 @@ Run `python3 reference.py` with Python 3.12, SymPy 1.14.0 and mpmath 1.3.0 in a 
 | Limits | Check both sides at every finite point, including removable singularities. Compare the rational function at positive infinity separately. |
 
 Report achieved significant digits alongside the requested precision. For future comparisons at 40 and 80 significant digits, require relative error ≤ 10⁻³⁸ and 10⁻⁷⁸ respectively on nonzero results. Use the corresponding absolute bound for zero components. Reject invalid requests, precision exhaustion and divergent evaluations explicitly. Agreement on the selected inputs alone cannot establish general computer algebra equivalence.
+
+### Current numerical limits
+
+[Observed JMax 0.1.28 Linux x86-64 results](baseline-028.txt) come from [this probe](probe.py). Run it in a folder containing the executable named `jmax`. The first line identifies the tested binary by SHA-256.
+
+With `jmax eval`, the integer expression `1/3` truncates to zero. Use `sin(1.0/3.0)` to obtain a binary64 approximation. `sqrt(10^70+1)-10^35` cancels to zero at the available precision. The equivalent `1/(sqrt(10.0^70+1)+10.0^35)` produced `5e-36` on this build. Neither workaround supplies exact rationals or arbitrary precision. Also check whether a limit, series or transform was returned unevaluated before treating it as a result.
