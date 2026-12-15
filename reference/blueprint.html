@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-2551c3e2.js";
+            window.path_to_searchindex_js = "../searchindex-ef4d8869.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-66ba242f.js"></script>
@@ -181,6 +181,9 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="jmax-completion-blueprint"><a class="header" href="#jmax-completion-blueprint">JMax completion blueprint</a></h1>
+<blockquote>
+<p><strong>Recheck 0.1.33 results that used <code>clamp</code>.</strong> The notebook and browser kernel ignored the upper bound in <code>clamp(8,1,4)</code> and returned 1. The corrected builds return 4. <a href="./inventory.html">Inspect the compatibility inventory</a> for syntax, examples, numerical differences and exclusions across interfaces.</p>
+</blockquote>
 <blockquote>
 <p><strong>Recheck results that depended on <code>assert</code>.</strong> The Linux x86-64 build of JMax 0.1.31 and an earlier Studio kernel returned a result after a failed function assertion. Validate the input independently and rerun affected calculations with JMax 0.1.32 or the updated Studio kernel. Test your installation with <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assertions">the reproduction</a>. An unhandled assertion must stop the run. <a href="https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions">Trace an error and recover</a>.</p>
 </blockquote>

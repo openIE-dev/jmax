@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2551c3e2.js";
+            window.path_to_searchindex_js = "searchindex-ef4d8869.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-66ba242f.js"></script>
@@ -585,6 +585,9 @@ A[::2,1:]
 <p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance">reference suite</a> checks exact values and nested shapes after accounting for the distinct vector conventions. A zero-row result serializes as <code>[]</code> and carries no column count in that representation. A three-row result with no columns serializes as <code>[[],[],[]]</code>. Do not infer the missing column count from an empty JSON array. Higher ranks, logical masks, view aliasing and indexed assignment have separate <a href="#track-b">acceptance criteria</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="built-in-functions"><a class="header" href="#built-in-functions">Built-in functions</a></h1>
+<blockquote>
+<p><strong>Recheck 0.1.33 results that used <code>clamp</code>.</strong> The notebook and browser kernel ignored the upper bound in <code>clamp(8,1,4)</code> and returned 1. The corrected builds return 4. <a href="reference/inventory.html">Inspect the compatibility inventory</a> for syntax, examples, numerical differences and exclusions across interfaces.</p>
+</blockquote>
 <p><a href="#inspect-multidimensional-arrays">Array operations</a> include <code>reshape</code>, <code>permute</code>, <code>shape</code>, <code>ndims</code>, <code>mask</code>, <code>mask_axis</code>, <code>broadcast</code>, <code>reduce_axes</code>, <code>flatten</code> and <code>to_matrix</code>.</p>
 <p>JMax has several evaluation paths. A function can be available in native
 <code>jmax eval</code> before scripts, the <a href="https://charlot-lang.dev/studio/">browser</a>
@@ -2032,6 +2035,9 @@ python3 compare.py export measurements
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="jmax-completion-blueprint"><a class="header" href="#jmax-completion-blueprint">JMax completion blueprint</a></h1>
 <blockquote>
+<p><strong>Recheck 0.1.33 results that used <code>clamp</code>.</strong> The notebook and browser kernel ignored the upper bound in <code>clamp(8,1,4)</code> and returned 1. The corrected builds return 4. <a href="reference/inventory.html">Inspect the compatibility inventory</a> for syntax, examples, numerical differences and exclusions across interfaces.</p>
+</blockquote>
+<blockquote>
 <p><strong>Recheck results that depended on <code>assert</code>.</strong> The Linux x86-64 build of JMax 0.1.31 and an earlier Studio kernel returned a result after a failed function assertion. Validate the input independently and rerun affected calculations with JMax 0.1.32 or the updated Studio kernel. Test your installation with <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assertions">the reproduction</a>. An unhandled assertion must stop the run. <a href="https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions">Trace an error and recover</a>.</p>
 </blockquote>
 <blockquote>
@@ -2120,10 +2126,10 @@ python3 compare.py export measurements
 <p>The <a href="#scientific-computing-coverage">scientific coverage page</a> records numerical details and reproducible comparisons. The <a href="#jmax-completion-tracker">tracker</a> is the authoritative list of acceptance decisions.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="jmax-completion-tracker"><a class="header" href="#jmax-completion-tracker">JMax completion tracker</a></h1>
-<p><strong>84.2% verified</strong> · 101 of 120 criteria · 19 remaining · 2026-12-15</p>
+<p><strong>85% verified</strong> · 102 of 120 criteria · 18 remaining · 2026-12-15</p>
 <p><a href="reference/dashboard.html">Interactive dashboard</a> · <a href="#jmax-completion-blueprint">Blueprint</a> · <a href="reference/completion.csv">Download CSV</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/conformance">Scope and evidence</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance">Reproduce numerical comparisons</a></p>
 <p>Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.</p>
-<p>2 workflows passed on 0.1.33. 12 additional workflows passed in Studio. 1 workflow passed in Notebook with offline replay. 3 workflows passed with Rust companions. 1 workflow passed across CPU, Metal, WebGPU and CUDA. 82 retain earlier evidence and await a new run. Each workflow counts once.</p>
+<p>2 workflows passed on 0.1.33. 12 additional workflows passed in Studio. 1 workflow passed in Notebook with offline replay. 3 workflows passed with Rust companions. 1 workflow passed across CPU, Metal, WebGPU and CUDA. 1 criterion covers the versioned inventory. 82 retain earlier evidence and await a new run. Each workflow counts once.</p>
 <h2 id="release-history"><a class="header" href="#release-history">Release history</a></h2>
 <div class="table-wrapper">
 <table>
@@ -2183,10 +2189,11 @@ python3 compare.py export measurements
 <tr><td><a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/migrate-0.1.0">migrate-0.1.0</a> · Rust companion</td><td style="text-align: right">99/120</td><td style="text-align: right">82.5%</td><td><a href="#track-s">S05</a></td><td>—</td></tr>
 <tr><td><a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/performance-0.1.33">performance-0.1.33</a> · Native performance</td><td style="text-align: right">100/120</td><td style="text-align: right">83.3%</td><td><a href="#track-t">T05</a></td><td>—</td></tr>
 <tr><td><a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/accelerators-0.1.0">accelerators-0.1.0</a> · Hardware replay</td><td style="text-align: right">101/120</td><td style="text-align: right">84.2%</td><td><a href="#track-t">T03</a></td><td>—</td></tr>
+<tr><td><a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/inventory-v1">inventory-v1</a> · Compatibility inventory</td><td style="text-align: right">102/120</td><td style="text-align: right">85%</td><td><a href="#track-x">X01</a></td><td>—</td></tr>
 </tbody>
 </table>
 </div>
-<p><a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified">Replay proof notebooks</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel">Run parallel notebooks</a> · <a href="reference/accelerators.html">Train a delivery model</a> · <a href="#interactive-performance">Compare interactive performance</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration">Migrate a study</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history">Restore a shared notebook</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger">Debug a radio budget</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access">Replay Studio recovery</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant">Replay the assistant benchmark</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor">Open the Studio project study</a> · <a href="https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format">Reproduce the formatting study</a> · <a href="https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions">Run the 0.1.32 recovery checks</a> · <a href="#iteration-and-typed-methods">Iteration and method rules</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops">Review the original loop failures</a></p>
+<p><a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified">Replay proof notebooks</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel">Run parallel notebooks</a> · <a href="reference/inventory.html">Compatibility inventory</a> · <a href="reference/accelerators.html">Train a delivery model</a> · <a href="#interactive-performance">Compare interactive performance</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration">Migrate a study</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history">Restore a shared notebook</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger">Debug a radio budget</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access">Replay Studio recovery</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant">Replay the assistant benchmark</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor">Open the Studio project study</a> · <a href="https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format">Reproduce the formatting study</a> · <a href="https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions">Run the 0.1.32 recovery checks</a> · <a href="#iteration-and-typed-methods">Iteration and method rules</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops">Review the original loop failures</a></p>
 <h2 id="delivery-phases"><a class="header" href="#delivery-phases">Delivery phases</a></h2>
 <div class="table-wrapper">
 <table>
@@ -2198,7 +2205,7 @@ python3 compare.py export measurements
 <tr><td>2 · Scientific workflows</td><td style="text-align: right">47/50</td><td style="text-align: right">94%</td></tr>
 <tr><td>3 · Extension and scale</td><td style="text-align: right">29/30</td><td style="text-align: right">96.7%</td></tr>
 <tr><td>4 · Customer studies</td><td style="text-align: right">6/10</td><td style="text-align: right">60%</td></tr>
-<tr><td>5 · Independent acceptance</td><td style="text-align: right">0/5</td><td style="text-align: right">0%</td></tr>
+<tr><td>5 · Independent acceptance</td><td style="text-align: right">1/5</td><td style="text-align: right">20%</td></tr>
 </tbody>
 </table>
 </div>
@@ -2232,7 +2239,7 @@ python3 compare.py export measurements
 <tr><td><a href="#track-u">U · Reliability and security</a></td><td>All targets</td><td style="text-align: right">2/5</td><td style="text-align: right">40%</td></tr>
 <tr><td><a href="#track-v">V · Distribution and releases</a></td><td>All targets</td><td style="text-align: right">2/5</td><td style="text-align: right">40%</td></tr>
 <tr><td><a href="#track-w">W · Human workflows</a></td><td>All targets</td><td style="text-align: right">1/5</td><td style="text-align: right">20%</td></tr>
-<tr><td><a href="#track-x">X · Independent acceptance</a></td><td>All targets</td><td style="text-align: right">0/5</td><td style="text-align: right">0%</td></tr>
+<tr><td><a href="#track-x">X · Independent acceptance</a></td><td>All targets</td><td style="text-align: right">1/5</td><td style="text-align: right">20%</td></tr>
 </tbody>
 </table>
 </div>
@@ -2468,10 +2475,10 @@ python3 compare.py export measurements
 <li><strong>W05 · Open · 0%</strong> — Verify reference guides, examples, tutorials and migration instructions by executing each published workflow on a clean environment.</li>
 </ul>
 <p><a id="track-x"></a></p>
-<h3 id="x--independent-acceptance--0"><a class="header" href="#x--independent-acceptance--0">X · Independent acceptance — 0%</a></h3>
+<h3 id="x--independent-acceptance--20"><a class="header" href="#x--independent-acceptance--20">X · Independent acceptance — 20%</a></h3>
 <p>Phase 5 · Inputs from <a href="#track-w">W</a>, <a href="#track-t">T</a>, <a href="#track-v">V</a> · <a href="#workstreams">All workstreams</a></p>
 <ul>
-<li><strong>X01 · Open · 0%</strong> — Version the supported syntax, functions, toolboxes and workflows for each ecosystem. Record every exclusion and its reason.</li>
+<li><strong>X01 · Verified · 100%</strong> — Version the supported syntax, functions, toolboxes and workflows for each ecosystem. Record every exclusion and its reason. Verified on inventory-v1. Versioned scope covering 11 ecosystem profiles, 120 workflows, 99 commands, 92 MCP schemas, 17 WebAssembly declarations, syntax and 576 function names. The inventory distinguishes declared names, rejected calls and numerical evidence. X02 through X05 remain separate. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/manifest.json">Inventory manifest</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/catalog.json">Scope and exclusions</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/controls.json">Inputs</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/native.json">Native results</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/browser.json">Browser results</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/interfaces.json">CLI and MCP</a></li>
 <li><strong>X02 · Open · 0%</strong> — Run the declared common workload set against each reference product with versions, inputs, expected outputs, tolerances and raw results.</li>
 <li><strong>X03 · Open · 0%</strong> — Reproduce the entire release on a second host and verify reference parity, accessibility, performance and all previously passing regressions.</li>
 <li><strong>X04 · Open · 0%</strong> — Resolve every documented critical defect and demonstrate production recovery and rollback on a clean installation.</li>
@@ -2479,6 +2486,9 @@ python3 compare.py export measurements
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="scientific-computing-coverage"><a class="header" href="#scientific-computing-coverage">Scientific computing coverage</a></h1>
+<blockquote>
+<p><strong>Recheck 0.1.33 results that used <code>clamp</code>.</strong> The notebook and browser kernel ignored the upper bound in <code>clamp(8,1,4)</code> and returned 1. The corrected builds return 4. <a href="reference/inventory.html">Inspect the compatibility inventory</a> for syntax, examples, numerical differences and exclusions across interfaces.</p>
+</blockquote>
 <p><a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration">Migrate a radio study</a> from selected MATLAB, Octave, Julia, R and Wolfram inputs. The Rust companion reports unsupported syntax before execution. <a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/migrate-0.1.0">View the two-platform results</a>. Native MATLAB and Mathematica comparisons remain open.</p>
 <p><a href="https://openie-dev.github.io/jmax/reference/cli.html#format-a-source-file">Format JMax code</a> in Studio or with <code>jmax fmt</code>. <a href="https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format">Replay the 56 modules</a>.</p>
 <blockquote>
