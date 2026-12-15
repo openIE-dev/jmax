@@ -2,6 +2,11 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.26, 2026-12-15
+
+- [Model receiver reliability and power](examples/models/) with Kaplan–Meier curves, random-intercept models and beta-binomial forecasts.
+- Export `jmax infer` results with `--html` for offline review. Check group effects, uncertainty bounds and predictive mass.
+
 ## 0.1.25, 2026-12-15
 
 - [Compare measurements](examples/inference/) using exact and asymptotic tests, effect sizes, power, multiplicity adjustments and seeded bootstrap intervals.

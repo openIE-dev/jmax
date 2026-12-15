@@ -1,5 +1,7 @@
 # jmax examples
 
+[Receiver models](models/) compares time to first outage, power by site and Bayesian transmission forecasts with R.
+
 [Statistical inference](inference/) compares two receiver designs and checks the results against base R.
 
 [Streaming queries](streaming/) filters a receiver log and compares bounded scans against SQLite.

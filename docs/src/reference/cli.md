@@ -4,9 +4,40 @@
 
 Use `jmax --help` to list commands and `jmax <command> --help` for their options.
 
+## Receiver reliability and power
+
+[Download the model study](https://github.com/openIE-dev/jmax/tree/v0.1.26/examples/models). From that directory, run the native CLI twice to produce a JSON file for analysis and a standalone report for review.
+
+```sh
+jmax infer deployment.json > results.json
+jmax infer deployment.json --html > report.html
+```
+
+Open `report.html` in a browser. The report works offline. It includes a survival curve, site effects, observation-level residuals, three predictive distributions and the numerical tables behind them. The data are simulated. Use unique names in `analyses` to compare different scenarios in a single report.
+
+### Time to first outage
+
+Use `kaplan_meier` for independent right-censored observations. Supply a vector of nonnegative `time` values and one `event` flag per observation. A 1 means the outage occurred and a 0 means observation stopped. All times should use the same units.
+
+At day 3, two receivers fail and one leaves the study. All three still belong to the risk set for that day. The median is 10 days. A curve that stays above one half returns `not reached`. For a plateau at one half, the median uses its start and the next event time when available. Greenwood standard errors and pointwise log-log bounds use `level`, default 0.95. The bounds read `undefined` at survival zero or one.
+
+### Power by site
+
+Use `random_intercept` for repeated observations of `y` at values of `x` with a string `group` per row. The fitted model has a common slope and a normally distributed intercept shift per group. Restricted maximum likelihood estimates the group and residual variances. The example has 23 power observations across six sites. Its fitted slope is about 1.278 mW per unit of load.
+
+Check `converged`, the two coefficient standard errors, the restricted log likelihood and the conditional residuals in input order. Group estimates are sorted by label. The intraclass correlation `icc` is the share of modeled variance attributable to the group intercept. A zero group variance sets `boundary`. The fit needs between 2 and 4,096 groups, replication, a varying predictor and estimable within-group noise. It rejects a singular fit or an unresolved variance maximum.
+
+### Transmission probability
+
+Use `beta_binomial` with `successes` out of `trials`, `prior` shapes [a, b], a probability `threshold` and a `future` trial count. The posterior is exact for a beta prior and exchangeable Bernoulli observations conditional on one probability. The central credible interval describes that probability. The predictive mass describes the number of future successes, starting at zero.
+
+For 36 successes out of 40, a uniform prior yields a posterior mean of 0.881. The probability that the true success rate exceeds 0.9 is only 0.392. With prior shapes [5, 5] it falls to 0.052. Inspect all three priors before relying on that threshold decision.
+
+Use up to 100,000 trials, prior shapes between 0.25 and 10,000, and between 1 and 10,000 future trials. Zero trials returns the prior. Confidence and credible levels use the range given below. HTML output is limited to 16 MiB. Use JSON for larger tables.
+
 ## Statistical inference
 
-Does a receiver redesign save power? [Download the study](https://github.com/openIE-dev/jmax/tree/v0.1.25/examples/inference) and run it from the example directory with the native CLI.
+Does a receiver redesign save power? [Download the study](https://github.com/openIE-dev/jmax/tree/v0.1.26/examples/inference_026) and run it from the example directory with the native CLI.
 
 ```sh
 jmax infer paired.json
@@ -39,7 +70,7 @@ One request accepts 1 to 64 named analyses in a regular JSON file up to 4 MiB. S
 
 ## Streaming SQL queries
 
-Download [power.csv](https://github.com/openIE-dev/jmax/blob/v0.1.25/examples/streaming_025/power.csv) and [power.schema.json](https://github.com/openIE-dev/jmax/blob/v0.1.25/examples/streaming_025/power.schema.json) to the same directory. Find readings of at least 8.25 mW from stations other than 003.
+Download [power.csv](https://github.com/openIE-dev/jmax/blob/v0.1.26/examples/streaming_026/power.csv) and [power.schema.json](https://github.com/openIE-dev/jmax/blob/v0.1.26/examples/streaming_026/power.schema.json) to the same directory. Find readings of at least 8.25 mW from stations other than 003.
 
 ```sh
 jmax query power.csv selected.csv --sql "SELECT seq, station, mw AS power FROM power WHERE mw >= 8.25 AND station <> '003'"
@@ -63,7 +94,7 @@ Use `query` for a single [typed CSV](#typed-table-conversion) with its companion
 
 ## Scientific datasets
 
-Keep the axes of a receiver sweep intact while moving it between tools. Download [receiver.json](https://github.com/openIE-dev/jmax/blob/v0.1.25/examples/datasets_025/receiver.json). Each of the three frequencies has a power reading for two receivers and one time slot.
+Keep the axes of a receiver sweep intact while moving it between tools. Download [receiver.json](https://github.com/openIE-dev/jmax/blob/v0.1.26/examples/datasets_026/receiver.json). Each of the three frequencies has a power reading for two receivers and one time slot.
 
 ```sh
 jmax dataset receiver.json sweep.mat
@@ -93,7 +124,7 @@ Only array names, logical dimensions and finite binary64 values travel between f
 
 Move a typed table between CSV, JSON, Arrow IPC and Parquet with `jmax transcode`. Keep units, nested records and missing measurements together.
 
-Download [readings.json](https://github.com/openIE-dev/jmax/blob/v0.1.25/examples/exchange_025/readings.json) and run these commands in a new directory.
+Download [readings.json](https://github.com/openIE-dev/jmax/blob/v0.1.26/examples/exchange_026/readings.json) and run these commands in a new directory.
 
 ```sh
 jmax transcode readings.json sample.parquet
@@ -121,7 +152,7 @@ The native command accepts regular files up to 32 MiB, 100,000 rows, 256 fields 
 
 Unsupported inputs include Arrow streams, dictionary-typed Arrow fields, timestamps, decimals, maps, unsigned integers and nonfinite numbers. Use `jmax convert` for unit arithmetic. Transcoding preserves the unit label and leaves the measurement unchanged.
 
-[Reproduce the comparison with PyArrow](https://github.com/openIE-dev/jmax/tree/v0.1.25/examples/exchange_025).
+[Reproduce the comparison with PyArrow](https://github.com/openIE-dev/jmax/tree/v0.1.26/examples/exchange_026).
 
 ## Studio and notebooks
 
