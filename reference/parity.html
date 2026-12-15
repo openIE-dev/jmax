@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-653f3177.js";
+            window.path_to_searchindex_js = "../searchindex-17976509.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-ec7f17a1.js"></script>
@@ -182,16 +182,37 @@
                     <main>
                         <h1 id="scientific-computing-coverage"><a class="header" href="#scientific-computing-coverage">Scientific computing coverage</a></h1>
 <blockquote>
-<p><strong>Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.</strong> Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.20 and rerun the original inputs. <a href="https://openie-dev.github.io/jmax/reference/parity.html">Review the numerical checks</a>.</p>
+<p><strong>Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.</strong> Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.21 and rerun the original inputs. <a href="https://openie-dev.github.io/jmax/reference/parity.html">Review the numerical checks</a>.</p>
 </blockquote>
 <blockquote>
-<p><strong>Recompute studies that used loops in 0.1.8.</strong> A four-term range sum could return 1 instead of 10. Upgrade to 0.1.20 and rerun the original inputs. <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018">See the reproductions</a>.</p>
+<p><strong>Recompute studies that used loops in 0.1.8.</strong> A four-term range sum could return 1 instead of 10. Upgrade to 0.1.21 and rerun the original inputs. <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018">See the reproductions</a>.</p>
 </blockquote>
 <p><a href="./blueprint.html">Completion blueprint</a> · <a href="./completion.html">Percentage tracker</a></p>
 <p>JMax targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.</p>
+<h2 id="station-telemetry"><a class="header" href="#station-telemetry">Station telemetry</a></h2>
+<p><a href="https://charlot-lang.dev/studio/?example=telemetry">Analyze station telemetry in Studio</a>. Compare eight simulated readings across a leap day, including missing values and repeated dates. Use <strong>Inspect variable</strong> to follow each step. The column <code>mw</code> holds milliwatts. Station identifiers such as <code>001</code> stay text.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Variable</th><th>What to check</th></tr>
+</thead>
+<tbody>
+<tr><td><code>joined</code></td><td>The left join keeps all eight samples. Station 003 has no label.</td></tr>
+<tr><td><code>elapsed</code></td><td>February 29 is one day after February 28. March 1 is two days after it.</td></tr>
+<tr><td><code>windows</code></td><td>Station 001 visits samples 3, 4, 1 and 6 in that order. The trailing means are 4, 4, 8 and 9 mW. The missing reading occupies a position in the window.</td></tr>
+<tr><td><code>marked</code></td><td>The calendar flags both February 29 readings. Only mid-band rows get code 8. These joins use typed date and ordered factor keys.</td></tr>
+<tr><td><code>summary</code></td><td>Station 001 averages 22/3 mW in the mid band. Its only low reading is missing. The unused high band remains visible for every station.</td></tr>
+</tbody>
+</table>
+</div>
+<p>To rebuild the last step interactively, inspect <strong>joined</strong>, choose <strong>Pivot table</strong>, and check the generated expression before selecting <strong>Apply</strong>.</p>
+<pre><code class="language-text">pivot(joined, "station", "band", "mw", "mean")
+</code></pre>
+<p>Download JSON to retain the types, declared levels and missing values. CSV carries the displayed columns as data and leaves missing fields empty. Importing CSV requires you to specify the date and category types again. The comparison covers calendar days, fixed row windows and ordered categories. Time zones, elapsed-time windows and preservation of type metadata across file formats remain outside this test.</p>
+<p><a href="https://github.com/openIE-dev/jmax/tree/v0.1.21/examples/stations">Replay the R 4.5.2 reference and native study</a>. The verifier checks missing positions, ordering, labels and levels exactly. It uses absolute and relative tolerances of 1e-12 for numeric results.</p>
 <h2 id="multidimensional-data"><a class="header" href="#multidimensional-data">Multidimensional data</a></h2>
-<p>Run the <a href="./arrays.html">receiver array</a> on 0.1.20. The reference checks the 53 returned arrays from 47 scripts against Julia 1.11.9, including axis alignment, shape, rank and every numeric element. JMax also rejects 19 invalid requests. The <a href="./arrays.html#repair-readings-without-losing-the-original">repair study</a> covers indexed mutation, copies and views.</p>
-<p>Rerun affected 0.1.18 studies using 0.1.20. Use a normal loop for a snapshot or <code>live(a)</code> to read the latest values. The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes">assignment examples</a> include independent runs in Julia and GNU Octave. When the next sample changed during iteration, Julia read the new value and Octave read the original value.</p>
+<p>Run the <a href="./arrays.html">receiver array</a> on 0.1.21. The reference checks the 53 returned arrays from 47 scripts against Julia 1.11.9, including axis alignment, shape, rank and every numeric element. JMax also rejects 19 invalid requests. The <a href="./arrays.html#repair-readings-without-losing-the-original">repair study</a> covers indexed mutation, copies and views.</p>
+<p>Rerun affected 0.1.18 studies using 0.1.21. Use a normal loop for a snapshot or <code>live(a)</code> to read the latest values. The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes">assignment examples</a> include independent runs in Julia and GNU Octave. When the next sample changed during iteration, Julia read the new value and Octave read the original value.</p>
 <h2 id="dense-and-sparse-algebra"><a class="header" href="#dense-and-sparse-algebra">Dense and sparse algebra</a></h2>
 <p><a href="./matrix.html">The 0.1.17 matrix study</a> compares a grounded network with Julia, reconstructs factors and checks a deliberately stopped solve. The study covers bounded real matrices. A separate <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.17/matrix.log">numerical replay</a> checked 60 inverses and 60 solves. Older results below retain their original versions.</p>
 <h2 id="filter-design-and-resampling"><a class="header" href="#filter-design-and-resampling">Filter design and resampling</a></h2>

@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-653f3177.js";
+            window.path_to_searchindex_js = "../searchindex-17976509.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-ec7f17a1.js"></script>
@@ -475,6 +475,24 @@ convolve(x,h)
 </tbody>
 </table>
 </div>
+<h2 id="typed-tables"><a class="header" href="#typed-tables">Typed tables</a></h2>
+<p>Start with the <a href="./parity.html#station-telemetry">station telemetry example</a>. Each transform returns a table. Quote column names and statistics.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Form</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>as_date(t,"day")</code></td><td>Convert ISO YYYY-MM-DD text to Gregorian dates. Empty entries stay missing. Invalid days raise an error.</td></tr>
+<tr><td><code>factor(t,"band","mid","low","high")</code></td><td>Declare distinct levels in comparison order. Include every observed category.</td></tr>
+<tr><td><code>day_offsets(t,"day","2024-02-28","days")</code></td><td>Append a signed day count relative to the origin.</td></tr>
+<tr><td><code>join_on(t,sites,"station","left")</code></td><td>Match on a shared key with the same type and factor order. Fill or remove missing keys first. Also accepts <code>inner</code> and <code>outer</code>.</td></tr>
+<tr><td><code>grouped_window(t,"station","day","mw",2,"mean","window")</code></td><td>Sort by group and order key with stable ties. Aggregate the current and preceding rows within the group, skipping missing measurements.</td></tr>
+<tr><td><code>pivot(t,"station","band","mw","mean")</code></td><td>Use the first key for rows and the second for columns. Keep declared levels and leave absent combinations missing.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Window width must be a positive integer. The row count times the smaller of width and row count may be at most 5,000,000. Pivot output is limited to 50 columns including the row key and 50,000 cells. Choose distinct output names.</p>
 
                     </main>
 
