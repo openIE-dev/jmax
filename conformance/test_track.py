@@ -79,6 +79,39 @@ class Coverage(unittest.TestCase):
             with self.subTest(problem=problem), self.assertRaises(ValueError):
                 validate_controller({**files,name:[json.dumps(receipt)],log:logs},meta)
 
+    def test_bridge_replay(self):
+        from track import validate_bridge
+        meta = json.loads((self.base/'baseline.json').read_text())
+        name, log = 'bridge-0.1.0.json', 'bridge-0.1.0.log'
+        original = {f:(self.base/'evidence'/self.version/f).read_text().splitlines()
+                    for f in (name, log, 'learn-'+meta['web'][:12]+'.json')}
+        validate_bridge(original, meta)
+        for case in ('product','sums','table','machine','model','platform','binary','solar','release',
+                     'thread transfer','4096 cycles','PASS Python to C','ASan','NumPy','shared_ownership'):
+            with self.subTest(case=case):
+                evidence = dict(original)
+                doc = json.loads('\n'.join(original[name]))
+                run = doc['runs']['linux-aarch64']
+                if case in ('product','sums'):
+                    run[case][0] += 1
+                elif case == 'table':
+                    run['table'][0]['values'][2] = None
+                elif case == 'machine':
+                    run['machine'] = 'arm64'
+                elif case == 'model':
+                    run['predictions']['ridge'][2] += 0.01
+                elif case == 'platform':
+                    del doc['runs']['macos-x86_64']
+                elif case == 'binary':
+                    doc['assets']['windows-x86_64']['binary'] = 'f'*64
+                elif case in ('solar','release'):
+                    doc[case] += ' '
+                else:
+                    evidence[log] = [s for s in original[log] if case not in s]
+                evidence[name] = [json.dumps(doc)]
+                with self.assertRaises(ValueError):
+                    validate_bridge(evidence, meta)
+
     def test_package_replay(self):
         from track import validate_packages
         meta = json.loads((self.base/'baseline.json').read_text())

@@ -981,6 +981,21 @@
       "REJECT rollback revoked package"
     ]
   },
+  "S04": {
+    "bridge-0.1.0.json": [
+      "\"product\":",
+      "\"sums\":",
+      "\"table\":",
+      "\"predictions\":"
+    ],
+    "bridge-0.1.0.log": [
+      "PASS C product",
+      "PASS Rust C input",
+      "PASS Python 128",
+      "PASS Python to C",
+      "PASS C ASan UBSan LSan"
+    ]
+  },
   "T01": {
     "native.txt": [
       "parallel_spmv_is_deterministic_and_correct",

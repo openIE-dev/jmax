@@ -499,3 +499,19 @@ The [offline project example](./packages.md) resolves three packages from nine s
 In four fresh containers the only inputs were the companion, runtime, policy and bundle. The network namespace had only loopback. Each restore reproduced the corresponding lock and 304 W result. Debian 12 ARM64 rejected the runtime's glibc requirement before creating the project. This exercise used the individual runtime archives. An installer that supplies different executable bytes requires its own lock.
 
 [Inspect the captured bundles](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.json) or [review the platform and signature checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.log).
+
+## Native data exchange
+
+[S04 uses the native SDK](./interop.md) on macOS and Linux for ARM64 and x86-64, plus Windows x86-64. The Intel Mac run used Rosetta. Each run passed data through C, Rust, Python and back to C. The three clients exercised separate ownership of handles, buffers and diagnostics. Process-local handles stayed inside the owning process.
+
+| Step | Result |
+|---|---|
+| C matrix product | Rows of 22, 28 and 49, 64 |
+| Rust broadcast and column sums | 73 and 96 |
+| Rust and Python grouping | 192, 60 and 6 for the two named sites and the empty label |
+| Model interchange | Nine named predictions each for ridge, logistic and k-means, compared with the earlier learning study |
+| C final read | All three groups recovered, no live tokens |
+
+The Linux x86-64 replay also checked NumPy copies and ran the C client with address, undefined behavior and leak sanitizers. The sanitizer result covers the instrumented C client. The SDK uses copied buffers and supports dense real arrays and nullable numeric and text columns. Broader type interoperability and zero-copy sharing remain outside these measurements.
+
+[Review the output values](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/bridge-0.1.0.json) and [inspect ownership checks and archive hashes](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/bridge-0.1.0.log).

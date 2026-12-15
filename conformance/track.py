@@ -735,6 +735,64 @@ def validate_controller(evidence, meta):
         require(len(binaries)==2, "Identical executable across architectures")
 
 
+def validate_bridge(evidence, meta):
+    """Recompute the C, Rust and Python handoff and compare with held-out learning receipts."""
+    import re
+    from learning_reference import compare
+    doc = json.loads('\n'.join(evidence['bridge-0.1.0.json']))
+    lines = evidence['bridge-0.1.0.log']
+    def sha(text):
+        return hashlib.sha256(text.encode()).hexdigest()
+    for name in ('rust', 'release'):
+        require(doc[name] == meta['bridge_'+name] and re.fullmatch('[a-f0-9]{40}', doc[name]),
+                'Different SDK revision')
+    require(lines[:4] == ['Rust '+doc['rust'], 'Public '+doc['release'],
+                         REPO+'/releases/tag/sdk-v0.1.0', 'sdk-v0.1.0'] and doc['version'] == '0.1.0',
+            'Different SDK release')
+    targets = {'linux-x86_64':'x86_64', 'linux-aarch64':'aarch64', 'macos-x86_64':'x86_64',
+               'macos-aarch64':'arm64', 'windows-x86_64':'AMD64'}
+    require(set(doc['assets']) == set(doc['runs']) == targets.keys(), 'Missing SDK platform')
+    require(sha(doc['solar'])+'  examples/interop/data/solar.json' in lines, 'Different solar table')
+    key, measure, note = json.loads(doc['solar'])
+    require(note['values'][:5] == ['A\0B','µV','',None,'⚡'], 'Lost UTF-8 or null')
+    groups = {}
+    for site, watts in zip(key['values'], measure['values']):
+        if site is not None and watts is not None:
+            groups[site] = groups.get(site, 0) + watts * 2
+    expected = [dict(key, values=list(groups)), dict(measure, name='sum_double_W', values=list(groups.values()))]
+    require(list(groups.items()) == [('北',192), ('Sud',60), ('',6)], 'Different solar fixture')
+    a = range(1, 7)
+    product = [sum(a[3*i+k]*a[2*k+j] for k in range(3)) for i in range(2) for j in range(2)]
+    sums = [sum(product[j::2]) + 2*(j+1) for j in range(2)]
+    models = json.loads('\n'.join(evidence['learn-'+meta['web'][:12]+'.json']))['native']
+    predictions = {m:models[m]['prediction']['predictions'] for m in ('ridge','logistic','kmeans')}
+    checksums = ''
+    for target, machine in sorted(targets.items()):
+        archive = doc['assets'][target]
+        windows = target.startswith('windows')
+        name = 'jmax-sdk-0.1.0-'+target+('.zip' if windows else '.tar.gz')
+        require(archive['file'] == name and all(re.fullmatch('[a-f0-9]{64}', archive[k])
+                for k in ('archive','binary')), 'Malformed SDK metadata')
+        require(f"ARCHIVE {name} {archive['archive']} {28 if windows else 27} {archive['binary']}" in lines,
+                'Different downloaded library')
+        checksums += archive['archive']+'  '+name+'\n'
+        compare(doc['runs'][target], dict(machine=machine, product=product, sums=sums,
+                                           table=expected, predictions=predictions))
+        for check in ('C product 22 28 49 64, atomic buffers, stale handles, 4096 cycles',
+                      'Rust C input, broadcast 73 96, group 192 60 6, owned errors, thread transfer',
+                      'Python 128 threaded copies, nullable UTF-8, 3 models, errors, GC',
+                      'Python to C 192 60 6'):
+            require(target+' PASS '+check+', 0 live handles' in lines, 'Missing ownership record')
+    require('Checksums '+sha(checksums) in lines, 'SDK checksums differ')
+    require('linux-x86_64 PASS C ASan UBSan LSan' in lines and
+            'linux-x86_64 PASS NumPy independent copies, strides, Fortran order, scalar, empty, 0 live handles'
+            in lines, 'Missing sanitizer or NumPy check')
+    for case in ('empty_scalar_and_expansion_limits','panics_and_long_diagnostics_have_bounded_caller_owned_results',
+                 'release_during_shared_ownership'):
+        require(all(stage+' test tests::'+case+' ... ok' in lines for stage in ('check','full')),
+                'Missing native SDK regression')
+
+
 def validate_packages(evidence, meta):
     """Check one signed catalog against five engines and cold Linux restores."""
     import re
@@ -994,6 +1052,8 @@ def score(base=BASE, snapshot=None):
                     validate_project(evidence, meta)
                 if key == "R05":
                     validate_controller(evidence, meta)
+                if key == "S04":
+                    validate_bridge(evidence, meta)
                 if key in ("S01","S02"):
                     validate_packages(evidence, meta)
                 if key == "T02":
@@ -1076,7 +1136,8 @@ def render(base=BASE):
         out.append(f"| {i} · {name} | {a}/{b} | {p} |")
     out += ["", "## Workstreams", "", "| Area | Reference | Verified | Progress |", "|---|---|---:|---:|"]
     tag = meta["web"][:12]
-    labels = {"packages-0.1.0.json":"Package locks and bundles", "packages-0.1.0.log":"Platform and signature checks",
+    labels = {"bridge-0.1.0.json":"Cross-language results", "bridge-0.1.0.log":"Ownership and platform checks",
+              "packages-0.1.0.json":"Package locks and bundles", "packages-0.1.0.log":"Platform and signature checks",
               f"learn-{tag}.json": "Fits and predictions", f"learn-{tag}.log": "Independent comparisons",
               f"web-{tag}.txt": "Candidate tests", f"live-{tag}.txt": "Production tests",
               f"site-{tag}.log": "Deployed files"}

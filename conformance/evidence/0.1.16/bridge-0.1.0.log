@@ -1,0 +1,141 @@
+Rust e5a295263de4d84f79591d406a3eb8c5e59a9eab
+Public 6b6aee1a6cab5ba9e7b2886a016bdf992d690825
+https://github.com/openIE-dev/jmax/releases/tag/sdk-v0.1.0
+sdk-v0.1.0
+aab863c61431e6c6219c1d3c68f2699a58d22346143474d67795b02084f5b25a  examples/interop/README.md
+b63fdf330fd7851239fc59c944e425e222a71b7d3f0fccf610d8cff510961327  examples/interop/data/batch.json
+d4c38b0e7e04dc9e08366f8bc024b7156874fe558c75f5acb0c7992707e59297  examples/interop/data/kmeans-prediction.json
+195673c516bef323c902f1a5c335f0c582f271cd626f5aa294cccb2502c9c313  examples/interop/data/kmeans-report.json
+e0650f8910bb0a889f233409da9dd6ba474fe480b1fad75624456882b1ff7417  examples/interop/data/kmeans.json
+51dedbe6a02248ea3fd795442cee25e52f77e03e6f9568ede1d10b7a4d5f11b5  examples/interop/data/logistic-prediction.json
+9651ba233a49a5bad34ffb381810b029bbf5befbc5e673f5e5e14c6008e796b3  examples/interop/data/logistic-report.json
+09ea7cf9dc1b747f6ab0d735edad190a0590e22208d113fe6ca5cc00ce64ecf1  examples/interop/data/logistic.json
+432c0305ce4ab938c5011e1028f99e98bdf211d7d095e1badaae974960395af2  examples/interop/data/ridge-prediction.json
+0958559f4493d87e07bf4958602a40052a38051ec3889cabca7e2f14678ba85d  examples/interop/data/ridge-report.json
+97479c2e0af09c8667376ebdc4f081aec624ddf8fbc0325a88a6ff1aa19c0b1c  examples/interop/data/ridge.json
+b645e047d45c4e7528c51b1929028f2dfd6a3ac2e39026acd278591e2ad636c4  examples/interop/data/solar.json
+197beb7d60c7e4e932330d041ed80dbdd5781c3cd018ca6d754b30050e64f5b6  examples/interop/include/jmax.h
+cf495c9b7673f0155975c40e24881860f2b780fcb767cc69d75509d29093eeb6  examples/interop/python/jmax.py
+fa656c60e99b7c131993a4cc9687611b1ade48b19b9a99725d1ffa722f5f8a50  examples/interop/rust/Cargo.toml
+6bf037a7a5696b9c6ff76e510b8a8e55fddc7a4ad618fc10934ca8557e84106d  examples/interop/rust/build.rs
+e5c083089d6dd0cd294e49cf8d3e7928464ea7bc1192f78a98fb5728bedc6d9b  examples/interop/rust/examples/client.rs
+41ec874f00c9acfa66dbc08b48d2315e9f7560a93e9ed8a11e309629d9acc6d9  examples/interop/rust/src/lib.rs
+d67d8efb364a882c37b650e72384eca08443a5ff22158707711591cb3ba978a6  examples/interop/tests/client.c
+a940e5c26b4d1e46514dbf0447d1fe11ff1bf957df52ed0a6b09e9c302a6f2df  examples/interop/tests/client.py
+2ebee027b41b36ec14019d64b6947a7148f22ea99211ec58886c533399351fef  examples/interop/tests/numpy_check.py
+979c1061a9ac008c1bbf357d103befc2c861677cdaa7b950552375e63850dd7d  examples/interop/tests/run.cmd
+f93aefa2099aa48f5acdb2d4c78caed1b9e7feb1f5eeb391fa1a10c70561f34d  examples/interop/tests/run.sh
+Checksums 7b9d778a851d48a23837582cf42e0dde328b103deacdfa76ff54e4d93d7db300
+ARCHIVE jmax-sdk-0.1.0-linux-aarch64.tar.gz 243be1ab326931832bdee608e3f060ecbba497c89bb387bac7143d24727d8ad3 27 7c8d7db0caddcfb703bd9c25cb8b7593c075d0255698f05fe08a3492d30410d0
+ARCHIVE jmax-sdk-0.1.0-linux-x86_64.tar.gz 5f691b1c6814f39c86cc1b33783ec4e3a8d2e5d9b586254aec60ec0677e45f58 27 de1ce28088c2d07d59a3eafa6b1acb95d0cd5de4215a0f8f750d93d6d776c855
+ARCHIVE jmax-sdk-0.1.0-macos-aarch64.tar.gz 7ca1c9e212ef2ffcd2faad82a1bf8f2074fe920f90e3d756cc26553d0fd825f2 27 2e9f4cd1c003675af53f501f5193feeeb93eb03008bfec8bfc0a10a951de16aa
+ARCHIVE jmax-sdk-0.1.0-macos-x86_64.tar.gz 9fa6eee98bd654af3cc0347be1ada2d55dc128f6eda21628ac236c218da0b163 27 c40d5b86cf6a752be29765fa54d547b5e1a23625e5d00d42d75133964c349b87
+ARCHIVE jmax-sdk-0.1.0-windows-x86_64.zip 17f85047e7bb684d1d2204007ca5f66c0455c184ba952c49ed20afa05e5d2623 28 46752d55bd206f965a9d1fcf7f8fb217d522639faf701598f950ec10c6eb5f99
+check test tests::empty_scalar_and_expansion_limits ... ok
+check test tests::panics_and_long_diagnostics_have_bounded_caller_owned_results ... ok
+check test tests::release_during_shared_ownership ... ok
+check test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+check test tests::describe_numeric_columns ... ok
+check test tests::quoted_csv_fields ... ok
+check test tests::filter_and_sort ... ok
+check test tests::pivot_table ... ok
+check test tests::parquet_writes_file_for_external_validation ... ok
+check test tests::csv_round_trip ... ok
+check test tests::groupby_mean_and_sum ... ok
+check test tests::inner_join ... ok
+check test tests::left_and_outer_joins ... ok
+check test tests::multi_key_groupby ... ok
+check test tests::parquet_round_trip ... ok
+check test tests::parses_csv_and_infers_types ... ok
+check test tests::rolling_window_mean ... ok
+check test tests::to_csv_quotes_special_fields ... ok
+check test tests::select_and_head ... ok
+check test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+check test tests::chi2_goodness_of_fit ... ok
+check test tests::friedman_corrects_for_ties_within_a_block ... ok
+check test tests::incomplete_gamma_and_beta_identities ... ok
+check test tests::anova_detects_group_differences ... ok
+check test tests::levene_equal_vs_unequal_variance ... ok
+check test tests::mann_whitney_detects_shift ... ok
+check test tests::poisson_and_gamma_moments ... ok
+check test tests::student_t_and_chi2_cdfs ... ok
+check test tests::summary_statistics ... ok
+check test tests::wilcoxon_paired ... ok
+check test tests::normal_pdf_and_cdf_known_values ... ok
+check test tests::pearson_perfect_correlation ... ok
+check test tests::friedman_repeated_measures ... ok
+check test tests::rng_is_deterministic ... ok
+check test tests::t_test_detects_and_accepts ... ok
+check test tests::ks_distinguishes_samples ... ok
+check test tests::normal_sample_mean_converges ... ok
+check test tests::uniform_and_exponential_moments ... ok
+check test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+check test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+full test tests::empty_scalar_and_expansion_limits ... ok
+full test tests::panics_and_long_diagnostics_have_bounded_caller_owned_results ... ok
+full test tests::release_during_shared_ownership ... ok
+full test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+full test tests::compile_refuses_open_effect_gate ... ok
+full test result: ok. 51 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+full test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+full test tests::filter_and_sort ... ok
+full test tests::csv_round_trip ... ok
+full test tests::groupby_mean_and_sum ... ok
+full test tests::inner_join ... ok
+full test tests::parses_csv_and_infers_types ... ok
+full test tests::quoted_csv_fields ... ok
+full test tests::rolling_window_mean ... ok
+full test tests::pivot_table ... ok
+full test tests::select_and_head ... ok
+full test tests::to_csv_quotes_special_fields ... ok
+full test tests::multi_key_groupby ... ok
+full test tests::left_and_outer_joins ... ok
+full test tests::parquet_round_trip ... ok
+full test tests::parquet_writes_file_for_external_validation ... ok
+full test tests::describe_numeric_columns ... ok
+full test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+full test tests::anova_detects_group_differences ... ok
+full test tests::friedman_corrects_for_ties_within_a_block ... ok
+full test tests::friedman_repeated_measures ... ok
+full test tests::ks_distinguishes_samples ... ok
+full test tests::chi2_goodness_of_fit ... ok
+full test tests::incomplete_gamma_and_beta_identities ... ok
+full test tests::mann_whitney_detects_shift ... ok
+full test tests::levene_equal_vs_unequal_variance ... ok
+full test tests::normal_pdf_and_cdf_known_values ... ok
+full test tests::pearson_perfect_correlation ... ok
+full test tests::rng_is_deterministic ... ok
+full test tests::student_t_and_chi2_cdfs ... ok
+full test tests::summary_statistics ... ok
+full test tests::t_test_detects_and_accepts ... ok
+full test tests::normal_sample_mean_converges ... ok
+full test tests::uniform_and_exponential_moments ... ok
+full test tests::poisson_and_gamma_moments ... ok
+full test tests::wilcoxon_paired ... ok
+full test result: ok. 49 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+full test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+full test result: ok. 48 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.05s
+linux-aarch64 PASS C product 22 28 49 64, atomic buffers, stale handles, 4096 cycles, 0 live handles
+linux-aarch64 PASS Rust C input, broadcast 73 96, group 192 60 6, owned errors, thread transfer, 0 live handles
+linux-aarch64 PASS Python 128 threaded copies, nullable UTF-8, 3 models, errors, GC, 0 live handles
+linux-aarch64 PASS Python to C 192 60 6, 0 live handles
+linux-x86_64 PASS C product 22 28 49 64, atomic buffers, stale handles, 4096 cycles, 0 live handles
+linux-x86_64 PASS Rust C input, broadcast 73 96, group 192 60 6, owned errors, thread transfer, 0 live handles
+linux-x86_64 PASS Python 128 threaded copies, nullable UTF-8, 3 models, errors, GC, 0 live handles
+linux-x86_64 PASS Python to C 192 60 6, 0 live handles
+linux-x86_64 PASS NumPy independent copies, strides, Fortran order, scalar, empty, 0 live handles
+linux-x86_64 PASS C product 22 28 49 64, atomic buffers, stale handles, 4096 cycles, 0 live handles
+linux-x86_64 PASS Python to C 192 60 6, 0 live handles
+linux-x86_64 PASS C ASan UBSan LSan
+macos-aarch64 PASS C product 22 28 49 64, atomic buffers, stale handles, 4096 cycles, 0 live handles
+macos-aarch64 PASS Rust C input, broadcast 73 96, group 192 60 6, owned errors, thread transfer, 0 live handles
+macos-aarch64 PASS Python 128 threaded copies, nullable UTF-8, 3 models, errors, GC, 0 live handles
+macos-aarch64 PASS Python to C 192 60 6, 0 live handles
+macos-x86_64 PASS C product 22 28 49 64, atomic buffers, stale handles, 4096 cycles, 0 live handles
+macos-x86_64 PASS Rust C input, broadcast 73 96, group 192 60 6, owned errors, thread transfer, 0 live handles
+macos-x86_64 PASS Python 128 threaded copies, nullable UTF-8, 3 models, errors, GC, 0 live handles
+macos-x86_64 PASS Python to C 192 60 6, 0 live handles
+windows-x86_64 PASS C product 22 28 49 64, atomic buffers, stale handles, 4096 cycles, 0 live handles
+windows-x86_64 PASS Rust C input, broadcast 73 96, group 192 60 6, owned errors, thread transfer, 0 live handles
+windows-x86_64 PASS Python 128 threaded copies, nullable UTF-8, 3 models, errors, GC, 0 live handles
+windows-x86_64 PASS Python to C 192 60 6, 0 live handles

@@ -1162,6 +1162,24 @@
       ]
     }
   },
+  "S04": {
+    "version": "0.1.16",
+    "evidence": {
+      "bridge-0.1.0.json": [
+        "\"product\":",
+        "\"sums\":",
+        "\"table\":",
+        "\"predictions\":"
+      ],
+      "bridge-0.1.0.log": [
+        "PASS C product",
+        "PASS Rust C input",
+        "PASS Python 128",
+        "PASS Python to C",
+        "PASS C ASan UBSan LSan"
+      ]
+    }
+  },
   "T01": {
     "version": "0.1.16",
     "evidence": {
