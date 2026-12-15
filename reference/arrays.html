@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-377d61e3.js";
+            window.path_to_searchindex_js = "../searchindex-03ddaee5.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-ec7f17a1.js"></script>
@@ -182,7 +182,7 @@
                     <main>
                         <h1 id="inspect-multidimensional-arrays"><a class="header" href="#inspect-multidimensional-arrays">Inspect multidimensional arrays</a></h1>
 <blockquote>
-<p><strong>Recompute results that used indexed writes inside functions.</strong> JMax 0.1.18 could ignore an assignment such as <code>x[0] = 9</code> and return the old value. Version 0.1.19 rejects this operation. Upgrade to 0.1.26 and rerun the original script. <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes">Reproduce the issue and verify the fix</a>.</p>
+<p><strong>Recompute results that used indexed writes inside functions.</strong> JMax 0.1.18 could ignore an assignment such as <code>x[0] = 9</code> and return the old value. Version 0.1.19 rejects this operation. Upgrade to 0.1.27 and rerun the original script. <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes">Reproduce the issue and verify the fix</a>.</p>
 </blockquote>
 <p>Open <a href="https://charlot-lang.dev/studio/?example=bands">Receiver array in Studio</a>, or select <strong>Files → Receiver array</strong>. The input contains 24 simulated power readings in milliwatts. The axes represent three frequency bands, four times and two stations.</p>
 <h2 id="calibrate-a-receiver"><a class="header" href="#calibrate-a-receiver">Calibrate a receiver</a></h2>
@@ -224,8 +224,8 @@ calibrated
 <li><code>sum(power,[0,2])</code>, <code>mean(power,[0,2])</code> and <code>prod(power,[0,2])</code> keep reduced dimensions at length 1, shape [1,4,1]. Omit the axes to return a scalar. Use <code>reduce_axes("max",power,[2])</code> for the maximum over stations. The same function accepts min, sum, prod and mean.</li>
 </ul>
 <h2 id="limits-and-verification"><a class="header" href="#limits-and-verification">Limits and verification</a></h2>
-<p>JMax 0.1.26 supports real arrays up to 16 axes. The product of extents, counting each zero as 1 for resource checks, may be at most 262,144. Shape and broadcast limits apply before result allocation. A rank-zero shape <code>[]</code> holds one value. A zero-length axis holds no elements. Empty sums return zero and empty products return one. Mean and extrema reject an empty reduced axis. Duplicate axes, nonfinite outputs and nonbinary masks are errors.</p>
-<p>The <a href="https://github.com/openIE-dev/jmax/tree/v0.1.26/examples/arrays">replay kit</a> compares shapes and values against Julia 1.11.9. These checks cover value operations.</p>
+<p>JMax 0.1.27 supports real arrays up to 16 axes. The product of extents, counting each zero as 1 for resource checks, may be at most 262,144. Shape and broadcast limits apply before result allocation. A rank-zero shape <code>[]</code> holds one value. A zero-length axis holds no elements. Empty sums return zero and empty products return one. Mean and extrema reject an empty reduced axis. Duplicate axes, nonfinite outputs and nonbinary masks are errors.</p>
+<p>The <a href="https://github.com/openIE-dev/jmax/tree/v0.1.27/examples/arrays">replay kit</a> compares shapes and values against Julia 1.11.9. These checks cover value operations.</p>
 <h2 id="repair-readings-without-losing-the-original"><a class="header" href="#repair-readings-without-losing-the-original">Repair readings without losing the original</a></h2>
 <p>Open <a href="https://charlot-lang.dev/studio/?example=repair">Repair readings in Studio</a>. This example uses two bands and four sample times. Each pair of input values belongs to one time. The two zeros in the second band are flagged measurements in this example.</p>
 <pre><code class="language-text">let mut power = reshape([2,4, 3,0, 4,10, 5,0], [2,4])
@@ -280,7 +280,7 @@ seen
 </tbody>
 </table>
 </div>
-<p>Use a named, fixed-length vector with <code>live</code>. The <a href="https://github.com/openIE-dev/jmax/tree/v0.1.26/examples/arrays">replay files</a> contain both reference programs, captured values and the executable checks. The comparisons cover these specific behaviors. No MATLAB run is claimed.</p>
+<p>Use a named, fixed-length vector with <code>live</code>. The <a href="https://github.com/openIE-dev/jmax/tree/v0.1.27/examples/arrays">replay files</a> contain both reference programs, captured values and the executable checks. The comparisons cover these specific behaviors. No MATLAB run is claimed.</p>
 
                     </main>
 
