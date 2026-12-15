@@ -101,3 +101,21 @@ The [0.1.23 replay](partial/0.1.23/) adds E04 and repeats 43 prior workflows. Th
 ### Streaming queries in 0.1.24
 
 The [0.1.24 replay](partial/0.1.24/) adds E05 and repeats 44 prior workflows. The [streaming study](../examples/streaming/) checks two typed CSVs, five queries, source order and complete row digests against the [earlier SQLite reference](../examples/conformance/development/streaming/). Each Linux x86-64 JMax process runs with a 128 MiB address-space ceiling. Peak RSS includes child startup. The other targets verify the smaller functional cases. The checker rejects incomplete queries, incorrect projections, mismatched digests and invalid memory observations.
+
+### Statistical inference in 0.1.25
+
+The [0.1.25 replay](partial/0.1.25/) adds F04 and repeats 45 prior workflows. The [inference study](../examples/inference/) checks 20 R controls and replays the sampling indices independently. The tracker ties the tests and resampling results to the executable used.
+
+### Receiver models in 0.1.26
+
+The [0.1.26 replay](partial/0.1.26/) adds F05 and repeats 46 prior workflows. The [model study](../examples/models/) covers survival, random intercepts and Bayesian prediction. Check the numerical comparisons alongside the offline report.
+
+### Seasonal forecasting in 0.1.27
+
+The [0.1.27 replay](partial/0.1.27/) adds G02 and repeats 47 prior workflows. The [forecast study](../examples/seasonal/) compares three training windows against R. The evidence includes timestamps, missing observations, prediction intervals, held-out errors and an SVG. Each window has just six held-out readings.
+
+### Neural classification in 0.1.28
+
+The [0.1.28 replay](partial/0.1.28/) adds G05 and repeats 48 prior workflows. The [study](../examples/neural/) checks all five CPU executables against two synthetic controls and compares physical [Vulkan](evidence/0.1.28/neural-vulkan.json) and [Metal](evidence/0.1.28/neural-metal.json) results against Autograd, central differences and CPU execution. Each hardware run reports 1,884 comparisons across both seeds. The [platform record](evidence/0.1.28/neural.log) identifies the binary digests, adapters and rendered report. Forward and reverse passes use the device. Reduction, weight updates, calibration and scoring run on the host. These measurements establish numerical agreement for the tested cases. No throughput or general GPU parity claim follows.
+
+The [exact arithmetic controls](../examples/conformance/development/precision/) prepare H04. They carry no credit until a JMax implementation is compared and independently verified.

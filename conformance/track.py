@@ -1040,11 +1040,14 @@ def score(base=BASE, snapshot=None):
                     validate_runtime(evidence["runtime-proofs.log"], meta["rust"])
                 if key in WEB_TESTS:
                     validate_web(evidence, meta, key)
-                if key in ("B04","B05","E02","E03","E04","E05","F04","F05","G02"):
+                if key in ("B04","B05","E02","E03","E04","E05","F04","F05","G02","G05"):
                     from array_reference import validate_arrays
                     for feature in ("L03", "L04"):
                         validate_web(evidence, meta, feature)
                     validate_arrays(base, meta, evidence, load, digest)
+                    if key == "G05":
+                        from array_reference import validate_neural
+                        validate_neural(base, meta, evidence, load, digest)
                     if key == "G02":
                         from array_reference import validate_seasonal
                         validate_seasonal(base, meta, evidence, load, digest)
@@ -1170,7 +1173,7 @@ def render(base=BASE):
         study_labels = check_study(base, study, load, digest, validate_web)
         origins = {row["id"]:meta["version"] for row in rows if row["credit"]}
         # Only reviewed releases participate. A missing folder must stop generation.
-        releases = (study["version"], "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27")
+        releases = (study["version"], "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28")
         for version in releases:
             folder = base / "partial" / version
             _, replay, checked = score(base, folder)
@@ -1187,7 +1190,8 @@ def render(base=BASE):
                               evidence=" ".join(f"{root}/{name}" for name in study_labels))
             else:
                 tag = replay["web"][:12]
-                study_labels.update({"seasonal.log":"Forecast platforms", "seasonal-results.json":"Held-out predictions",
+                study_labels.update({"calibration.html":"Calibration chart", "neural.log":"Neural platforms", "neural-vulkan.json":"Vulkan training",
+                                     "neural-metal.json":"Metal training", "seasonal.log":"Forecast platforms", "seasonal-results.json":"Held-out predictions",
                                      "forecast.svg":"Prediction intervals", "models.log":"Model platforms", "models-results.json":"Model estimates",
                                      "report.html":"Model report", "r-actual.txt":"R model controls",
                                      "inference.log":"Inference platforms", "inference-results.json":"Base R comparison",
