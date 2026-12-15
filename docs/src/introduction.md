@@ -1,5 +1,7 @@
 # Introduction
 
+[Inspect temperature and velocity in 3D](./reference/fields.md). Compare a volume, a section and a surface at the same sample.
+
 [Find one sharp transient in a million samples](./reference/publication.md). Jump to an exact row and export a figure for print.
 
 [Follow a port across frequency and power](./reference/smith.md). Inspect the reflection disk, rotate the sphere and recover the exported coordinates.

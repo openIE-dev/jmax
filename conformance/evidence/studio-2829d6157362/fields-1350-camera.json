@@ -1,0 +1,32 @@
+{
+  "schema": "jmax.field.v1",
+  "grid": "ddd6d652",
+  "mode": "Slice",
+  "axis": 1,
+  "selection": [
+    1,
+    1,
+    1
+  ],
+  "clip": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "yaw": -37,
+  "pitch": 41,
+  "zoom": 1.2,
+  "pan": [
+    0,
+    0
+  ]
+}

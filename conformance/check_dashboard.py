@@ -161,6 +161,14 @@ with sync_playwright() as tool:
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
    assert all("/0.1.31/" in link for link in row["evidence"].split())
    check()
+   page.fill("#query","M03")
+   item=page.locator("#M03")
+   assert item.is_visible() and "Studio only." in item.locator(".note").inner_text()
+   row=next(r for r in data["rows"] if r["id"]=="M03")
+   assert row["state"]=="verified" and row["credit"]==1
+   assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
+   assert "fields-390-camera.json" in row["evidence"] and "fields-1350-slice.svg" in row["evidence"]
+   check()
    page.fill("#query","M05")
    item=page.locator("#M05")
    assert item.is_visible() and "Studio only." in item.locator(".note").inner_text()

@@ -506,7 +506,7 @@ class Coverage(unittest.TestCase):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "M04", "M05"])
+                          if int(r["credit"]) != b["credit"]], ["B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "M03", "M04", "M05"])
         assignment = next(r for r in rows if r["id"] == "B05")
         self.assertEqual(assignment["note"], "Verified on 0.1.31.")
         self.assertIn("mutation-native.json", assignment["evidence"])
@@ -520,7 +520,7 @@ class Coverage(unittest.TestCase):
     def test_partial_release_cannot_double_count(self):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
-        verified.update(("C05", "M04", "M05"))
+        verified.update(("C05", "M03", "M04", "M05"))
         for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
@@ -1093,6 +1093,42 @@ class Coverage(unittest.TestCase):
         from publication_reference import ID as chart_id
         publication = next(line for line in lines if line.startswith(f"| [{chart_id}]("))
         self.assertIn("Studio only | 83/120 | 69.2% | [M05](#track-m) | — |", publication)
+        from field_reference import ID as field_id
+        fields = next(line for line in lines if line.startswith(f"| [{field_id}]("))
+        self.assertIn("Studio only | 84/120 | 70% | [M03](#track-m) | — |", fields)
+
+    def test_fields_reject_wrong_plane_depth_and_projection(self):
+        from field_reference import ID, check_studio
+        from track import load, digest
+        folder = self.base/"evidence"/ID
+        manifest = self.base/"fields.json"
+        record = load(manifest)
+        for defect in ("slice", "depth", "spacing", "projection", "clip"):
+            name = {"projection":"slice.svg", "clip":"camera.json"}.get(defect, "results.json")
+            target = folder/("fields-390-"+name)
+            raw = target.read_text()
+            if defect == "projection":
+                target.write_text(raw.replace('data-depth="-0.', 'data-depth="0.'))
+            else:
+                data = json.loads(raw)
+                if defect == "slice":
+                    data["slices"][0].pop()
+                if defect == "depth":
+                    data["front"] = data["corner"]
+                if defect == "spacing":
+                    data["spacing"] = 0.5
+                if defect == "clip":
+                    data["clip"][0][1] = 2
+                target.write_text(json.dumps(data))
+            record["files"][target.name] = digest(target)
+            manifest.write_text(json.dumps(record))
+            with self.subTest(defect=defect), self.assertRaisesRegex(ValueError, "Field study"):
+                check_studio(self.base, load, digest)
+            target.write_text(raw)
+            record["files"][target.name] = digest(target)
+        manifest.write_text(json.dumps(record))
+        check_studio(self.base, load, digest)
+
 
     def test_publication_rejects_lost_extrema_and_altered_assets(self):
         from publication_reference import ID, check_studio

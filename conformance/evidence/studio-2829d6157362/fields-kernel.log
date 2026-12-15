@@ -1,0 +1,7 @@
+Rust e9a6effcfa5e9a1e3bef8bf3b40b4ca14e71dcf5
+2394 passed, 0 failed, 1 ignored
+Ignored · crates/flowg-ingest-gguf/src/lib.rs - (line 14)
+WASM c3eb7bc604690f8b6c9a667a338aee30df7c0c0cd201fa7eefed84b4186aecae
+PASS 12 temperatures, 36 vector components, six slice heights, metre and centimetre equivalence
+PASS 5525 temperatures and 16575 components, max error 5.684341886080802e-14
+PASS 8 invalid field definitions rejected

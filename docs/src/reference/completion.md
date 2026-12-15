@@ -1,12 +1,12 @@
 # JMax completion tracker
 
-**69.2% verified** · 83 of 120 criteria · 37 remaining · 2026-12-15
+**70% verified** · 84 of 120 criteria · 36 remaining · 2026-12-15
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
 Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.
 
-51 workflows passed on 0.1.31. 2 additional workflows passed in Studio. 30 retain earlier evidence and await a new run. Each workflow counts once.
+51 workflows passed on 0.1.31. 3 additional workflows passed in Studio. 30 retain earlier evidence and await a new run. Each workflow counts once.
 
 ## Release history
 
@@ -50,6 +50,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [0.1.31](https://github.com/openIE-dev/jmax/releases/tag/v0.1.31) · 51 verified on this release | 81/120 | 67.5% | — | — |
 | [studio-bf502d9c9aee](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-bf502d9c9aee) · Studio only | 82/120 | 68.3% | [M04](#track-m) | — |
 | [studio-a9926c074714](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-a9926c074714) · Studio only | 83/120 | 69.2% | [M05](#track-m) | — |
+| [studio-2829d6157362](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-2829d6157362) · Studio only | 84/120 | 70% | [M03](#track-m) | — |
 
 [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
@@ -58,7 +59,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | Phase | Verified | Progress |
 |---|---:|---:|
 | 1 · Foundations | 16/25 | 64% |
-| 2 · Scientific workflows | 41/50 | 82% |
+| 2 · Scientific workflows | 42/50 | 84% |
 | 3 · Extension and scale | 21/30 | 70% |
 | 4 · Customer studies | 5/10 | 50% |
 | 5 · Independent acceptance | 0/5 | 0% |
@@ -79,7 +80,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [J · AI scientific assistant](#track-j) | MCP · JMax | 1/5 | 20% |
 | [K · Studio and debugging](#track-k) | MATLAB · Julia · RStudio | 2/5 | 40% |
 | [L · Notebooks and reports](#track-l) | Mathematica · Jupyter · Quarto | 4/5 | 80% |
-| [M · Visualization](#track-m) | Makie · MATLAB · ggplot2 | 4/5 | 80% |
+| [M · Visualization](#track-m) | Makie · MATLAB · ggplot2 | 5/5 | 100% |
 | [N · Signals and communications](#track-n) | MATLAB · Octave | 5/5 | 100% |
 | [O · RF networks and instruments](#track-o) | MATLAB RF Toolbox · ThermoEdge | 3/5 | 60% |
 | [P · Energy and harvesting](#track-p) | ThermoEdge · MATLAB | 5/5 | 100% |
@@ -241,13 +242,13 @@ Phase 2 · Inputs from [K](#track-k) · [All workstreams](#workstreams)
 
 <a id="track-m"></a>
 
-### M · Visualization — 80%
+### M · Visualization — 100%
 
 Phase 2 · Inputs from [B](#track-b) · [All workstreams](#workstreams)
 
 - **M01 · Verified · 100%** — Render RF planes, rotate the sphere, move markers and export CSV and SVG on desktop and mobile. Verified on 0.1.31. [Production tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/live-170cf7c93381.txt#L47)
 - **M02 · Verified · 100%** — Create linked histograms, scatterplots, distributions and uncertainty bands from a typed table using composable layers and scales. Verified on 0.1.31. [Candidate tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/web-170cf7c93381.txt#L38) [Production tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/live-170cf7c93381.txt#L38) [Deployed files](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/site-170cf7c93381.log#L1)
-- **M03 · Open · 0%** — Explore 3D surfaces, volumes and vector fields with slicing, physical units, clipping, picking and deterministic camera export.
+- **M03 · Verified · 100%** — Explore 3D surfaces, volumes and vector fields with slicing, physical units, clipping, picking and deterministic camera export. Verified on studio-2829d6157362. Studio only. Thermal volume, three slice axes, clipped picks and camera replay. [Temperature and velocity](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-kernel.log) [Field replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-browser.log) [Studio files](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-site.log) [Phone picks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-390-results.json) [Desktop picks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-1350-results.json) [Saved camera](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-390-camera.json) [Clipped slice](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-1350-slice.svg) [Volume](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-1350-volume.png) [Vectors](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-390-vectors.png) [Surface](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-1350-surface.png)
 - **M04 · Verified · 100%** — Compare high-dimensional Smith projections with reversible coordinates, uncertainty regions and linked frequency and power views. Verified on studio-bf502d9c9aee. Studio only. Synthetic sweep with signed bounds and reversible coordinates. [Offline replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-offline.log) [Rust and WebAssembly](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-kernel.log) [Linked views](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-browser.log) [Live files](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-site.log) [Phone CSV](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-390.csv) [Desktop CSV](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-1350.csv) [Phone inverses](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-390.json) [Desktop inverses](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-1350.json)
 - **M05 · Verified · 100%** — Verify publication-quality SVG, PNG, PDF and accessible data tables plus interactive navigation at a million samples. Verified on studio-a9926c074714. Studio only. Million-sample line navigation, linked table and three figure formats. [Browser and export checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-browser.log) [Live files](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-site.log) [Phone measurements](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-390-measure.json) [Desktop measurements](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-1350-measure.json) [Full SVG](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-1350-full.svg) [Detail PDF](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-390-zoom.pdf) [Multi-series PNG](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-390-units.png)
 

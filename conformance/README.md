@@ -124,6 +124,10 @@ The [0.1.29 replay](partial/0.1.29/) adds H04 and repeats 49 prior workflows. Th
 
 Use the opt-in `jmax eval --digits` path for this study. Default notebook arithmetic is unchanged. The tested grammar and supported transform families are bounded. A verified polynomial root disk certifies its enclosed root count. It does not establish the domain of an arbitrary symbolic expression.
 
+### 3D fields after 0.1.31
+
+[Field exploration](../docs/src/reference/fields.md) adds M03 in Studio. The [manifest](fields.json) records the kernel and web revisions, source digests and browser output. The [validator](field_reference.py) recomputes the projected positions and depths in the clipped slice. The 0.1.31 native score is unchanged.
+
 ### Studio line charts after 0.1.31
 
 The [million-sample study](../docs/src/reference/publication.md) adds M05 in Studio. The [manifest](publication.json) pins the original downloads and the [replay scripts](../examples/conformance/development/million/). The ledger checks the sample coordinates of every exported transient vertex and validates the window bounds and extrema against the analytic curve. The browser and rendering checks run separately. The earlier M04 snapshot remains in the history.

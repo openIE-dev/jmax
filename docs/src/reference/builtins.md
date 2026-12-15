@@ -151,7 +151,9 @@ An empty vector, nested matrix, scalar operand, nonfinite sample or nonfinite re
 | `plot bar data` | Bar chart. |
 | `plot histogram data` | Histogram with automatic binning. |
 | `plot heatmap matrix` | Heatmap with Viridis colormap. |
-| `plot surface matrix` | 3D surface plot. |
+| `plot surface matrix` | [3D height plot](./fields.md) with index coordinates. |
+| `plot surface x,y,matrix` | Height plot on ascending coordinate vectors. |
+| `plot surface x,y,z,t` | Rectilinear scalar volume with movable slices. Add `vx,vy,vz` for vectors. |
 | `plot contour matrix` | Contour plot with marching squares. |
 | `plot boxplot data` | Box-and-whisker plot. |
 | `plot violin data` | Violin plot with KDE. |

@@ -1240,30 +1240,27 @@ def render(base=BASE):
             # Record the distinct cumulative score before later releases replace any evidence.
             partial.append((version, [r.copy() for r in rows], sum(v == version for v in origins.values())))
             if version == "0.1.31":
-                from smith_reference import ID, LABELS, check_studio
-                smith = check_studio(base, load, digest)
-                date = max(date, smith["tested"])
-                row = next(r for r in rows if r["id"] == "M04")
-                require(row["state"] == "open", "Conflicting Smith study")
-                study_labels.update(LABELS)
-                root = f"{REPO}/blob/main/conformance/evidence/{ID}"
-                row.update(credit=1, completion="100%", state="verified",
-                           note="Studio only. Synthetic sweep with signed bounds and reversible coordinates.",
-                           evidence=" ".join(f"{root}/{name}" for name in LABELS))
-                origins["M04"] = ID
-                partial.append((ID, [r.copy() for r in rows], 1))
-                from publication_reference import ID as chart_id, LABELS as chart_labels, check_studio as check_chart
-                chart = check_chart(base, load, digest)
-                date = max(date, chart["tested"])
-                row = next(r for r in rows if r["id"] == "M05")
-                require(row["state"] == "open", "Conflicting publication study")
-                study_labels.update(chart_labels)
-                root = f"{REPO}/blob/main/conformance/evidence/{chart_id}"
-                row.update(credit=1, completion="100%", state="verified",
-                           note="Studio only. Million-sample line navigation, linked table and three figure formats.",
-                           evidence=" ".join(f"{root}/{name}" for name in chart_labels))
-                origins["M05"] = chart_id
-                partial.append((chart_id, [r.copy() for r in rows], 1))
+                import smith_reference
+                import publication_reference
+                import field_reference
+                # Studio studies have their own web revisions. Keep every snapshot
+                # so a later browser capability never backdates a native release.
+                studies = [
+                    ("M04", smith_reference, "Synthetic sweep with signed bounds and reversible coordinates."),
+                    ("M05", publication_reference, "Million-sample line navigation, linked table and three figure formats."),
+                    ("M03", field_reference, "Thermal volume, three slice axes, clipped picks and camera replay."),
+                ]
+                for key, module, note in studies:
+                    record = module.check_studio(base, load, digest)
+                    date = max(date, record["tested"])
+                    row = next(r for r in rows if r["id"] == key)
+                    require(row["state"] == "open", f"Conflicting Studio study for {key}")
+                    study_labels.update(module.LABELS)
+                    root = f"{REPO}/blob/main/conformance/evidence/{module.ID}"
+                    row.update(credit=1, completion="100%", state="verified", note="Studio only. " + note,
+                               evidence=" ".join(f"{root}/{name}" for name in module.LABELS))
+                    origins[key] = module.ID
+                    partial.append((module.ID, [r.copy() for r in rows], 1))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()

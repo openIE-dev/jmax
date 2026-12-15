@@ -4,6 +4,8 @@
 
 > **Recompute results that used indexed writes inside functions.** JMax 0.1.18 could ignore an assignment such as `x[0] = 9` and return the old value. Version 0.1.19 rejects this operation. Upgrade to 0.1.31 and rerun the original script. [Reproduce the issue and verify the fix](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
 
+[Explore a 3D thermal field](https://charlot-lang.dev/studio/?example=thermal). [Inspect temperature and velocity, clip a slice and replay a camera](https://openie-dev.github.io/jmax/reference/fields.html).
+
 [Find the peak in one million samples](https://charlot-lang.dev/studio/?example=transient). [Inspect individual values and export the visible range](https://openie-dev.github.io/jmax/reference/publication.html).
 
 [Explore Smith power bounds in Studio](https://charlot-lang.dev/studio/?example=smith-power). [Recover a sweep from the exported coordinates](https://openie-dev.github.io/jmax/reference/smith.html).

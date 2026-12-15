@@ -1,0 +1,7 @@
+Studio 2829d61573628e0bd00f273adebdffc5ecd3ac5d
+Candidate · 151 passing checks
+JMax browser PASS
+Production · independent Chromium replay of https://charlot-lang.dev/studio/?example=thermal
+PASS fields, clipping, front pick, three slices and fresh camera replay 390
+PASS fields, clipping, front pick, three slices and fresh camera replay 1350
+The camera and slice downloads matched across the two viewports and matched the candidate.

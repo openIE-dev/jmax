@@ -1,0 +1,37 @@
+{
+  "tested": "2026-12-15",
+  "web": "2829d61573628e0bd00f273adebdffc5ecd3ac5d",
+  "rust": "e9a6effcfa5e9a1e3bef8bf3b40b4ca14e71dcf5",
+  "wasm": "c3eb7bc604690f8b6c9a667a338aee30df7c0c0cd201fa7eefed84b4186aecae",
+  "scope": "eb92f72100449726a52b3ec05fce69963357081bfca93705587701be4fedd138",
+  "sources": {
+    "grid.jm": "46ee236647ea7aebaac053b71251baccda81cd3124b233b1a809755b5a83fd29",
+    "thermal.jm": "370ea845f72810a6b91d6aec4031f20a96f9af5ac8561d23d93da308affb619b",
+    "kernel-check.mjs": "797de1b83a1ceeae058bbddba0d0f62c428cd9612cb23bc8acd8e591a8bfa6d7",
+    "fields.mjs": "fdf6aeda4c34f96d9c27e9b0d798114b7bf7cefa4043f80c4b058c14ebe05dee",
+    "field-model.js": "c8ed88472f5c82ba2c42ff1008aa26e0844b5d996f1776dcf65aadba97a2616f",
+    "field-volume.js": "f231afbab9f9d674612593ee71d5839c0b002126ae8a20b05a64a8a159cfe626",
+    "run.mjs": "b364e4e5a6fb0a6cb14288ca82c3e94f0f52d034ac0005cb777f53b348bac969"
+  },
+  "files": {
+    "fields-1350-camera.json": "5c03646022a4ce22a7aeefe25814d22b978149f021ca50e13377fa96682f99a7",
+    "fields-1350-replay.png": "5b1ddae882f1c1ba9eb866aff0f621102ffea80e2e51cbe365095e1b2dc07046",
+    "fields-1350-results.json": "76e9e972b55590e818763516841c625140b733c23ba5dcb76fc13843e7f69657",
+    "fields-1350-slice.png": "652d1ee64348ab68cebf09ea734fc4482e96048bfcdc0c9f952e906b0f84cb81",
+    "fields-1350-slice.svg": "0003d39f5facf552a38c4374f04b28ee88321672458af808ec38adc04bcf08b6",
+    "fields-1350-surface.png": "713fa16d700dfb12ca594dc80653f5561b02a941369d64dff149bcaae86dd5e1",
+    "fields-1350-vectors.png": "1ffd6b22a69b97fb3680cb32b50008ff33aa65e5035b9ad336c9fa3a9457de09",
+    "fields-1350-volume.png": "87d865dd108f62e402d3020c4051068dfd77d174977e6f4236beee8b753c6745",
+    "fields-390-camera.json": "5c03646022a4ce22a7aeefe25814d22b978149f021ca50e13377fa96682f99a7",
+    "fields-390-replay.png": "3867db8992dc1715ea8a3fbb7d3de358d4359c6c6163e6d81c9187f3a5833aeb",
+    "fields-390-results.json": "f89a775df830cac552e947d3e23fb8304870dd30977f9dcc813d7c1df4622782",
+    "fields-390-slice.png": "9f8b30b90b1e196ac2d9106121d8b7f67391bac2dd1296c9ffea4f7a083861df",
+    "fields-390-slice.svg": "0003d39f5facf552a38c4374f04b28ee88321672458af808ec38adc04bcf08b6",
+    "fields-390-surface.png": "c0f108f0c29784fad38a794b4819119a5ff3f9e40890964d5b7b705a84fdf495",
+    "fields-390-vectors.png": "cc29d58637980d905546fb9eb013f9b19068f23e844e32a102e418d9a49d3b1f",
+    "fields-390-volume.png": "819ec22c4610458dac071556e6902854fd24e12eda65f016ec3a990bd374c5fa",
+    "fields-browser.log": "e055049bd528e1d512b10e205f7a9f674ac5d336998b8338d03644c346a245e6",
+    "fields-kernel.log": "d2ed7ff2ce90478f0a9fc65e5ed9a01659b65c917954e0ba49580d2046b8fd1e",
+    "fields-site.log": "508b7df4b47fcc9ba16428d01301de7498c7d79a251b8a8caefbb808605ad558"
+  }
+}
