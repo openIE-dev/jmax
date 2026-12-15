@@ -33,6 +33,9 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16) · [sdk-v0.1.0](https://github.com/openIE-dev/jmax/releases/tag/sdk-v0.1.0) | 66/120 | 55% | [S04](#track-s) | — |
 | [0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16) · [pkg-v0.2.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0) | 67/120 | 55.8% | [S03](#track-s) | — |
 | [0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16) | 68/120 | 56.7% | [K04](#track-k) | — |
+| [0.1.17](https://github.com/openIE-dev/jmax/releases/tag/v0.1.17) · 40 verified on this release | 69/120 | 57.5% | [C05](#track-c) | — |
+| [0.1.18](https://github.com/openIE-dev/jmax/releases/tag/v0.1.18) · 40 verified on this release | 70/120 | 58.3% | [B04](#track-b) | — |
+| [0.1.19](https://github.com/openIE-dev/jmax/releases/tag/v0.1.19) · 40 verified on this release | 70/120 | 58.3% | — | — |
 
 [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 

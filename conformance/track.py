@@ -1091,7 +1091,7 @@ def tally(group):
     return n, len(group), f"{n/len(group):.1%}".replace(".0%", "%")
 
 
-def history(base, current):
+def history(base, current, partial=()):
     records = []
     for path in (base / "history").glob("*/baseline.json"):
         _, meta, rows = score(base, path.parent)
@@ -1113,6 +1113,10 @@ def history(base, current):
         for revision, previous in revisions.get(version, []):
             timeline.append((version, previous, " · web " + revision[:8]))
         timeline.append((version, rows, ""))
+    for version, rows, tested in partial:
+        require(tuple(map(int, version.split("."))) > tuple(map(int, timeline[-1][0].split("."))),
+                "Partial releases must follow the full baseline in order")
+        timeline.append((version, rows, f" · {tested} verified on this release"))
     for version, rows, suffix in timeline:
         a,b,percent = tally(rows)
         ids = {r["id"] for r in rows if r["credit"]}
@@ -1133,6 +1137,7 @@ def render(base=BASE):
     plan, meta, baseline = score(base)
     rows = [r.copy() for r in baseline]
     study_labels = {}
+    partial = []
     coverage = ""
     date = meta["tested"]
     if meta["version"] == "0.1.16":
@@ -1171,6 +1176,8 @@ def render(base=BASE):
                 elif current["credit"] and row["state"] != "regressed":
                     row.update(current)
                     origins[key] = version
+            # Record the distinct cumulative score before later releases replace any evidence.
+            partial.append((version, [r.copy() for r in rows], sum(v == version for v in origins.values())))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
@@ -1194,7 +1201,7 @@ def render(base=BASE):
         "Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. "
         "A library check earns credit only for the library behavior it names.", "",
         coverage, "",
-        *history(base, (meta["version"], baseline)), "",
+        *history(base, (meta["version"], baseline), partial), "",
         "[Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)", "",
         "## Delivery phases", "", "| Phase | Verified | Progress |", "|---|---:|---:|"
     ]

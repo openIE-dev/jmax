@@ -657,6 +657,17 @@ class Coverage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Unreviewed evidence"):
             score(self.base)
 
+    def test_history_includes_cumulative_partial_scores(self):
+        lines = render(self.base)["completion.md"].splitlines()
+        def record(version):
+            found = [line for line in lines if line.startswith(f"| [{version}](")]
+            self.assertEqual(len(found), 1)
+            self.assertIn("40 verified on this release", found[0])
+            return [field.strip() for field in found[0].split("|")[2:-1]]
+        self.assertEqual(record("0.1.17"), ["69/120", "57.5%", "[C05](#track-c)", "—"])
+        self.assertEqual(record("0.1.18"), ["70/120", "58.3%", "[B04](#track-b)", "—"])
+        self.assertEqual(record("0.1.19"), ["70/120", "58.3%", "—", "—"])
+
     def test_history_is_recomputed(self):
         old = self.base/'history'/'0.1.7'/'results.json'
         archived = json.loads(old.read_text())
