@@ -2,6 +2,12 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.21, 2026-12-15
+
+- Parse calendar dates, compute day offsets and declare ordered categorical levels. Use typed keys for joins, sorting and filtering.
+- Compute grouped trailing statistics and pivot tables with stable ties, missing measurements and unused levels.
+- [Explore station telemetry](https://charlot-lang.dev/studio/?example=telemetry) and export typed JSON or CSV. [Compare five tables with R 4.5.2](examples/stations/).
+
 ## 0.1.20, 2026-12-15
 
 - Write through an index, a slice or a vector of destinations. Overlapping writes read a snapshot and repeated destinations use the last supplied value.

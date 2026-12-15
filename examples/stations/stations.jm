@@ -1,0 +1,12 @@
+let raw = read_csv("sample,station,day,band,mw\n1,001,2024-03-01,mid,8\n2,002,2024-02-28,low,3\n3,001,2024-02-28,mid,4\n4,001,2024-02-29,low,\n5,002,2024-02-29,mid,7\n6,001,2024-03-01,mid,10\n7,003,2024-03-02,low,12\n8,002,2024-03-02,low,5")
+let sites = read_csv("station,label\n001,North\n002,Sud\n004,West")
+let dated = as_date(raw, "day")
+let typed = factor(dated, "band", "mid", "low", "high")
+let joined = join_on(typed, sites, "station", "left")
+let elapsed = day_offsets(joined, "day", "2024-02-28", "days")
+let windows = grouped_window(elapsed, "station", "day", "mw", 2, "mean", "window")
+let calendar = as_date(read_csv("day,flag\n2024-02-29,1\n2024-03-02,2"), "day")
+let codes = factor(read_csv("band,code\nmid,8\nhigh,9"), "band", "mid", "low", "high")
+let marked = join_on(join_on(typed, calendar, "day", "left"), codes, "band", "left")
+let summary = pivot(joined, "station", "band", "mw", "mean")
+summary

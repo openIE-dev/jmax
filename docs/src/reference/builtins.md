@@ -224,3 +224,18 @@ See [copies, views and writes](./arrays.md#copies-views-and-writes) for usage an
 | `copy(x)` | Take a snapshot of the current value. |
 | `let v = view(x[1:])` | Share updates with a named array over the selected positions. |
 | `for y in live(x):` | Read the current value at each step of a fixed-length vector loop. |
+
+## Typed tables
+
+Start with the [station telemetry example](./parity.md#station-telemetry). Each transform returns a table. Quote column names and statistics.
+
+| Form | Meaning |
+|---|---|
+| `as_date(t,"day")` | Convert ISO YYYY-MM-DD text to Gregorian dates. Empty entries stay missing. Invalid days raise an error. |
+| `factor(t,"band","mid","low","high")` | Declare distinct levels in comparison order. Include every observed category. |
+| `day_offsets(t,"day","2024-02-28","days")` | Append a signed day count relative to the origin. |
+| `join_on(t,sites,"station","left")` | Match on a shared key with the same type and factor order. Fill or remove missing keys first. Also accepts `inner` and `outer`. |
+| `grouped_window(t,"station","day","mw",2,"mean","window")` | Sort by group and order key with stable ties. Aggregate the current and preceding rows within the group, skipping missing measurements. |
+| `pivot(t,"station","band","mw","mean")` | Use the first key for rows and the second for columns. Keep declared levels and leave absent combinations missing. |
+
+Window width must be a positive integer. The row count times the smaller of width and row count may be at most 5,000,000. Pivot output is limited to 50 columns including the row key and 50,000 cells. Choose distinct output names.
