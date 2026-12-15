@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-bb8da0eb.js";
+            window.path_to_searchindex_js = "../searchindex-83c1123c.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-66ba242f.js"></script>
@@ -193,6 +193,10 @@
 </blockquote>
 <p><a href="./blueprint.html">Completion blueprint</a> · <a href="./completion.html">Percentage tracker</a></p>
 <p>JMax targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.</p>
+<h2 id="restore-a-shared-study"><a class="header" href="#restore-a-shared-study">Restore a shared study</a></h2>
+<p><a href="https://charlot-lang.dev/notebook/">Open Notebook</a> and choose <strong>History</strong>. In the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history">signed example</a>, the owner and an editor each change the radio load. The reviewer compares both versions against the original, accepts the 4 W load and keeps the 12 s duration and 60 J budget. The result is 12 J. Restoring the initial calculation brings back the 30 J reserve while keeping the editor revocation.</p>
+<p>This workflow uses signed files. The owner authorizes specific browser keys to propose changes, reviews changes and signs revisions. Confirm the latest fingerprint separately. Everyone with a file can read its entire history. Save both the history and offline engine. Keep the signing profile intact, since a backup restores the calculation but cannot recover a lost private key.</p>
+<p>The offline runner needs Node 22 or newer. It checks the fingerprint and signatures, recomputes the selected revision in the pinned Rust WebAssembly environment and checks the result digest. The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history">test files and recovery commands</a> include source export and an independently implemented signature check.</p>
 <h2 id="inspect-a-radio-power-budget"><a class="header" href="#inspect-a-radio-power-budget">Inspect a radio power budget</a></h2>
 <p><a href="https://charlot-lang.dev/studio/?example=debug">Open the script</a> and choose <strong>Debug</strong>. Select line 4, enter <code>watts &gt; 1.0</code> under <strong>Breakpoints</strong>, add <code>watts * seconds</code> under <strong>Watches</strong>, then choose <strong>Continue</strong>. The first call uses 24 J and the second uses 39 J. Select the caller in <strong>Call stack</strong> to find the 36 J budget. Step out and over to see the 3 J shortfall.</p>
 <p>Studio records one deterministic script in a separate worker. It compares the result or error with a fresh run before showing the trace. <strong>Back</strong> and <strong>Restart</strong> move through recorded steps. <strong>Edit line</strong> selects the statement in the editor for a fresh run. The 15-second worker limit, 2,048-step trace limit and compact previews make this suitable for small reproductions. <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger">Trigger an assertion and replay the browser test</a>.</p>
