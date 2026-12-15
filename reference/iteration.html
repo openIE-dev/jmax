@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a3829b0a.js";
+            window.path_to_searchindex_js = "../searchindex-653f3177.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-ec7f17a1.js"></script>
@@ -198,7 +198,7 @@ while n &lt; 4:
   n += 1
 n
 </code></pre>
-<p>This returns 4. Define each accumulator before the loop. The current loop body accepts local bindings and assignments to named variables. Nested statements, conditional branches within the body, <code>break</code>, <code>continue</code>, indexed assignments and early returns are unsupported. Use the filter in a comprehension for conditional selection.</p>
+<p>This returns 4. Define each accumulator before the loop. Loop bodies accept local bindings, assignments, indexed updates and conditional branches. A normal vector loop reads a snapshot. <a href="./arrays.html#choose-what-a-loop-sees">Use live iteration</a> to observe changes to upcoming elements. Nested loops, <code>break</code>, <code>continue</code> and early returns remain unsupported.</p>
 <h2 id="iterate-without-creating-an-input-vector"><a class="header" href="#iterate-without-creating-an-input-vector">Iterate without creating an input vector</a></h2>
 <div class="table-wrapper">
 <table>

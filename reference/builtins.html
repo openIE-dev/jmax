@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a3829b0a.js";
+            window.path_to_searchindex_js = "../searchindex-653f3177.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-ec7f17a1.js"></script>
@@ -458,6 +458,20 @@ convolve(x,h)
 <tbody>
 <tr><td><code>convert(v, from, to)</code></td><td>Dimensional unit conversion with compound units and metric prefixes.</td></tr>
 <tr><td><code>Quantity{value, dim}</code></td><td>Dimension-tracked arithmetic (SI base dimensions).</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="array-updates"><a class="header" href="#array-updates">Array updates</a></h2>
+<p>See <a href="./arrays.html#copies-views-and-writes">copies, views and writes</a> for usage and bounds.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Form</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>copy(x)</code></td><td>Take a snapshot of the current value.</td></tr>
+<tr><td><code>let v = view(x[1:])</code></td><td>Share updates with a named array over the selected positions.</td></tr>
+<tr><td><code>for y in live(x):</code></td><td>Read the current value at each step of a fixed-length vector loop.</td></tr>
 </tbody>
 </table>
 </div>
