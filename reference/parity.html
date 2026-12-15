@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-2b54d313.js";
+            window.path_to_searchindex_js = "../searchindex-b343436a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3004ef0c.js"></script>
@@ -253,6 +253,9 @@ let margins = 105.0 - 10.0 - loss
 <h2 id="harvesting-storage-and-reporting-duty"><a class="header" href="#harvesting-storage-and-reporting-duty">Harvesting, storage and reporting duty</a></h2>
 <p>Run the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/energy">energy study</a> to compare modeled thermal, vibration, optical and RF input ranges against startup thresholds. Separate simulations track hourly charge, leakage, usable capacity and brownouts. In the winter outage case, increasing panel rating from 1 to 2 mW with the same 16 mWh store and two reports per hour reduces lost service from 109 to 26 hours over fourteen days.</p>
 <p>The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/energy.log">independent comparison</a> checks every field of 27 designs. The top weighted score still falls 18 hours short of continuous service in the 72-hour outage. Inputs and costs are modeled. Field and procurement validation remain open.</p>
+<h2 id="path-margins-and-alert-delivery"><a class="header" href="#path-margins-and-alert-delivery">Path margins and alert delivery</a></h2>
+<p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/links">link comparison</a> studies eight paths. Under the stated loss allowances, the ground, aerial and low-orbit paths retain positive margins in the stress case. The tunnel, underwater and optical paths cross from positive to negative. Medium and geostationary orbits start below zero. Try raising an allowance or reducing an excess loss and replay the notebook.</p>
+<p>A separate experiment compares radio, free-space optical, acoustic, JANUS baseline timing and guided fiber over 100 metres. Each carries 16 useful bits. Persistent blockage can defeat all three attempts. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/links.log">calculation record</a> includes active energy, delivery probability, airtime and expected delivered bits. These results use assumed probabilities. They do not demonstrate JANUS conformance or measured availability.</p>
 <h2 id="numerical-boundaries"><a class="header" href="#numerical-boundaries">Numerical boundaries</a></h2>
 <p>Use the native 0.1.14 CLI for these examples. Each command accepts <code>--json</code>. Successful evaluations return <code>ok: true</code>. A numerical error returns a diagnostic, exits with code 2 and omits the result. CLI usage errors may print help on standard error.</p>
 <h3 id="integrate-through-an-endpoint-or-a-jump"><a class="header" href="#integrate-through-an-endpoint-or-a-jump">Integrate through an endpoint or a jump</a></h3>

@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-2b54d313.js";
+            window.path_to_searchindex_js = "../searchindex-b343436a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3004ef0c.js"></script>
@@ -218,6 +218,14 @@ n
 <p>Use <code>..</code> for an exclusive endpoint and <code>..=</code> to include an endpoint reached by the stride. Ranges require integers and a nonzero stride. Omitting the stride gives a forward step of one. A reversed interval with a positive stride is empty.</p>
 <p>A range stores its endpoints, step and endpoint rule. Each input is produced on demand. A comprehension collects accepted scalar results. The <code>sum</code> generator consumes terms directly and uses compensated floating-point accumulation. This generator form is specific to reductions in <code>sum</code>. It does not expose a resumable generator object.</p>
 <p>The interpreter allows up to 2,000,000 iteration steps per evaluation, counting rejected filter inputs too, and at most 1,000,000 collected results per comprehension. Exceeding either limit fails evaluation. Output storage grows with the number of collected results. The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-iteration.py">memory check</a> measures bounded outputs separately from the input range.</p>
+<h2 id="reading-a-saved-function-result"><a class="header" href="#reading-a-saved-function-result">Reading a saved function result</a></h2>
+<p>The <a href="https://charlot-lang.dev/playground/">browser engine</a> evaluates a shared function call once per execution frame. One variable can feed several expressions. Two separate calls still consume their own iteration budgets. A call in a comprehension runs again for each item.</p>
+<pre><code class="language-text">fn triangular(count: int) -&gt; float:
+  sum(k for k in 1..=count)
+let a = triangular(700000)
+[a,a,a]
+</code></pre>
+<p>The browser returns 245000350000 three times. The native 0.1.14 executable can reject this example with an iteration limit error because it repeats the call for each use. On that release, placing the sum directly in the binding avoids the extra evaluations. This distinction is covered by the <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/function-reuse.log">browser replay</a>.</p>
 <h2 id="choose-a-method-by-type"><a class="header" href="#choose-a-method-by-type">Choose a method by type</a></h2>
 <pre><code class="language-text">struct Voltage:
   value: float
