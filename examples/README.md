@@ -1,5 +1,7 @@
 # jmax examples
 
+[Statistical inference](inference/) compares two receiver designs and checks the results against base R.
+
 [Streaming queries](streaming/) filters a receiver log and compares bounded scans against SQLite.
 
 [Scientific datasets](datasets/) shows how to preserve array dimensions in five binary formats.

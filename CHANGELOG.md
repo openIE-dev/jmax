@@ -2,6 +2,11 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.25, 2026-12-15
+
+- [Compare measurements](examples/inference/) using exact and asymptotic tests, effect sizes, power, multiplicity adjustments and seeded bootstrap intervals.
+- Validate a batch before reporting results and keep local file access outside MCP.
+
 ## 0.1.24, 2026-12-15
 
 - [Filter and project typed CSV data](examples/streaming/) in a single pass. Rename fields, preserve units and use SQL null semantics.

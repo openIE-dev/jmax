@@ -4,9 +4,42 @@
 
 Use `jmax --help` to list commands and `jmax <command> --help` for their options.
 
+## Statistical inference
+
+Does a receiver redesign save power? [Download the study](https://github.com/openIE-dev/jmax/tree/v0.1.25/examples/inference) and run it from the example directory with the native CLI.
+
+```sh
+jmax infer paired.json
+```
+
+The 12 simulated pairs compare the baseline and candidate in milliwatts. The mean saving is 1.25 mW. The paired t interval at 95% runs from −0.237 to 2.737 mW. It includes zero, so this study alone cannot establish a saving. The Welch calculation treats the groups as independent for comparison. Use the paired result when the observations share a measurement condition.
+
+To run just one test, save this as `trial.json` and run `jmax infer trial.json`.
+
+```json
+{"schema":"jmax.inference.v1","analyses":{
+  "saving":{"method":"paired_t","x":[10,12,11,13],"y":[8,11,14,10],"level":0.95}
+}}
+```
+
+Results use the same names under `results` in `jmax.inference.result.v1`. Differences use x minus y. The tests are two-sided. Confidence levels default to 0.95 and range from 0.5 through 0.999999.
+
+| Method | Inputs and interpretation |
+|---|---|
+| `paired_t`, `welch_t` | Supply `x` and `y`. The paired effect divides the mean difference by the sample standard deviation of differences. Welch reports pooled Cohen’s d separately from the unequal-variance test. |
+| `wilcoxon` | Paired `x` and `y`. Positive signed rank sum with tied ranks averaged, zero differences dropped and a tie-adjusted normal approximation without continuity correction. |
+| `binomial` | `successes`, `trials` and `null` probability. Exact probability ordering with a Clopper–Pearson interval. |
+| `fisher` | A 2 × 2 `table` of counts. Exact conditional test with fixed margins and probability ordering. |
+| `pearson` | `observed` counts and positive `probabilities` summing to one. Check `small_expected` before relying on the chi-square approximation. |
+| `adjust` | A vector `p`. Bonferroni, Holm, Benjamini–Hochberg and Benjamini–Yekutieli adjustments preserve input order. |
+| `t_power` | `design` is `paired` or `two_sample`. Use `n` pairs or `n` observations per equal-sized group, standardized `effect` and `alpha` between 0.000001 and 0.5. Power includes both rejection tails. |
+| `bootstrap` | Paired `x` and `y`, unsigned 64-bit `seed` and `resamples`. The percentile interval uses linear interpolation (type 7). Set `trace` to true for replicate means and flat one-based indices in draw order. |
+
+One request accepts 1 to 64 named analyses in a regular JSON file up to 4 MiB. Samples, power design sizes and replicate counts range from 2 to 100,000. Exact tests allow up to 100,000 trials or total counts. Pearson accepts 2 to 1,000 categories. A batch may draw up to ten million indices, including at most 200,000 traced indices. Invalid inputs fail the whole batch. This command runs locally outside MCP.
+
 ## Streaming SQL queries
 
-Download [power.csv](https://github.com/openIE-dev/jmax/blob/v0.1.24/examples/streaming/power.csv) and [power.schema.json](https://github.com/openIE-dev/jmax/blob/v0.1.24/examples/streaming/power.schema.json) to the same directory. Find readings of at least 8.25 mW from stations other than 003.
+Download [power.csv](https://github.com/openIE-dev/jmax/blob/v0.1.25/examples/streaming_025/power.csv) and [power.schema.json](https://github.com/openIE-dev/jmax/blob/v0.1.25/examples/streaming_025/power.schema.json) to the same directory. Find readings of at least 8.25 mW from stations other than 003.
 
 ```sh
 jmax query power.csv selected.csv --sql "SELECT seq, station, mw AS power FROM power WHERE mw >= 8.25 AND station <> '003'"
@@ -30,7 +63,7 @@ Use `query` for a single [typed CSV](#typed-table-conversion) with its companion
 
 ## Scientific datasets
 
-Keep the axes of a receiver sweep intact while moving it between tools. Download [receiver.json](https://github.com/openIE-dev/jmax/blob/v0.1.24/examples/datasets_024/receiver.json). Each of the three frequencies has a power reading for two receivers and one time slot.
+Keep the axes of a receiver sweep intact while moving it between tools. Download [receiver.json](https://github.com/openIE-dev/jmax/blob/v0.1.25/examples/datasets_025/receiver.json). Each of the three frequencies has a power reading for two receivers and one time slot.
 
 ```sh
 jmax dataset receiver.json sweep.mat
@@ -60,7 +93,7 @@ Only array names, logical dimensions and finite binary64 values travel between f
 
 Move a typed table between CSV, JSON, Arrow IPC and Parquet with `jmax transcode`. Keep units, nested records and missing measurements together.
 
-Download [readings.json](https://github.com/openIE-dev/jmax/blob/v0.1.24/examples/exchange_024/readings.json) and run these commands in a new directory.
+Download [readings.json](https://github.com/openIE-dev/jmax/blob/v0.1.25/examples/exchange_025/readings.json) and run these commands in a new directory.
 
 ```sh
 jmax transcode readings.json sample.parquet
@@ -88,7 +121,7 @@ The native command accepts regular files up to 32 MiB, 100,000 rows, 256 fields 
 
 Unsupported inputs include Arrow streams, dictionary-typed Arrow fields, timestamps, decimals, maps, unsigned integers and nonfinite numbers. Use `jmax convert` for unit arithmetic. Transcoding preserves the unit label and leaves the measurement unchanged.
 
-[Reproduce the comparison with PyArrow](https://github.com/openIE-dev/jmax/tree/v0.1.24/examples/exchange_024).
+[Reproduce the comparison with PyArrow](https://github.com/openIE-dev/jmax/tree/v0.1.25/examples/exchange_025).
 
 ## Studio and notebooks
 

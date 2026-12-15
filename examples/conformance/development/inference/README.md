@@ -1,6 +1,6 @@
 # Reference tests for statistical inference
 
-F04 remains open. This folder supplies independent results from R 4.5.2 and a reproducible bootstrap index stream. It contains no results from a JMax release.
+For the F04 release comparison, see [the receiver study](../../../inference/). This reference folder supplies independent results from R 4.5.2 and a reproducible bootstrap index stream. It contains no results from a JMax release.
 
 ## Reproduction
 
