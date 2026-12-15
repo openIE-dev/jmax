@@ -1,0 +1,62 @@
+{
+  "schema": "jmax.diagram.v1",
+  "name": "Charge monitor",
+  "duration": 10,
+  "steps": 80,
+  "blocks": [
+    {
+      "id": "b1",
+      "label": "Source",
+      "x": 26,
+      "y": 40,
+      "kind": "source",
+      "unit": "mW",
+      "value": 500
+    },
+    {
+      "id": "b2",
+      "label": "Gain",
+      "x": 224,
+      "y": 40,
+      "kind": "gain",
+      "unit": "W",
+      "value": 0.8,
+      "factor": "1"
+    },
+    {
+      "id": "b3",
+      "label": "Integrator",
+      "x": 422,
+      "y": 40,
+      "kind": "integrator",
+      "unit": "J",
+      "value": 2
+    },
+    {
+      "id": "b4",
+      "label": "Scope",
+      "x": 620,
+      "y": 205,
+      "kind": "scope",
+      "unit": "mWh",
+      "value": 0
+    }
+  ],
+  "wires": [
+    {
+      "from": "b1",
+      "to": "b2",
+      "port": "a"
+    },
+    {
+      "from": "b2",
+      "to": "b3",
+      "port": "a"
+    },
+    {
+      "from": "b3",
+      "to": "b4",
+      "port": "a"
+    }
+  ]
+}

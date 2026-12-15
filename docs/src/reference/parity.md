@@ -406,13 +406,40 @@ A capture holds up to 512 frames. Files are limited to 9 MiB, lines to 16 KiB of
 
 Keep the tab visible. The target is a nearest-rank 95th percentile of at most 120 ms per mode. Timing CSV measures from receipt of the complete line in the browser, or dispatch of a generated or replayed frame, through two animation-frame callbacks around the updated display. This includes browser processing and queueing. Receiver acquisition, line transmission and physical screen latency are outside the measurement. The automated check uses a simulated serial port with split lines in Chromium and exercises the actual decoder, Rust WebAssembly kernel, plots, export and replay.
 
-### I/Q measurements for Studio 61a6d71b5f48
+### I/Q measurements for Studio e3a94f8b4802
 
 | Build | Width | Generated p95 | Simulated port p95 | Replay p95 |
 |---|---:|---:|---:|---:|
-| Candidate | 390 px | 31.7 ms | 33.5 ms | 30.7 ms |
-| Candidate | 1350 px | 34.8 ms | 33.6 ms | 34.0 ms |
-| Production | 390 px | 34.0 ms | 32.9 ms | 31.4 ms |
-| Production | 1350 px | 33.0 ms | 32.5 ms | 31.5 ms |
+| Candidate | 390 px | 37.8 ms | 34.1 ms | 38.4 ms |
+| Candidate | 1350 px | 45.3 ms | 37.4 ms | 46.8 ms |
+| Production | 390 px | 39.0 ms | 39.5 ms | 35.2 ms |
+| Production | 1350 px | 45.1 ms | 50.5 ms | 36.6 ms |
 
-[Raw timings and all 256 spectral bins](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/iq-61a6d71b5f48.json) cover 48 generated frames, 24 simulated port frames and 24 replay frames in each row. The reference is a direct transform of two ideal complex tones. Each calibrated bin must agree within 0.00001 dB.
+[Raw timings and all 256 spectral bins](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/iq-e3a94f8b4802.json) cover 48 generated frames, 24 simulated port frames and 24 replay frames in each row. The reference is a direct transform of two ideal complex tones. Each calibrated bin must agree within 0.00001 dB.
+
+## Simulate a block model
+
+Open [Studio](https://charlot-lang.dev/studio/) and select **Block model** in Explorer. The first model charges a battery from a solar panel. Pick Battery or Power in the scope menu to inspect the two traces. The [example files and Python comparison](https://github.com/openIE-dev/jmax/tree/main/examples/diagram) also cover negative feedback and rebuilding a graph from a blank canvas.
+
+Each wire carries a real scalar. Select the two ports in either order. You can fan an output out to multiple inputs. Each input takes a single driver. Inspect a block to change its units or replace a wire. A scope displays the signal in its chosen unit. The CSV includes every scope in block ID order. Save a model alongside its CSV to preserve the meaning of those IDs.
+
+| Block | Rule |
+|---|---|
+| Source | Emit a constant in the output unit. |
+| Step | Emit zero before the step time and the specified height from that time onward. |
+| Gain | Multiply the input by a number and a unit, such as 0.8 Hz for a response rate. Use 1 for a dimensionless multiplier. |
+| Difference | Subtract input B from input A. Both must match the output dimension. |
+| Integrator | Accumulate the input over seconds, starting at the specified initial state in output units. |
+| Scope | Display and export a converted signal. This block has no output port. |
+
+The Rust engine converts to SI before evaluating the graph. A power input can integrate to energy, so W into J is valid. An energy signal can display in Wh. An attempt to display that signal in V identifies the conflicting ports and suppresses export. Edits invalidate old traces. Keep the tab open to use Undo or Redo. Save a separate `.jmdg` file to transfer a diagram.
+
+### Solver and file format
+
+The engine orders blocks by their dependencies. Integrators supply state at each stage, allowing continuous feedback. Purely algebraic cycles produce an error. Classical fourth-order Runge–Kutta updates all states together. The engine splits steps at source discontinuities, applies the old source value up to the boundary and reports the new value there. The CSV samples the uniform output grid, including both endpoints. For a fast transient, increase the step count and check convergence. This fixed-step implementation has no adaptive error estimate, multirate scheduler or general zero-crossing detector.
+
+The JSON schema identifier is `jmax.diagram.v1`. The root contains `schema`, `name`, `duration` in seconds, `steps`, `blocks` and `wires`. Blocks have an ID such as `b1`, a label, integer coordinates `x` and `y`, a lowercase kind, unit and numeric value. Steps add `at` in seconds and gains add `factor` for the multiplier unit. A wire names its source and destination by ID in `from` and `to` with destination `port` set to `a` or, for subtraction, `b`. Each non-scope block has one output. A bad schema, duplicate driver or missing block reference leaves the current diagram intact.
+
+Limits are 128 KiB per file, 64 blocks, 128 wires, 16 scopes, 1–4096 steps and a duration from 1 ns through 10⁹ s. Layout coordinates span 0–3000 horizontally and 0–2000 vertically. Inputs may be disconnected in a draft. Connect them before running. The browser check covers saving, local restoration, reopening the file, moving blocks, correcting a unit error and comparing all 523 sample times across the three models. Independent cross-tool and hardware qualification remain open.
+
+[Candidate and production traces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-e3a94f8b4802.json) · [Graph build and file replays](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-e3a94f8b4802.log)

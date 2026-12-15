@@ -1,0 +1,81 @@
+{
+  "schema": "jmax.diagram.v1",
+  "name": "Voltage tracking",
+  "duration": 10,
+  "steps": 200,
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "source",
+      "label": "Setpoint",
+      "x": 24,
+      "y": 44,
+      "unit": "V",
+      "value": 3
+    },
+    {
+      "id": "b2",
+      "kind": "difference",
+      "label": "Error",
+      "x": 228,
+      "y": 44,
+      "unit": "V",
+      "value": 0
+    },
+    {
+      "id": "b3",
+      "kind": "gain",
+      "label": "Response",
+      "x": 432,
+      "y": 44,
+      "unit": "V/s",
+      "value": 0.8,
+      "factor": "Hz"
+    },
+    {
+      "id": "b4",
+      "kind": "integrator",
+      "label": "Voltage",
+      "x": 636,
+      "y": 44,
+      "unit": "V",
+      "value": 2
+    },
+    {
+      "id": "b5",
+      "kind": "scope",
+      "label": "Output",
+      "x": 636,
+      "y": 212,
+      "unit": "V",
+      "value": 0
+    }
+  ],
+  "wires": [
+    {
+      "from": "b1",
+      "to": "b2",
+      "port": "a"
+    },
+    {
+      "from": "b2",
+      "to": "b3",
+      "port": "a"
+    },
+    {
+      "from": "b3",
+      "to": "b4",
+      "port": "a"
+    },
+    {
+      "from": "b4",
+      "to": "b2",
+      "port": "b"
+    },
+    {
+      "from": "b4",
+      "to": "b5",
+      "port": "a"
+    }
+  ]
+}

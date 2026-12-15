@@ -20,6 +20,37 @@ class Coverage(unittest.TestCase):
     def change(self, **changes):
         self.results.write_text(json.dumps({**json.loads(self.results.read_text()), **changes}))
 
+    def test_diagram_replay(self):
+        from track import validate_diagram
+        meta = json.loads((self.base/'baseline.json').read_text())
+        tag = meta['web'][:12]
+        name = f'diagram-{tag}.json'
+        files = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
+                 for f in (name, f'site-{tag}.log', f'diagram-{tag}.log')}
+        validate_diagram(files, meta)
+        for failure in ('layout', 'wiring', 'trace', 'series', 'differ', 'kernel', 'revision', 'widths'):
+            data = json.loads('\n'.join(files[name]))
+            for stage in data['runs'].values():
+                run = stage['390']
+                if failure == 'layout':
+                    run['draft']['blocks'][3]['x'] += 1
+                elif failure == 'wiring':
+                    run['draft']['wires'][0]['to'] = 'b3'
+                elif failure == 'trace':
+                    run['loop']['data'][55][1] += 0.01
+                elif failure == 'series':
+                    run['solar']['data'].pop()
+                elif failure == 'differ':
+                    data['runs']['live']['1350']['custom']['data'][0][1] += 1
+                elif failure == 'kernel':
+                    data['wasm'] = '0'*64
+                elif failure == 'revision':
+                    data['rust'] = 'f'*40
+                else:
+                    del stage['1350']
+            with self.subTest(failure=failure), self.assertRaisesRegex(ValueError, failure):
+                validate_diagram({**files, name: [json.dumps(data)]}, meta)
+
     def test_iq_replay(self):
         from track import validate_iq
         meta = json.loads((self.base/'baseline.json').read_text())
@@ -262,7 +293,7 @@ class Coverage(unittest.TestCase):
         evidence = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
                     for f in meta['files']}
         tag = meta['web'][:12]
-        for key in ("M02", "L04", "L03", "N04"):
+        for key in ("M02", "L04", "L03", "N04", "R01"):
             if key not in json.loads(self.results.read_text()):
                 continue
             with self.subTest(key=key):

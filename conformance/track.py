@@ -550,7 +550,62 @@ def validate_iq(evidence, meta):
                         and times[math.ceil(0.95*len(times))-1] <= 120, "I/Q display budget exceeded")
 
 
+def validate_diagram(evidence, meta):
+    """Compare independent analytic references at every exported sample."""
+    import math
+
+    tag = meta["web"][:12]
+    name = f"diagram-{tag}.json"
+    require(name in evidence, "Missing diagram receipt")
+    item = json.loads("\n".join(evidence[name]))
+    rust = meta.get("diagram_rust", "")
+    require(len(rust) == 40 and all(c in "0123456789abcdef" for c in rust)
+            and item["rust"] == rust and item["web"] == meta["web"], "Wrong diagram revision")
+    require(f'PASS {item["wasm"]} https://charlot-lang.dev/wasm/jmax_wasm_bg.wasm'
+            in evidence[f"site-{tag}.log"], "Different deployed diagram kernel")
+    logs = evidence.get(f"diagram-{tag}.log", [])
+    require(logs[:2] == ["Rust " + rust, "Web revision " + meta["web"]]
+            and item["wasm"] + "  public/wasm/jmax_wasm_bg.wasm" in logs,
+            "Wrong diagram build")
+    for width in ("390", "1350"):
+        for case in ("solar", "loop", "custom"):
+            require(logs.count(f"PASS published model {width} {case}") == 1,
+                    "Missing downloaded model replay")
+    expected = {
+        "solar": ("time_s,b4,b5", 240, 60, lambda t: [(360+98.4*max(0,t-10))/3600, 98.4 if t>=10 else 0]),
+        "loop": ("time_s,b5", 200, 10, lambda t: [3-math.exp(-0.8*t)]),
+        "custom": ("time_s,b4", 80, 10, lambda t: [(2+0.4*t)/3.6]),
+    }
+    runs = item["runs"]
+    require(set(runs) == {"web", "live"} and runs["web"] == runs["live"],
+            "Candidate and live diagrams differ")
+    for stage in runs.values():
+        require(set(stage) == {"390","1350"}, "Incomplete diagram widths")
+        for width, run in stage.items():
+            draft = run["draft"]
+            require(draft["schema"] == "jmax.diagram.v1" and draft["name"] == "Charge monitor"
+                    and draft["duration"] == 10 and draft["steps"] == 80, "Wrong saved diagram")
+            layout = [(b["id"], b["kind"], b["unit"], b["value"], b["x"], b["y"]) for b in draft["blocks"]]
+            require(layout == [("b1","source","mW",500,26,40), ("b2","gain","W",0.8,224,40),
+                               ("b3","integrator","J",2,422,40),
+                               ("b4","scope","mWh",0,620,176 if width=="390" else 205)]
+                    and draft["blocks"][1]["factor"] == "1", "Wrong diagram layout or values")
+            require(draft["wires"] == [{"from":f"b{i}","to":f"b{i+1}","port":"a"} for i in (1,2,3)],
+                    "Incorrect diagram wiring")
+            for case, (header, steps, duration, solution) in expected.items():
+                series = run[case]
+                require(series["header"] == header and len(series["data"]) == steps+1,
+                        "Incomplete diagram series")
+                for i, row in enumerate(series["data"]):
+                    t = duration*i/steps
+                    target = solution(t)
+                    require(len(row) == len(target)+1 and abs(row[0]-t) <= 1e-11
+                            and all(abs(y-ref) <= (1e-8 if case=="loop" else 1e-10)
+                                    for y,ref in zip(row[1:],target)), f"Incorrect {case} trace")
+
+
 WEB_TESTS = {
+    "R01": "Typed block diagram, unit errors, scope traces, file and layout recovery PASS",
     "N04": "I/Q serial acquisition, calibration, gap, replay, spectrum and capture recovery PASS",
     "L03": "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS",
     "M02": "Linked scatter, histogram, cumulative distribution, band and row export PASS",
@@ -650,6 +705,8 @@ def score(base=BASE, snapshot=None):
                     validate_web(evidence, meta, key)
                 if key == "N04":
                     validate_iq(evidence, meta)
+                if key == "R01":
+                    validate_diagram(evidence, meta)
                 if key == "T02":
                     validate_performance(evidence, meta)
                 if key == "V04":

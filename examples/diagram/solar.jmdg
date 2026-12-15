@@ -1,0 +1,77 @@
+{
+  "schema": "jmax.diagram.v1",
+  "name": "Solar charging",
+  "duration": 60,
+  "steps": 240,
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "step",
+      "label": "Panel",
+      "x": 28,
+      "y": 48,
+      "unit": "W",
+      "value": 120,
+      "at": 10
+    },
+    {
+      "id": "b2",
+      "kind": "gain",
+      "label": "Converter",
+      "x": 232,
+      "y": 48,
+      "unit": "W",
+      "value": 0.82,
+      "factor": "1"
+    },
+    {
+      "id": "b3",
+      "kind": "integrator",
+      "label": "Stored energy",
+      "x": 436,
+      "y": 48,
+      "unit": "J",
+      "value": 360
+    },
+    {
+      "id": "b4",
+      "kind": "scope",
+      "label": "Battery",
+      "x": 640,
+      "y": 48,
+      "unit": "Wh",
+      "value": 0
+    },
+    {
+      "id": "b5",
+      "kind": "scope",
+      "label": "Power",
+      "x": 436,
+      "y": 184,
+      "unit": "W",
+      "value": 0
+    }
+  ],
+  "wires": [
+    {
+      "from": "b1",
+      "to": "b2",
+      "port": "a"
+    },
+    {
+      "from": "b2",
+      "to": "b3",
+      "port": "a"
+    },
+    {
+      "from": "b3",
+      "to": "b4",
+      "port": "a"
+    },
+    {
+      "from": "b2",
+      "to": "b5",
+      "port": "a"
+    }
+  ]
+}
