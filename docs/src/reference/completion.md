@@ -1,6 +1,6 @@
 # JMax completion tracker
 
-**44.2% verified** · 53 of 120 criteria · 67 remaining · JMax 0.1.15 · 2026-12-15
+**45% verified** · 54 of 120 criteria · 66 remaining · JMax 0.1.15 · 2026-12-15
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
@@ -20,7 +20,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [0.1.13](https://github.com/openIE-dev/jmax/releases/tag/v0.1.13) · web 16ac86c5 | 40/120 | 33.3% | [M02](#track-m) | — |
 | [0.1.13](https://github.com/openIE-dev/jmax/releases/tag/v0.1.13) | 45/120 | 37.5% | [L03](#track-l), [L04](#track-l), [Q03](#track-q), [Q04](#track-q), [Q05](#track-q) | — |
 | [0.1.14](https://github.com/openIE-dev/jmax/releases/tag/v0.1.14) | 53/120 | 44.2% | [D03](#track-d), [D05](#track-d), [N05](#track-n), [P02](#track-p), [P03](#track-p), [P04](#track-p), [P05](#track-p), [Q01](#track-q) | — |
-| [0.1.15](https://github.com/openIE-dev/jmax/releases/tag/v0.1.15) | 53/120 | 44.2% | — | — |
+| [0.1.15](https://github.com/openIE-dev/jmax/releases/tag/v0.1.15) | 54/120 | 45% | [T02](#track-t) | — |
 
 [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
@@ -30,7 +30,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 |---|---:|---:|
 | 1 · Foundations | 13/25 | 52% |
 | 2 · Scientific workflows | 27/50 | 54% |
-| 3 · Extension and scale | 8/30 | 26.7% |
+| 3 · Extension and scale | 9/30 | 30% |
 | 4 · Customer studies | 5/10 | 50% |
 | 5 · Independent acceptance | 0/5 | 0% |
 
@@ -57,7 +57,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [Q · Engineering delivery](#track-q) | ThermoEdge · GIS | 4/5 | 80% |
 | [R · Graphical modeling](#track-r) | MathWorks Simulink | 0/5 | 0% |
 | [S · Packages and interoperation](#track-s) | Julia Pkg · R · Python | 0/5 | 0% |
-| [T · Performance and scale](#track-t) | Julia · GPU computing | 1/5 | 20% |
+| [T · Performance and scale](#track-t) | Julia · GPU computing | 2/5 | 40% |
 | [U · Reliability and security](#track-u) | All targets | 1/5 | 20% |
 | [V · Distribution and releases](#track-v) | All targets | 2/5 | 40% |
 | [W · Human workflows](#track-w) | All targets | 1/5 | 20% |
@@ -296,12 +296,12 @@ Phase 3 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 
 <a id="track-t"></a>
 
-### T · Performance and scale — 20%
+### T · Performance and scale — 40%
 
 Phase 3 · Inputs from [C](#track-c), [S](#track-s) · [All workstreams](#workstreams)
 
 - **T01 · Verified · 100%** — Check sparse parallel multiplication determinism, tensor operations and bounded session cache eviction in the Rust library.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/native.txt#L676)
-- **T02 · Open · 0%** — Record cold startup, warm latency, peak memory, throughput and energy on pinned hosts with raw, repeatable baselines.
+- **T02 · Verified · 100%** — Record cold startup, warm latency, peak memory, throughput and energy on pinned hosts with raw, repeatable baselines.  [frame-a](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/frame-a.json#L3) [frame-b](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/frame-b.json#L3) [baseline](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/baseline.py#L17) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/payload.log#L1)
 - **T03 · Open · 0%** — Check CPU, Metal, WebGPU and CUDA results, fallbacks, error bounds and allocation limits on appropriate hardware.
 - **T04 · Open · 0%** — Schedule parallel jobs with seeds, checkpoints, cancellation, recovery and reproducible reductions across machines.
 - **T05 · Open · 0%** — Publish workload-specific comparisons against incumbents and reject unexplained regressions over the declared performance budget.

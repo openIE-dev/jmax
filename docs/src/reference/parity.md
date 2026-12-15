@@ -96,6 +96,23 @@ The [link comparison](https://github.com/openIE-dev/jmax/tree/main/examples/link
 
 A separate experiment compares radio, free-space optical, acoustic, JANUS baseline timing and guided fiber over 100 metres. Each carries 16 useful bits. Persistent blockage can defeat all three attempts. The [calculation record](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/links.log) includes active energy, delivery probability, airtime and expected delivered bits. These results use assumed probabilities. They do not demonstrate JANUS conformance or measured availability.
 
+## Native session performance on two Linux hosts
+
+The [measurement script](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/baseline.py) pins the client and JMax to CPU 8. It uses the same Linux x86-64 release executable on two AMD Ryzen AI Max+ 395 hosts. A cold sample starts a new process and waits for the first validated answer. It does not flush the operating system's file cache. The warm session sends five untimed requests, then five batches of 64 requests each. Each timed request replaces the source with a different triangular sum and checks its exact answer. Startup and warm latency are medians. Throughput includes request construction and JSON exchange. Memory is the largest process high-water mark across the ten JMax processes.
+
+| Host and raw data | CPU governor | Cold (ms) | Warm (ms) | Peak RSS (KiB) | Replies/s | Package energy (J) |
+|---|---|---:|---:|---:|---:|---:|
+| [A](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/frame-a.json) | performance | 2.854 | 0.798 | 8,444 | 1,168 | 32.79 |
+| [B](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/frame-b.json) | powersave | 3.037 | 1.072 | 8,540 | 508 | 43.21 |
+
+Package energy is the sum of five counter deltas over the timed batches. Each delta accounts for counter wrap. The measured totals include concurrent work and the client on these shared machines. They cannot establish JMax-only consumption or a governor effect. For an isolated energy claim, repeat on a dedicated machine with a matched idle control.
+
+Run with Python 3.11 or newer on Linux with a readable package counter, using a CPU in the allowed affinity set. Replace the binary path and host label as needed. Keep the same binary hash and affinity to compare with these runs.
+
+```sh
+python3 examples/conformance/baseline.py /path/to/jmax frame-a 8 > frame-a.json
+```
+
 ## Numerical boundaries
 
 Use the native 0.1.15 CLI for these examples. Each command accepts `--json`. Successful evaluations return `ok: true`. A numerical error returns a diagnostic, exits with code 2 and omits the result. CLI usage errors may print help on standard error.

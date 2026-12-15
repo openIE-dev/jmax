@@ -332,6 +332,27 @@ class Coverage(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, reason):
                 validate_replay(files, meta, key)
 
+    def test_performance_receipts(self):
+        from track import validate_performance
+        _, meta, _ = score(self.base)
+        files = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
+                 for f in meta["files"]}
+        sample = json.loads("\n".join(files["frame-a.json"]))
+        for key,value,message in [
+            ("end_uj",sample["warm"][0]["start_uj"],"energy"),
+            ("elapsed_ns",1,"timing"),
+            ("requests",sample["warm"][0]["requests"][:-1],"Incomplete")
+        ]:
+            bad = json.loads(json.dumps(sample))
+            bad["warm"][0][key]=value
+            files["frame-a.json"]=[json.dumps(bad)]
+            with self.assertRaisesRegex(ValueError,message):
+                validate_performance(files,meta)
+        sample["warm"][0]["requests"][1][1]+=1
+        files["frame-a.json"]=[json.dumps(sample)]
+        with self.assertRaisesRegex(ValueError,"timed result"):
+            validate_performance(files,meta)
+
     def test_scope_change(self):
         (self.base/'scope-v1.json').write_text("[]")
         with self.assertRaises(ValueError):score(self.base)

@@ -209,6 +209,40 @@ def validate_mesh(lines, meta, binary):
             require(lines.count(f"PASS {mode} {check}") == 1, "Incomplete mesh checks")
 
 
+def validate_performance(evidence, meta):
+    """Recompute every expected answer and package delta on each machine."""
+    binary = evidence["payload.log"][0].split()[0]
+    for name in ("frame-a", "frame-b"):
+        report = json.loads("\n".join(evidence[name+".json"]))
+        machine = report["machine"]
+        require(machine["host"]==name and machine["sha256"]==binary and
+                machine["version"]=="jmax "+meta["version"], "Performance payload mismatch")
+        require(machine["arch"]=="x86_64" and machine["cpu"]==8 and
+                machine["counter"]=="/sys/class/powercap/intel-rapl:0/energy_uj" and
+                all(machine[k] for k in ("model","kernel","governor","os","utc","python")),
+                "Missing benchmark conditions")
+        cold = report["cold_ns"]
+        peak = report["hwm_kib"]
+        require(len(cold)==9 and all(type(x) is int and x>0 for x in cold), "Invalid cold sample")
+        require(len(peak)==10 and all(type(x) is int and x>0 for x in peak)
+                and max(peak)==report["peak_rss_kib"], "Wrong peak resident memory")
+        limit = machine["range_uj"]
+        require(type(limit) is int and limit>0 and len(report["warm"])==5, "Missing batch")
+        n = 10000
+        for block in report["warm"]:
+            start, end = block["start_uj"],block["end_uj"]
+            require(all(type(x) is int and 0<=x<=limit for x in (start,end))
+                    and 0<(end-start)%limit, "Missing package energy")
+            require(len(block["requests"])==64, "Incomplete batch")
+            total = 0
+            for count, answer, ns in block["requests"]:
+                require(count==n and answer==n*(n+1)//2 and type(ns) is int and ns>0,
+                        "Incorrect timed result")
+                total += ns
+                n += 1
+            require(total<=block["elapsed_ns"]<30000000000, "Invalid batch timing")
+
+
 def validate_replay(evidence, meta, key):
     """Match the tested Linux executable to the downloaded archive and receipt."""
     rows = evidence["payload.log"]
@@ -485,6 +519,8 @@ def score(base=BASE, snapshot=None):
                     validate_runtime(evidence["runtime-proofs.log"], meta["rust"])
                 if key in WEB_TESTS:
                     validate_web(evidence, meta, key)
+                if key == "T02":
+                    validate_performance(evidence, meta)
                 if key == "V04":
                     validate_linux(evidence, meta["version"])
                 require(links, f"No evidence for {key}")

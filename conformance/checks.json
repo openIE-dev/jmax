@@ -706,6 +706,29 @@
       "budget_never_wraps_or_admits_an_excess"
     ]
   },
+  "T02": {
+    "frame-a.json": [
+      "\"host\": \"frame-a\"",
+      "\"cold_ns\"",
+      "\"peak_rss_kib\"",
+      "\"warm\"",
+      "\"end_uj\""
+    ],
+    "frame-b.json": [
+      "\"host\": \"frame-b\"",
+      "\"cold_ns\"",
+      "\"peak_rss_kib\"",
+      "\"warm\"",
+      "\"end_uj\""
+    ],
+    "baseline.py": [
+      "os.sched_setaffinity",
+      "VmHWM:"
+    ],
+    "payload.log": [
+      "  jmax"
+    ]
+  },
   "U01": {
     "native.txt": [
       "invalid_matrix_is_an_error_on_every_surface",

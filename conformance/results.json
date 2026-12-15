@@ -853,6 +853,32 @@
       ]
     }
   },
+  "T02": {
+    "version": "0.1.15",
+    "evidence": {
+      "frame-a.json": [
+        "\"host\": \"frame-a\"",
+        "\"cold_ns\"",
+        "\"peak_rss_kib\"",
+        "\"warm\"",
+        "\"end_uj\""
+      ],
+      "frame-b.json": [
+        "\"host\": \"frame-b\"",
+        "\"cold_ns\"",
+        "\"peak_rss_kib\"",
+        "\"warm\"",
+        "\"end_uj\""
+      ],
+      "baseline.py": [
+        "os.sched_setaffinity",
+        "VmHWM:"
+      ],
+      "payload.log": [
+        "  jmax"
+      ]
+    }
+  },
   "U01": {
     "version": "0.1.15",
     "evidence": {
