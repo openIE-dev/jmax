@@ -170,6 +170,42 @@ def validate_replay(evidence, meta, key):
             "Missing timeout within the deadline")
 
 
+WEB_TESTS = {
+    "M02": "Linked scatter, histogram, cumulative distribution, band and row export PASS",
+    "L04": "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS",
+}
+
+
+def validate_web(evidence, meta, key):
+    revision = meta["web"]
+    require(len(revision) == 40 and all(c in "0123456789abcdef" for c in revision), "Invalid web revision")
+    tag = revision[:12]
+    for stage in ("web", "live"):
+        log = evidence.get(f"{stage}-{tag}.txt", [])
+        require(log and log[0] == "Web revision " + revision and log[-1] == "JMax browser PASS",
+                "Missing completed browser run for this revision")
+        for width in ("390", "1350"):
+            require(log.count(WEB_TESTS[key] + " " + width) == 1, "Missing or duplicate viewport run")
+    files = evidence.get(f"site-{tag}.log", [])
+    require(files and files[0] == "Web revision " + revision, "Missing web receipt")
+    urls = set()
+    for row in files[1:-1]:
+        status, digest, url = row.split()
+        require(status == "PASS" and len(digest) == 64 and url.startswith("https://charlot-lang.dev/")
+                and url not in urls, "Invalid deployment receipt")
+        urls.add(url)
+    require({"https://charlot-lang.dev/studio/", "https://charlot-lang.dev/notebook/"} <= urls
+            and files[-1] == f"{len(urls)} of {len(urls)} matched", "Deployment incomplete")
+    if key == "L04":
+        log = evidence.get(f"nbformat-{tag}.log", [])
+        require(len(log) == 5 and log[0] == "nbformat 5.10.4", "Missing independent notebook validation")
+        for i, width in enumerate(("390", "1350")):
+            marker = "Validated Jupyter 4.5 " + width + " "
+            require(log[1+i].startswith(marker) and log[1+i] == log[3+i]
+                    and log[1+i][len(marker):] == meta["files"][f"example-{tag}.ipynb"],
+                    "Jupyter candidate, live export and published example differ")
+
+
 def score(base=BASE, snapshot=None):
     plan = load(base / "scope-v1.json")
     folder = snapshot or base
@@ -216,6 +252,8 @@ def score(base=BASE, snapshot=None):
                 if key == "I03":
                     require("runtime-proofs.log" in required, "Missing Rust receipts")
                     validate_runtime(evidence["runtime-proofs.log"], meta["rust"])
+                if key in WEB_TESTS:
+                    validate_web(evidence, meta, key)
                 if key == "V04":
                     validate_linux(evidence, meta["version"])
                 require(links, f"No evidence for {key}")
@@ -244,17 +282,27 @@ def history(base, current):
     require(len(records) == len(set(v for v,_ in records)), "Duplicate release")
     records.sort(key=lambda row: tuple(int(x) for x in row[0].split(".")))
     require(records[-1][0] == current[0], "Obsolete current baseline")
+    revisions = {}
+    for path in sorted((base / "revisions").glob("*/*/baseline.json")):
+        _, meta, rows = score(base, path.parent)
+        revisions.setdefault(meta["version"], []).append((meta["web"], rows))
+    require(set(revisions) <= {v for v, _ in records}, "Unknown web baseline")
     output = ["## Release history", "", "| Release | Verified | Progress | Newly verified | Reopened |",
               "|---|---:|---:|---|---|"]
     prior = None
+    timeline = []
     for version, rows in records:
+        for revision, previous in revisions.get(version, []):
+            timeline.append((version, previous, " · web " + revision[:8]))
+        timeline.append((version, rows, ""))
+    for version, rows, suffix in timeline:
         a,b,percent = tally(rows)
         ids = {r["id"] for r in rows if r["credit"]}
         def links(keys):
             return ", ".join(f"[{k}](#track-{k[0].lower()})" for k in sorted(keys)) or "—"
         gains = "Baseline" if prior is None else links(ids - prior)
         losses = "—" if prior is None else links(prior - ids)
-        output.append(f"| [{version}]({REPO}/releases/tag/v{version}) | {a}/{b} | {percent} | {gains} | {losses} |")
+        output.append(f"| [{version}]({REPO}/releases/tag/v{version}){suffix} | {a}/{b} | {percent} | {gains} | {losses} |")
         prior = ids
     return output
 

@@ -1,0 +1,94 @@
+Web revision 16ac86c51b6b7b1b9d2290f57fb8f04413cf1409
+The first production run reached 58 PASS markers. Both linked distribution viewports passed.
+The existing two-input sweep at e2e/studio.mjs line 482 timed out waiting 8 s for the first result tile.
+The second run passed the sweep, then timed out waiting for a playground JSON download at 101 markers.
+At full speed, a focused replay received 40 of 44 downloads. All 44 buttons created blobs and clicked an anchor.
+At a 180 ms interval, all 44 files arrived and had correct numerical results. The final run paced those clicks with every assertion in place.
+OK 0 0 98
+OK 0 1 182
+OK 0 2 280
+OK 0 3 366
+OK 0 4 450
+OK 0 5 531
+OK 0 6 631
+OK 0 7 740
+OK 0 8 835
+OK 0 9 937
+MISSING 0 10 3094 [ { count: 11, clicks: 11, blobs: 11 }, '14', false ]
+OK 0 11 3181
+OK 0 12 3276
+OK 0 13 3362
+OK 0 14 3457
+OK 0 15 3540
+OK 0 16 3634
+OK 0 17 3721
+OK 0 18 3791
+OK 0 19 3890
+OK 0 20 3973
+MISSING 0 21 6114 [ { count: 22, clicks: 22, blobs: 22 }, '25', false ]
+OK 0 22 6193
+OK 0 23 6273
+OK 0 24 6341
+OK 0 25 6412
+OK 0 26 6490
+OK 0 27 6573
+OK 0 28 6644
+OK 0 29 6729
+OK 0 30 6812
+OK 0 31 6890
+MISSING 0 32 9045 [ { count: 33, clicks: 33, blobs: 33 }, '36', false ]
+OK 0 33 9184
+OK 0 34 9293
+OK 0 35 9377
+OK 0 36 9462
+OK 0 37 9541
+OK 0 38 9633
+OK 0 39 9717
+OK 0 40 9817
+OK 0 41 9920
+OK 0 42 10019
+MISSING 0 43 12156 [ { count: 44, clicks: 44, blobs: 44 }, '47', false ]
+OK 180 0 86
+OK 180 1 369
+OK 180 2 654
+OK 180 3 934
+OK 180 4 1211
+OK 180 5 1463
+OK 180 6 1721
+OK 180 7 1994
+OK 180 8 2266
+OK 180 9 2530
+OK 180 10 2795
+OK 180 11 3057
+OK 180 12 3326
+OK 180 13 3604
+OK 180 14 3883
+OK 180 15 4149
+OK 180 16 4409
+OK 180 17 4668
+OK 180 18 4931
+OK 180 19 5184
+OK 180 20 5449
+OK 180 21 5706
+OK 180 22 5964
+OK 180 23 6235
+OK 180 24 6501
+OK 180 25 6767
+OK 180 26 7034
+OK 180 27 7306
+OK 180 28 7568
+OK 180 29 7848
+OK 180 30 8108
+OK 180 31 8385
+OK 180 32 8648
+OK 180 33 8932
+OK 180 34 9204
+OK 180 35 9473
+OK 180 36 9755
+OK 180 37 10027
+OK 180 38 10303
+OK 180 39 10572
+OK 180 40 10836
+OK 180 41 11104
+OK 180 42 11364
+OK 180 43 11630

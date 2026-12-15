@@ -8,6 +8,14 @@
 
 JMax 0.1.13 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
 
+## Linked distributions in Studio
+
+Open [Studio](https://charlot-lang.dev/studio/), choose **Import CSV**, and load the [sample power readings](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/power.csv). Under **Data**, click **Explore**. Choose `time` for Horizontal, `power` for Measure, `margin` for Margin ± and four bins.
+
+The points and the histogram share row numbers. The green line is the empirical cumulative distribution of the measure. Pick a bar, a point or a row number. Amber marks the selected observations and their cumulative distribution. The median changes with the selection. Arrow keys move between points or nonempty bins. Escape clears the selection. **Save rows** writes the selected records in source order, including their original row numbers. **SVG** saves both views.
+
+For this example 11 rows have both coordinates. The four bin counts are 3, 4, 1 and 3. The full median is 11. The first bin selects rows 10, 11 and 12. The band uses the supplied absolute margins, in the measure's units. JMax makes no assumption about their confidence level. A missing, negative or overflowing margin breaks the band while leaving the point visible. A row without both coordinates is excluded. A gap in the measure at a known horizontal coordinate also breaks the band.
+
 ## Numerical checks
 
 | Acceptance set | Passed | Coverage |

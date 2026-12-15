@@ -1,0 +1,466 @@
+{
+  "A01": {
+    "native.txt": [
+      "test interpret_function_call ... ok",
+      "test matrix_multiply ... ok",
+      "standalone_symbolic_expression_evaluates",
+      "script_results_reach_the_browser"
+    ]
+  },
+  "A02": {
+    "live-browser.txt": [
+      "Typed methods and missing signature recovery PASS 390",
+      "Typed methods and missing signature recovery PASS 1350"
+    ],
+    "methods-julia.log": [
+      "typed dispatch 72 exact results across two declaration orders, missing and ambiguous calls rejected"
+    ],
+    "native.txt": [
+      "test nominal_methods_choose_by_all_parameters ... ok",
+      "test nominal_dispatch_rejects_missing_and_ambiguous_matches ... ok",
+      "test nested_structs_and_overloads_preserve_declared_types ... ok"
+    ],
+    "wasm-result.log": [
+      "PASS typed method dispatch, missing/ambiguous diagnostics and recovery"
+    ]
+  },
+  "A04": {
+    "iteration.log": [
+      "PASS 4 loop regressions",
+      "PASS runaway loop and zero stride rejected",
+      "PASS generator 1000000 terms",
+      "PASS iterator 1000000 terms",
+      "PASS comprehension 1000000 terms"
+    ],
+    "live-browser.txt": [
+      "Loop state and million-term generator PASS 390",
+      "Loop state and million-term generator PASS 1350"
+    ],
+    "native.txt": [
+      "test iteration_carries_state_and_terminates ... ok",
+      "test filtered_ranges_stream_and_skip_rejected_values ... ok",
+      "test iteration_diagnostics_prevent_partial_results ... ok",
+      "test generator_eval_and_session_recovery ... ok"
+    ],
+    "wasm-result.log": [
+      "PASS 500000500000",
+      "PASS [500000,1000000]"
+    ]
+  },
+  "B01": {
+    "compare.log": [
+      "PASS Octave selections 19/19 exact values and nested shapes"
+    ],
+    "live-browser.txt": [
+      "Array slicing and bounds recovery PASS 390",
+      "Array slicing and bounds recovery PASS 1350"
+    ],
+    "native.txt": [
+      "test ranges_and_strides_agree_across_science_surfaces ... ok",
+      "test invalid_subscripts_always_fail ... ok",
+      "test edited_bounds_invalidate_cached_values_and_recover_after_errors ... ok"
+    ]
+  },
+  "B02": {
+    "compare.log": [
+      "PASS Octave selections 19/19 exact values and nested shapes"
+    ],
+    "live-browser.txt": [
+      "Array slicing and bounds recovery PASS 390",
+      "Array slicing and bounds recovery PASS 1350"
+    ],
+    "native.txt": [
+      "test matrix_selection_drops_only_scalar_axes ... ok"
+    ]
+  },
+  "B03": {
+    "native.txt": [
+      "broadcasting_add",
+      "broadcasting_mul_div_sub",
+      "matmul_equals_tensor_matmul"
+    ]
+  },
+  "C01": {
+    "linux-pack.log": [
+      "PASS 60 inverses and 60 solves"
+    ],
+    "native.txt": [
+      "invalid_matrix_is_an_error_on_every_surface",
+      "inverse_keeps_matrix_shape"
+    ]
+  },
+  "C02": {
+    "native.txt": [
+      "csr_matvec_matches_dense",
+      "lu_detects_singular",
+      "lanczos::tests::eigenvector_residual_is_small"
+    ]
+  },
+  "C03": {
+    "native.txt": [
+      "test complex_eigen_qr_and_minimum_norm ... ok",
+      "test invalid_complex_requests_and_rank_data_fail_closed ... ok",
+      "pivot_extremes_and_validation ... ok"
+    ],
+    "complex.log": [
+      "mpmath 1.3.0 70 digits",
+      "Julia 1.11.9",
+      "PASS 24 complex matrices across Julia and mpmath"
+    ],
+    "payload.log": [
+      "  jmax",
+      "x86_64-unknown-linux-gnu.tar.gz"
+    ]
+  },
+  "C04": {
+    "spectrum.log": [
+      "PASS 75 spectra, ranks and pseudoinverses vs Julia 1.11.9 including four Penrose identities"
+    ],
+    "native.txt": [
+      "test wide_direct_svd_and_rank_cutoff ... ok",
+      "test normalized_decomposition_and_pencil_residuals ... ok",
+      "test wide_spectrum_respects_rank_and_scale ... ok",
+      "test spectral_files_reject_silent_data_loss ... ok"
+    ],
+    "wasm-result.log": [
+      "PASS rank-deficient wide SVD, pseudoinverse and failure recovery"
+    ],
+    "live-browser.txt": [
+      "Wide matrix rank, scaled singular values and pseudoinverse PASS 390",
+      "Wide matrix rank, scaled singular values and pseudoinverse PASS 1350"
+    ]
+  },
+  "D01": {
+    "native.txt": [
+      "autodiff::tests::agrees_with_finite_differences",
+      "hvp_agrees_with_finite_difference_of_gradient",
+      "adjoint_gradient_matches_finite_differences"
+    ]
+  },
+  "D02": {
+    "native.txt": [
+      "test analytic_stiff_fast_and_slow_modes_dense_output ... ok",
+      "test terminal_event_stops_work_and_preserves_the_last_partial_segment ... ok",
+      "test invalid_event_tolerances_and_nonfinite_states_are_errors ... ok",
+      "test exact_endpoint_and_plateau_are_recorded_once ... ok"
+    ],
+    "ivp.log": [
+      "PASS 8 analytic integrations and 20 rejected requests",
+      "PASS rk45 9 invalid requests failed without a result",
+      "PASS rk45 terminal 0 to 3 at 0.3",
+      "PASS rk45 terminal 1 to -2 at 0.7",
+      "PASS rosenbrock 9 invalid requests failed without a result",
+      "PASS rosenbrock terminal 0 to 3 at 0.3",
+      "PASS rosenbrock terminal 1 to -2 at 0.7"
+    ],
+    "payload.log": [
+      "  jmax"
+    ]
+  },
+  "D04": {
+    "native.txt": [
+      "feasibility_cannot_mask_failed_optimization_or_invalid_callbacks ... ok",
+      "inequality_active_projection_onto_disk ... ok"
+    ],
+    "constrained.log": [
+      "PASS 8 seeded projections with gradients, multiplier checks and exact repeats, 4 invalid requests",
+      "PASS mixed constraints and infeasible bounds with nonzero exit"
+    ],
+    "payload.log": [
+      "  jmax"
+    ]
+  },
+  "E01": {
+    "live-browser.txt": [
+      "Table workflow PASS 390",
+      "Table workflow PASS 1350"
+    ],
+    "native.txt": [
+      "Native notebook and fresh results PASS"
+    ]
+  },
+  "F01": {
+    "compare.log": [
+      "PASS R 30/30",
+      "PASS Octave 39/39"
+    ]
+  },
+  "F02": {
+    "native.txt": [
+      "one_degree_of_freedom_and_interval_ordering ... ok",
+      "model_rejects_aliasing_and_invalid_intervals ... ok"
+    ],
+    "lm.log": [
+      "R version 4.5.2",
+      "PASS 21 paired R fits and 10 rejected requests"
+    ],
+    "payload.log": [
+      "  jmax"
+    ]
+  },
+  "F03": {
+    "native.txt": [
+      "logistic_intercept_and_information ... ok",
+      "poisson_log_exposure_and_rank_rejection ... ok",
+      "logistic_separation_is_diagnostic_only ... ok"
+    ],
+    "glm-release.log": [
+      "R version 4.5.2",
+      "PASS 4 R GLMs, 4 iteration warnings, separation and 8 rejected inputs"
+    ],
+    "payload.log": [
+      "  jmax"
+    ]
+  },
+  "G01": {
+    "native.txt": [
+      "arima_d1_forecast_continues_linear_trend",
+      "arima_q0_matches_plain_ar",
+      "arima_q1_is_robust_and_finite"
+    ]
+  },
+  "H01": {
+    "live-browser.txt": [
+      "Scientific result and failure recovery PASS 390",
+      "Scientific result and failure recovery PASS 1350"
+    ],
+    "native.txt": [
+      "polynomial_and_matrix_solve_are_distinct"
+    ]
+  },
+  "H02": {
+    "native.txt": [
+      "by_parts_log_x",
+      "partial_fractions_distinct_linears",
+      "u_sub_cos_of_x_squared_times_x",
+      "declines_non_elementary"
+    ]
+  },
+  "I01": {
+    "native.txt": [
+      "never_clear_a_denominator_or_hide_a_domain",
+      "exact_witness_beyond_zero_and_units",
+      "proof_is_about_the_original_expression"
+    ]
+  },
+  "I02": {
+    "lean.log": [
+      "PASS Lean replay 6 checked theorems and 6 independently validated counterexamples"
+    ],
+    "proof.json": [
+      "\"lean\": \"Lean (version 4.36.0",
+      "\"source_sha256\":",
+      "\"verdict\": \"verified\"",
+      "\"verdict\": \"counterexample\"",
+      "\"lean_exit\": 1",
+      "\"lean_exit\": 0"
+    ]
+  },
+  "I03": {
+    "runtime-proofs.log": [
+      "'arithmetic.narrow_exact' depends on axioms:",
+      "'arithmetic.add_exact' depends on axioms:",
+      "'arithmetic.sub_exact' depends on axioms:",
+      "'arithmetic.mul_exact' depends on axioms:",
+      "'arithmetic.neg_exact' depends on axioms:",
+      "'arithmetic.adjust_exact' depends on axioms:",
+      "'arithmetic.pair_exact' depends on axioms:",
+      "'arithmetic.div_exact' depends on axioms:",
+      "'arithmetic.rem_exact' depends on axioms:",
+      "'arithmetic.evaluate_exact' depends on axioms:",
+      "'graph.bounds.first_invalid_exact' depends on axioms:",
+      "'graph.bounds.check_exact' depends on axioms:",
+      "'graph.bounds.checked_scan' depends on axioms:",
+      "'graph.bounds.checked_root' depends on axioms:",
+      "'jmax_budget.reserve_spec' depends on axioms:",
+      "PASS 144 distinct theorem reports",
+      "PASS exact-fit rejection mutation failed its Lean obligation"
+    ]
+  },
+  "I05": {
+    "offline.log": [
+      "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "jmax 0.1.13",
+      "PASS missing verifier returned unverified and exit 2",
+      "PASS counterexample returned without verifier and exit 1",
+      "PASS deadline returned unverified and released temporary files",
+      "PASS Lean replay 6 checked theorems and 6 independently validated counterexamples"
+    ],
+    "native.txt": [
+      "test process_checks::deadline_interrupts_a_hung_process_and_cleans_the_claim ... ok",
+      "test process_checks::excessive_diagnostics_cannot_earn_a_receipt ... ok"
+    ],
+    "proof.json": [
+      "\"jmax\": \"jmax 0.1.13\"",
+      "\"binary_sha256\":"
+    ],
+    "payload.log": [
+      "  jmax"
+    ]
+  },
+  "J01": {
+    "native.txt": [
+      "schema_types_scalar_array_and_flag",
+      "tools_list_covers_the_cli_and_hides_mcp",
+      "unknown_and_hidden_tools_are_errors",
+      "argv_missing_required_positional_errors"
+    ]
+  },
+  "K01": {
+    "native.txt": [
+      "failed_edits_leave_previous_snapshot_intact",
+      "independent_branches_match_clean_runs",
+      "changed_functions_and_their_dependents_are_never_substituted"
+    ]
+  },
+  "L01": {
+    "live-browser.txt": [
+      "Notebook edits, fresh run, reorder, stop, export and reload PASS 390",
+      "Notebook edits, fresh run, reorder, stop, export and reload PASS 1350"
+    ]
+  },
+  "L02": {
+    "native.txt": [
+      "notebook_encodings_preserve_unicode_and_reject_truncation",
+      "Native notebook and fresh results PASS"
+    ]
+  },
+  "M01": {
+    "live-browser.txt": [
+      "RF plane, sphere rotation, marker, match, solve, CSV and SVG PASS 390",
+      "RF plane, sphere rotation, marker, match, solve, CSV and SVG PASS 1350"
+    ]
+  },
+  "N01": {
+    "compare.log": [
+      "PASS Octave 39/39"
+    ],
+    "native.txt": [
+      "ifft_inverts_fft"
+    ]
+  },
+  "O01": {
+    "live-browser.txt": [
+      "Network notebook, DB angles, 12_21 order, marker and replay PASS 390",
+      "Network notebook, DB angles, 12_21 order, marker and replay PASS 1350"
+    ],
+    "native.txt": [
+      "Import and clean replay PASS coupler.ts",
+      "Incomplete record rejected PASS"
+    ]
+  },
+  "O02": {
+    "live-browser.txt": [
+      "Line power, tolerance search, CSV, tune rollback, Smith sphere and one-port SOL PASS 390",
+      "Line power, tolerance search, CSV, tune rollback, Smith sphere and one-port SOL PASS 1350",
+      "Circuit overlay, Gram matrix CSV, Touchstone roundtrip, unequal grids, cascade and fixture removal PASS 390",
+      "Circuit overlay, Gram matrix CSV, Touchstone roundtrip, unequal grids, cascade and fixture removal PASS 1350"
+    ]
+  },
+  "O03": {
+    "live-browser.txt": [
+      "Two-sided bandwidth export and restoration PASS phase 390",
+      "Two-sided bandwidth export and restoration PASS phase 1350",
+      "Adaptive resonance, comparison and history PASS 390",
+      "Adaptive resonance, comparison and history PASS 1350",
+      "Uncertainty overlap, target, tighter grid, restore and straddling limits PASS 390",
+      "Uncertainty overlap, target, tighter grid, restore and straddling limits PASS 1350",
+      "Line sweep and tolerance report PASS 390",
+      "Line sweep and tolerance report PASS 1350"
+    ]
+  },
+  "P01": {
+    "native.txt": [
+      "Finite differences, SI energy and failed edit rollback PASS 1001 points"
+    ]
+  },
+  "T01": {
+    "native.txt": [
+      "parallel_spmv_is_deterministic_and_correct",
+      "tensor::tests::broadcasting_add",
+      "least_recent_file_is_evicted",
+      "budget_never_wraps_or_admits_an_excess"
+    ]
+  },
+  "U01": {
+    "live-browser.txt": [
+      "Scientific result and failure recovery PASS 390",
+      "Scientific result and failure recovery PASS 1350"
+    ],
+    "native.txt": [
+      "invalid_matrix_is_an_error_on_every_surface",
+      "inverse_keeps_matrix_shape"
+    ]
+  },
+  "V01": {
+    "checksums.log": [
+      "jmax-0.1.13-aarch64-apple-darwin.tar.gz: OK",
+      "jmax-0.1.13-aarch64-unknown-linux-gnu.tar.gz: OK",
+      "jmax-0.1.13-universal-macos.pkg: OK",
+      "jmax-0.1.13-x86_64-apple-darwin.tar.gz: OK",
+      "jmax-0.1.13-x86_64-pc-windows-msvc.msi: OK",
+      "jmax-0.1.13-x86_64-pc-windows-msvc.zip: OK",
+      "jmax-0.1.13-x86_64-unknown-linux-gnu.tar.gz: OK",
+      "jmax_0.1.13_amd64.deb: OK",
+      "jmax_0.1.13_arm64.deb: OK"
+    ],
+    "docs-check.log": [
+      "HTML byte matches 24 / 24"
+    ],
+    "site-check.log": [
+      "50 of 50 matched"
+    ],
+    "tap-check.log": [
+      "Syntax OK",
+      "Verified jmax-0.1.13-aarch64-apple-darwin.tar.gz",
+      "Verified jmax-0.1.13-x86_64-apple-darwin.tar.gz",
+      "Verified jmax-0.1.13-aarch64-unknown-linux-gnu.tar.gz",
+      "Verified jmax-0.1.13-x86_64-unknown-linux-gnu.tar.gz"
+    ]
+  },
+  "V04": {
+    "download-revision.log": [
+      "PASS all 19 release assets downloaded and byte-matched"
+    ],
+    "deb-amd64.log": [
+      "PASS amd64 ubuntu:24.04 new replay and purge",
+      "PASS amd64 ubuntu:24.04 upgrade replay and purge",
+      "PASS amd64 debian:trixie new replay and purge",
+      "PASS amd64 debian:trixie upgrade replay and purge",
+      "PASS amd64 debian:bookworm rejected unmet libc6 dependency",
+      "PASS notices installed and 0.1.13 executable matches archive",
+      "PASS proportional rows have rank 1"
+    ],
+    "deb-arm64.log": [
+      "PASS arm64 ubuntu:24.04 new replay and purge",
+      "PASS arm64 ubuntu:24.04 upgrade replay and purge",
+      "PASS arm64 debian:trixie new replay and purge",
+      "PASS arm64 debian:trixie upgrade replay and purge",
+      "PASS arm64 debian:bookworm rejected unmet libc6 dependency",
+      "PASS notices installed and 0.1.13 executable matches archive",
+      "PASS proportional rows have rank 1"
+    ],
+    "rev-arm.log": [
+      "fb4819369a9c667aee1dbefa715beeaba7aff4113f0da61736868674a2cbf05f  jmax_0.1.13_amd64.deb",
+      "93d9694be298a3d9cac47b754e5e0a0bc1b1d2fe87a4cadaf59b337e5cf5f7fa  jmax_0.1.13_arm64.deb"
+    ],
+    "rev-fw1.log": [
+      "fb4819369a9c667aee1dbefa715beeaba7aff4113f0da61736868674a2cbf05f  jmax_0.1.13_amd64.deb",
+      "93d9694be298a3d9cac47b754e5e0a0bc1b1d2fe87a4cadaf59b337e5cf5f7fa  jmax_0.1.13_arm64.deb"
+    ]
+  },
+  "W01": {
+    "live-browser.txt": [
+      "Tradeoff constraints, Pareto set, refinement and replay PASS 390",
+      "Tradeoff constraints, Pareto set, refinement and replay PASS 1350",
+      "Held baseline, signed cost, release and replay PASS 390",
+      "Held baseline, signed cost, release and replay PASS 1350",
+      "Pinned designs, current rules, replacement and replay PASS 390",
+      "Pinned designs, current rules, replacement and replay PASS 1350",
+      "Operating range, summary, invalid selections and replay PASS 390",
+      "Operating range, summary, invalid selections and replay PASS 1350",
+      "Sweep project replay PASS 390",
+      "Sweep project replay PASS 1350"
+    ]
+  }
+}

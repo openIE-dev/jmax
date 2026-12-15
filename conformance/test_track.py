@@ -179,6 +179,31 @@ class Coverage(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Duplicate"):
                     validate_regression({name:lines[:3]+lines[2:]}, binary, key)
 
+    def test_web_revision_and_widths(self):
+        from track import validate_web
+        _, meta, _ = score(self.base)
+        evidence = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
+                    for f in meta['files']}
+        tag = meta['web'][:12]
+        for key in ("M02", "L04"):
+            if key not in json.loads(self.results.read_text()):
+                continue
+            with self.subTest(key=key):
+                with self.assertRaisesRegex(ValueError, "revision"):
+                    validate_web(evidence, dict(meta, web="a"*40), key)
+                for stage in ("web", "live"):
+                    file = f"{stage}-{tag}.txt"
+                    broken = [line for line in evidence[file] if not line.endswith("PASS 390")]
+                    with self.assertRaisesRegex(ValueError, "viewport"):
+                        validate_web({**evidence, file:broken}, meta, key)
+
+    def test_web_archive(self):
+        path = self.base/'revisions/001/0.1.13'
+        self.assertEqual(tally(score(self.base, path)[2])[0], 39)
+        (path/'results.json').write_text('{"A01":{"version":"unreviewed","evidence":{}}}')
+        with self.assertRaisesRegex(ValueError, "Stale result"):
+            render(self.base)
+
     def test_scope_change(self):
         (self.base/'scope-v1.json').write_text("[]")
         with self.assertRaises(ValueError):score(self.base)
