@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-fe4131d0.js";
+            window.path_to_searchindex_js = "../searchindex-c3cc84c3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-66ba242f.js"></script>
@@ -193,6 +193,9 @@
 </blockquote>
 <p><a href="./blueprint.html">Completion blueprint</a> · <a href="./completion.html">Percentage tracker</a></p>
 <p>JMax targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.</p>
+<h2 id="questions-about-measurements"><a class="header" href="#questions-about-measurements">Questions about measurements</a></h2>
+<p>Open <strong>Study assistant</strong> in the <a href="https://charlot-lang.dev/studio/">Studio</a> Explorer. Use the Energy example to compute the energy from interval means, then open the script for editing. You can also ask about signal margin, pooled delivery rate, energy per delivery and descriptive statistics. A fresh worker evaluates both script and notebook. A saved receipt contains your data and records the source, cells, units, assumptions and execution identity. Treat interpretations as hypotheses. Replay can check consistency. It cannot authenticate the measurements.</p>
+<p>The planner recognizes a limited set of English expressions. On the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant">first held-out evaluation</a> it solved 28 of 48 valid tasks (58.3%) and declined 20. Unsupported wording, RMS, sample standard deviation, regression and loss fraction accounted for the declines. It rejected all eight invalid controls. The score applies only to these generated tasks. The underlying numerical language supports operations beyond the planner’s vocabulary.</p>
 <h2 id="multi-file-projects-in-studio"><a class="header" href="#multi-file-projects-in-studio">Multi-file projects in Studio</a></h2>
 <p>Download <a href="https://raw.githubusercontent.com/openIE-dev/jmax/main/examples/conformance/development/project-editor/calibration.jmx">the calibration project</a> and open it in <a href="https://charlot-lang.dev/studio/">Studio</a>. The main script combines two identical stages, each multiplying its input by two. With a 5 W synthetic input the result is 20 W.</p>
 <p>Choose <strong>Symbols</strong> to see the function signature and its comment. Select a path to jump to a declaration. Rename <code>gain</code> to <code>amplify</code> and change the factor in <code>增益.jm</code> to three. Run the main script again and expect 45 W. <strong>Files → Backups → Restore before rename</strong> restores the earlier source. Run again to recover the original 20 W result. The separate script keeps its own <code>gain</code> function throughout.</p>
