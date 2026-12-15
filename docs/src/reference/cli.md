@@ -83,6 +83,7 @@ jmax notebook filter.jmnb --json
 |---|---|
 | `jmax linsolve` | Solve A·x = b. A from matrix file, b from vector file |
 | `jmax lusolve` | Solve A·x = b by SPARSE DIRECT factorization: LU, or LDLᵀ/Cholesky with --spd. Exact, unlike the iterative solvers |
+| `jmax linalg` | Read a [complex matrix JSON request](./parity.md#complex-matrices-and-least-squares) and return eigenpairs, pivoted QR or minimum-norm least squares. |
 | `jmax svd` | Singular values of a matrix (file: rows of numbers) |
 | `jmax det` | Determinant of a square matrix (file: rows of numbers) |
 | `jmax rank` | Numerical rank of a matrix file (via SVD) |
@@ -278,6 +279,8 @@ jmax hessian "x^2*y + sin(x)" 1.3 0.7
 
 ### `jmax minimize "<f>" <x0...>`
 
+Use `--constraints "x^2+y^2<=1" --json` for a [convergence report](./parity.md#checking-a-constrained-optimum). Inspect the exit code before using a candidate.
+
 Unconstrained minimization (gradient descent; --newton for the AD-Hessian Newton method).
 
 ```text
@@ -311,6 +314,8 @@ jmax lp problem.txt   → max cᵀx s.t. Ax ≤ b
 ## Differential Equations
 
 ### `jmax ode "<dy/dt>" y0`
+
+For a [trajectory with dense output](./parity.md#sampling-a-trajectory-up-to-an-event), use `--method rk45` or `--method rosenbrock` with `--sample`, `--events` and `--json`.
 
 Integrate an ODE — adaptive Dormand-Prince RK45, or --stiff for an implicit solver with an AD Jacobian.
 

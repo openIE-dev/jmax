@@ -1,0 +1,23 @@
+python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+d2a282d6b751ad5cd078edbcf44562b61a93ea482ca82b690ea948583af42459  jmax
+5128b03aadcebb2e30a52e1e31532121c84717fa1afbd61c3d83e4ca2a8b9286  check-lean.py
+jmax 0.1.12
+PASS missing verifier returned unverified and exit 2
+PASS counterexample returned without verifier and exit 1
+Verifier timeout test exit 2 after 30s
+PASS deadline returned unverified and released temporary files
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+verified x == x []
+verified x+1 == 1+x ['propext', 'Classical.choice', 'Quot.sound']
+verified a*b == b*a ['propext', 'Classical.choice', 'Quot.sound']
+verified x*(y+z) == x*y+x*z ['propext', 'Classical.choice', 'Quot.sound']
+verified (x+1)^2 == x^2+2*x+1 ['propext', 'Classical.choice', 'Quot.sound']
+verified (x-y)*(x+y) == x^2-y^2 ['propext', 'Classical.choice', 'Quot.sound']
+counterexample x+1 == x+2 None
+counterexample a*b == a+b None
+counterexample x*(y+z) == x*y+z None
+counterexample (x+1)^2 == x^2+1 None
+counterexample (x-y)*(x+y) == x^2+y^2 None
+counterexample x^2 == x None
+PASS Lean replay 6 checked theorems and 6 independently validated counterexamples
+19f7e18d89a6d78633bf8ebfd92a94c2bc2e84f36e64fc35b899c14547139098  proof.json

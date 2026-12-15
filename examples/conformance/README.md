@@ -1,6 +1,6 @@
 # Scientific computing checks
 
-Use JMax 0.1.11 or newer. Run these commands from this directory with Julia, Rscript, GNU Octave and Python 3.11+ on the path. The complex comparison also requires mpmath 1.3.0. Run Python with assertions enabled.
+Use JMax 0.1.12 or newer. Run these commands from this directory with Julia, Rscript, GNU Octave and Python 3.11+ on the path. The complex comparison also requires mpmath 1.3.0. Run Python with assertions enabled.
 
 ```sh
 julia --startup-file=no compare-julia.jl "$(command -v jmax)"
@@ -13,15 +13,24 @@ The first script runs 60 inverses and 60 solves against Julia. The second checks
 
 Run the [typed dispatch checks](./development) with Julia and the supplied WebAssembly checks with Node. On Linux with GNU time installed at `/usr/bin/time`, use `python3 compare-iteration.py "$(command -v jmax)"` to compare loop outputs and the peak resident memory of 1,000 and 1,000,000 iterations. Each check permits less than 4 MiB growth for the larger input. A packed million-element input of 64-bit values would require 8,000,000 bytes before overhead.
 
+## Initial values and constrained optimization
+
+Use Python 3.11+ with assertions enabled and JMax 0.1.12. These checks use only the Python standard library. They run the executable you supply and identify it by its SHA-256 digest. The [solver notes](../../docs/src/reference/parity.md#solver-replay) explain the reference solutions and tolerances.
+
+```sh
+python3 check-ivp.py "$(command -v jmax)"
+python3 check-constrained.py "$(command -v jmax)"
+```
+
 ## Replay the Lean corpus
 
-Use Python 3.11+ with checks enabled, JMax 0.1.11 and Lean 4.36.0 on the path.
+Use Python 3.11+ with checks enabled, JMax 0.1.12 and Lean 4.36.0 on the path.
 
 ```sh
 python3 check-lean.py "$(command -v jmax)" proof.json
 ```
 
-The script compares the syntax trees of the twelve fixed polynomial claims with the generated theorem statements, then runs Lean with warnings treated as errors. Six claims must pass and report their axiom dependencies. For the six false claims JMax returns an integer counterexample before calling Lean. The script independently evaluates both sides under that assignment and runs Lean on each rejected claim too. A tactic failure alone gives no credit. See the [release record](../../conformance/evidence/0.1.11/proof.json) for the inputs, binary digest, Lean version, exact source and results.
+The script compares the syntax trees of the twelve fixed polynomial claims with the generated theorem statements, then runs Lean with warnings treated as errors. Six claims must pass and report their axiom dependencies. For the six false claims JMax returns an integer counterexample before calling Lean. The script independently evaluates both sides under that assignment and runs Lean on each rejected claim too. A tactic failure alone gives no credit. See the [release record](../../conformance/evidence/0.1.12/proof.json) for the inputs, binary digest, Lean version, exact source and results.
 
 On x86-64 Linux with Docker, repeat the run inside a clean container. Set LEAN_HOME to the Lean 4.36.0 installation directory containing bin/lean. Preload the image named in the script for offline operation.
 
@@ -38,7 +47,7 @@ From a disposable directory containing the Linux x86-64 `jmax` executable, run `
 
 ## Linux installation and upgrade
 
-On each native Linux architecture, put the original package and SHA256SUMS from each release under `0.1.10/` and `0.1.11/`. Place the matching Linux .tar.gz from 0.1.11 beside its package in `0.1.11/`. Use Bash and Docker 29 or newer. The script checks the downloads, starts clean containers with networking off, and exercises the package manager, replay and removal. The release logs include image digests. The default image tags may receive updates.
+On each native Linux architecture, put the original package and SHA256SUMS from each release under `0.1.11/` and `0.1.12/`. Place the matching Linux .tar.gz from 0.1.12 beside its package in `0.1.12/`. Use Bash and Docker 29 or newer. The script checks the downloads, starts clean containers with networking off, and exercises the package manager, replay and removal. The release logs include image digests. The default image tags may receive updates.
 
 ```sh
 bash check-linux.sh

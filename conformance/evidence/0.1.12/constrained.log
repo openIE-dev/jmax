@@ -1,0 +1,11 @@
+JMax SHA256 d2a282d6b751ad5cd078edbcf44562b61a93ea482ca82b690ea948583af42459
+PASS seed=13 target=(3,4) residual=2.99e-10 stationarity=9.14e-08
+PASS seed=13 target=(0.2,0.3) residual=0 stationarity=2.65e-11
+PASS seed=29 target=(3,4) residual=0 stationarity=3.42e-08
+PASS seed=29 target=(0.2,0.3) residual=0 stationarity=2.27e-11
+PASS seed=101 target=(3,4) residual=0 stationarity=1.6e-08
+PASS seed=101 target=(0.2,0.3) residual=0 stationarity=1.21e-11
+PASS seed=502 target=(3,4) residual=4.35e-09 stationarity=7.92e-08
+PASS seed=502 target=(0.2,0.3) residual=0 stationarity=2.22e-12
+PASS mixed constraints and infeasible bounds with nonzero exit
+PASS 8 seeded projections with gradients, multiplier checks and exact repeats, 4 invalid requests

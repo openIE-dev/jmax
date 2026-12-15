@@ -2,6 +2,22 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.12](https://github.com/openIE-dev/jmax/releases/tag/v0.1.12), 2026-12-14
+
+This release fixes two ways a solver could give a misleading answer.
+
+- A terminal event now stops integration on the step where the crossing is detected. Samples inside the final partial step remain available. The native CLI supports `--events`, `--terminal`, `--sample`, tolerances and JSON output for RK45 and Rosenbrock. Recheck results from earlier runs that combined a stiff method with events. The old command could silently select RK45.
+- Constrained optimization now requires feasibility, approximate stationarity and complementary slackness. Review older results where feasibility alone was taken as convergence. With `--json`, exit 2 reports a diagnostic candidate that missed the convergence criteria.
+
+```sh
+jmax ode "-1000*y" 1 --method rosenbrock --events "y-0.5" --terminal --sample 0,0.0002 --json
+jmax minimize "(x-3)^2+(y-4)^2" 0 0 --constraints "x^2+y^2<=1" --json
+```
+
+[Examples and limits](https://openie-dev.github.io/jmax/reference/parity.html#solver-replay) · [Acceptance dashboard](https://openie-dev.github.io/jmax/reference/dashboard.html) · [Reproduce the comparisons](https://github.com/openIE-dev/jmax/tree/v0.1.12/examples/conformance)
+
+The macOS binaries and installer are Developer ID signed. Apple notarization remains unconfirmed. The Intel build was cross-compiled. Windows downloads are unsigned. Linux requires glibc 2.39 or newer. Verify SHA256SUMS before installation.
+
 ## [0.1.11](https://github.com/openIE-dev/jmax/releases/tag/v0.1.11), 2026-12-14
 
 JMax now reads real and complex matrices from JSON. Save the following as `fit.json` and run `jmax linalg fit.json`.
