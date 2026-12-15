@@ -298,6 +298,23 @@ class Coverage(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, reason):
                 validate_replay(files, meta, "P02")
 
+    def test_energy_replay(self):
+        from track import validate_replay
+        _, meta, _ = score(self.base)
+        files = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
+                 for f in meta['files']}
+        original = files["energy.log"]
+        for key, prefix, replacement, reason in [
+            ("P03", "PASS energy fresh ", "PASS energy fresh 0 0 nan 0", "tolerance"),
+            ("P03", "Sources ", "Sources " + "0 "*12, "bounds"),
+            ("P04", "Brownouts ", "Brownouts 0 59 22 0", "ledger"),
+            ("P05", "Winner ", "Winner " + "0 "*10, "selection"),
+            ("P05", "PASS impossible ", "Missing", "selection")
+        ]:
+            files["energy.log"] = [replacement if s.startswith(prefix) else s for s in original]
+            with self.assertRaisesRegex(ValueError, reason):
+                validate_replay(files, meta, key)
+
     def test_scope_change(self):
         (self.base/'scope-v1.json').write_text("[]")
         with self.assertRaises(ValueError):score(self.base)

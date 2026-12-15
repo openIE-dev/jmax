@@ -84,6 +84,12 @@ Open the [solar study](https://github.com/openIE-dev/jmax/tree/main/examples/sol
 
 The six conditions come from the [pvlib module example](https://pvlib-python.readthedocs.io/en/stable/gallery/iv-modeling/plot_singlediode.html). The [verification record](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/solar.log) compares 606 points and six peaks against pvlib, then checks twelve modeled intervals. Shade acts uniformly on one module. The sequence is synthetic and excludes substring bypass and storage. Field validation remains open.
 
+## Harvesting, storage and reporting duty
+
+Run the [energy study](https://github.com/openIE-dev/jmax/tree/main/examples/energy) to compare modeled thermal, vibration, optical and RF input ranges against startup thresholds. Separate simulations track hourly charge, leakage, usable capacity and brownouts. In the winter outage case, increasing panel rating from 1 to 2 mW with the same 16 mWh store and two reports per hour reduces lost service from 109 to 26 hours over fourteen days.
+
+The [independent comparison](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/energy.log) checks every field of 27 designs. The top weighted score still falls 18 hours short of continuous service in the 72-hour outage. Inputs and costs are modeled. Field and procurement validation remain open.
+
 ## Numerical boundaries
 
 Use the native 0.1.14 CLI for these examples. Each command accepts `--json`. Successful evaluations return `ok: true`. A numerical error returns a diagnostic, exits with code 2 and omits the result. CLI usage errors may print help on standard error.

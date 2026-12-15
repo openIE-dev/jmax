@@ -246,6 +246,36 @@ def validate_replay(evidence, meta, key):
                 all(0 < term < 200 for term in budgets[0]) and
                 abs(budgets[0][0]-sum(budgets[0][1:]))<1e-10, "Solar energy imbalance")
         return
+    if key in ("P03", "P04", "P05"):
+        log = evidence["energy.log"]
+        require(log[0] == "JMax SHA256 " + binary and "Web revision " + meta["web"] in log,
+                "Energy replay revision mismatch")
+        for label, name in [("Notebook","energy.jmnb"),("Reference","energy-check.py"),
+                            ("Generator","energy-generate.py")]:
+            require(label + " SHA256 " + meta["files"][name] in log, "Energy input mismatch")
+        for mode in ("fresh","incremental"):
+            errors = [list(map(float,line.split()[3:])) for line in log
+                      if line.startswith("PASS energy " + mode + " ")]
+            require(len(errors)==1 and len(errors[0])==4 and
+                    all(0 <= err < 1e-8 for err in errors[0]), "Energy replay outside tolerance")
+        def values(prefix, size):
+            rows = [list(map(float,line.split()[1:])) for line in log if line.startswith(prefix+" ")]
+            require(len(rows)==2 and rows[0]==rows[1] and len(rows[0])==size,
+                    "Inconsistent energy replay")
+            return rows[0]
+        if key == "P03":
+            outputs = values("Sources",12)
+            expected = [0,1600,2534.4,403.2,700,1108.8,576,800,1056,0,6,7.92]
+            require(all(abs(a-b)<1e-8 for a,b in zip(outputs,expected)), "Harvester bounds changed")
+        if key == "P04":
+            require(values("Brownouts",4)==[0,59,22,109], "Outage ledger changed")
+        if key == "P05":
+            winner = values("Winner",10)
+            require(winner[1:8]==[1,17,16,2,2,28,54] and winner[9]==26 and
+                    abs(winner[8]-2265.47055759)<1e-8 and abs(winner[0]-0.6093397849)<1e-8 and
+                    "PASS impossible service constraint gives no design and no tie" in log,
+                    "Winter design selection changed")
+        return
     if key == "Q05":
         log = evidence["city.log"]
         require(log[0] == "JMax SHA256 " + binary and "Web revision " + meta["web"] in log,
@@ -419,7 +449,7 @@ def score(base=BASE, snapshot=None):
                         require(n is not None, f"{key} missing {line}")
                         positions.append(n)
                     links.append(f'{REPO}/blob/main/conformance/evidence/{meta["version"]}/{file}#L{min(positions)}')
-                if key in ("C03", "I05", "D02", "D03", "D04", "D05", "F02", "F03", "P02", "Q03", "Q04", "Q05"):
+                if key in ("C03", "I05", "D02", "D03", "D04", "D05", "F02", "F03", "P02", "P03", "P04", "P05", "Q03", "Q04", "Q05"):
                     validate_replay(evidence, meta, key)
                 if key == "I02":
                     require("proof.json" in required, "Missing Lean receipts")

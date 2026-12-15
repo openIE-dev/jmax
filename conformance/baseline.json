@@ -70,6 +70,10 @@
     "solar.log": "6e751300ab54d9ca29a6d59d259cf4567c403f24659aba47cace260cbed6b5c7",
     "solar.jmnb": "40a242173acd07dfcc35d2af6d4e1fc6685d939b5264c298a035a40252bb2e31",
     "solar-check.py": "e9e7ae120bbca0a8ac9c6a684ef77af5bb8afbd8cb78c1f615f55829959e943f",
-    "solar-generate.py": "2eba37dcf0d2ede8df685a1d239bd350c7eb6f4649d75e38d8527d6ef0887896"
+    "solar-generate.py": "2eba37dcf0d2ede8df685a1d239bd350c7eb6f4649d75e38d8527d6ef0887896",
+    "energy.log": "d84c33faf256aea35428202146365fe50eed97309d0e8063ad9c1741d5ae2efc",
+    "energy.jmnb": "d240f781f52b672dfedb3f0d5d8118a041d18342fd2deb5b20ac88e049885702",
+    "energy-check.py": "a12c955fe0f6f6f66370b6587558481ce381d256fba8830d4b05c0a2437dfe78",
+    "energy-generate.py": "559d8f23dfe2e76fa16b6176a199c63fd17117803200ed5534f5c90b31c8803f"
   }
 }
