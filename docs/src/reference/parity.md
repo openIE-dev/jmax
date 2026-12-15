@@ -69,3 +69,9 @@ Equivalent results, source compatibility, package support and interactive toolin
 ## Proof replay
 
 JMax 0.1.9 and Lean 4.36.0 verified six polynomial identities over commutative rings. Each of six false identities had a concrete integer counterexample. The [replay script](https://github.com/openIE-dev/jmax/tree/main/examples/conformance#replay-the-lean-corpus) checked that each theorem preserved its input, ran Lean on all twelve statements and checked the counterexamples independently. The [proof records](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/proof.json) name the axioms used. This corpus does not cover division, floating point or general symbolic reasoning.
+
+## Rust verification
+
+Charon and Aeneas translated the selected Rust kernels from the 0.1.9 engine revision into Lean models. Lean checked 144 distinct theorem reports. These include ten integer arithmetic obligations, four graph bounds obligations and the session admission rule. The latter accepts an exact fit. Changing the comparison to reject an exact fit caused the proof to fail in a separate copy. See the [source digests, tool versions and axiom reports](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/runtime-proofs.log).
+
+The models abstract unused graph payloads and omit serialization and diagnostic attributes. The session theorem assumes the caller supplied the correct charge. These proofs do not establish the correctness of floating-point operations, allocation estimates, translation tools, compiled binaries or the entire runtime. Rebuilding them requires access to the private engine sources.

@@ -11,7 +11,17 @@ Choose one installation method per computer to avoid shadowing the executable on
 
 - **macOS** — The [universal package](https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax-0.1.9-universal-macos.pkg) installs both architectures at `/usr/local/bin/jmax`. It carries a Developer ID signature. Apple notarization is unconfirmed, so macOS may block installation.
 - **Windows** — The [x64 MSI](https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax-0.1.9-x86_64-pc-windows-msvc.msi) installs to `C:\Program Files\JMax`. Run `& "$env:ProgramFiles\JMax\jmax.exe" --version` in PowerShell. The MSI is unsigned. The ZIP below is the portable option.
-- **Debian and Ubuntu** — Choose [amd64](https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9_amd64.deb) or [arm64](https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9_arm64.deb). Run `sudo apt install ./jmax_0.1.9_amd64.deb` with your downloaded filename. The package manager checks the C library requirement.
+- **Debian and Ubuntu** — Choose [amd64](https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9-1_amd64.deb) or [arm64](https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9-1_arm64.deb). Revision 0.1.9-1 installs the same executable with both license texts in the standard copyright file. We tested clean installation, upgrades, study replay and removal on Ubuntu 24.04 and Debian 13 on native x86-64 and ARM64 hosts using isolated containers. Debian 12 has glibc 2.36 and cannot run this build.
+
+For Linux packages, verify the matching [amd64 checksum](https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9-1_amd64.deb.sha256) or [arm64 checksum](https://github.com/openIE-dev/jmax/releases/download/v0.1.9/jmax_0.1.9-1_arm64.deb.sha256) before installation. Keep the package and checksum in the same folder. The original SHA256SUMS covers the initial release files.
+
+```sh
+arch=$(dpkg --print-architecture)
+file="jmax_0.1.9-1_${arch}.deb"
+sha256sum -c "$file.sha256" && sudo apt install "./$file"
+```
+
+The command `jmax --version` reports 0.1.9. Check the packaging revision with `dpkg-query -W jmax`. Remove the package with `sudo apt remove jmax`.
 
 ## macOS and Linux
 

@@ -20,3 +20,13 @@ python3 check-lean.py "$(command -v jmax)" proof.json
 ```
 
 The script compares the syntax trees of the twelve fixed polynomial claims with the generated theorem statements, then runs Lean with warnings treated as errors. Six claims must pass and report their axiom dependencies. For the six false claims JMax returns an integer counterexample before calling Lean. The script independently evaluates both sides under that assignment and runs Lean on each rejected claim too. A tactic failure alone gives no credit. See the [release record](../../conformance/evidence/0.1.9/proof.json) for the inputs, binary digest, Lean version, exact source and results.
+
+## Linux installation and upgrade
+
+On each native Linux architecture, put the original package and SHA256SUMS from each release under `0.1.8/` and `0.1.9/`. Also put the matching revised 0.1.9-1 package and its separate `.deb.sha256` in `0.1.9/`. Use Bash and Docker 29 or newer. The script checks the downloads, starts clean containers with networking off, and exercises the package manager, replay and removal. The release logs include image digests. The default image tags may receive updates.
+
+```sh
+bash check-linux.sh
+```
+
+To reproduce the revised files, use a separate folder with both original 0.1.9 packages and their original SHA256SUMS. Run [the packaging script](../../packaging/debian-0.1.9-1.sh) from that folder. Compare the generated files with the published digests. The same packages were produced with dpkg-deb 1.22.6 on ARM64 and 1.23.7 on amd64.

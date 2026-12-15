@@ -1,0 +1,7 @@
+Debian 'dpkg-deb' package archive backend version 1.23.7 (amd64).
+jmax_0.1.9_amd64.deb: OK
+dpkg-deb: building package 'jmax' in 'jmax_0.1.9-1_amd64.deb'.
+jmax_0.1.9_arm64.deb: OK
+dpkg-deb: building package 'jmax' in 'jmax_0.1.9-1_arm64.deb'.
+d3bd0cf94b46eeb211d9483d6155a7b2eede5d1969f7dd935b2c52a9d054dd51  jmax_0.1.9-1_amd64.deb
+77f88aaf45c7fd77cebd4495d592253c9e4026750d1556fa43eb203a8bf54719  jmax_0.1.9-1_arm64.deb

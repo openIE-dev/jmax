@@ -56,6 +56,41 @@ def validate_proof(record, version):
                     and witness["assignment"].keys() == r["bindings"].keys(), "Invalid counterexample")
 
 
+def validate_runtime(lines, rust):
+    require(lines[0].endswith(rust), "Wrong proof revision")
+    seen = set()
+    for line in lines:
+        if "depends on axioms:" not in line:
+            continue
+        name, axioms = line.split(" depends on axioms: ")
+        require(name not in seen, "Duplicate theorem")
+        seen.add(name)
+        require(axioms in ("[propext]", "[propext, Quot.sound]",
+                           "[propext, Classical.choice, Quot.sound]"), "Unreviewed axiom")
+    require(len(seen) >= 144, "Missing theorem reports")
+
+
+def validate_linux(evidence, version):
+    for arch in ("amd64", "arm64"):
+        packages = [line.split()[-1] for line in evidence["rev-arm.log"]
+                    if line.endswith("_" + arch + ".deb")]
+        require(len(packages) == 1, "Missing or ambiguous package name")
+        name = packages[0]
+        release = name.removeprefix("jmax_").removesuffix("_" + arch + ".deb")
+        require(release == version or release.startswith(version + "-"), "Wrong package release")
+        log = evidence["deb-" + arch + ".log"]
+        require(log.count("PASS notices installed and 0.1.9 executable preserved") == 4,
+                "Missing license or payload verification")
+        require(sum(line.split() == ["Replayed", "sum", "10"] for line in log) == 4,
+                "Missing replay")
+        hashes = []
+        for file in ("rev-arm.log", "rev-fw1.log", "download-revision.log", "deb-" + arch + ".log"):
+            matches = [line for line in evidence[file] if line.endswith("  " + name)]
+            require(len(matches) == 1, "Missing package digest")
+            hashes.append(matches[0])
+        require(len(set(hashes)) == 1, "Build, download and installed package disagree")
+
+
 def score(base=BASE, snapshot=None):
     plan = load(base / "scope-v1.json")
     folder = snapshot or base
@@ -97,6 +132,11 @@ def score(base=BASE, snapshot=None):
                 if key == "I02":
                     require("proof.json" in required, "Missing Lean receipts")
                     validate_proof(load(base / "evidence" / meta["version"] / "proof.json"), meta["version"])
+                if key == "I03":
+                    require("runtime-proofs.log" in required, "Missing Rust receipts")
+                    validate_runtime(evidence["runtime-proofs.log"], meta["rust"])
+                if key == "V04":
+                    validate_linux(evidence, meta["version"])
                 require(links, f"No evidence for {key}")
                 require(key != "X05" or all(r["credit"] for r in rows), "Final acceptance requires all preceding checks")
             elif status in ("blocked", "regressed"):

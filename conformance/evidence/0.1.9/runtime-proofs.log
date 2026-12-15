@@ -1,0 +1,213 @@
+JMax 0.1.9 · Rust 05526b2ea74a873155dcf6336fa3f611dc0de472
+Linux x86-64 · Rust nightly-2026-11-25
+Charon 0.1.341 (f981ec142c425fd41aa6b1087112af0cb55c9409)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+aeneas nightly-2026.12.14-b89ab1e
+
+Verified input tree (SHA-256)
+bf4d9f96651915f7e3cd1d3387edcde4a989ce2531bab771d96f27eed598e606  crates/jmax-wasm/src/session/budget.rs
+eec6e3305cf1ae076f663b05969c23b1c8403593a84860adbe451a3fffa507d7  crates/jmax-wasm/verification/SessionBudget.lean
+29475fdca06436837efeed0475db86e16fb4be693245ed350ad2d5987c0278bd  crates/jmax-wasm/verification/check.sh
+fe0d667a2602267a977c835ea8da179586d9bd65268d92334def0fee23f62d95  crates/lux-flowg/proofs/ArithmeticProof.lean
+67ea3c079789afa3dd95ecd808fbabd3507961e06d12e9e251e93f38fe0d5e9a  crates/lux-flowg/proofs/AssemblyProof.lean
+5dab4c346f290973ddd452f6bd33b0adffecdcecbfd409bccc5fbd5993e35466  crates/lux-flowg/proofs/BoundsProof.lean
+0cef63cf1bc0a407ecacbac43125b731b45a5729649eb98eec590f1dc7cadf99  crates/lux-flowg/proofs/CacheProof.lean
+5e0e69f3bccd20c502f345b1b67980e3659574c0279095dbef2554ec08889ea2  crates/lux-flowg/proofs/ComputeProof.lean
+451ac8c7f216b3bf41f9368363cb0ed68b68da9f0f4b4cda9c2d0600bcde08a3  crates/lux-flowg/proofs/DagProof.lean
+b7b7d78f4c5a0a2c8880d4e72332f9b934697b7be35b8c51f1987b79d4915748  crates/lux-flowg/proofs/DecodeProof.lean
+c42a08feb77c0e318331268d2bf0e76f5f8afdcecb61a43c4618edba01538748  crates/lux-flowg/proofs/ExecutionProof.lean
+c0f22335b6b50660fe7d867007e53a3ec610d0e5329a4a7686a0063651afb665  crates/lux-flowg/proofs/LayoutProof.lean
+9423756bea55716e31e6684389ab5c754f0aefc5a6fc9a966d80d6cc63d2f2ce  crates/lux-flowg/proofs/LookupProof.lean
+bd3de07e42c417bf3f821ba0d2e1ebc0047427152d0ec86273a1de9dc512e1e5  crates/lux-flowg/proofs/ModelProof.lean
+e70adaf51f5a3cbda2526a614c27accd23f833587472c3b72a7f8e559ed9971c  crates/lux-flowg/proofs/OrderProof.lean
+e9452fcf9592cf876f0d6f29c71340111e57a69010b8cd8b01eca4e484085e46  crates/lux-flowg/proofs/PortProof.lean
+80eda3d1f612f429d69b40da3a30090c2667e765ba69f7226711b8027dd8dbd1  crates/lux-flowg/proofs/PrepareProof.lean
+d093157b88923fccd8846ca7d3ec9af51189f3f276bc1765a12c3f3c26943995  crates/lux-flowg/proofs/Proof.lean
+89ea29afe06043560d8bb4b8f5e994a01763e64f2a0e5e0b4148a6b7fb2e8963  crates/lux-flowg/proofs/PublishProof.lean
+78d834d6b8f2328efc1bf349f543a11f60cc28b4a5c65a0243ee120cfdc96814  crates/lux-flowg/proofs/RankProof.lean
+4c36b416acb6bd96b68ada6e2c2bbd35095dcc15fdfd004ecba9b4f8091e2b21  crates/lux-flowg/proofs/RootProof.lean
+0f9dbb5cdbfbadae72314d90c2dc012d19b8caa2d2aaced435eec083c3d6123e  crates/lux-flowg/proofs/RoutingProof.lean
+b014d903a5b33cecb4ebed32c231594d88857cce26b3edbdc7479540ec699a73  crates/lux-flowg/proofs/ScanProof.lean
+b2ef19ffd8353de73eb0b2e718ea090a47d5844138b0444394145367c27598de  crates/lux-flowg/proofs/ScheduleProof.lean
+742c87ae3c629b7f6b57d657f4ce5ce6a7a539a96eff51ca8108c168898e4b5e  crates/lux-flowg/proofs/WireProof.lean
+4fb11f0aca24abe41a9546382f04c398aee67079acd71fd097acf6b46571eaa0  crates/lux-flowg/proofs/displacement.rs
+eecc45235769e7d416dd1c113da802b5c3ae4a760a61c82f3033cbcabe1994da  crates/lux-flowg/proofs/scalar.rs
+00abe016b8c2f09467896c945e2cb4bd80eac866799fda9073b9b0cd71c898af  crates/lux-flowg/proofs/verify.sh
+3d73f5d4b9d9ab595c6fec0fdf6496ef0ef5761e6c2849ab4b79cdaf94b5a5d3  crates/lux-flowg/src/arithmetic.rs
+fbc68b566a25ad6c0467fdc3122384161c6d9a65c091e9ab836e2e4e9983cff4  crates/lux-flowg/src/graph.rs
+cdec2878b406db71e3a98d1bf5a63c26e3be3ae1ea5e90a3ccfb9acb0b034f52  crates/lux-flowg/src/graph/bounds.rs
+0d00bcd68d1456ae7052a052e201ba7067457b3ceec3c613ad706c70d1c96bf7  crates/lux-flowg/src/prepared/batch.rs
+fbf7297e9488ddb04f8422dd099cb30e87db9a953f480deea0aef7918a39c9d5  crates/lux-flowg/src/prepared/big.rs
+265fad6fbb75bab1e11259485c586156e01b1e23a64dc3aa344c57a83a6ec65b  crates/lux-flowg/src/prepared/cache.rs
+3c9660f0875d094819bf7bc88a4ed830be21f4e04a5328052aece5e318309234  crates/lux-flowg/src/prepared/clocked.rs
+e4655a4f9de0d4043bed9f33d0fae67d7d35cb8d124f783fe1a98a3e71a33e09  crates/lux-flowg/src/prepared/compute.rs
+a10a8f0e0e56514306c7976cf87f40d03950ac59c12972a7563e382c8ce00f11  crates/lux-flowg/src/prepared/decode.rs
+6034583f4e74fe25de6c7b2d5c102998f9f92d48c48e5e1d0d08d02600da44f2  crates/lux-flowg/src/prepared/dimension.rs
+e9d8b85482fa788b7399b57228522c4d8cf7cde73cc070a5cec57e8c85cac447  crates/lux-flowg/src/prepared/enclosure.rs
+0d5b8ce9955af082ded7b2c388b47a4c859885c65e8b9defa3e3a98498562044  crates/lux-flowg/src/prepared/execution.rs
+776ad4d11bc63df53d589b2582621f3cbad7ce546d61c15d31c4a686097a9d5e  crates/lux-flowg/src/prepared/layout.rs
+5146e8c892d9b79afe1584dca23b323423d93e9623a7ef4827789be062f2976a  crates/lux-flowg/src/prepared/publication.rs
+b6599e3492d5f33d6c70dca703481b191d751fdab4086ef7829e3021354d2fba  crates/lux-flowg/src/prepared/ranks.rs
+c4bcd41c236b1c574a9466c224754661f3c890f8931f27e6d9441289b22715a2  crates/lux-flowg/src/prepared/record.rs
+4ad935c7bdf224c3f70eca36c0cad81b5dd940bb6b5042c9d6c6facd93b4687d  crates/lux-flowg/src/prepared/routing.rs
+b0dd0f88160577722cfa831e8618703f6189443035db95671518a17bd10bb92c  crates/lux-flowg/src/prepared/schedule.rs
+bb33047378b914d4bc9644113a7b3cf951d925b7bdb97da660594e1e67515772  crates/lux-flowg/src/prepared/signature.rs
+
+Budget input, model and theorem (SHA-256)
+bf4d9f96651915f7e3cd1d3387edcde4a989ce2531bab771d96f27eed598e606  budget.rs
+a33059f46abd42821bc2cb8c874e963eae0155dc6c5b108dec877f97c4db1b30  JmaxBudget.lean
+eec6e3305cf1ae076f663b05969c23b1c8403593a84860adbe451a3fffa507d7  SessionBudget.lean
+
+Axiom reports
+'jmax_budget.reserve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'displacement.exact_or_rollback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.boolean_exact' depends on axioms: [propext, Quot.sound]
+'decode.transfer_exact' depends on axioms: [propext, Quot.sound]
+'decode.field_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.root_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.arity_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.initial_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.checked_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.instruction_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.node_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.accepts_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.initial_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.publish_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.finish_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.finish_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.schedule.strict_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.schedule.select_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.schedule.checkpoint_exact' depends on axioms: [propext, Quot.sound]
+'publication.schedule.invalidate_exact' depends on axioms: [propext, Quot.sound]
+'publication.schedule.complete_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.schedule.settle_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.schedule.rollback_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.schedule.journal_from_edits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.schedule.rollback_from_edits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.dag.skip_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.dag.complete_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.dag.strict_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.dag.select_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.dag.cold_eq' depends on axioms: [propext, Quot.sound]
+'publication.dag.staged_sound' depends on axioms: [propext, Quot.sound]
+'publication.dag.resolve_exact' depends on axioms: [propext, Quot.sound]
+'publication.dag.resolve_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.dag.roots_exact' depends on axioms: [propext, Quot.sound]
+'publication.dag.roots_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.dag.warm_equals_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.dag.resolve_preserves' depends on axioms: [propext, Quot.sound]
+'publication.dag.roots_preserve' depends on axioms: [propext, Quot.sound]
+'publication.dag.staging_preserved' depends on axioms: [propext, Quot.sound]
+'publication.dag.initial_staged' depends on axioms: [propext]
+'publication.dag.session_equivalence' depends on axioms: [propext, Quot.sound]
+'execution.drive_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'execution.drive_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'execution.drain_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'execution.stage_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'execution.assigned_obligations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'execution.visit_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'execution.transact_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'execution.transact_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.cache.begin_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.cache.edit_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.cache.assign_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.cache.mark_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.cache.expand_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.cache.prepare_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.cache.force_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'publication.cache.finish_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.empty_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.append_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.vacant_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.declared_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.connect_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.linked_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.declarations_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.wired_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.tag_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.capacity_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.prepare_from_wires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.finish_from_wires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.first_missing_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.operand_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.ranks.valid_from_wires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.ranks.analyze_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.ranks.rank_iff_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.ranks.cycles_from_wires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'layout.ranks.drive_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'arithmetic.narrow_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'arithmetic.add_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'arithmetic.sub_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'arithmetic.mul_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'arithmetic.neg_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'arithmetic.adjust_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'arithmetic.pair_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'arithmetic.div_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'arithmetic.rem_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'arithmetic.evaluate_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compute.numeric_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compute.apply_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compute.selected_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compute.resolve_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compute.pending_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compute.bound_from_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compute.callbacks_from_wires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compute.complete_from_wires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compute.required_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compute.read_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compute.binds_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compute.user_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compute.child_in_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compute.staged_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compute.complete_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.prepared_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.slot_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.prepared_cache' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.attach_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.checked_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.typed_operand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.source_operand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.routed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.same_operands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.consumers_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.scalar_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.scan_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.missing_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.scan_routed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.scanned_operand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.signed_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.binding_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode.admitted_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'graph.bounds.first_invalid_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'graph.bounds.check_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'graph.bounds.checked_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'graph.bounds.checked_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.cut_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.duplicate_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.order_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.checked_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.record_from_bindings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.tick_from_bindings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.built_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.bind_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.first_invalid_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.resolved_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.tick_from_destinations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.resolve_extends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.canonical_declarations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.resolve_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.locate_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.before_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.order_scan_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.initialize_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.assemble_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.stopped_reason' depends on axioms: [propext, Classical.choice, Quot.sound]
+'routing.tick_from_wires' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Session budget proof PASS
+Runtime proofs PASS
+PASS 144 distinct theorem reports with only approved axioms
+
+Negative control in an isolated copy
+SessionBudget.lean:20:6: error: scalar_tac failed to prove the goal below.
+PASS exact-fit rejection mutation failed its Lean obligation

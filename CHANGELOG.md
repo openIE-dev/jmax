@@ -6,6 +6,7 @@ All notable changes to this release surface are documented here. Format follows 
 
 **Recompute any 0.1.8 study that used loops inside functions.** A four-term range sum could return 1 instead of 10. 0.1.9 corrects the four [published failures](https://github.com/openIE-dev/jmax/tree/v0.1.9/examples/conformance/development/loops) and supports loops at the top level.
 
+- Debian package revision 0.1.9-1 preserves the original 0.1.9 programs and includes the complete notices in `/usr/share/doc/jmax/copyright` on minimal Ubuntu images. Verify each revised package with its own `.deb.sha256` file.
 - Iterate over ranges, vectors and matrix rows. Carry local calculations and multiple updated variables through successive steps. Loop bodies currently support local bindings and assignments.
 - Use `sum(i for i in 1..=1000000)` for a streaming sum. The result is 500000500000. The interpreter permits two million steps per evaluation and one million collected results per comprehension.
 - Declare named structures, select positional methods by argument type and diagnose missing or ambiguous calls. The compiler uses static dispatch.

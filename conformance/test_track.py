@@ -101,6 +101,28 @@ class Coverage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Incomplete proof corpus"):
             validate_proof(proof, "0.1.9")
 
+    def test_formal_model_checks(self):
+        from track import validate_runtime
+        folder = self.base/'evidence/0.1.9'
+        log = (folder/'runtime-proofs.log').read_text()
+        rust = log.splitlines()[0].split()[-1]
+        with self.assertRaisesRegex(ValueError, "Wrong proof revision"):
+            validate_runtime(log.splitlines(), "wrong")
+        with self.assertRaisesRegex(ValueError, "Unreviewed axiom"):
+            validate_runtime(log.replace("propext", "sorryAx", 1).splitlines(), rust)
+        with self.assertRaisesRegex(ValueError, "Duplicate theorem"):
+            validate_runtime(log.replace("arithmetic.add_exact","arithmetic.neg_exact").splitlines(),rust)
+
+    def test_package_chain(self):
+        from track import validate_linux
+        folder = self.base/'evidence/0.1.9'
+        records = {p.name:p.read_text().splitlines() for p in folder.glob("*.log")}
+        with self.assertRaisesRegex(ValueError, "Wrong package release"):
+            validate_linux(records, "0.1.8")
+        records["rev-arm.log"] = ["broken"+line for line in records["rev-arm.log"]]
+        with self.assertRaisesRegex(ValueError, "installed package disagree"):
+            validate_linux(records,"0.1.9")
+
     def test_scope_change(self):
         (self.base/'scope-v1.json').write_text("[]")
         with self.assertRaises(ValueError):score(self.base)

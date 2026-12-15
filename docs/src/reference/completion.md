@@ -1,6 +1,6 @@
 # JMax completion tracker
 
-**25% verified** · 30 of 120 criteria · 90 remaining · JMax 0.1.9 · 2026-12-14
+**26.7% verified** · 32 of 120 criteria · 88 remaining · JMax 0.1.9 · 2026-12-14
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
@@ -12,7 +12,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 |---|---:|---:|---|---|
 | [0.1.7](https://github.com/openIE-dev/jmax/releases/tag/v0.1.7) | 25/120 | 20.8% | Baseline | — |
 | [0.1.8](https://github.com/openIE-dev/jmax/releases/tag/v0.1.8) | 27/120 | 22.5% | [B01](#track-b), [B02](#track-b) | — |
-| [0.1.9](https://github.com/openIE-dev/jmax/releases/tag/v0.1.9) | 30/120 | 25% | [A02](#track-a), [A04](#track-a), [I02](#track-i) | — |
+| [0.1.9](https://github.com/openIE-dev/jmax/releases/tag/v0.1.9) | 32/120 | 26.7% | [A02](#track-a), [A04](#track-a), [I02](#track-i), [I03](#track-i), [V04](#track-v) | — |
 
 [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
@@ -20,8 +20,8 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 
 | Phase | Verified | Progress |
 |---|---:|---:|
-| 1 · Foundations | 10/25 | 40% |
-| 2 · Scientific workflows | 15/50 | 30% |
+| 1 · Foundations | 11/25 | 44% |
+| 2 · Scientific workflows | 16/50 | 32% |
 | 3 · Extension and scale | 4/30 | 13.3% |
 | 4 · Customer studies | 1/10 | 10% |
 | 5 · Independent acceptance | 0/5 | 0% |
@@ -38,7 +38,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [F · Inference and statistics](#track-f) | R · Octave | 1/5 | 20% |
 | [G · Time series and learning](#track-g) | R · Julia · Python | 1/5 | 20% |
 | [H · Computer algebra](#track-h) | Mathematica · Octave | 2/5 | 40% |
-| [I · Proof and reasoning](#track-i) | Lean · Aeneas · Charon | 2/5 | 40% |
+| [I · Proof and reasoning](#track-i) | Lean · Aeneas · Charon | 3/5 | 60% |
 | [J · AI scientific assistant](#track-j) | MCP · JMax | 1/5 | 20% |
 | [K · Studio and debugging](#track-k) | MATLAB · Julia · RStudio | 1/5 | 20% |
 | [L · Notebooks and reports](#track-l) | Mathematica · Jupyter · Quarto | 2/5 | 40% |
@@ -51,7 +51,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [S · Packages and interoperation](#track-s) | Julia Pkg · R · Python | 0/5 | 0% |
 | [T · Performance and scale](#track-t) | Julia · GPU computing | 1/5 | 20% |
 | [U · Reliability and security](#track-u) | All targets | 1/5 | 20% |
-| [V · Distribution and releases](#track-v) | All targets | 1/5 | 20% |
+| [V · Distribution and releases](#track-v) | All targets | 2/5 | 40% |
 | [W · Human workflows](#track-w) | All targets | 1/5 | 20% |
 | [X · Independent acceptance](#track-x) | All targets | 0/5 | 0% |
 
@@ -156,13 +156,13 @@ Phase 2 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 
 <a id="track-i"></a>
 
-### I · Proof and reasoning — 40%
+### I · Proof and reasoning — 60%
 
 Phase 2 · Inputs from [H](#track-h) · [All workstreams](#workstreams)
 
 - **I01 · Verified · 100%** — Check domain preservation, an exact counterexample and proof generation from the original expression in the reasoner.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/native.txt#L747)
 - **I02 · Verified · 100%** — Run Lean on a corpus of valid and invalid claims. Bind results to the exact input, theorem, axioms, tool version and exit status.  [lean](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/lean.log#L15) [proof](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/proof.json#L2)
-- **I03 · Open · 0%** — Translate selected Rust arithmetic and bounds kernels through Charon and Aeneas. Check their Lean obligations without admitted claims.
+- **I03 · Verified · 100%** — Translate selected Rust arithmetic and bounds kernels through Charon and Aeneas. Check their Lean obligations without admitted claims.  [runtime-proofs](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/runtime-proofs.log#L62)
 - **I04 · Open · 0%** — Propagate units, intervals, assumptions and proof dependencies through a notebook and invalidate certificates after edits.
 - **I05 · Open · 0%** — Reproduce an end-to-end proof bundle on a clean host with counterexamples, timeouts and unavailable-verifier states.
 
@@ -312,14 +312,14 @@ Phase 1 · Inputs from None · [All workstreams](#workstreams)
 
 <a id="track-v"></a>
 
-### V · Distribution and releases — 20%
+### V · Distribution and releases — 40%
 
 Phase 1 · Inputs from [U](#track-u) · [All workstreams](#workstreams)
 
 - **V01 · Verified · 100%** — Verify nine native payload checksums and four Homebrew archives. Confirm 50 deployed files and 18 manual pages against the release build.  [checksums](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/checksums.log#L1) [docs-check](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/docs-check.log#L1) [site-check](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/site-check.log#L51) [tap-check](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/tap-check.log#L1)
 - **V02 · Open · 0%** — Execute Apple silicon and Intel builds on compatible hardware, validate signatures, notarization and clean install, update and removal.
 - **V03 · Open · 0%** — Validate a signed Windows installer on clean hardware with install, update, repair, replay and removal.
-- **V04 · Open · 0%** — Test Linux x64 and ARM64 packages on clean declared distributions including dependency resolution, upgrade and removal.
+- **V04 · Verified · 100%** — Test Linux x64 and ARM64 packages on clean declared distributions including dependency resolution, upgrade and removal.  [download-revision](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/download-revision.log#L24) [deb-amd64](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/deb-amd64.log#L9) [deb-arm64](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/deb-arm64.log#L9) [rev-arm](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/rev-arm.log#L6) [rev-fw1](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/rev-fw1.log#L6)
 - **V05 · Open · 0%** — Publish reproducible installers, rollback artifacts, changelog, API compatibility and a versioned cross-platform acceptance matrix.
 
 <a id="track-w"></a>
