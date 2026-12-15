@@ -15,11 +15,43 @@ let east = calibrate(0.75, 0.5)
 [west(2.0),east(2.0),west(8.0),east(8.0)]
 ```
 
-The output is `[2.0, 2.0, 9.5, 6.5]`. The readings agree at input 2 and diverge at input 8. The [Julia comparison](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/closures) checks 297 cases. The example uses positional real scalar arguments. It requires a newer kernel than the 0.1.31 installers.
+The output is `[2.0, 2.0, 9.5, 6.5]`. The readings agree at input 2 and diverge at input 8. The [Julia comparison](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/closures) checks 297 cases. The example uses positional real scalar arguments. It runs in JMax 0.1.32 and the current Studio kernel.
 
 ## Check a precondition before trusting a result
 
-A failed assertion must stop evaluation. Try the [two-file reproduction](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assertions). If the negative case returns −4, the installation ignored the condition. Recheck any previous work that relied on it. The second file should return 4. Ordinary assertions here do not establish catchable exceptions or a full call stack.
+An unhandled assertion failure must stop evaluation. Try the [two-file reproduction](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assertions). If the negative case returns −4, the installation ignored the condition. Recheck any previous work that relied on it. The second file should return 4.
+
+## Recover a failed calibration
+
+Run [diagnostics.jm](https://github.com/openIE-dev/jmax/blob/v0.1.32/examples/conformance/development/exceptions/diagnostics.jm) in Studio or JMax 0.1.32. The reading is negative. The trace identifies the failed assertion in `validate` at line 2, column 3, then the calls from `adjust` at 6:10 and the script at 8:1. The CLI exits with status 1 and leaves standard output empty.
+
+Now protect the two writes and try a fresh reading.
+
+```text
+fn validate(x: f64) -> f64:
+  assert x > 0.0, "nonpositive power"
+  return x
+
+fn adjust(x: f64) -> f64:
+  return validate(x) * 1.25
+
+let mut readings = [2.0, 4.0]
+let status = try:
+  readings[0] = 99.0
+  readings[1] = adjust(-1.0)
+  1.0
+catch issue:
+  0.0
+
+let retry = adjust(8.0)
+[status, readings[0], readings[1], retry]
+```
+
+The result is `[0, 2, 4, 10]`. The first write to 99 was tentative. When validation failed, the handler saw the original readings. The last value comes from the independent retry. Change `adjust(-1.0)` to `adjust(2.0)` to commit both writes and get `[1, 99, 2.5, 10]`.
+
+Use `catch:` if you don't need the message. In `catch issue:` the message is local to the handler. Use `raise issue` to pass it up, or `raise "bad sample"` to report a problem. The two branches must have compatible values. Use the protected block as a statement or the whole right side of a binding.
+
+This covers numeric closures with snapshot captures and direct calls. The trace follows JMax calls. A handler can catch failed assertions, explicit raises and trapped integer division errors. Recursion depth, iteration limits and invalid operations still stop the run. Rollback covers JMax bindings in the protected block. It cannot reverse external effects. These examples do not establish general higher-order dispatch, typed exception hierarchies, shared mutable captures or equivalence to Julia.
 
 ## Accumulate measurements
 

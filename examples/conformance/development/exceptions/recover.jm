@@ -1,0 +1,17 @@
+fn validate(x: f64) -> f64:
+  assert x > 0.0, "nonpositive power"
+  return x
+
+fn adjust(x: f64) -> f64:
+  return validate(x) * 1.25
+
+let mut readings = [2.0, 4.0]
+let status = try:
+  readings[0] = 99.0
+  readings[1] = adjust(-1.0)
+  1.0
+catch issue:
+  0.0
+
+let retry = adjust(8.0)
+[status, readings[0], readings[1], retry]

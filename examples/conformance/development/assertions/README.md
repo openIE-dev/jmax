@@ -13,7 +13,7 @@ The [Linux 0.1.31 recording](linux-0.1.31.txt) contains the executable digest an
 
 ## Corrected execution
 
-The [recorded checks](observed.txt) cover Studio and the Linux executable built from the listed Rust revision. Existing 0.1.31 installers do not contain this change. The failed check reports the function, line, column and message. It stops a script even if the caller discards the return value. The next valid script runs normally. These diagnostics give the assertion site. A complete stack trace and recovery through a user-defined handler remain pending.
+The [recorded checks](observed.txt) cover Studio and the Linux executable built from the listed Rust revision. Existing 0.1.31 installers do not contain this change. The failed check reports the function, line, column and message. It stops a script even if the caller discards the return value. The next valid script runs normally. These diagnostics give the assertion site. For call traces and handlers see the [0.1.32 checks](../exceptions/).
 
 For the [live Studio check](studio.mjs), install Playwright 1.65.2 and its Chromium browser, then run `node studio.mjs` in this directory. The test uploads both files in a fresh session at phone and desktop widths.
 

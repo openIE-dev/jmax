@@ -28,7 +28,7 @@ These examples use positional real scalar arguments. A factory should return its
 
 [Julia reference](reference.jl) uses a `let` binding for the snapshot, since other capture semantics can differ. We tested gains from −2 to 2 by eighths and inputs from −2 to 2 by halves. Each of the 297 cases compares two independent calibrations and a snapshot after reassignment. The chosen values are exactly representable in binary. [The comparison](compare.mjs) requires exact agreement for 891 numbers in direct evaluation and again in a persistent workspace.
 
-These checks cover the browser kernel and one command-line build from source. Existing 0.1.31 installers predate this change. The A03 language criterion remains open. The checks do not establish general higher-order dispatch, shared mutable environments, exception handling, stack locations or full lexical scope compatibility with Julia.
+These checks cover the browser kernel and one command-line build from source. Existing 0.1.31 installers predate this change. See the [0.1.32 recovery checks](../exceptions/) for the follow-up. The checks do not establish general higher-order dispatch, shared mutable environments, exception handling, stack locations or full lexical scope compatibility with Julia.
 
 ## Replay the checks
 

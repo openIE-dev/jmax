@@ -1,0 +1,8 @@
+fn validate(x: f64) -> f64:
+  assert x > 0.0, "nonpositive power"
+  return x
+
+fn adjust(x: f64) -> f64:
+  return validate(x) * 1.25
+
+adjust(-1.0)

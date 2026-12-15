@@ -1,0 +1,22 @@
+fn calibrate(gain: f64):
+  return |reading| gain * reading
+
+fn factorial(n: i64) -> i64:
+  if n <= 1:
+    return 1
+  else:
+    return n * factorial(n-1)
+
+let gain = 42.0
+let west = calibrate(1.25)
+let east = calibrate(0.75)
+let captured = |x| west(x) - east(x)
+let status = try:
+  try:
+    raise "bad sample"
+  catch gain:
+    raise gain
+catch outer:
+  7.0
+
+[west(8.0), east(8.0), captured(8.0), gain, status, factorial(5)]

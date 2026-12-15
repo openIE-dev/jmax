@@ -1,10 +1,10 @@
 # JMax
 
-> **Recheck results that depended on `assert`.** The Linux x86-64 build of JMax 0.1.31 and an earlier Studio kernel returned a result after a failed function assertion. Validate the input independently and rerun affected calculations with a corrected build. Test your installation with [the reproduction](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assertions). A failing assertion must stop the run.
+> **Recheck results that depended on `assert`.** The Linux x86-64 build of JMax 0.1.31 and an earlier Studio kernel returned a result after a failed function assertion. Validate the input independently and rerun affected calculations with JMax 0.1.32 or the updated Studio kernel. Test your installation with [the reproduction](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assertions). An unhandled assertion must stop the run. [Trace an error and recover](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions).
 
 > **Recheck equations with canceled denominators from 0.1.29.** The ordinary solver could report all values for `solve(x/x-1,x)`. Version 0.1.30 rejects unsafe polynomial solves. Use `reduce_real(x/x-1,x,eq)` to keep zero excluded. [Reproduce the issue](examples/conformance/development/domains/).
 
-> **Recompute results that used indexed writes inside functions.** JMax 0.1.18 could ignore an assignment such as `x[0] = 9` and return the old value. Version 0.1.19 rejects this operation. Upgrade to 0.1.31 and rerun the original script. [Reproduce the issue and verify the fix](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
+> **Recompute results that used indexed writes inside functions.** JMax 0.1.18 could ignore an assignment such as `x[0] = 9` and return the old value. Version 0.1.19 rejects this operation. Upgrade to 0.1.32 and rerun the original script. [Reproduce the issue and verify the fix](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
 
 [Compare terrain, power, coverage and backhaul in Studio](https://charlot-lang.dev/studio/?example=site). [Reproduce the Asheville study](https://openie-dev.github.io/jmax/reference/site.html).
 
@@ -64,9 +64,9 @@ Move a typed table between CSV, JSON, Arrow IPC and Parquet with `jmax transcode
 
 Use `jmax linalg` for Hermitian eigenpairs, pivoted QR and least squares. [Try a complex example](https://openie-dev.github.io/jmax/reference/parity.html#complex-matrices-and-least-squares). Recheck older `rrqr` results at extreme scales.
 
-> **Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.** Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.31 and rerun the original inputs. [Review the numerical checks](https://openie-dev.github.io/jmax/reference/parity.html).
+> **Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.** Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.32 and rerun the original inputs. [Review the numerical checks](https://openie-dev.github.io/jmax/reference/parity.html).
 
-> **Recompute studies that used loops in 0.1.8.** A four-term range sum could return 1 instead of 10. Upgrade to 0.1.31 and rerun the original inputs. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
+> **Recompute studies that used loops in 0.1.8.** A four-term range sum could return 1 instead of 10. Upgrade to 0.1.32 and rerun the original inputs. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
 
 [Interactive dashboard](https://openie-dev.github.io/jmax/reference/dashboard.html) · [Completion blueprint](docs/src/reference/blueprint.md) · [Percentage tracker](docs/src/reference/completion.md)
 
@@ -93,7 +93,7 @@ Use [Studio](https://charlot-lang.dev/studio/) to explore designs in the browser
 
 ## Install
 
-Download [JMax 0.1.31](https://github.com/openIE-dev/jmax/releases/tag/v0.1.31) for macOS (Apple silicon or Intel), Linux (x86-64 or ARM64) or Windows (x86-64). The [installation guide](https://openie-dev.github.io/jmax/install.html) covers checksum verification and setup.
+Download [JMax 0.1.32](https://github.com/openIE-dev/jmax/releases/tag/v0.1.32) for macOS (Apple silicon or Intel), Linux (x86-64 or ARM64) or Windows (x86-64). The [installation guide](https://openie-dev.github.io/jmax/install.html) covers checksum verification and setup.
 
 ```sh
 brew install openie-dev/jmax/jmax

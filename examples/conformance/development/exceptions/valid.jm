@@ -1,0 +1,4 @@
+fn ratio(x: f64) -> f64:
+  assert x > 0.0, "positive"
+  return x*2.0
+ratio(2.0)
