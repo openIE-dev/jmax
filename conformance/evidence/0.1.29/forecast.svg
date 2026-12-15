@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+<title id="title">Seasonal forecast</title>
+<desc id="desc">73 observations and 11 missing readings. Pointwise 99.0000% prediction intervals at 6 future times.</desc>
+<rect width="960" height="420" fill="#f8fbfd"/>
+<g font-family="system-ui,sans-serif" fill="#112f45">
+<text x="30" y="36" font-size="22" font-weight="bold">Seasonal forecast</text>
+<text x="918" y="36" font-size="14" text-anchor="end">Observed · 73 points / 11 missing</text>
+<text x="88" y="392" font-size="14">1735689600</text>
+<text x="503" y="392" font-size="14" text-anchor="middle">Unix time (s)</text>
+<text x="918" y="392" font-size="14" text-anchor="end">1736380650</text>
+<text x="918" y="62" font-size="14" text-anchor="end" fill="#006f74">Predicted mean and 99% interval</text><path d="M88 338H918" stroke="#d0e1e8"/><text x="80" y="342" font-size="11" text-anchor="end">1.50e1</text>
+<path d="M88 275.5H918" stroke="#d0e1e8"/><text x="80" y="279.5" font-size="11" text-anchor="end">1.69e1</text>
+<path d="M88 213H918" stroke="#d0e1e8"/><text x="80" y="217" font-size="11" text-anchor="end">1.88e1</text>
+<path d="M88 150.5H918" stroke="#d0e1e8"/><text x="80" y="154.5" font-size="11" text-anchor="end">2.07e1</text>
+<path d="M88 88H918" stroke="#d0e1e8"/><text x="80" y="92" font-size="11" text-anchor="end">2.26e1</text>
+<g id="observations" fill="#173a57"><circle cx="88.00000" cy="302.61394" r="2.3"><title>1735689600 · 16.09</title></circle>
+<circle cx="97.15216" cy="232.11888" r="2.3"><title>1735697220 · 18.236342</title></circle>
+<circle cx="104.35858" cy="179.68605" r="2.3"><title>1735703220 · 19.832749</title></circle>
+<circle cx="114.30345" cy="149.18367" r="2.3"><title>1735711500 · 20.761446</title></circle>
+<circle cx="123.38355" cy="186.60992" r="2.3"><title>1735719060 · 19.62194</title></circle>
+<circle cx="131.05839" cy="242.59900" r="2.3"><title>1735725450 · 17.917257</title></circle>
+<circle cx="148.53397" cy="325.46544" r="2.3"><title>1735740000 · 15.394247</title></circle>
+<circle cx="157.68613" cy="327.10414" r="2.3"><title>1735747620 · 15.344354</title></circle>
+<circle cx="164.89255" cy="329.75136" r="2.3"><title>1735753620 · 15.263755</title></circle>
+<circle cx="174.83742" cy="338.00000" r="2.3"><title>1735761900 · 15.012611</title></circle>
+<circle cx="183.91752" cy="333.71073" r="2.3"><title>1735769460 · 15.143205</title></circle>
+<circle cx="191.59236" cy="298.78833" r="2.3"><title>1735775850 · 16.206477</title></circle>
+<circle cx="218.22010" cy="142.19710" r="2.3"><title>1735798020 · 20.974164</title></circle>
+<circle cx="225.42652" cy="168.98965" r="2.3"><title>1735804020 · 20.158419</title></circle>
+<circle cx="235.37139" cy="243.46717" r="2.3"><title>1735812300 · 17.890824</title></circle>
+<circle cx="244.45149" cy="299.60284" r="2.3"><title>1735819860 · 16.181678</title></circle>
+<circle cx="252.12633" cy="318.90017" r="2.3"><title>1735826250 · 15.594138</title></circle>
+<circle cx="261.02626" cy="320.18126" r="2.3"><title>1735833660 · 15.555133</title></circle>
+<circle cx="269.60191" cy="322.45434" r="2.3"><title>1735840800 · 15.485925</title></circle>
+<circle cx="278.75407" cy="332.85130" r="2.3"><title>1735848420 · 15.169372</title></circle>
+<circle cx="285.96049" cy="330.17731" r="2.3"><title>1735854420 · 15.250786</title></circle>
+<circle cx="295.90536" cy="291.04625" r="2.3"><title>1735862700 · 16.442198</title></circle>
+<circle cx="330.92859" cy="151.90091" r="2.3"><title>1735891860 · 20.678715</title></circle>
+<circle cx="338.60343" cy="230.44438" r="2.3"><title>1735898250 · 18.287325</title></circle>
+<circle cx="347.50336" cy="311.19473" r="2.3"><title>1735905660 · 15.828743</title></circle>
+<circle cx="372.43759" cy="296.09441" r="2.3"><title>1735926420 · 16.288498</title></circle>
+<circle cx="382.38246" cy="302.79376" r="2.3"><title>1735934700 · 16.084525</title></circle>
+<circle cx="391.46256" cy="319.84956" r="2.3"><title>1735942260 · 15.565232</title></circle>
+<circle cx="399.13740" cy="308.16813" r="2.3"><title>1735948650 · 15.920893</title></circle>
+<circle cx="408.03733" cy="241.29856" r="2.3"><title>1735956060 · 17.956851</title></circle>
+<circle cx="416.61298" cy="155.88617" r="2.3"><title>1735963200 · 20.557377</title></circle>
+<circle cx="425.76514" cy="109.81366" r="2.3"><title>1735970820 · 21.960133</title></circle>
+<circle cx="432.97157" cy="133.41595" r="2.3"><title>1735976820 · 21.241521</title></circle>
+<circle cx="442.91643" cy="227.96687" r="2.3"><title>1735985100 · 18.362757</title></circle>
+<circle cx="451.99653" cy="307.68043" r="2.3"><title>1735992660 · 15.935742</title></circle>
+<circle cx="459.67137" cy="330.96213" r="2.3"><title>1735999050 · 15.226891</title></circle>
+<circle cx="468.57130" cy="312.82575" r="2.3"><title>1736006460 · 15.779084</title></circle>
+<circle cx="477.14695" cy="291.39923" r="2.3"><title>1736013600 · 16.431451</title></circle>
+<circle cx="486.29911" cy="297.03642" r="2.3"><title>1736021220 · 16.259817</title></circle>
+<circle cx="493.50554" cy="313.11235" r="2.3"><title>1736027220 · 15.770358</title></circle>
+<circle cx="503.45040" cy="297.77210" r="2.3"><title>1736035500 · 16.237418</title></circle>
+<circle cx="520.20534" cy="152.72904" r="2.3"><title>1736049450 · 20.653501</title></circle>
+<circle cx="529.10527" cy="105.23392" r="2.3"><title>1736056860 · 22.099571</title></circle>
+<circle cx="537.68092" cy="134.01299" r="2.3"><title>1736064000 · 21.223343</title></circle>
+<circle cx="546.83308" cy="221.99513" r="2.3"><title>1736071620 · 18.544577</title></circle>
+<circle cx="554.03951" cy="290.72391" r="2.3"><title>1736077620 · 16.452012</title></circle>
+<circle cx="563.98437" cy="325.09141" r="2.3"><title>1736085900 · 15.405635</title></circle>
+<circle cx="573.06447" cy="306.99937" r="2.3"><title>1736093460 · 15.956478</title></circle>
+<circle cx="580.73931" cy="286.95050" r="2.3"><title>1736099850 · 16.5669</title></circle>
+<circle cx="589.63924" cy="290.56104" r="2.3"><title>1736107260 · 16.456971</title></circle>
+<circle cx="598.21489" cy="305.73950" r="2.3"><title>1736114400 · 15.994837</title></circle>
+<circle cx="614.57348" cy="238.66455" r="2.3"><title>1736128020 · 18.037048</title></circle>
+<circle cx="624.51834" cy="144.13353" r="2.3"><title>1736136300 · 20.915206</title></circle>
+<circle cx="633.59844" cy="101.04000" r="2.3"><title>1736143860 · 22.227262</title></circle>
+<circle cx="650.17321" cy="210.91245" r="2.3"><title>1736157660 · 18.882008</title></circle>
+<circle cx="658.74886" cy="288.78577" r="2.3"><title>1736164800 · 16.511022</title></circle>
+<circle cx="667.90102" cy="318.89209" r="2.3"><title>1736172420 · 15.594384</title></circle>
+<circle cx="675.10745" cy="305.25094" r="2.3"><title>1736178420 · 16.009712</title></circle>
+<circle cx="685.05231" cy="282.48230" r="2.3"><title>1736186700 · 16.702942</title></circle>
+<circle cx="694.13241" cy="286.17758" r="2.3"><title>1736194260 · 16.590433</title></circle>
+<circle cx="701.80725" cy="298.79576" r="2.3"><title>1736200650 · 16.206251</title></circle>
+<circle cx="745.29802" cy="139.96349" r="2.3"><title>1736236860 · 21.04217</title></circle>
+<circle cx="753.87367" cy="221.69782" r="2.3"><title>1736244000 · 18.553629</title></circle>
+<circle cx="763.02583" cy="286.28468" r="2.3"><title>1736251620 · 16.587172</title></circle>
+<circle cx="770.23226" cy="295.85813" r="2.3"><title>1736257620 · 16.295692</title></circle>
+<circle cx="780.17712" cy="279.56241" r="2.3"><title>1736265900 · 16.791843</title></circle>
+<circle cx="789.25722" cy="275.31180" r="2.3"><title>1736273460 · 16.92126</title></circle>
+<circle cx="796.93206" cy="294.75962" r="2.3"><title>1736279850 · 16.329138</title></circle>
+<circle cx="814.40764" cy="281.07775" r="2.3"><title>1736294400 · 16.745706</title></circle>
+<circle cx="823.55980" cy="197.40196" r="2.3"><title>1736302020 · 19.293358</title></circle>
+<circle cx="830.76623" cy="125.33938" r="2.3"><title>1736308020 · 21.487426</title></circle>
+<circle cx="840.71109" cy="88.00000" r="2.3"><title>1736316300 · 22.624287</title></circle>
+<circle cx="849.79119" cy="137.99989" r="2.3"><title>1736323860 · 21.101955</title></circle>
+</g><g id="forecast" fill="#007980" stroke="#007980"><path d="M874.94161 331.83840 V269.23590" stroke-width="2"/><circle cx="874.94161" cy="300.53715" r="3"><title>1736344800 · 16.153231209875635 [15.200211372267775, 17.106251047483497]</title></circle>
+<path d="M884.09377 320.21720 V254.34549" stroke-width="2"/><circle cx="884.09377" cy="287.28135" r="3"><title>1736352420 · 16.556826838722788 [15.554038660193422, 17.559615017252156]</title></circle>
+<path d="M891.30020 309.73775 V242.45112" stroke-width="2"/><circle cx="891.30020" cy="276.09444" r="3"><title>1736358420 · 16.89743141039529 [15.873103252202949, 17.92175956858763]</title></circle>
+<path d="M901.24506 317.65887 V248.98903" stroke-width="2"/><circle cx="901.24506" cy="283.32395" r="3"><title>1736366700 · 16.67731652467033 [15.631931512025583, 17.72270153731508]</title></circle>
+<path d="M910.32516 327.01468 V257.33506" stroke-width="2"/><circle cx="910.32516" cy="292.17487" r="3"><title>1736374260 · 16.407835081995017 [15.347077717036846, 17.46859244695319]</title></circle>
+<path d="M918.00000 305.78368 V235.33919" stroke-width="2"/><circle cx="918.00000" cy="270.56143" r="3"><title>1736380650 · 17.06589303523363 [15.993491754323506, 18.13829431614375]</title></circle>
+</g></g></svg>

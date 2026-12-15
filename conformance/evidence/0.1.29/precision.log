@@ -1,0 +1,16 @@
+a940a683792111f18139083aac8198bed9887f18e1fa5e7d641131b4b70ed228  examples/precision/README.md
+6334df8be3c7f16e624c8aad6ea88795f7814aafc806f9a5900ae9905584b89f  examples/precision/reference.json
+e04c5dcd4dd27d15a4577e8b7fa126da956083668921d89951ddcd4e666dd2a8  examples/precision/reference.py
+ed0a6b8d26f29b4f5840ef20817dcea8abdd173fe52675fa29273dd2c8c3fd88  examples/precision/render.py
+9fd9b363f86553084b35d9a80b260c837b308068df8179d0f0de6a17bb63eec8  examples/precision/report.py
+2a035f37707f4e44de56cf676c81cc200aa0eb015a542acc075aa41ce853f968  examples/precision/verify_precision.py
+27 exact and high-precision controls 1.14.0 1.3.0
+6334df8be3c7f16e624c8aad6ea88795f7814aafc806f9a5900ae9905584b89f  reference.json
+e04c5dcd4dd27d15a4577e8b7fa126da956083668921d89951ddcd4e666dd2a8  reference.py
+x86_64-unknown-linux-gnu PASS precision 27 controls at 40 and 80 digits, 27 rejections, recovery and legacy division 2b4721ab06633d9f0e0f0f90b96edea7d954414c7fb112885f6d5f89fb46c97b
+aarch64-unknown-linux-gnu PASS precision 27 controls at 40 and 80 digits, 27 rejections, recovery and legacy division 1e59154be9895e1a0b4250a308a886f51043b74f441a88d0edb3bbbb64a9c73b
+aarch64-apple-darwin PASS precision 27 controls at 40 and 80 digits, 27 rejections, recovery and legacy division 0cb9f4bfbda10c6b5b66b01d1a766f63e27956455a7c0618fe14b9d405b7faca
+x86_64-apple-darwin PASS precision 27 controls at 40 and 80 digits, 27 rejections, recovery and legacy division 678896d302756c1989262a3ab7c4c578ebce356433ed9eb6f62da64b696ee01a
+x86_64-pc-windows-msvc PASS precision 27 controls at 40 and 80 digits, 27 rejections, recovery and legacy division b4aa0a5fd9a3904dada710771aabcb2e266e20f4aea6c5fbf843046573fe9631
+PASS precision browser 390 54 cases 5c3d1cb8fbf1f999e149e1cada47283c8a709f0046daafc78c76da942a3cb1b4
+PASS precision browser 1280 54 cases 5c3d1cb8fbf1f999e149e1cada47283c8a709f0046daafc78c76da942a3cb1b4

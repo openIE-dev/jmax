@@ -506,9 +506,9 @@ class Coverage(unittest.TestCase):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05"])
+                          if int(r["credit"]) != b["credit"]], ["B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H04"])
         assignment = next(r for r in rows if r["id"] == "B05")
-        self.assertEqual(assignment["note"], "Verified on 0.1.28.")
+        self.assertEqual(assignment["note"], "Verified on 0.1.29.")
         self.assertIn("mutation-native.json", assignment["evidence"])
         self.assertIn("mutation-wasm.json", assignment["evidence"])
         self.assertIn("mutation-browser.json", assignment["evidence"])
@@ -521,7 +521,7 @@ class Coverage(unittest.TestCase):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
         verified.add("C05")
-        for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28"):
+        for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
         self.assertEqual(verified, {r["id"] for r in rows if int(r["credit"])})
@@ -530,9 +530,9 @@ class Coverage(unittest.TestCase):
                 continue
             version = row["note"].split()[2].rstrip(".")
             self.assertTrue(all(f"/{version}/" in url for url in row["evidence"].split()))
-        for key in ("C01","C02","C03","C04","C05","B04","B05","E02","E03","E04","E05","F04","F05","G02","G05"):
+        for key in ("C01","C02","C03","C04","C05","B04","B05","E02","E03","E04","E05","F04","F05","G02","G05","H04"):
             self.assertIn(key, verified)
-        latest = {r["id"] for r in rows if "Verified on 0.1.28." in r["note"]}
+        latest = {r["id"] for r in rows if "Verified on 0.1.29." in r["note"]}
         self.assertEqual(latest, {r["id"] for r in partial if r["credit"]})
 
     def test_assignment_receipt_must_match_platform(self):
@@ -743,6 +743,39 @@ class Coverage(unittest.TestCase):
             with self.subTest(defect=defect), self.assertRaisesRegex(ValueError, "Network"):
                 render(self.base)
 
+    def test_precision_disk_series_transform_and_significance(self):
+        from track import digest
+        manifest = self.base / "partial/0.1.29/baseline.json"
+        meta = json.loads(manifest.read_text())
+        path = self.base / "evidence/0.1.29/precision-results.json"
+        original = path.read_text()
+        for defect in ("binary", "residual", "multiple", "center", "laplace", "series", "limit", "rational", "digits"):
+            data = json.loads(original)
+            run = data["runs"]["80"]
+            if defect == "binary":
+                data["binary"] = "0"*64
+            elif defect == "residual":
+                run["small-residual"]["decimal"] = "0"
+            elif defect == "multiple":
+                run["roots-multiple"]["roots"][0]["multiplicity"] = 1
+            elif defect == "center":
+                run["roots-quartic"]["roots"][0]["center"][1] = "0"
+            elif defect == "laplace":
+                run["laplace-damped"]["abscissa"] = "2"
+            elif defect == "series":
+                run["series-sine"]["coefficients"][-1] = "0"
+            elif defect == "limit":
+                run["limit-cosine"]["exact"] = "2"
+            elif defect == "rational":
+                run["rational-power"]["exact"] = "0"
+            else:
+                del data["runs"]["40"]
+            path.write_text(json.dumps(data,indent=2))
+            meta["files"][path.name] = digest(path)
+            manifest.write_text(json.dumps(meta))
+            with self.subTest(defect=defect), self.assertRaisesRegex(ValueError, "Precision"):
+                render(self.base)
+
     def alter_exchange(self, change):
         from track import digest
         manifest = self.base / "partial/0.1.22/baseline.json"
@@ -945,6 +978,7 @@ class Coverage(unittest.TestCase):
         self.assertEqual(record("0.1.26", 47), ["77/120", "64.2%", "[F05](#track-f)", "—"])
         self.assertEqual(record("0.1.27", 48), ["78/120", "65%", "[G02](#track-g)", "—"])
         self.assertEqual(record("0.1.28", 49), ["79/120", "65.8%", "[G05](#track-g)", "—"])
+        self.assertEqual(record("0.1.29", 50), ["80/120", "66.7%", "[H04](#track-h)", "—"])
 
     def test_history_is_recomputed(self):
         old = self.base/'history'/'0.1.7'/'results.json'

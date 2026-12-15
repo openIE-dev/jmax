@@ -1,0 +1,212 @@
+{
+  "binary": "2b4721ab06633d9f0e0f0f90b96edea7d954414c7fb112885f6d5f89fb46c97b",
+  "indices": "9088ef494ad6b289d19c4ca09977fcfcd94df3a122f0d3e8951c2afb1bc42443",
+  "replicates": "bf295b18b8734e516900c14b8dfbbae257f7214c8d541c787809fe416e5b2a3c",
+  "results": {
+    "adjust": {
+      "BH": [
+        0.035,
+        0.063,
+        0.0035,
+        0.035,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "BY": [
+        0.09075,
+        0.16334999999999997,
+        0.009075,
+        0.09075,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "bonferroni": [
+        0.14,
+        0.315,
+        0.007,
+        0.14,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "holm": [
+        0.1,
+        0.135,
+        0.006,
+        0.1,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "method": "adjust"
+    },
+    "binomial": {
+      "estimate": 0.7272727272727273,
+      "interval": [
+        0.39025744042749855,
+        0.9397822658271202
+      ],
+      "interval_method": "Clopper-Pearson",
+      "level": 0.95,
+      "method": "binomial",
+      "null": 0.35,
+      "p_value": 0.020993103735141586,
+      "successes": 8,
+      "trials": 11
+    },
+    "fisher": {
+      "method": "fisher",
+      "p_value": 0.0027594561852200806,
+      "support": [
+        0,
+        10
+      ],
+      "table": [
+        [
+          1,
+          9
+        ],
+        [
+          11,
+          3
+        ]
+      ]
+    },
+    "paired": {
+      "cohen_dz": 0.5341064589981743,
+      "df": 11.0,
+      "difference": 1.25,
+      "interval": [
+        -0.23699214507347,
+        2.73699214507347
+      ],
+      "level": 0.95,
+      "method": "paired_t",
+      "p_value": 0.09130715687657301,
+      "statistic": 1.8501990472710825
+    },
+    "pearson": {
+      "df": 2.0,
+      "method": "pearson",
+      "p_value": 0.010655632358543943,
+      "small_expected": false,
+      "statistic": 9.083333333333334
+    },
+    "percentile_19": {
+      "difference": 1.25,
+      "interval": [
+        -0.08333333333333333,
+        2.5
+      ],
+      "level": 0.95,
+      "means": [
+        1.1666666666666667,
+        1.5,
+        2.4166666666666665,
+        0.4166666666666667
+      ],
+      "method": "bootstrap",
+      "n": 12,
+      "resamples": 4096,
+      "rng": "SplitMix64",
+      "seed": 19
+    },
+    "percentile_20261215": {
+      "difference": 1.25,
+      "interval": [
+        0.0,
+        2.5
+      ],
+      "level": 0.95,
+      "means": [
+        0.9166666666666666,
+        2.5,
+        1.0833333333333333,
+        1.75
+      ],
+      "method": "bootstrap",
+      "n": 12,
+      "resamples": 4096,
+      "rng": "SplitMix64",
+      "seed": 20261215
+    },
+    "power_paired_20": {
+      "alpha": 0.05,
+      "design": "paired",
+      "df": 19.0,
+      "effect": 0.65,
+      "method": "t_power",
+      "n": 20,
+      "power": 0.7874021926432755
+    },
+    "power_paired_8": {
+      "alpha": 0.05,
+      "design": "paired",
+      "df": 7.0,
+      "effect": 0.65,
+      "method": "t_power",
+      "n": 8,
+      "power": 0.3555864228921496
+    },
+    "power_paired_80": {
+      "alpha": 0.05,
+      "design": "paired",
+      "df": 79.0,
+      "effect": 0.65,
+      "method": "t_power",
+      "n": 80,
+      "power": 0.9999221995822991
+    },
+    "power_two.sample_20": {
+      "alpha": 0.05,
+      "design": "two_sample",
+      "df": 38.0,
+      "effect": 0.65,
+      "method": "t_power",
+      "n": 20,
+      "power": 0.5173610861683301
+    },
+    "power_two.sample_8": {
+      "alpha": 0.05,
+      "design": "two_sample",
+      "df": 14.0,
+      "effect": 0.65,
+      "method": "t_power",
+      "n": 8,
+      "power": 0.22797661718682685
+    },
+    "power_two.sample_80": {
+      "alpha": 0.05,
+      "design": "two_sample",
+      "df": 158.0,
+      "effect": 0.65,
+      "method": "t_power",
+      "n": 80,
+      "power": 0.9832436154352677
+    },
+    "signed_rank": {
+      "approximation": "normal",
+      "continuity": false,
+      "method": "wilcoxon",
+      "nonzero": 12,
+      "p_value": 0.10495315530426605,
+      "statistic": 59.5
+    },
+    "welch": {
+      "cohen_d": 0.469041575982343,
+      "df": 19.787315855640955,
+      "difference": 1.25,
+      "interval": [
+        -1.0210625011612913,
+        3.5210625011612913
+      ],
+      "level": 0.95,
+      "method": "welch_t",
+      "p_value": 0.26429119481477015,
+      "statistic": 1.148912529307606
+    }
+  },
+  "version": "0.1.29"
+}

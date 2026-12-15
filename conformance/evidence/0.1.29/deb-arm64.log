@@ -1,0 +1,46 @@
+jmax_0.1.28_arm64.deb: OK
+jmax_0.1.29_arm64.deb: OK
+jmax-0.1.29-aarch64-unknown-linux-gnu.tar.gz: OK
+502ee5ea393d6c41942823338962838acbbe99596b12cd87aab40c8c47bd2127  jmax_0.1.28_arm64.deb
+9a9917c72cc70670606a8398147244c981cbd845f14a5d8cbabedbdd1b53a916  jmax_0.1.29_arm64.deb
+e73006516c0d8fcb7c21a9095a7e81752af98543375643e2c8fc68fa5e9d5be1  jmax-0.1.29-aarch64-unknown-linux-gnu.tar.gz
+ubuntu:24.04 ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+Ubuntu 24.04.5 LTS arm64 new glibc 2.39
+PASS notices installed and 0.1.29 executable matches archive
+Installed jmax 0.1.29
+1e59154be9895e1a0b4250a308a886f51043b74f441a88d0edb3bbbb64a9c73b  /usr/bin/jmax
+PASS proportional rows have rank 1
+Replayed sum   10
+/tmp/energy.jm: OK
+PASS arm64 ubuntu:24.04 new replay and purge
+Ubuntu 24.04.5 LTS arm64 upgrade glibc 2.39
+Installed jmax 0.1.28
+PASS notices installed and 0.1.29 executable matches archive
+Installed jmax 0.1.29
+1e59154be9895e1a0b4250a308a886f51043b74f441a88d0edb3bbbb64a9c73b  /usr/bin/jmax
+PASS proportional rows have rank 1
+Replayed sum   10
+/tmp/energy.jm: OK
+PASS arm64 ubuntu:24.04 upgrade replay and purge
+debian:trixie debian@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+Debian GNU/Linux 13 (trixie) arm64 new glibc 2.41
+PASS notices installed and 0.1.29 executable matches archive
+Installed jmax 0.1.29
+1e59154be9895e1a0b4250a308a886f51043b74f441a88d0edb3bbbb64a9c73b  /usr/bin/jmax
+PASS proportional rows have rank 1
+Replayed sum   10
+/tmp/energy.jm: OK
+PASS arm64 debian:trixie new replay and purge
+Debian GNU/Linux 13 (trixie) arm64 upgrade glibc 2.41
+Installed jmax 0.1.28
+PASS notices installed and 0.1.29 executable matches archive
+Installed jmax 0.1.29
+1e59154be9895e1a0b4250a308a886f51043b74f441a88d0edb3bbbb64a9c73b  /usr/bin/jmax
+PASS proportional rows have rank 1
+Replayed sum   10
+/tmp/energy.jm: OK
+PASS arm64 debian:trixie upgrade replay and purge
+debian:bookworm debian@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+Debian GNU/Linux 12 (bookworm) arm64 new glibc 2.36
+ jmax : Depends: libc6 (>= 2.39) but 2.36-9+deb12u14 is to be installed
+PASS arm64 debian:bookworm rejected unmet libc6 dependency
