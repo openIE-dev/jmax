@@ -590,6 +590,35 @@
       ]
     }
   },
+  "N02": {
+    "version": "0.1.15",
+    "evidence": {
+      "filters.log": [
+        "SciPy 1.18.1 NumPy 2.5.5",
+        "PASS fresh 22 vectors, 4 plots, 4 results and 22 alterations rejected",
+        "PASS incremental 22 vectors, 4 plots, 4 results and 22 alterations rejected",
+        "PASS dsp 30 results and 4 plots with PDF 390",
+        "PASS dsp 30 results and 4 plots with PDF 1350",
+        "PASS verified 9 cells, 4 plots and source 390 6 pages eba2fbe87aaf636b5e2829e2cb7eb53cbf3d52e42277ef75de8ac1f356af1b04",
+        "PASS verified 9 cells, 4 plots and source 1350 5 pages 39c076923e81825ef9f484ba6c26c13aa932bf20a9fb6292003b0a610348bf13"
+      ],
+      "filters.jmnb": [
+        "Filter a sensor stream",
+        "Power by frequency",
+        "Convert 64 Hz to 96 Hz"
+      ],
+      "filters-check.py": [
+        "sp.firwin",
+        "sp.butter",
+        "sp.periodogram",
+        "sp.group_delay",
+        "sp.upfirdn"
+      ],
+      "payload.log": [
+        "  jmax"
+      ]
+    }
+  },
   "N05": {
     "version": "0.1.15",
     "evidence": {

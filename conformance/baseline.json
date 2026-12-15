@@ -82,6 +82,9 @@
     "web-e0c51d1390fc.txt": "57036b50bd20200c581de4ac4472aaf9eb8d7f37e79586d1786a510ff1b102e1",
     "frame-a.json": "81b9bebddd7216841628d29c7ead8ac53cf13eb3415e7d39abb8e84852a4bea4",
     "frame-b.json": "1310f5bcf5493a717afbd4b6b320a4acf7a72052f01c29aa57fa93a2a74db652",
-    "baseline.py": "6c8cbceaf2bbc9b43f63bd383c85292d53adba5ca4c598c415d2eeb7c3ce5acf"
+    "baseline.py": "6c8cbceaf2bbc9b43f63bd383c85292d53adba5ca4c598c415d2eeb7c3ce5acf",
+    "filters.jmnb": "cd3915dd560bcc25c71fcdd7a2033219ec57a1472f036d2cf744a5c1f2617f80",
+    "filters-check.py": "5983fb3891146756afe40a5efafa1c870c29e9b90bbb6243051377b22fd0bfd4",
+    "filters.log": "a0df8a0d3ea9c2782e52b2b22e1770b623b84bc481fb81ac079c2d335d8fef76"
   }
 }

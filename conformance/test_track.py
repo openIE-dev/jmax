@@ -20,6 +20,28 @@ class Coverage(unittest.TestCase):
     def change(self, **changes):
         self.results.write_text(json.dumps({**json.loads(self.results.read_text()), **changes}))
 
+    def test_signal_vectors(self):
+        from track import validate_replay
+        _, meta, _ = score(self.base)
+        files = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
+                 for f in meta['files']}
+        log = files["filters.log"]
+        phase = next(s for s in log if s.startswith("VECTOR fresh iir phase "))
+        altered = phase.split()
+        values = json.loads(altered[6])
+        values[23] += 1e-6
+        altered[6] = json.dumps(values,separators=(",",":"))
+        for source, replacement, reason in [
+            (phase, " ".join(altered), "reference mismatch"),
+            (phase, "", "Missing"),
+            ("VECTOR incremental psd density 33 ", "VECTOR incremental psd density 32 ", "length"),
+            ("OUTPUT incremental rate 0.0 ", "OUTPUT incremental rate nan ", "chart"),
+            ("Notebook SHA256 ", "Notebook SHA256 0", "inputs"),
+        ]:
+            files["filters.log"] = [line.replace(source,replacement) for line in log]
+            with self.assertRaisesRegex(ValueError, reason):
+                validate_replay(files,meta,"N02")
+
     def test_totals(self):
         _, _, rows = score(self.base)
         self.assertEqual(len(rows),120)

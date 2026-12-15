@@ -243,6 +243,50 @@ def validate_performance(evidence, meta):
             require(total<=block["elapsed_ns"]<30000000000, "Invalid batch timing")
 
 
+def validate_filters(log, meta, binary):
+    import math
+    require(log[:4] == ["JMax SHA256 "+binary,
+                       "Notebook SHA256 "+meta["files"]["filters.jmnb"],
+                       "Reference SHA256 "+meta["files"]["filters-check.py"],
+                       "SciPy 1.18.1 NumPy 2.5.5"], "Wrong signal inputs")
+    require("Web revision "+meta["web"] in log, "Wrong filter web revision")
+    sizes = {
+        "fir": dict(win=18, taps=18, hz=65, mag=65, phase=65, bdelay=65),
+        "iir": dict(num=3, den=3, hz=65, mag=65, phase=65, delay=65),
+        "psd": dict(samples=64, hannwin=64, hz=33, density=33),
+        "rate": dict(samples=64, taps=18, up=190, filtered=207, output=104, seconds=104),
+    }
+    fresh = {}
+    for mode in ("fresh", "incremental"):
+        data = {}
+        for name, fields in sizes.items():
+            for field, count in fields.items():
+                tag = f"VECTOR {mode} {name} {field} "
+                matches = [s[len(tag):].split() for s in log if s.startswith(tag)]
+                require(len(matches)==1 and len(matches[0])==4, "Missing or duplicate signal vector")
+                n, error, a, b = matches[0]
+                left, right = json.loads(a), json.loads(b)
+                require(int(n)==len(left)==len(right)==count, "Signal vector length")
+                require(all(math.isfinite(x) for x in left+right), "Nonfinite signal value")
+                differences = [x-y for x,y in zip(left,right)]
+                if field=="phase":
+                    differences = [math.remainder(x, 2*math.pi) for x in differences]
+                worst = max(map(abs, differences))
+                require(worst<1e-8 and 0<=float(error)<1e-8
+                        and abs(worst-float(error))<1e-14, "Signal reference mismatch")
+                data[name,field] = (left,right)
+            prefix = f"OUTPUT {mode} {name} "
+            plots = [s[len(prefix):].split() for s in log if s.startswith(prefix)]
+            require(len(plots)==1 and len(plots[0])==3
+                    and all(0<=float(x)<1e-8 for x in plots[0]), "Signal chart or result error")
+        require(data["rate","taps"]==data["fir","taps"]
+                and data["psd","samples"]==data["rate","samples"]
+                and data["rate","filtered"][0][::2]==data["rate","output"][0],
+                "Inconsistent resampling chain")
+        require(not fresh or fresh==data, "Signal replay changed")
+        fresh = data
+
+
 def validate_replay(evidence, meta, key):
     """Match the tested Linux executable to the downloaded archive and receipt."""
     rows = evidence["payload.log"]
@@ -251,6 +295,9 @@ def validate_replay(evidence, meta, key):
     require(len(binary) == 64 and rows[0] == binary + "  jmax"
             and rows[1].endswith("  " + archive)
             and rows[1] in evidence["download-revision.log"], "Wrong release payload")
+    if key == "N02":
+        validate_filters(evidence["filters.log"],meta,binary)
+        return
     if key == "D05":
         validate_mesh(evidence["mesh-x64.log"], meta, binary)
         arm = evidence["arm-payload.log"]
@@ -509,7 +556,7 @@ def score(base=BASE, snapshot=None):
                         require(n is not None, f"{key} missing {line}")
                         positions.append(n)
                     links.append(f'{REPO}/blob/main/conformance/evidence/{meta["version"]}/{file}#L{min(positions)}')
-                if key in ("C03", "I05", "D02", "D03", "D04", "D05", "F02", "F03", "N05", "P02", "P03", "P04", "P05", "Q01", "Q03", "Q04", "Q05"):
+                if key in ("C03", "I05", "D02", "D03", "D04", "D05", "F02", "F03", "N02", "N05", "P02", "P03", "P04", "P05", "Q01", "Q03", "Q04", "Q05"):
                     validate_replay(evidence, meta, key)
                 if key == "I02":
                     require("proof.json" in required, "Missing Lean receipts")

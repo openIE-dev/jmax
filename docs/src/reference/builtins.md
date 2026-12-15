@@ -50,7 +50,7 @@ the CLI, and the Rust library. This page mirrors
 |---|---|
 | `fft(signal)` | Fast Fourier Transform (Cooley-Tukey). Returns magnitude spectrum. |
 | `ifft(spectrum)` | Inverse FFT. |
-| `convolve(a, b)` | Linear convolution. |
+| `convolve(a, b)` | Linear convolution. Version 0.1.15 rejects generated vector pairs. See the [explicit summation example](https://github.com/openIE-dev/jmax/tree/main/examples/signal-processing). |
 | `fir_filter(signal, coeffs)` | FIR filter. |
 | `spectrogram(signal, win, hop)` | STFT magnitude spectrogram. |
 | `hann(n)` | Hann window of length n. |

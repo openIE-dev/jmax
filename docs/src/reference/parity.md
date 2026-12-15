@@ -8,6 +8,12 @@
 
 JMax 0.1.15 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
 
+## Filter design and resampling
+
+Open the [sensor notebook and reference script](https://github.com/openIE-dev/jmax/tree/main/examples/signal-processing) to compare the phase and group delay of two low-pass designs. A second experiment measures the power density of a two-tone signal and converts 64 Hz samples to 96 Hz.
+
+On JMax 0.1.15, the largest absolute difference across 1,443 entries was below 8.63 × 10⁻¹¹. It occurred in FIR group delay, measured in samples. The [recorded vectors](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/filters.log) use SciPy 1.18.1 as the independent reference. Direct MATLAB toolbox comparisons remain open. The resampling cell computes an explicit finite sum because the built-in convolution rejects these generated lists in this version.
+
 ## Linked distributions in Studio
 
 Open [Studio](https://charlot-lang.dev/studio/), choose **Import CSV**, and load the [sample power readings](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/power.csv). Under **Data**, click **Explore**. Choose `time` for Horizontal, `power` for Measure, `margin` for Margin ± and four bins.

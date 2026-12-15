@@ -1,0 +1,41 @@
+{
+  "schema": "jmax.notebook.v1",
+  "cells": [
+    {
+      "type": "md",
+      "source": "# Filter a sensor stream\n\nCompare two low-pass designs at 192 Hz with a 28.8 Hz corner. The FIR uses a windowed sinc. The IIR is a second-order Butterworth. Inspect phase in radians and group delay in samples before choosing a design. The second experiment converts a 64 Hz recording to 96 Hz."
+    },
+    {
+      "type": "md",
+      "source": "## Linear phase\n\nThe even length puts the center between samples. The 18 symmetric taps imply a delay of 8.5 samples away from response zeros. The graph shows linear voltage gain from DC to 64 Hz. The cell returns group delay at 0, 8, 16, 24, 32, 40, 48, 56 and 64 Hz."
+    },
+    {
+      "type": "code",
+      "source": "fn main():\n  let pi = 3.141592653589793\n  let fc = 28.8/192.0\n  let win = [0.54-0.46*cos(2.0*pi*n/17.0) for n in 0..18]\n  let raw = [win[n]*sin(2.0*pi*fc*(n-8.5))/(pi*(n-8.5)) for n in 0..18]\n  let gain = sum(raw)\n  let taps = [x/gain for x in raw]\n  let hz = [1.0*k for k in 0..65]\n  let w = [2.0*pi*f/192.0 for f in hz]\n  let br = [sum(taps[j]*cos(t*j) for j in 0..18) for t in w]\n  let bi = [sum(-1.0*taps[j]*sin(t*j) for j in 0..18) for t in w]\n  let bdr = [sum(j*taps[j]*cos(t*j) for j in 0..18) for t in w]\n  let bdi = [sum(-1.0*j*taps[j]*sin(t*j) for j in 0..18) for t in w]\n  let bpower = [br[k]^2+bi[k]^2 for k in 0..65]\n  let bdelay = [(bdr[k]*br[k]+bdi[k]*bi[k])/bpower[k] for k in 0..65]\n  let phase = [atan2(bi[k],br[k]) for k in 0..65]\n  let mag = [sqrt(x) for x in bpower]\n  plot line hz, mag, title=\"FIR gain\", xlabel=\"Frequency (Hz)\", ylabel=\"Gain (V/V)\"\n  [bdelay[i] for i in 0..65 step 8]"
+    },
+    {
+      "type": "md",
+      "source": "## Recursive filter\n\nNormalize the leading denominator coefficient to one. Subtract the denominator contribution to obtain group delay. The plot gives delay in samples. The cell returns principal phase in radians at 8 Hz intervals from DC to 64 Hz."
+    },
+    {
+      "type": "code",
+      "source": "fn main():\n  let pi = 3.141592653589793\n  let t0 = tan(pi*28.8/192.0)\n  let d = 1.0+sqrt(2.0)*t0+t0*t0\n  let b0 = t0*t0/d\n  let num = [b0,2.0*b0,b0]\n  let den = [1.0,2.0*(t0*t0-1.0)/d,(1.0-sqrt(2.0)*t0+t0*t0)/d]\n  let hz = [1.0*k for k in 0..65]\n  let w = [2.0*pi*f/192.0 for f in hz]\n  let br = [sum(num[j]*cos(t*j) for j in 0..3) for t in w]\n  let bi = [sum(-1.0*num[j]*sin(t*j) for j in 0..3) for t in w]\n  let bdr = [sum(j*num[j]*cos(t*j) for j in 0..3) for t in w]\n  let bdi = [sum(-1.0*j*num[j]*sin(t*j) for j in 0..3) for t in w]\n  let bpower = [br[k]^2+bi[k]^2 for k in 0..65]\n  let bdelay = [(bdr[k]*br[k]+bdi[k]*bi[k])/bpower[k] for k in 0..65]\n  let ar = [sum(den[j]*cos(t*j) for j in 0..3) for t in w]\n  let ai = [sum(-1.0*den[j]*sin(t*j) for j in 0..3) for t in w]\n  let adr = [sum(j*den[j]*cos(t*j) for j in 0..3) for t in w]\n  let adi = [sum(-1.0*j*den[j]*sin(t*j) for j in 0..3) for t in w]\n  let apower = [ar[k]^2+ai[k]^2 for k in 0..65]\n  let adelay = [(adr[k]*ar[k]+adi[k]*ai[k])/apower[k] for k in 0..65]\n  let mag = [sqrt(bpower[k]/apower[k]) for k in 0..65]\n  let phase = [atan2(bi[k]*ar[k]-br[k]*ai[k],br[k]*ar[k]+bi[k]*ai[k]) for k in 0..65]\n  let delay = bdelay-adelay\n  plot line hz, delay, title=\"IIR group delay\", xlabel=\"Frequency (Hz)\", ylabel=\"Delay (samples)\"\n  [phase[i] for i in 0..65 step 8]"
+    },
+    {
+      "type": "md",
+      "source": "## Power by frequency\n\nThe input has a DC offset and tones at 6.25 and 23 Hz. A symmetric Hann taper reduces leakage. This one-sided density keeps DC and Nyquist at their original weights. The result is the integrated density in squared volts."
+    },
+    {
+      "type": "code",
+      "source": "fn main():\n  let pi = 3.141592653589793\n  let samples = [0.25+sin(2.0*pi*6.25*n/64.0)+0.3*cos(2.0*pi*23.0*n/64.0) for n in 0..64]\n  let hannwin = [0.5-0.5*cos(2.0*pi*n/63.0) for n in 0..64]\n  let tapered = [samples[n]*hannwin[n] for n in 0..64]\n  let norm = 64.0*sum(x*x for x in hannwin)\n  let hz = [1.0*k for k in 0..33]\n  let re = [sum(tapered[j]*cos(2.0*pi*k*j/64.0) for j in 0..64) for k in 0..33]\n  let im = [sum(tapered[j]*sin(2.0*pi*k*j/64.0) for j in 0..64) for k in 0..33]\n  let weight = [2.0-floor((k-16.0)^2/256.0) for k in 0..33]\n  let density = [weight[k]*(re[k]^2+im[k]^2)/norm for k in 0..33]\n  plot line hz, density, title=\"One-sided power density\", xlabel=\"Frequency (Hz)\", ylabel=\"PSD (V^2/Hz)\"\n  sum(density)*1.0"
+    },
+    {
+      "type": "md",
+      "source": "## Convert 64 Hz to 96 Hz\n\nInsert two zeros between samples, filter at 192 Hz with three times the FIR taps and keep every other sample. The plotted output includes the full convolution tail and retains the 8.5-sample delay at 192 Hz. This short filter illustrates the operation. Specify passband ripple and alias rejection separately for a real sensor. The cell returns samples 0, 10, 20 through 100."
+    },
+    {
+      "type": "code",
+      "source": "fn main():\n  let pi = 3.141592653589793\n  let fc = 28.8/192.0\n  let win = [0.54-0.46*cos(2.0*pi*n/17.0) for n in 0..18]\n  let raw = [win[n]*sin(2.0*pi*fc*(n-8.5))/(pi*(n-8.5)) for n in 0..18]\n  let gain = sum(raw)\n  let taps = [x/gain for x in raw]\n  let samples = [0.25+sin(2.0*pi*6.25*n/64.0)+0.3*cos(2.0*pi*23.0*n/64.0) for n in 0..64]\n  let up = [samples[floor(i/3.0)]*(1.0-floor(((i%3)+2.0)/3.0)) for i in 0..190]\n  let interp = [3.0*x for x in taps]\n  let filtered = [sum(up[i-j]*interp[j] for j in 0..18 if i-j>=0 and i-j<190) for i in 0..207]\n  let output = [filtered[i] for i in 0..207 step 2]\n  let seconds = [i/96.0 for i in 0..104]\n  plot line seconds, output, title=\"Resampled voltage\", xlabel=\"Time (s)\", ylabel=\"Voltage (V)\"\n  [output[i] for i in 0..104 step 10]"
+    }
+  ]
+}
