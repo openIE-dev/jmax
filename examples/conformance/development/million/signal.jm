@@ -1,0 +1,2 @@
+# A unit-amplitude carrier with a sharp transient at sample 501237.
+plot line cos(linspace(0,999999,1000000) * 0.0000625) + 3.0 * exp(0.0 - abs(linspace(-501237,498762,1000000))), title="Transient capture", xlabel="Sample", ylabel="Amplitude"
