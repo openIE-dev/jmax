@@ -12,6 +12,14 @@
 
 JMax targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
 
+## Restore a shared study
+
+[Open Notebook](https://charlot-lang.dev/notebook/) and choose **History**. In the [signed example](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history), the owner and an editor each change the radio load. The reviewer compares both versions against the original, accepts the 4 W load and keeps the 12 s duration and 60 J budget. The result is 12 J. Restoring the initial calculation brings back the 30 J reserve while keeping the editor revocation.
+
+This workflow uses signed files. The owner authorizes specific browser keys to propose changes, reviews changes and signs revisions. Confirm the latest fingerprint separately. Everyone with a file can read its entire history. Save both the history and offline engine. Keep the signing profile intact, since a backup restores the calculation but cannot recover a lost private key.
+
+The offline runner needs Node 22 or newer. It checks the fingerprint and signatures, recomputes the selected revision in the pinned Rust WebAssembly environment and checks the result digest. The [test files and recovery commands](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history) include source export and an independently implemented signature check.
+
 ## Inspect a radio power budget
 
 [Open the script](https://charlot-lang.dev/studio/?example=debug) and choose **Debug**. Select line 4, enter `watts > 1.0` under **Breakpoints**, add `watts * seconds` under **Watches**, then choose **Continue**. The first call uses 24 J and the second uses 39 J. Select the caller in **Call stack** to find the 36 J budget. Step out and over to see the 3 J shortfall.

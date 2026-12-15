@@ -1,0 +1,23 @@
+{
+  "criteria": [
+    "L05"
+  ],
+  "evidence": {
+    "desktop.jmh": "f206bfee3a31821c063352e1798f0a7cde3a808dd21738c870455582513cd34c",
+    "history-assets.log": "82f43b1385dcf5eaeb100ff413d7b7689d1e58a0b0bf6b5c047303e128575e26",
+    "linux.json": "f19ced778acb7abea37ecb8144c7e9126fbb3f82646ae4a021a21a764400a6b1",
+    "mac.json": "9db9e92fb462888ed3abcb1055f17fd6f7992bcec1a51dc978731e9258420e96",
+    "phone.jmh": "20dd1b2240f7179a95ec6f7e3a9ffcd21168736252392e068b8d3b18db3d867a",
+    "sessions.json": "64f0f6bc04923567227d8baaa2316ca3f63ef5d7d08002639bb4c07b687c181a"
+  },
+  "example": {
+    "README.md": "877ea6aafa5d182c63a6b7a5917d4785a1e6b6eaac1fb61fe621589bbdf8705d",
+    "check.mjs": "79eeeae6cc3deed462543c76a78a1195516472964439ae1e7249bc10d73060cd",
+    "history.mjs": "a0cb489fcee65627de74c6dc75c53091d0d414ee5fc38f96511793232927b2dc",
+    "lock.json": "1fc9fe2f2244342ac80f29726379043a89ef9e721c3dac8fb719b0d7995bfe10",
+    "marker.jmh": "a291ac58d2caf7d9e827185c42714b227014c8da25645c3f6e42eb12e39d4bf0",
+    "run.mjs": "0749ebfd559a1c750a190528bc6c0884092bd56cb6d1729e30cf45615b77242a"
+  },
+  "tested": "2026-12-15",
+  "web": "d15553e0c7b75efdccb69564a1a7ff0982ad0aaa"
+}

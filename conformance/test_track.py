@@ -506,7 +506,7 @@ class Coverage(unittest.TestCase):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["A03", "A05", "B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "M03", "M04", "M05", "Q02", "T04", "U05"])
+                          if int(r["credit"]) != b["credit"]], ["A03", "A05", "B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "Q02", "T04", "U05"])
         assignment = next(r for r in rows if r["id"] == "B05")
         self.assertEqual(assignment["note"], "Verified on 0.1.31.")
         self.assertIn("mutation-native.json", assignment["evidence"])
@@ -520,7 +520,7 @@ class Coverage(unittest.TestCase):
     def test_partial_release_cannot_double_count(self):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
-        verified.update(("A03", "A05", "C05", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "M03", "M04", "M05", "Q02", "T04", "U05"))
+        verified.update(("A03", "A05", "C05", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "Q02", "T04", "U05"))
         for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
@@ -1127,6 +1127,31 @@ class Coverage(unittest.TestCase):
         from debugger_evidence import ID as debugger_id
         debugger = next(line for line in lines if line.startswith(f"| [{debugger_id}]("))
         self.assertIn("Studio only | 97/120 | 80.8% | [K03](#track-k) | — |", debugger)
+
+        from history_evidence import ID as notebook_id
+        notebook = next(line for line in lines if line.startswith(f"| [{notebook_id}]("))
+        self.assertIn("Notebook and offline replay | 98/120 | 81.7% | [L05](#track-l) | — |", notebook)
+
+    def test_history_requires_both_platforms_and_an_intact_merge(self):
+        from history_evidence import check, ID, LABELS, inspect_chain
+        from track import load, digest
+        rows = {r["id"]: r for r in csv.DictReader(io.StringIO(render(self.base)["completion.csv"]))}
+        self.assertEqual(rows["L05"]["state"], "verified")
+        self.assertIn(f"Verified on {ID}. Notebook file", rows["L05"]["note"])
+        for name in LABELS:
+            with self.subTest(name=name):
+                path = self.base / "evidence" / ID / name
+                original = path.read_bytes()
+                try:
+                    path.write_bytes(original + b"changed")
+                    with self.assertRaisesRegex(ValueError, "Invalid notebook history"):
+                        check(self.base, load, digest)
+                finally:
+                    path.write_bytes(original)
+        archive = load(self.base / "evidence" / ID / "phone.jmh")
+        archive["log"][3]["body"]["choices"] = ["local"]
+        with self.assertRaisesRegex(ValueError, "Invalid notebook history evidence for chain"):
+            inspect_chain(archive, archive["env"])
 
     def test_debugger_requires_every_trace_and_deployment_record(self):
         from debugger_evidence import check, ID, LABELS

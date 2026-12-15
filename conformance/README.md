@@ -176,6 +176,8 @@ The [Rust batch runner](../examples/conformance/development/parallel/) runs on t
 
 ### Certified notebook studies
 
+[L05](../examples/conformance/development/history) uses an owner, editor and reader to reproduce six revisions of a radio budget. A stale owner tab, an uninvited signature and a revoked grant must fail. The signed sample and two independent live histories are checked on Linux and Apple silicon with a pinned Rust WebAssembly runtime. Replay verifies unchanged access decisions after a content restore.
+
 [K03](../examples/conformance/development/debugger) checks a recorded Rust trace in Studio. The candidate, production and standalone browser runs must agree on a conditional stop, caller values and recovery after an invalid duration. The debugger evaluates one file twice and compares the outcomes. Trace limits and value previews are documented with the example.
 
 [I04](../examples/conformance/development/certified) follows the assumptions and units of a synthetic radio power budget through 13 cells and 22 Lean checks. Replay the original notebook with fresh JMax evaluation and Lean 4.36.0. The test enumerates 64 input corners, rejects a false nonnegative reserve claim and checks changed dependencies and tampered evidence. The browser compares sources and displays receipts. Verification runs through the Rust companion. This evidence covers the annotated scalar arithmetic profile and assumes that the declared input intervals, units and physical model are valid.

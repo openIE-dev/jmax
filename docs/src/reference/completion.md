@@ -1,12 +1,12 @@
 # JMax completion tracker
 
-**80.8% verified** · 97 of 120 criteria · 23 remaining · 2026-12-15
+**81.7% verified** · 98 of 120 criteria · 22 remaining · 2026-12-15
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
 Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.
 
-1 workflow passed on 0.1.33. 12 additional workflows passed in Studio. 2 workflows passed with Rust companions. 82 retain earlier evidence and await a new run. Each workflow counts once.
+1 workflow passed on 0.1.33. 12 additional workflows passed in Studio. 1 workflow passed in Notebook with offline replay. 2 workflows passed with Rust companions. 82 retain earlier evidence and await a new run. Each workflow counts once.
 
 ## Release history
 
@@ -60,15 +60,16 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [batch-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/batch-0.1.0) · Rust companion | 95/120 | 79.2% | [T04](#track-t) | — |
 | [certify-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/certify-0.1.0) · Rust companion | 96/120 | 80% | [I04](#track-i) | — |
 | [studio-debugger-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-debugger-0.1.0) · Studio only | 97/120 | 80.8% | [K03](#track-k) | — |
+| [notebook-history-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/notebook-history-0.1.0) · Notebook and offline replay | 98/120 | 81.7% | [L05](#track-l) | — |
 
-[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · [Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · [Debug a radio budget](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger) · [Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · [Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · [Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · [Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
+[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · [Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · [Restore a shared notebook](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history) · [Debug a radio budget](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger) · [Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · [Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · [Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · [Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
 ## Delivery phases
 
 | Phase | Verified | Progress |
 |---|---:|---:|
 | 1 · Foundations | 19/25 | 76% |
-| 2 · Scientific workflows | 46/50 | 92% |
+| 2 · Scientific workflows | 47/50 | 94% |
 | 3 · Extension and scale | 26/30 | 86.7% |
 | 4 · Customer studies | 6/10 | 60% |
 | 5 · Independent acceptance | 0/5 | 0% |
@@ -88,7 +89,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [I · Proof and reasoning](#track-i) | Lean · Aeneas · Charon | 5/5 | 100% |
 | [J · AI scientific assistant](#track-j) | MCP · JMax | 5/5 | 100% |
 | [K · Studio and debugging](#track-k) | MATLAB · Julia · RStudio | 5/5 | 100% |
-| [L · Notebooks and reports](#track-l) | Mathematica · Jupyter · Quarto | 4/5 | 80% |
+| [L · Notebooks and reports](#track-l) | Mathematica · Jupyter · Quarto | 5/5 | 100% |
 | [M · Visualization](#track-m) | Makie · MATLAB · ggplot2 | 5/5 | 100% |
 | [N · Signals and communications](#track-n) | MATLAB · Octave | 5/5 | 100% |
 | [O · RF networks and instruments](#track-o) | MATLAB RF Toolbox · ThermoEdge | 3/5 | 60% |
@@ -239,7 +240,7 @@ Phase 2 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 
 <a id="track-l"></a>
 
-### L · Notebooks and reports — 80%
+### L · Notebooks and reports — 100%
 
 Phase 2 · Inputs from [K](#track-k) · [All workstreams](#workstreams)
 
@@ -247,7 +248,7 @@ Phase 2 · Inputs from [K](#track-k) · [All workstreams](#workstreams)
 - **L02 · Verified · 100%** — Verify a notebook survives UTF-8 and marked UTF-16 encodings, invalid text rejection and native fresh versus cached replay. Verified on 0.1.31. [native.txt](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/native.txt#L76)
 - **L03 · Verified · 100%** — Round-trip a notebook through source, Markdown, self-contained HTML and PDF with deterministic data, units and figure references. Verified on 0.1.31. [Candidate tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/web-170cf7c93381.txt#L42) [Production tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/live-170cf7c93381.txt#L42) [Deployed files](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/site-170cf7c93381.log#L1) [pdf-170cf7c93381.log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/pdf-170cf7c93381.log#L1)
 - **L04 · Verified · 100%** — Import and export supported Jupyter cells with explicit language boundaries and missing-kernel diagnostics. Verified on 0.1.31. [Candidate tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/web-170cf7c93381.txt#L40) [Production tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/live-170cf7c93381.txt#L40) [Deployed files](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/site-170cf7c93381.log#L1) [nbformat-170cf7c93381.log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/nbformat-170cf7c93381.log#L1)
-- **L05 · Open · 0%** — Restore a collaborative project from history with conflict handling, permissions, provenance and a reproducible environment.
+- **L05 · Verified · 100%** — Restore a collaborative project from history with conflict handling, permissions, provenance and a reproducible environment. Verified on notebook-history-0.1.0. Notebook file collaboration. Three roles, six signed revisions, conflict resolution, revocation and offline recovery. Linux and Apple silicon replay the pinned WebAssembly engine. [History manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/notebook-history-0.1.0/manifest.json) [Signed phone project](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/notebook-history-0.1.0/phone.jmh) [Signed desktop project](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/notebook-history-0.1.0/desktop.jmh) [Three browser runs](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/notebook-history-0.1.0/sessions.json) [Linux recovery](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/notebook-history-0.1.0/linux.json) [Apple silicon recovery](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/notebook-history-0.1.0/mac.json) [Deployed runtime](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/notebook-history-0.1.0/history-assets.log)
 
 <a id="track-m"></a>
 

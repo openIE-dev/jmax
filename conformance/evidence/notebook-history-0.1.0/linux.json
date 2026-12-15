@@ -1,0 +1,68 @@
+[
+  {
+    "alteredMerge": "rejected",
+    "arch": "x64",
+    "head": "2739f2ee1c1978776be56da15fbde37697b19943774fcd6d36920d859ef1b708",
+    "node": "v22.22.1",
+    "restored": [
+      "let watts = 4.0",
+      "let seconds = 12.0",
+      "let cap = 60.0",
+      "cap - watts * seconds"
+    ],
+    "results": [
+      30,
+      30,
+      14,
+      12,
+      12,
+      30
+    ],
+    "signatures": 7,
+    "system": "linux"
+  },
+  {
+    "alteredMerge": "rejected",
+    "arch": "x64",
+    "head": "2eabae035a3394747b4b0a9e03dd4eca521c9a467bf2c116f97d552bb6f8fdd1",
+    "node": "v22.22.1",
+    "restored": [
+      "let watts = 4.0",
+      "let seconds = 12.0",
+      "let cap = 60.0",
+      "cap - watts * seconds"
+    ],
+    "results": [
+      30,
+      30,
+      14,
+      12,
+      12,
+      30
+    ],
+    "signatures": 7,
+    "system": "linux"
+  },
+  {
+    "alteredMerge": "rejected",
+    "arch": "x64",
+    "head": "33119e63acedec30b74d2a1ec18e938ceb3b96ab6fc964b32d9626fb32ca6407",
+    "node": "v22.22.1",
+    "restored": [
+      "let watts = 4.0",
+      "let seconds = 12.0",
+      "let cap = 60.0",
+      "cap - watts * seconds"
+    ],
+    "results": [
+      30,
+      30,
+      14,
+      12,
+      12,
+      30
+    ],
+    "signatures": 7,
+    "system": "linux"
+  }
+]

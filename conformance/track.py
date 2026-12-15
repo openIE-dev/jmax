@@ -1157,6 +1157,9 @@ def history(base, current, partial=()):
         if version.startswith(("batch-", "certify-")):
             timeline.append((version, rows, " · Rust companion"))
             continue
+        if version.startswith("notebook-history-"):
+            timeline.append((version, rows, " · Notebook and offline replay"))
+            continue
         if version.startswith("studio-"):
             timeline.append((version, rows, " · Studio only"))
             continue
@@ -1175,7 +1178,7 @@ def history(base, current, partial=()):
                     suffix = f" · [{tag}]({REPO}/releases/tag/{tag})"
         gains = "Baseline" if prior is None else links(ids - prior)
         losses = "—" if prior is None else links(prior - ids)
-        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith(("studio-", "batch-", "certify-"))
+        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith(("studio-", "batch-", "certify-", "notebook-history-"))
                 else f"{REPO}/releases/tag/v{version}")
         output.append(f"| [{version}]({link}){suffix} | {a}/{b} | {percent} | {gains} | {losses} |")
         prior = ids
@@ -1185,6 +1188,7 @@ def history(base, current, partial=()):
 def render(base=BASE):
     plan, meta, baseline = score(base)
     rows = [r.copy() for r in baseline]
+    import history_evidence as notebook_log
     import debugger_evidence as debugger
     study_labels = {}
     partial = []
@@ -1377,6 +1381,16 @@ def render(base=BASE):
                    evidence=" ".join(f"{root}/{name}" for name in debugger.LABELS))
         origins["K03"] = debugger.ID
         partial.append((debugger.ID, [r.copy() for r in rows], 1))
+        record = notebook_log.check(base, load, digest)
+        date = max(date, record["tested"])
+        root = f"{REPO}/blob/main/conformance/evidence/{notebook_log.ID}"
+        row = next(r for r in rows if r["id"] == "L05")
+        require(row["state"] == "open", "Conflicting notebook history")
+        row.update(credit=1, completion="100%", state="verified",
+                   note="Notebook file collaboration. Three roles, six signed revisions, conflict resolution, revocation and offline recovery. Linux and Apple silicon replay the pinned WebAssembly engine.",
+                   evidence=" ".join(f"{root}/{name}" for name in notebook_log.LABELS))
+        origins["L05"] = notebook_log.ID
+        partial.append((notebook_log.ID, [r.copy() for r in rows], 1))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
@@ -1384,9 +1398,11 @@ def render(base=BASE):
         fresh = sum(v == latest for v in origins.values())
         studio = sum(v.startswith("studio-") for v in origins.values())
         companions = sum(v.startswith(("batch-", "certify-")) for v in origins.values())
-        older = tally(rows)[0] - fresh - studio - companions
+        notebooks = sum(v.startswith("notebook-history-") for v in origins.values())
+        older = tally(rows)[0] - fresh - studio - companions - notebooks
         coverage = (f'{fresh} workflow passed on {latest}. '
                     f'{studio} additional workflows passed in Studio. '
+                    f'{notebooks} workflow passed in Notebook with offline replay. '
                     f'{companions} workflows passed with Rust companions. '
                     f'{older} retain earlier evidence and await a new run. Each workflow counts once.')
     buf = io.StringIO()
@@ -1407,6 +1423,7 @@ def render(base=BASE):
         *history(base, (meta["version"], baseline), partial), "",
         "[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · "
         "[Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · "
+        "[Restore a shared notebook](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history) · "
         "[Debug a radio budget](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger) · "
         "[Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · "
         "[Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · "
@@ -1439,6 +1456,8 @@ def render(base=BASE):
 
     def proof_link(url):
         file = url.rsplit("/", 1)[-1].split("#", 1)[0]
+        if f"/{notebook_log.ID}/" in url:
+            return f"[{notebook_log.LABELS[file]}]({url})"
         if f"/{debugger.ID}/" in url:
             return f"[{debugger.LABELS[file]}]({url})"
         return f"[{labels.get(file, file)}]({url})"
