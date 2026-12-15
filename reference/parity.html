@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-e95f07e4.js";
+            window.path_to_searchindex_js = "../searchindex-b0ac7a60.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3004ef0c.js"></script>
@@ -517,21 +517,21 @@ pinv(a)
 <p>A capture holds up to 512 frames. Files are limited to 9 MiB, lines to 16 KiB of ASCII JSON and the live queue to 32 waiting frames. The missing-sample count sums internal sequence gaps times 256. Loss outside the observed sequence interval is unknown. A malformed file leaves the current capture intact.</p>
 <h3 id="display-budget"><a class="header" href="#display-budget">Display budget</a></h3>
 <p>Keep the tab visible. The target is a nearest-rank 95th percentile of at most 120 ms per mode. Timing CSV measures from receipt of the complete line in the browser, or dispatch of a generated or replayed frame, through two animation-frame callbacks around the updated display. This includes browser processing and queueing. Receiver acquisition, line transmission and physical screen latency are outside the measurement. The automated check uses a simulated serial port with split lines in Chromium and exercises the actual decoder, Rust WebAssembly kernel, plots, export and replay.</p>
-<h3 id="iq-measurements-for-studio-e3a94f8b4802"><a class="header" href="#iq-measurements-for-studio-e3a94f8b4802">I/Q measurements for Studio e3a94f8b4802</a></h3>
+<h3 id="iq-measurements-for-studio-731ce78bfbff"><a class="header" href="#iq-measurements-for-studio-731ce78bfbff">I/Q measurements for Studio 731ce78bfbff</a></h3>
 <div class="table-wrapper">
 <table>
 <thead>
 <tr><th>Build</th><th style="text-align: right">Width</th><th style="text-align: right">Generated p95</th><th style="text-align: right">Simulated port p95</th><th style="text-align: right">Replay p95</th></tr>
 </thead>
 <tbody>
-<tr><td>Candidate</td><td style="text-align: right">390 px</td><td style="text-align: right">37.8 ms</td><td style="text-align: right">34.1 ms</td><td style="text-align: right">38.4 ms</td></tr>
-<tr><td>Candidate</td><td style="text-align: right">1350 px</td><td style="text-align: right">45.3 ms</td><td style="text-align: right">37.4 ms</td><td style="text-align: right">46.8 ms</td></tr>
-<tr><td>Production</td><td style="text-align: right">390 px</td><td style="text-align: right">39.0 ms</td><td style="text-align: right">39.5 ms</td><td style="text-align: right">35.2 ms</td></tr>
-<tr><td>Production</td><td style="text-align: right">1350 px</td><td style="text-align: right">45.1 ms</td><td style="text-align: right">50.5 ms</td><td style="text-align: right">36.6 ms</td></tr>
+<tr><td>Candidate</td><td style="text-align: right">390 px</td><td style="text-align: right">32.3 ms</td><td style="text-align: right">34.7 ms</td><td style="text-align: right">37.8 ms</td></tr>
+<tr><td>Candidate</td><td style="text-align: right">1350 px</td><td style="text-align: right">35.1 ms</td><td style="text-align: right">36.0 ms</td><td style="text-align: right">36.7 ms</td></tr>
+<tr><td>Production</td><td style="text-align: right">390 px</td><td style="text-align: right">36.1 ms</td><td style="text-align: right">33.4 ms</td><td style="text-align: right">41.9 ms</td></tr>
+<tr><td>Production</td><td style="text-align: right">1350 px</td><td style="text-align: right">40.4 ms</td><td style="text-align: right">33.4 ms</td><td style="text-align: right">41.1 ms</td></tr>
 </tbody>
 </table>
 </div>
-<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/iq-e3a94f8b4802.json">Raw timings and all 256 spectral bins</a> cover 48 generated frames, 24 simulated port frames and 24 replay frames in each row. The reference is a direct transform of two ideal complex tones. Each calibrated bin must agree within 0.00001 dB.</p>
+<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/iq-731ce78bfbff.json">Raw timings and all 256 spectral bins</a> cover 48 generated frames, 24 simulated port frames and 24 replay frames in each row. The reference is a direct transform of two ideal complex tones. Each calibrated bin must agree within 0.00001 dB.</p>
 <h2 id="simulate-a-block-model"><a class="header" href="#simulate-a-block-model">Simulate a block model</a></h2>
 <p>Open <a href="https://charlot-lang.dev/studio/">Studio</a> and select <strong>Block model</strong> in Explorer. The first model charges a battery from a solar panel. Pick Battery or Power in the scope menu to inspect the two traces. The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/diagram">example files and Python comparison</a> also cover negative feedback and rebuilding a graph from a blank canvas.</p>
 <p>Each wire carries a real scalar. Select the two ports in either order. You can fan an output out to multiple inputs. Each input takes a single driver. Inspect a block to change its units or replace a wire. A scope displays the signal in its chosen unit. The CSV includes every scope in block ID order. Save a model alongside its CSV to preserve the meaning of those IDs.</p>
@@ -546,16 +546,24 @@ pinv(a)
 <tr><td>Gain</td><td>Multiply the input by a number and a unit, such as 0.8 Hz for a response rate. Use 1 for a dimensionless multiplier.</td></tr>
 <tr><td>Difference</td><td>Subtract input B from input A. Both must match the output dimension.</td></tr>
 <tr><td>Integrator</td><td>Accumulate the input over seconds, starting at the specified initial state in output units.</td></tr>
+<tr><td>Hold</td><td>Sample the input on a clock. Keep the initial value until the first tick, then hold the last sample.</td></tr>
+<tr><td>Relay</td><td>Start off. Switch on at or below the lower threshold and off at or above the upper threshold. Between them retain the last state.</td></tr>
 <tr><td>Scope</td><td>Display and export a converted signal. This block has no output port.</td></tr>
 </tbody>
 </table>
 </div>
 <p>The Rust engine converts to SI before evaluating the graph. A power input can integrate to energy, so W into J is valid. An energy signal can display in Wh. An attempt to display that signal in V identifies the conflicting ports and suppresses export. Edits invalidate old traces. Keep the tab open to use Undo or Redo. Save a separate <code>.jmdg</code> file to transfer a diagram.</p>
 <h3 id="solver-and-file-format"><a class="header" href="#solver-and-file-format">Solver and file format</a></h3>
-<p>The engine orders blocks by their dependencies. Integrators supply state at each stage, allowing continuous feedback. Purely algebraic cycles produce an error. Classical fourth-order Runge–Kutta updates all states together. The engine splits steps at source discontinuities, applies the old source value up to the boundary and reports the new value there. The CSV samples the uniform output grid, including both endpoints. For a fast transient, increase the step count and check convergence. This fixed-step implementation has no adaptive error estimate, multirate scheduler or general zero-crossing detector.</p>
-<p>The JSON schema identifier is <code>jmax.diagram.v1</code>. The root contains <code>schema</code>, <code>name</code>, <code>duration</code> in seconds, <code>steps</code>, <code>blocks</code> and <code>wires</code>. Blocks have an ID such as <code>b1</code>, a label, integer coordinates <code>x</code> and <code>y</code>, a lowercase kind, unit and numeric value. Steps add <code>at</code> in seconds and gains add <code>factor</code> for the multiplier unit. A wire names its source and destination by ID in <code>from</code> and <code>to</code> with destination <code>port</code> set to <code>a</code> or, for subtraction, <code>b</code>. Each non-scope block has one output. A bad schema, duplicate driver or missing block reference leaves the current diagram intact.</p>
+<p>The engine orders blocks by their dependencies. Integrators supply state at each stage, allowing continuous feedback. A linear algebraic loop with constant gains is solved at each stage using scaled pivoting and a residual check. Singular or poorly conditioned systems can stop the run. Inspect the reported cycle blocks and correct their gains or introduce a physical state. Classical fourth-order Runge–Kutta updates all states together. The engine splits steps at source discontinuities, applies the old source value up to the boundary and reports the new value there. The CSV samples the uniform output grid, including both endpoints. For a fast transient, increase the step count and check convergence. The fixed-step solver has no adaptive error estimate.</p>
+<h3 id="inspect-hybrid-events"><a class="header" href="#inspect-hybrid-events">Inspect hybrid events</a></h3>
+<p>Select <strong>New</strong> → <strong>Charge regulator</strong>. The net power changes when the store crosses 3 J or 1 J. Open <strong>Events</strong> and select <strong>Events CSV</strong> for every old and new value, with both scope readings after the change. The first cut happens at 5/6 s between uniform samples. Change the step count to 1 to see the same ten events across just two output points.</p>
+<p>Select <strong>Two clock loop</strong> to follow a command through holds with different periods. The command changes at 0.37 s, the first clock captures it at 0.64 s and the controller reacts at 0.8 s. At coincident clock ticks the holds sample a common snapshot after source steps and before hold updates. Relays then settle. The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/hybrid">models, exports and analytic comparisons</a> include instructions for repeating the run. The separate Simulink comparison is pending.</p>
+<p>At each bracketed relay crossing, the solver bisects the interval up to 56 times and restarts from the crossing. A tangency or multiple crossings with the same endpoint sign can go undetected. Reduce the step size and compare results. The run stops if it cannot settle within 32 relay rounds or exceeds 8,192 events or 65,536 crossing probes.</p>
+<h3 id="save-and-restore"><a class="header" href="#save-and-restore">Save and restore</a></h3>
+<p>The JSON schema identifier is <code>jmax.diagram.v1</code>. The root contains <code>schema</code>, <code>name</code>, <code>duration</code> in seconds, <code>steps</code>, <code>blocks</code> and <code>wires</code>. Blocks have an ID such as <code>b1</code>, a label, integer coordinates <code>x</code> and <code>y</code>, a lowercase kind, unit and numeric value. Steps add <code>at</code> in seconds and gains add <code>factor</code> for the multiplier unit. Holds add the first tick <code>at</code> and <code>period</code> in seconds. The minimum period is 1 ns. Relays add <code>low</code> and <code>high</code> in the input unit <code>sense</code>. Their output is <code>value</code> when on and zero when off. A wire names its source and destination by ID in <code>from</code> and <code>to</code> with destination <code>port</code> set to <code>a</code> or, for subtraction, <code>b</code>. Each non-scope block has one output. A bad schema, duplicate driver or missing block reference leaves the current diagram intact.</p>
 <p>Limits are 128 KiB per file, 64 blocks, 128 wires, 16 scopes, 1–4096 steps and a duration from 1 ns through 10⁹ s. Layout coordinates span 0–3000 horizontally and 0–2000 vertically. Inputs may be disconnected in a draft. Connect them before running. The browser check covers saving, local restoration, reopening the file, moving blocks, correcting a unit error and comparing all 523 sample times across the three models. Independent cross-tool and hardware qualification remain open.</p>
-<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-e3a94f8b4802.json">Candidate and production traces</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-e3a94f8b4802.log">Graph build and file replays</a></p>
+<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-731ce78bfbff.json">Candidate and production traces</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-731ce78bfbff.log">Graph build and file replays</a></p>
+<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/hybrid-731ce78bfbff.json">Hybrid event traces</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/hybrid-731ce78bfbff.log">Solver build and example checks</a></p>
 
                     </main>
 
