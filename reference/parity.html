@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-b1b1324a.js";
+            window.path_to_searchindex_js = "../searchindex-4954f44d.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-c711ba55.js"></script>
+        <script src="../toc-e12d21a2.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -594,6 +594,24 @@ pinv(a)
 <p>The <a href="./packages.html">offline project example</a> resolves three packages from nine signed candidates. A simulated solar model returns 288 W before the update, 304 W afterward and 288 W after revocation and rollback. The fixed published catalog selects the 304 W version. All five companion builds produced the same assembled JMax source.</p>
 <p>In four fresh containers the only inputs were the companion, runtime, policy and bundle. The network namespace had only loopback. Each restore reproduced the corresponding lock and 304 W result. Debian 12 ARM64 rejected the runtime’s glibc requirement before creating the project. This exercise used the individual runtime archives. An installer that supplies different executable bytes requires its own lock.</p>
 <p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.json">Inspect the captured bundles</a> or <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.log">review the platform and signature checks</a>.</p>
+<h2 id="native-data-exchange"><a class="header" href="#native-data-exchange">Native data exchange</a></h2>
+<p><a href="./interop.html">S04 uses the native SDK</a> on macOS and Linux for ARM64 and x86-64, plus Windows x86-64. The Intel Mac run used Rosetta. Each run passed data through C, Rust, Python and back to C. The three clients exercised separate ownership of handles, buffers and diagnostics. Process-local handles stayed inside the owning process.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Step</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td>C matrix product</td><td>Rows of 22, 28 and 49, 64</td></tr>
+<tr><td>Rust broadcast and column sums</td><td>73 and 96</td></tr>
+<tr><td>Rust and Python grouping</td><td>192, 60 and 6 for the two named sites and the empty label</td></tr>
+<tr><td>Model interchange</td><td>Nine named predictions each for ridge, logistic and k-means, compared with the earlier learning study</td></tr>
+<tr><td>C final read</td><td>All three groups recovered, no live tokens</td></tr>
+</tbody>
+</table>
+</div>
+<p>The Linux x86-64 replay also checked NumPy copies and ran the C client with address, undefined behavior and leak sanitizers. The sanitizer result covers the instrumented C client. The SDK uses copied buffers and supports dense real arrays and nullable numeric and text columns. Broader type interoperability and zero-copy sharing remain outside these measurements.</p>
+<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/bridge-0.1.0.json">Review the output values</a> and <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/bridge-0.1.0.log">inspect ownership checks and archive hashes</a>.</p>
 
                     </main>
 

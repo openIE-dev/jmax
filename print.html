@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-b1b1324a.js";
+            window.path_to_searchindex_js = "searchindex-4954f44d.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-c711ba55.js"></script>
+        <script src="toc-e12d21a2.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -278,6 +278,7 @@ Expand-Archive "$name.zip" -DestinationPath .
 </code></pre>
 <p>Add the extracted directory to your user <code>Path</code> to use <code>jmax</code> from any folder.</p>
 <h2 id="package-companion"><a class="header" href="#package-companion">Package companion</a></h2>
+<p><a href="#jmax-native-sdk-010">Download the native SDK</a> for C, Rust and Python. It includes its own library.</p>
 <p><a href="#signed-packages-and-offline-projects">Install jmax-pkg</a> separately to resolve signed source libraries and restore projects offline.</p>
 <h2 id="first-run"><a class="header" href="#first-run">First run</a></h2>
 <p><code>jmax --version</code> should print <code>jmax 0.1.16</code>. Run <code>jmax --help</code> to see the
@@ -1193,6 +1194,65 @@ jmax notebook filter.jmnb --json
 <pre><code class="language-text">jmax convert 60 km/hour m/s   → 16.667 m/s
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
+<h1 id="jmax-native-sdk-010"><a class="header" href="#jmax-native-sdk-010">JMax native SDK 0.1.0</a></h1>
+<p>Use the JMax tensor, frame and learning kernels inside an existing program. This SDK runs in process. You can train a model, work with nullable data and export predictions without installing the command-line runtime.</p>
+<h2 id="install-and-try-it"><a class="header" href="#install-and-try-it">Install and try it</a></h2>
+<ol>
+<li>Choose your operating system and <strong>process architecture</strong> on the <a href="https://github.com/openIE-dev/jmax/releases/tag/sdk-v0.1.0">SDK release</a>. Compare the downloaded archive’s SHA-256 with the entry in SHA256SUMS using <code>shasum -a 256</code>, <code>sha256sum</code> or <code>Get-FileHash -Algorithm SHA256</code>.</li>
+<li>Extract the archive into a new writable directory. Run the examples from its root. The source examples in Git omit the native library. Use the matching release archive for the complete kit.</li>
+<li>Start Python 3 and run the example below. Standard Python is sufficient. NumPy is optional.</li>
+</ol>
+<pre><code class="language-python">import sys, json
+from pathlib import Path
+sys.path.insert(0, "python")
+import jmax as jm
+
+columns = json.loads(Path("data/solar.json").read_text(encoding="utf-8"))
+with jm.Table(columns) as sites, sites.column("power_W") as power:
+    with jm.Array((), [2]) as factor, power * factor as doubled:
+        with sites.append("double_W", doubled) as samples:
+            with samples.group("站点", "double_W") as summary:
+                print(summary.columns()[1]["values"])  # [192.0, 60.0, 6.0]
+</code></pre>
+<p>This simulated example doubles the readings and sums them by site. The rows with missing site or power are excluded. An empty label is a real third site. A sum of instantaneous readings is a test statistic, not an energy measurement.</p>
+<h2 id="fit-and-reuse-a-model"><a class="header" href="#fit-and-reuse-a-model">Fit and reuse a model</a></h2>
+<p>Run this in the same Python session. The nine input rows use a different column order. The model matches feature names.</p>
+<pre><code class="language-python">def read(name):
+    return json.loads(Path("data", name + ".json").read_text(encoding="utf-8"))
+
+report = jm.learn(read("ridge"))
+model = report["model"]
+print(jm.learn(dict(op="predict", model=model, **read("batch")))["predictions"][0])
+# 35.00304964529791, within floating-point tolerance
+</code></pre>
+<p>Replace ridge with logistic or kmeans to run the other two studies. Keep the model JSON with its feature names and preprocessing parameters. See data/ for requests, fitted reports and expected predictions.</p>
+<h2 id="bindings"><a class="header" href="#bindings">Bindings</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Host</th><th>Entry point</th><th>Object ownership</th></tr>
+</thead>
+<tbody>
+<tr><td>C11</td><td>include/jmax.h and tests/client.c</td><td>Release each successful object once with <code>jm_release</code>. Use <code>jm_clone</code> for another owner.</td></tr>
+<tr><td>Rust 2024</td><td>rust/ and rust/examples/client.rs</td><td>Add a path dependency on jmax-client. Drop releases the token. Use <code>try_clone()</code> to share. Errors are owned Result values.</td></tr>
+<tr><td>Python</td><td>python/jmax.py and tests/client.py</td><td>Use with blocks or close(). clone() creates a separate owner. Native errors raise JMaxError with a numeric code.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Keep lib/ alongside the wrappers. For separate installations, point JMAX_LIB_DIR at the Rust link directory and JMAX_LIBRARY at the full Python library path. Set the runtime library search path in your launcher or link with an rpath. Only load trusted native libraries.</p>
+<h3 id="data-contract"><a class="header" href="#data-contract">Data contract</a></h3>
+<ul>
+<li>Arrays contain row-major doubles. A scalar has rank zero and one value. Zero axes are preserved. Axis and column indices start at zero. Operations include broadcasting, rank-two matrix products, reshaping, axis permutations, sums and means. Mean over an empty axis is an error. Python from_numpy() and numpy() copy real data.</li>
+<li>Tables use an ordered JSON array of columns. Each column has a unique name, a type of float or text, and an equal-length values array. Use JSON null for missing values. Numeric extraction maps missing values to NaN. Appending converts NaN back to null. A text key and numeric value support sum, mean, count, min, max and median. Groups appear in first-observed order.</li>
+<li>The C API returns a 256-byte reply with a value, a status code and an inline UTF-8 diagnostic. Zero means success. Codes 1 through 8 cover invalid input, closed handle, wrong type, shape, short buffer, resource limit, model failure and internal failure. Query a copy size with a null pointer and zero capacity, then supply that many elements. JSON uses bytes without a trailing NUL. A short buffer stays unchanged. Callers provide valid aligned memory for the duration of each call.</li>
+<li>Handles are opaque, process-local and immutable. A call already holding a reference may finish after another thread releases the token. Never serialize a token. Exchange data using owned buffers or JSON. Exported data survives object release.</li>
+<li>ABI 1 limits arrays to 16 axes and 4,194,304 elements, counting zero extents as one for the size limit. Matrix products allow up to 134,217,728 multiply-adds. JSON input is capped at 16 MiB. The store allows 8,192 tokens and a 256 MiB accounting budget, including charges for clones. Temporary allocations can increase process memory beyond this amount.</li>
+</ul>
+<h2 id="replay-the-handoff"><a class="header" href="#replay-the-handoff">Replay the handoff</a></h2>
+<p>Use a fresh extraction. The checks create files including client, c.bin, rust.bin and python.json in the working directory. Install a C11 compiler, Rust with edition 2024 support and Python 3. Run <code>bash tests/run.sh</code> on Linux or macOS. On Windows use <code>tests\run.cmd</code> in an x64 Visual Studio developer prompt. The Mac script uses the system Python and requires the matching Rust target. For the optional NumPy check run <code>python3 tests/numpy_check.py</code>.</p>
+<p>C multiplies two matrices and exports a nullable table. Rust broadcasts a vector, sums columns, groups the readings and exports the expanded table. Python checks both outputs, replays three learning jobs and hands grouped data back to C. Each process checks that all tokens have been released. The binary intermediates are little-endian doubles for the listed targets.</p>
+<p>Linux builds target glibc. Mac libraries are Developer ID signed. Notarization is unverified and the Intel Mac checks use Rosetta. The Windows x86-64 archive includes an MSVC import library and an unsigned DLL. Follow your platform’s normal approval process. The SDK is distributed separately from JMax 0.1.16.</p>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="signed-packages-and-offline-projects"><a class="header" href="#signed-packages-and-offline-projects">Signed packages and offline projects</a></h1>
 <p><a href="https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.1.0">Download jmax-pkg 0.1.0</a> alongside the <a href="#install-jmax-0116">JMax 0.1.16 runtime</a>. Choose the package archive matching your CPU and operating system. Check its SHA-256 against the release checksums, extract it and put the executable on your PATH. The current installers ship the runtime separately.</p>
 <div class="table-wrapper">
@@ -1307,7 +1367,7 @@ jmax-pkg run copy catalog/trust.json "$engine"
 <p>The <a href="#scientific-computing-coverage">scientific coverage page</a> records numerical details and reproducible comparisons. The <a href="#jmax-completion-tracker">tracker</a> is the authoritative list of acceptance decisions.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="jmax-completion-tracker"><a class="header" href="#jmax-completion-tracker">JMax completion tracker</a></h1>
-<p><strong>54.2% verified</strong> · 65 of 120 criteria · 55 remaining · JMax 0.1.16 · 2026-12-15</p>
+<p><strong>55% verified</strong> · 66 of 120 criteria · 54 remaining · JMax 0.1.16 · 2026-12-15</p>
 <p><a href="reference/dashboard.html">Interactive dashboard</a> · <a href="#jmax-completion-blueprint">Blueprint</a> · <a href="reference/completion.csv">Download CSV</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/conformance">Scope and evidence</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance">Reproduce numerical comparisons</a></p>
 <p>Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.</p>
 <h2 id="release-history"><a class="header" href="#release-history">Release history</a></h2>
@@ -1334,7 +1394,8 @@ jmax-pkg run copy catalog/trust.json "$engine"
 <tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.16">0.1.16</a> · web 731ce78b</td><td style="text-align: right">59/120</td><td style="text-align: right">49.2%</td><td><a href="#track-r">R03</a></td><td>—</td></tr>
 <tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.16">0.1.16</a> · web 1458ec6e</td><td style="text-align: right">61/120</td><td style="text-align: right">50.8%</td><td><a href="#track-r">R04</a>, <a href="#track-r">R05</a></td><td>—</td></tr>
 <tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.16">0.1.16</a> · web 3f0dc060</td><td style="text-align: right">63/120</td><td style="text-align: right">52.5%</td><td><a href="#track-g">G03</a>, <a href="#track-g">G04</a></td><td>—</td></tr>
-<tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.16">0.1.16</a></td><td style="text-align: right">65/120</td><td style="text-align: right">54.2%</td><td><a href="#track-s">S01</a>, <a href="#track-s">S02</a></td><td>—</td></tr>
+<tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.16">0.1.16</a> · web 3f0dc060</td><td style="text-align: right">65/120</td><td style="text-align: right">54.2%</td><td><a href="#track-s">S01</a>, <a href="#track-s">S02</a></td><td>—</td></tr>
+<tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.16">0.1.16</a></td><td style="text-align: right">66/120</td><td style="text-align: right">55%</td><td><a href="#track-s">S04</a></td><td>—</td></tr>
 </tbody>
 </table>
 </div>
@@ -1348,7 +1409,7 @@ jmax-pkg run copy catalog/trust.json "$engine"
 <tbody>
 <tr><td>1 · Foundations</td><td style="text-align: right">13/25</td><td style="text-align: right">52%</td></tr>
 <tr><td>2 · Scientific workflows</td><td style="text-align: right">30/50</td><td style="text-align: right">60%</td></tr>
-<tr><td>3 · Extension and scale</td><td style="text-align: right">17/30</td><td style="text-align: right">56.7%</td></tr>
+<tr><td>3 · Extension and scale</td><td style="text-align: right">18/30</td><td style="text-align: right">60%</td></tr>
 <tr><td>4 · Customer studies</td><td style="text-align: right">5/10</td><td style="text-align: right">50%</td></tr>
 <tr><td>5 · Independent acceptance</td><td style="text-align: right">0/5</td><td style="text-align: right">0%</td></tr>
 </tbody>
@@ -1379,7 +1440,7 @@ jmax-pkg run copy catalog/trust.json "$engine"
 <tr><td><a href="#track-p">P · Energy and harvesting</a></td><td>ThermoEdge · MATLAB</td><td style="text-align: right">5/5</td><td style="text-align: right">100%</td></tr>
 <tr><td><a href="#track-q">Q · Engineering delivery</a></td><td>ThermoEdge · GIS</td><td style="text-align: right">4/5</td><td style="text-align: right">80%</td></tr>
 <tr><td><a href="#track-r">R · Graphical modeling</a></td><td>MathWorks Simulink</td><td style="text-align: right">4/5</td><td style="text-align: right">80%</td></tr>
-<tr><td><a href="#track-s">S · Packages and interoperation</a></td><td>Julia Pkg · R · Python</td><td style="text-align: right">2/5</td><td style="text-align: right">40%</td></tr>
+<tr><td><a href="#track-s">S · Packages and interoperation</a></td><td>Julia Pkg · R · Python</td><td style="text-align: right">3/5</td><td style="text-align: right">60%</td></tr>
 <tr><td><a href="#track-t">T · Performance and scale</a></td><td>Julia · GPU computing</td><td style="text-align: right">2/5</td><td style="text-align: right">40%</td></tr>
 <tr><td><a href="#track-u">U · Reliability and security</a></td><td>All targets</td><td style="text-align: right">1/5</td><td style="text-align: right">20%</td></tr>
 <tr><td><a href="#track-v">V · Distribution and releases</a></td><td>All targets</td><td style="text-align: right">2/5</td><td style="text-align: right">40%</td></tr>
@@ -1570,13 +1631,13 @@ jmax-pkg run copy catalog/trust.json "$engine"
 <li><strong>R05 · Verified · 100%</strong> — Generate a deployable controller and compare software-in-loop, target and reference traces with documented error budgets.  <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/controller-3f0dc0601167.json#L6">controller-3f0dc0601167.json</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/controller-3f0dc0601167.log#L37">controller-3f0dc0601167.log</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/site-3f0dc0601167.log#L50">Deployed files</a></li>
 </ul>
 <p><a id="track-s"></a></p>
-<h3 id="s--packages-and-interoperation--40"><a class="header" href="#s--packages-and-interoperation--40">S · Packages and interoperation — 40%</a></h3>
+<h3 id="s--packages-and-interoperation--60"><a class="header" href="#s--packages-and-interoperation--60">S · Packages and interoperation — 60%</a></h3>
 <p>Phase 3 · Inputs from <a href="#track-a">A</a> · <a href="#workstreams">All workstreams</a></p>
 <ul>
 <li><strong>S01 · Verified · 100%</strong> — Resolve packages and lock versions, hashes and platform requirements. Restore the same project on a clean offline host.  <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.json#L6">Package locks and bundles</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.log#L105">Platform and signature checks</a></li>
 <li><strong>S02 · Verified · 100%</strong> — Publish and consume a signed extension with dependency conflict, revoked package and rollback tests.  <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.json#L54">Package locks and bundles</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.log#L54">Platform and signature checks</a></li>
 <li><strong>S03 · Open · 0%</strong> — Compose a user-defined numeric type and two packages in Julia and JMax, comparing dispatch, allocations and cold and warm execution.</li>
-<li><strong>S04 · Open · 0%</strong> — Exchange arrays, tables and exceptions through Rust, C and Python bindings with ownership and lifetime checks.</li>
+<li><strong>S04 · Verified · 100%</strong> — Exchange arrays, tables and exceptions through Rust, C and Python bindings with ownership and lifetime checks.  <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/bridge-0.1.0.json#L35">Cross-language results</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/bridge-0.1.0.log#L118">Ownership and platform checks</a></li>
 <li><strong>S05 · Open · 0%</strong> — Run migration suites for selected Octave and MATLAB scripts, R formulas, Julia projects and Wolfram expressions with unsupported syntax reports.</li>
 </ul>
 <p><a id="track-t"></a></p>
@@ -2044,6 +2105,24 @@ pinv(a)
 <p>The <a href="#signed-packages-and-offline-projects">offline project example</a> resolves three packages from nine signed candidates. A simulated solar model returns 288 W before the update, 304 W afterward and 288 W after revocation and rollback. The fixed published catalog selects the 304 W version. All five companion builds produced the same assembled JMax source.</p>
 <p>In four fresh containers the only inputs were the companion, runtime, policy and bundle. The network namespace had only loopback. Each restore reproduced the corresponding lock and 304 W result. Debian 12 ARM64 rejected the runtime’s glibc requirement before creating the project. This exercise used the individual runtime archives. An installer that supplies different executable bytes requires its own lock.</p>
 <p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.json">Inspect the captured bundles</a> or <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.log">review the platform and signature checks</a>.</p>
+<h2 id="native-data-exchange"><a class="header" href="#native-data-exchange">Native data exchange</a></h2>
+<p><a href="#jmax-native-sdk-010">S04 uses the native SDK</a> on macOS and Linux for ARM64 and x86-64, plus Windows x86-64. The Intel Mac run used Rosetta. Each run passed data through C, Rust, Python and back to C. The three clients exercised separate ownership of handles, buffers and diagnostics. Process-local handles stayed inside the owning process.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Step</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td>C matrix product</td><td>Rows of 22, 28 and 49, 64</td></tr>
+<tr><td>Rust broadcast and column sums</td><td>73 and 96</td></tr>
+<tr><td>Rust and Python grouping</td><td>192, 60 and 6 for the two named sites and the empty label</td></tr>
+<tr><td>Model interchange</td><td>Nine named predictions each for ridge, logistic and k-means, compared with the earlier learning study</td></tr>
+<tr><td>C final read</td><td>All three groups recovered, no live tokens</td></tr>
+</tbody>
+</table>
+</div>
+<p>The Linux x86-64 replay also checked NumPy copies and ran the C client with address, undefined behavior and leak sanitizers. The sanitizer result covers the instrumented C client. The SDK uses copied buffers and supports dense real arrays and nullable numeric and text columns. Broader type interoperability and zero-copy sharing remain outside these measurements.</p>
+<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/bridge-0.1.0.json">Review the output values</a> and <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/bridge-0.1.0.log">inspect ownership checks and archive hashes</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="numerics"><a class="header" href="#numerics">Numerics</a></h1>
 <p>JMax includes special functions, interpolation, polynomials, matrix decompositions, regression and signal processing. See the <a href="#scientific-computing-coverage">numerical checks</a> for current results and differences between interactive and script execution.</p>
