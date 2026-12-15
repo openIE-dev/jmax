@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-fc257ff3.js";
+            window.path_to_searchindex_js = "../searchindex-234b8bb0.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3004ef0c.js"></script>
@@ -247,6 +247,9 @@ let margins = 105.0 - 10.0 - loss
 </code></pre>
 <p>The result is <code>[-4, 13]</code> dB. The worst site needs another 4 dB to meet the reserve. With one vector or rectangular matrix, each function returns a single value across all elements. With two scalars, the functions compare the pair. Empty arrays, uneven rows, nonnumeric elements and nonfinite inputs are errors.</p>
 <p>The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/browser-extrema.log">production replay</a> checks both widths and verifies that a failed calculation disables export until a valid result replaces it. Native support for this reduction starts in 0.1.14.</p>
+<h2 id="solar-power-and-tracking-loss"><a class="header" href="#solar-power-and-tracking-loss">Solar power and tracking loss</a></h2>
+<p>Open the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/solar">solar study</a> in <a href="https://charlot-lang.dev/notebook/">Notebook</a>. Compare the three curves at 400 W/m². The modeled peak drops from 89.20 W at 25 °C to 75.98 W at 55 °C. The final cell separates shade, a five-minute maximum-power tracking delay and converter clipping. Raising the 150 W cap changes only the clipping and delivered terms.</p>
+<p>The six conditions come from the <a href="https://pvlib-python.readthedocs.io/en/stable/gallery/iv-modeling/plot_singlediode.html">pvlib module example</a>. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/solar.log">verification record</a> compares 606 points and six peaks against pvlib, then checks twelve modeled intervals. Shade acts uniformly on one module. The sequence is synthetic and excludes substring bypass and storage. Field validation remains open.</p>
 <h2 id="numerical-boundaries"><a class="header" href="#numerical-boundaries">Numerical boundaries</a></h2>
 <p>Use the native 0.1.14 CLI for these examples. Each command accepts <code>--json</code>. Successful evaluations return <code>ok: true</code>. A numerical error returns a diagnostic, exits with code 2 and omits the result. CLI usage errors may print help on standard error.</p>
 <h3 id="integrate-through-an-endpoint-or-a-jump"><a class="header" href="#integrate-through-an-endpoint-or-a-jump">Integrate through an endpoint or a jump</a></h3>
