@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-270028a6.js";
+            window.path_to_searchindex_js = "../searchindex-38e3fbc2.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-a3358635.js"></script>
+        <script src="../toc-ec7f17a1.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -182,13 +182,15 @@
                     <main>
                         <h1 id="scientific-computing-coverage"><a class="header" href="#scientific-computing-coverage">Scientific computing coverage</a></h1>
 <blockquote>
-<p><strong>Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.</strong> Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.17 and rerun the original inputs. <a href="https://openie-dev.github.io/jmax/reference/parity.html">Review the numerical checks</a>.</p>
+<p><strong>Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.</strong> Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.18 and rerun the original inputs. <a href="https://openie-dev.github.io/jmax/reference/parity.html">Review the numerical checks</a>.</p>
 </blockquote>
 <blockquote>
-<p><strong>Recompute studies that used loops in 0.1.8.</strong> A four-term range sum could return 1 instead of 10. Upgrade to 0.1.17 and rerun the original inputs. <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018">See the reproductions</a>.</p>
+<p><strong>Recompute studies that used loops in 0.1.8.</strong> A four-term range sum could return 1 instead of 10. Upgrade to 0.1.18 and rerun the original inputs. <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018">See the reproductions</a>.</p>
 </blockquote>
 <p><a href="./blueprint.html">Completion blueprint</a> · <a href="./completion.html">Percentage tracker</a></p>
 <p>JMax targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.</p>
+<h2 id="multidimensional-data"><a class="header" href="#multidimensional-data">Multidimensional data</a></h2>
+<p>Run the <a href="./arrays.html">receiver array</a> on 0.1.18. The reference checks the 53 returned arrays from 47 scripts against Julia 1.11.9, including axis alignment, shape, rank and every numeric element. JMax also rejects 19 invalid requests. Indexed mutation and views remain separate work.</p>
 <h2 id="dense-and-sparse-algebra"><a class="header" href="#dense-and-sparse-algebra">Dense and sparse algebra</a></h2>
 <p><a href="./matrix.html">The 0.1.17 matrix study</a> compares a grounded network with Julia, reconstructs factors and checks a deliberately stopped solve. The study covers bounded real matrices. A separate <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.17/matrix.log">numerical replay</a> checked 60 inverses and 60 solves. Older results below retain their original versions.</p>
 <h2 id="filter-design-and-resampling"><a class="header" href="#filter-design-and-resampling">Filter design and resampling</a></h2>
