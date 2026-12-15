@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-b343436a.js";
+            window.path_to_searchindex_js = "searchindex-6038a3e2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-3004ef0c.js"></script>
@@ -180,10 +180,10 @@
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
 <p><a href="reference/dashboard.html">Interactive dashboard</a> · <a href="#jmax-completion-blueprint">Completion blueprint</a> · <a href="#jmax-completion-tracker">Percentage tracker</a></p>
-<p>JMax is a mathematical programming language for scientific computing. Use <a href="https://charlot-lang.dev/studio/">Studio</a> to compare engineering designs or <a href="#install-jmax-0114">install the native CLI</a> to run files and replay notebooks. Version 0.1.14 adds <a href="#regression-models">formula-based regression with R comparisons</a>. Try <a href="#iteration-and-typed-methods">typed methods, loops and streaming sums</a>. See <a href="#scientific-computing-coverage">scientific computing coverage</a>.</p>
+<p>JMax is a mathematical programming language for scientific computing. Use <a href="https://charlot-lang.dev/studio/">Studio</a> to compare engineering designs or <a href="#install-jmax-0115">install the native CLI</a> to run files and replay notebooks. Version 0.1.15 adds <a href="#regression-models">formula-based regression with R comparisons</a>. Try <a href="#iteration-and-typed-methods">typed methods, loops and streaming sums</a>. See <a href="#scientific-computing-coverage">scientific computing coverage</a>.</p>
 <h2 id="what-youll-find-here"><a class="header" href="#what-youll-find-here">What you’ll find here</a></h2>
 <ul>
-<li><strong><a href="#install-jmax-0114">Install</a></strong>, get the <code>jmax</code> binary on your machine</li>
+<li><strong><a href="#install-jmax-0115">Install</a></strong>, get the <code>jmax</code> binary on your machine</li>
 <li><strong><a href="#hello-jmax">Hello, JMax</a></strong>, first program in 30 seconds</li>
 <li><strong><a href="#tutorial">Tutorial</a></strong>, a 30-minute hands-on guided tour</li>
 <li><strong><a href="#reference">Reference</a></strong>, every feature, every flag, every API</li>
@@ -202,24 +202,24 @@
 <h2 id="license"><a class="header" href="#license">License</a></h2>
 <p>JMax binaries, documentation and examples are licensed under MIT OR Apache-2.0 (see <a href="https://github.com/openIE-dev/jmax/blob/main/COPYRIGHT">COPYRIGHT</a>).</p>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="install-jmax-0114"><a class="header" href="#install-jmax-0114">Install JMax 0.1.14</a></h1>
-<p><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.14">Download JMax for your platform</a>.
+<h1 id="install-jmax-0115"><a class="header" href="#install-jmax-0115">Install JMax 0.1.15</a></h1>
+<p><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.15">Download JMax for your platform</a>.
 The archive contains the native command line program. No Rust toolchain is required.
 For an interactive editor, open <a href="https://charlot-lang.dev/studio/">Studio</a>
 or the <a href="https://charlot-lang.dev/notebook/">Notebook</a> in a browser.</p>
 <h2 id="native-installers"><a class="header" href="#native-installers">Native installers</a></h2>
-<p>Choose one installation method per computer to avoid shadowing the executable on your path. Verify the matching SHA-256 checksum on the <a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.14">release page</a> before installation.</p>
+<p>Choose one installation method per computer to avoid shadowing the executable on your path. Verify the matching SHA-256 checksum on the <a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.15">release page</a> before installation.</p>
 <ul>
-<li><strong>macOS</strong> — The <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.14/jmax-0.1.14-universal-macos.pkg">universal package</a> installs both architectures at <code>/usr/local/bin/jmax</code>. It carries a Developer ID signature. Apple notarization is unconfirmed, so macOS may block installation.</li>
-<li><strong>Windows</strong> — The <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.14/jmax-0.1.14-x86_64-pc-windows-msvc.msi">x64 MSI</a> installs to <code>C:\Program Files\JMax</code>. Run <code>&amp; "$env:ProgramFiles\JMax\jmax.exe" --version</code> in PowerShell. The MSI is unsigned. The ZIP below is the portable option.</li>
-<li><strong>Debian and Ubuntu</strong> — Choose <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.14/jmax_0.1.14_amd64.deb">amd64</a> or <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.14/jmax_0.1.14_arm64.deb">arm64</a>. The installer includes both license texts in the standard copyright file. We tested clean installation, upgrades, study replay and removal on Ubuntu 24.04 and Debian 13 on native x86-64 and ARM64 hosts using isolated containers. Debian 12 has glibc 2.36 and cannot run this build.</li>
+<li><strong>macOS</strong> — The <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.15/jmax-0.1.15-universal-macos.pkg">universal package</a> installs both architectures at <code>/usr/local/bin/jmax</code>. It carries a Developer ID signature. Apple notarization is unconfirmed, so macOS may block installation.</li>
+<li><strong>Windows</strong> — The <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.15/jmax-0.1.15-x86_64-pc-windows-msvc.msi">x64 MSI</a> installs to <code>C:\Program Files\JMax</code>. Run <code>&amp; "$env:ProgramFiles\JMax\jmax.exe" --version</code> in PowerShell. The MSI is unsigned. The ZIP below is the portable option.</li>
+<li><strong>Debian and Ubuntu</strong> — Choose <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.15/jmax_0.1.15_amd64.deb">amd64</a> or <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.15/jmax_0.1.15_arm64.deb">arm64</a>. The installer includes both license texts in the standard copyright file. We tested clean installation, upgrades, study replay and removal on Ubuntu 24.04 and Debian 13 on native x86-64 and ARM64 hosts using isolated containers. Debian 12 has glibc 2.36 and cannot run this build.</li>
 </ul>
-<p>For Linux packages, verify the matching <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.14/jmax_0.1.14_amd64.deb.sha256">amd64 checksum</a> or <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.14/jmax_0.1.14_arm64.deb.sha256">arm64 checksum</a> before installation. Keep the package and checksum in the same folder. The release also includes SHA256SUMS for all nine payloads.</p>
+<p>For Linux packages, verify the matching <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.15/jmax_0.1.15_amd64.deb.sha256">amd64 checksum</a> or <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.15/jmax_0.1.15_arm64.deb.sha256">arm64 checksum</a> before installation. Keep the package and checksum in the same folder. The release also includes SHA256SUMS for all nine payloads.</p>
 <pre><code class="language-sh">arch=$(dpkg --print-architecture)
-file="jmax_0.1.14_${arch}.deb"
+file="jmax_0.1.15_${arch}.deb"
 sha256sum -c "$file.sha256" &amp;&amp; sudo apt install "./$file"
 </code></pre>
-<p>The command <code>jmax --version</code> reports 0.1.14. Check the packaging revision with <code>dpkg-query -W jmax</code>. Remove the package with <code>sudo apt remove jmax</code>.</p>
+<p>The command <code>jmax --version</code> reports 0.1.15. Check the packaging revision with <code>dpkg-query -W jmax</code>. Remove the package with <code>sudo apt remove jmax</code>.</p>
 <h2 id="macos-and-linux"><a class="header" href="#macos-and-linux">macOS and Linux</a></h2>
 <p>With Homebrew, install the release with <code>brew install openie-dev/jmax/jmax</code>.
 For an existing installation run <code>brew update</code> and <code>brew upgrade jmax</code>.</p>
@@ -241,7 +241,7 @@ For an existing installation run <code>brew update</code> and <code>brew upgrade
 Set <code>target</code> to another value from the table as needed.</p>
 <pre><code class="language-sh">(
   set -eu
-  version=0.1.14
+  version=0.1.15
   target=aarch64-apple-darwin
   name="jmax-$version-$target"
   base="https://github.com/openIE-dev/jmax/releases/download/v$version"
@@ -265,8 +265,8 @@ Set <code>target</code> to another value from the table as needed.</p>
 <p>Run these commands in PowerShell to download and verify the archive.
 The extracted folder contains <code>jmax.exe</code>.</p>
 <pre><code class="language-powershell">$ErrorActionPreference = 'Stop'
-$name = 'jmax-0.1.14-x86_64-pc-windows-msvc'
-$base = 'https://github.com/openIE-dev/jmax/releases/download/v0.1.14'
+$name = 'jmax-0.1.15-x86_64-pc-windows-msvc'
+$base = 'https://github.com/openIE-dev/jmax/releases/download/v0.1.15'
 Invoke-WebRequest "$base/$name.zip" -OutFile "$name.zip"
 Invoke-WebRequest "$base/$name.zip.sha256" -OutFile "$name.zip.sha256"
 $expected = (Get-Content "$name.zip.sha256" -Raw).Split(' ')[0]
@@ -278,7 +278,7 @@ Expand-Archive "$name.zip" -DestinationPath .
 </code></pre>
 <p>Add the extracted directory to your user <code>Path</code> to use <code>jmax</code> from any folder.</p>
 <h2 id="first-run"><a class="header" href="#first-run">First run</a></h2>
-<p><code>jmax --version</code> should print <code>jmax 0.1.14</code>. Run <code>jmax --help</code> to see the
+<p><code>jmax --version</code> should print <code>jmax 0.1.15</code>. Run <code>jmax --help</code> to see the
 available commands. <a href="#studio-and-notebooks">Replay a notebook</a>
 or <a href="#measuring-energy">check an energy receipt</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -445,7 +445,12 @@ n
 let a = triangular(700000)
 [a,a,a]
 </code></pre>
-<p>The browser returns 245000350000 three times. The native 0.1.14 executable can reject this example with an iteration limit error because it repeats the call for each use. On that release, placing the sum directly in the binding avoids the extra evaluations. This distinction is covered by the <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/function-reuse.log">browser replay</a>.</p>
+<p>The browser and JMax 0.1.15 return 245000350000 three times. The native 0.1.14 executable can reject this example with an iteration limit error because it repeats the call for each use. On that release, placing the sum directly in the binding avoids the extra evaluations. This distinction is covered by the <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/function-reuse.log">native and browser replay</a>.</p>
+<h3 id="reproduce-the-comparison"><a class="header" href="#reproduce-the-comparison">Reproduce the comparison</a></h3>
+<p>On one shared Linux x86-64 host, the 27-design <a href="https://github.com/openIE-dev/jmax/tree/main/examples/energy">energy study</a> took a median of 11.81 s with 0.1.14 and 1.30 s with 0.1.15. All six runs returned identical parsed output, including chart data and intermediate variables. Each timing starts a fresh process and includes reading the notebook and writing JSON. This is a single-host observation for one workload. Host load and operating-system caches can vary.</p>
+<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/shared-timing.log">measurement log</a> records the inputs, binary hashes and all timings. Run from the root of the <a href="https://github.com/openIE-dev/jmax">examples repository</a> with both executables available.</p>
+<pre><code class="language-sh">python3 examples/conformance/compare-shared.py /path/to/0.1.14/jmax /path/to/0.1.15/jmax examples/energy/energy.jmnb
+</code></pre>
 <h2 id="choose-a-method-by-type"><a class="header" href="#choose-a-method-by-type">Choose a method by type</a></h2>
 <pre><code class="language-text">struct Voltage:
   value: float
@@ -1180,10 +1185,10 @@ jmax notebook filter.jmnb --json
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="jmax-completion-blueprint"><a class="header" href="#jmax-completion-blueprint">JMax completion blueprint</a></h1>
 <blockquote>
-<p><strong>Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.</strong> Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.14 and rerun the original inputs. <a href="https://openie-dev.github.io/jmax/reference/parity.html">Review the numerical checks</a>.</p>
+<p><strong>Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.</strong> Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.15 and rerun the original inputs. <a href="https://openie-dev.github.io/jmax/reference/parity.html">Review the numerical checks</a>.</p>
 </blockquote>
 <blockquote>
-<p><strong>Recompute studies that used loops in 0.1.8.</strong> A four-term range sum could return 1 instead of 10. Upgrade to 0.1.14 and rerun the original inputs. <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018">See the reproductions</a>.</p>
+<p><strong>Recompute studies that used loops in 0.1.8.</strong> A four-term range sum could return 1 instead of 10. Upgrade to 0.1.15 and rerun the original inputs. <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018">See the reproductions</a>.</p>
 </blockquote>
 <p><strong>Scope v1 · 24 workstreams · 120 acceptance criteria</strong></p>
 <p><a href="reference/dashboard.html">Filter the dashboard</a> · <a href="#jmax-completion-tracker">View the percentage tracker</a> · <a href="architecture.html">Open the architecture diagram</a> · <a href="reference/completion.csv">Download the tracker</a></p>
@@ -1578,13 +1583,13 @@ jmax notebook filter.jmnb --json
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="scientific-computing-coverage"><a class="header" href="#scientific-computing-coverage">Scientific computing coverage</a></h1>
 <blockquote>
-<p><strong>Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.</strong> Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.14 and rerun the original inputs. <a href="https://openie-dev.github.io/jmax/reference/parity.html">Review the numerical checks</a>.</p>
+<p><strong>Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.</strong> Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.15 and rerun the original inputs. <a href="https://openie-dev.github.io/jmax/reference/parity.html">Review the numerical checks</a>.</p>
 </blockquote>
 <blockquote>
-<p><strong>Recompute studies that used loops in 0.1.8.</strong> A four-term range sum could return 1 instead of 10. Upgrade to 0.1.14 and rerun the original inputs. <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018">See the reproductions</a>.</p>
+<p><strong>Recompute studies that used loops in 0.1.8.</strong> A four-term range sum could return 1 instead of 10. Upgrade to 0.1.15 and rerun the original inputs. <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018">See the reproductions</a>.</p>
 </blockquote>
 <p><a href="#jmax-completion-blueprint">Completion blueprint</a> · <a href="#jmax-completion-tracker">Percentage tracker</a></p>
-<p>JMax 0.1.14 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.</p>
+<p>JMax 0.1.15 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.</p>
 <h2 id="linked-distributions-in-studio"><a class="header" href="#linked-distributions-in-studio">Linked distributions in Studio</a></h2>
 <p>Open <a href="https://charlot-lang.dev/studio/">Studio</a>, choose <strong>Import CSV</strong>, and load the <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/power.csv">sample power readings</a>. Under <strong>Data</strong>, click <strong>Explore</strong>. Choose <code>time</code> for Horizontal, <code>power</code> for Measure, <code>margin</code> for Margin ± and four bins.</p>
 <p>The points and the histogram share row numbers. The green line is the empirical cumulative distribution of the measure. Pick a bar, a point or a row number. Amber marks the selected observations and their cumulative distribution. The median changes with the selection. Arrow keys move between points or nonempty bins. Escape clears the selection. <strong>Save rows</strong> writes the selected records in source order, including their original row numbers. <strong>SVG</strong> saves both views.</p>
@@ -1645,15 +1650,15 @@ let margins = 105.0 - 10.0 - loss
 <p>The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/browser-extrema.log">production replay</a> checks both widths and verifies that a failed calculation disables export until a valid result replaces it. Native support for this reduction starts in 0.1.14.</p>
 <h2 id="solar-power-and-tracking-loss"><a class="header" href="#solar-power-and-tracking-loss">Solar power and tracking loss</a></h2>
 <p>Open the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/solar">solar study</a> in <a href="https://charlot-lang.dev/notebook/">Notebook</a>. Compare the three curves at 400 W/m². The modeled peak drops from 89.20 W at 25 °C to 75.98 W at 55 °C. The final cell separates shade, a five-minute maximum-power tracking delay and converter clipping. Raising the 150 W cap changes only the clipping and delivered terms.</p>
-<p>The six conditions come from the <a href="https://pvlib-python.readthedocs.io/en/stable/gallery/iv-modeling/plot_singlediode.html">pvlib module example</a>. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/solar.log">verification record</a> compares 606 points and six peaks against pvlib, then checks twelve modeled intervals. Shade acts uniformly on one module. The sequence is synthetic and excludes substring bypass and storage. Field validation remains open.</p>
+<p>The six conditions come from the <a href="https://pvlib-python.readthedocs.io/en/stable/gallery/iv-modeling/plot_singlediode.html">pvlib module example</a>. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/solar.log">verification record</a> compares 606 points and six peaks against pvlib, then checks twelve modeled intervals. Shade acts uniformly on one module. The sequence is synthetic and excludes substring bypass and storage. Field validation remains open.</p>
 <h2 id="harvesting-storage-and-reporting-duty"><a class="header" href="#harvesting-storage-and-reporting-duty">Harvesting, storage and reporting duty</a></h2>
 <p>Run the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/energy">energy study</a> to compare modeled thermal, vibration, optical and RF input ranges against startup thresholds. Separate simulations track hourly charge, leakage, usable capacity and brownouts. In the winter outage case, increasing panel rating from 1 to 2 mW with the same 16 mWh store and two reports per hour reduces lost service from 109 to 26 hours over fourteen days.</p>
-<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/energy.log">independent comparison</a> checks every field of 27 designs. The top weighted score still falls 18 hours short of continuous service in the 72-hour outage. Inputs and costs are modeled. Field and procurement validation remain open.</p>
+<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/energy.log">independent comparison</a> checks every field of 27 designs. The top weighted score still falls 18 hours short of continuous service in the 72-hour outage. Inputs and costs are modeled. Field and procurement validation remain open.</p>
 <h2 id="path-margins-and-alert-delivery"><a class="header" href="#path-margins-and-alert-delivery">Path margins and alert delivery</a></h2>
 <p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/links">link comparison</a> studies eight paths. Under the stated loss allowances, the ground, aerial and low-orbit paths retain positive margins in the stress case. The tunnel, underwater and optical paths cross from positive to negative. Medium and geostationary orbits start below zero. Try raising an allowance or reducing an excess loss and replay the notebook.</p>
-<p>A separate experiment compares radio, free-space optical, acoustic, JANUS baseline timing and guided fiber over 100 metres. Each carries 16 useful bits. Persistent blockage can defeat all three attempts. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/links.log">calculation record</a> includes active energy, delivery probability, airtime and expected delivered bits. These results use assumed probabilities. They do not demonstrate JANUS conformance or measured availability.</p>
+<p>A separate experiment compares radio, free-space optical, acoustic, JANUS baseline timing and guided fiber over 100 metres. Each carries 16 useful bits. Persistent blockage can defeat all three attempts. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/links.log">calculation record</a> includes active energy, delivery probability, airtime and expected delivered bits. These results use assumed probabilities. They do not demonstrate JANUS conformance or measured availability.</p>
 <h2 id="numerical-boundaries"><a class="header" href="#numerical-boundaries">Numerical boundaries</a></h2>
-<p>Use the native 0.1.14 CLI for these examples. Each command accepts <code>--json</code>. Successful evaluations return <code>ok: true</code>. A numerical error returns a diagnostic, exits with code 2 and omits the result. CLI usage errors may print help on standard error.</p>
+<p>Use the native 0.1.15 CLI for these examples. Each command accepts <code>--json</code>. Successful evaluations return <code>ok: true</code>. A numerical error returns a diagnostic, exits with code 2 and omits the result. CLI usage errors may print help on standard error.</p>
 <h3 id="integrate-through-an-endpoint-or-a-jump"><a class="header" href="#integrate-through-an-endpoint-or-a-jump">Integrate through an endpoint or a jump</a></h3>
 <pre><code class="language-sh">jmax quad '1/sqrt(x)' --from 0 --to 1 --tol 1e-10 --json
 jmax quad 'sign(x-0.3)' --breaks 0.3 --json
@@ -1684,7 +1689,7 @@ jmax scalar 'lgamma(-3)' --json
 <p>Run <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/check-boundaries.py">check-boundaries.py</a> with Python 3.10 or newer and mpmath 1.3.0.</p>
 <pre><code class="language-sh">python3 check-boundaries.py /path/to/jmax
 </code></pre>
-<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/boundary.log">recorded cases</a> cover eight integrals, 28 interpolation queries, 27 scalar evaluations, six roots and 45 rejected requests. References use analytic values, exact sample geometry and mpmath at 80 decimal digits. The scaled error divides the absolute difference by the larger of 1 and the absolute reference. The limit is 10⁻¹⁰ for the three tolerance-controlled integrals and 5 × 10⁻¹² for the remaining comparisons. These checks cover real scalars and one-dimensional interpolation. Complex branch cuts, arbitrary precision output and certification of every possible singularity remain outside this evidence.</p>
+<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/boundary.log">recorded cases</a> cover eight integrals, 28 interpolation queries, 27 scalar evaluations, six roots and 45 rejected requests. References use analytic values, exact sample geometry and mpmath at 80 decimal digits. The scaled error divides the absolute difference by the larger of 1 and the absolute reference. The limit is 10⁻¹⁰ for the three tolerance-controlled integrals and 5 × 10⁻¹² for the remaining comparisons. These checks cover real scalars and one-dimensional interpolation. Complex branch cuts, arbitrary precision output and certification of every possible singularity remain outside this evidence.</p>
 <h2 id="mesh-convergence"><a class="header" href="#mesh-convergence">Mesh convergence</a></h2>
 <p>Open <a href="https://github.com/openIE-dev/jmax/tree/main/examples/mesh">the two grid studies</a> in <a href="https://charlot-lang.dev/notebook/">Notebook</a>. The independent version solves each grid in its own cell. The shared version compares successive errors in a single workspace.</p>
 <div class="table-wrapper">
@@ -1699,8 +1704,8 @@ jmax scalar 'lgamma(-3)' --json
 </tbody>
 </table>
 </div>
-<p>The grid-weighted L² error fell by about fourfold per halving of the spacing. Compare errors within a row because the three fields have different units. The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/mesh/check.py">independent checker</a> tests the discrete equations at every interior point, every endpoint and each field against its analytic solution. Each shared result must match the independent calculation. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/mesh-x64.log">x86-64</a> and <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/mesh-arm.log">ARM64</a> records include both fresh and incremental execution. These examples test discretization and solver behavior. They do not establish three-dimensional accuracy or agreement with instruments.</p>
-<p>Earlier engines could charge a loop multiple times when later cells reused its output. In 0.1.14 each loop result is reused within its evaluation frame. Distinct loops still share the iteration budget.</p>
+<p>The grid-weighted L² error fell by about fourfold per halving of the spacing. Compare errors within a row because the three fields have different units. The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/mesh/check.py">independent checker</a> tests the discrete equations at every interior point, every endpoint and each field against its analytic solution. Each shared result must match the independent calculation. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/mesh-x64.log">x86-64</a> and <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/mesh-arm.log">ARM64</a> records include both fresh and incremental execution. These examples test discretization and solver behavior. They do not establish three-dimensional accuracy or agreement with instruments.</p>
+<p>Earlier engines could charge a loop multiple times when later cells reused its output. Since 0.1.14 each loop result is reused within its evaluation frame. Distinct loops still share the iteration budget.</p>
 <h2 id="numerical-checks"><a class="header" href="#numerical-checks">Numerical checks</a></h2>
 <div class="table-wrapper">
 <table>
@@ -1726,16 +1731,16 @@ jmax scalar 'lgamma(-3)' --json
 </table>
 </div>
 <p>The <a href="#iteration-and-typed-methods">iteration and dispatch checks</a> compare four method calls across nine input pairs in two definition orders. Additional tests reject a missing method and an ambiguous call. Three regression groups exercise nominal types and four exercise iteration and failure recovery.</p>
-<p>For a separate Linux x86-64 measurement, GNU time reported <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/memory.log">these peak resident memory values</a> in KiB. This run launched the binary directly from Bash to avoid including a Python parent process in the recorded peak. Each million-term workload had a growth budget below 4 MiB relative to 1,000 terms. Small differences between processes can reflect startup and paging. The filter returns at most ten integers. The result does not bound memory for an unfiltered output vector.</p>
+<p>For a separate Linux x86-64 measurement, GNU time reported <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/memory.log">these peak resident memory values</a> in KiB. This run launched the binary directly from Bash to avoid including a Python parent process in the recorded peak. Each million-term workload had a growth budget below 4 MiB relative to 1,000 terms. Small differences between processes can reflect startup and paging. The filter returns at most ten integers. The result does not bound memory for an unfiltered output vector.</p>
 <div class="table-wrapper">
 <table>
 <thead>
 <tr><th>Workload</th><th style="text-align: right">1,000 inputs</th><th style="text-align: right">1,000,000 inputs</th></tr>
 </thead>
 <tbody>
-<tr><td>Generator sum</td><td style="text-align: right">7,668</td><td style="text-align: right">7,992</td></tr>
-<tr><td>Accumulator loop</td><td style="text-align: right">7,740</td><td style="text-align: right">7,796</td></tr>
-<tr><td>Filtered comprehension</td><td style="text-align: right">7,836</td><td style="text-align: right">7,812</td></tr>
+<tr><td>Generator sum</td><td style="text-align: right">7,724</td><td style="text-align: right">7,940</td></tr>
+<tr><td>Accumulator loop</td><td style="text-align: right">7,932</td><td style="text-align: right">7,836</td></tr>
+<tr><td>Filtered comprehension</td><td style="text-align: right">7,948</td><td style="text-align: right">8,012</td></tr>
 </tbody>
 </table>
 </div>
@@ -1779,10 +1784,10 @@ jmax scalar 'lgamma(-3)' --json
 </div>
 <p>Equivalent results, source compatibility, package support and interactive tooling are tracked separately. A successful numerical comparison alone establishes none of the other three.</p>
 <h2 id="proof-replay"><a class="header" href="#proof-replay">Proof replay</a></h2>
-<p>JMax 0.1.14 and Lean 4.36.0 verified six polynomial identities over commutative rings. Each of six false identities had a concrete integer counterexample. The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance#replay-the-lean-corpus">replay script</a> checked that each theorem preserved its input, ran Lean on all twelve statements and checked the counterexamples independently. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/proof.json">proof records</a> name the axioms used. This corpus does not cover division, floating point or general symbolic reasoning.</p>
-<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/offline.log">isolated replay</a> uses a clean, read-only Linux container with networking disabled. It receives the executable, Lean toolchain and proof script as read-only inputs. The proof bundle must match the original byte for byte. A missing verifier and a deliberately stalled verifier both return unverified with exit 2. A counterexample returns exit 1. The timeout is 30 seconds. Check the result field as well as the exit status before accepting any claim.</p>
+<p>JMax 0.1.15 and Lean 4.36.0 verified six polynomial identities over commutative rings. Each of six false identities had a concrete integer counterexample. The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance#replay-the-lean-corpus">replay script</a> checked that each theorem preserved its input, ran Lean on all twelve statements and checked the counterexamples independently. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/proof.json">proof records</a> name the axioms used. This corpus does not cover division, floating point or general symbolic reasoning.</p>
+<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/offline.log">isolated replay</a> uses a clean, read-only Linux container with networking disabled. It receives the executable, Lean toolchain and proof script as read-only inputs. The proof bundle must match the original byte for byte. A missing verifier and a deliberately stalled verifier both return unverified with exit 2. A counterexample returns exit 1. The timeout is 30 seconds. Check the result field as well as the exit status before accepting any claim.</p>
 <h2 id="rust-verification"><a class="header" href="#rust-verification">Rust verification</a></h2>
-<p>Charon and Aeneas translated the selected Rust kernels from the 0.1.14 engine revision into Lean models. Lean checked 144 distinct theorem reports. These include ten integer arithmetic obligations, four graph bounds obligations and the session admission rule. The latter accepts an exact fit. Changing the comparison to reject an exact fit caused the proof to fail in a separate copy. See the <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/runtime-proofs.log">source digests, tool versions and axiom reports</a>.</p>
+<p>Charon and Aeneas translated the selected Rust kernels from the 0.1.15 engine revision into Lean models. Lean checked 144 distinct theorem reports. These include ten integer arithmetic obligations, four graph bounds obligations and the session admission rule. The latter accepts an exact fit. Changing the comparison to reject an exact fit caused the proof to fail in a separate copy. See the <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/runtime-proofs.log">source digests, tool versions and axiom reports</a>.</p>
 <p>The models abstract unused graph payloads and omit serialization and diagnostic attributes. The session theorem assumes the caller supplied the correct charge. These proofs do not establish the correctness of floating-point operations, allocation estimates, translation tools, compiled binaries or the entire runtime. Rebuilding them requires access to the private engine sources.</p>
 <h2 id="rectangular-matrices-and-numerical-rank"><a class="header" href="#rectangular-matrices-and-numerical-rank">Rectangular matrices and numerical rank</a></h2>
 <p>For <code>A = [[1.0,2.0,3.0],[2.0,4.0,6.0]]</code>, expect rank 1. Its pseudoinverse has rows <code>[1,2]</code>, <code>[2,4]</code> and <code>[3,6]</code>, all divided by 70. Scaling A by 10⁻¹⁰⁰ scales the pseudoinverse by 10¹⁰⁰. Test this by pasting the following into Studio or saving it as a script.</p>
@@ -1790,7 +1795,7 @@ jmax scalar 'lgamma(-3)' --json
 pinv(a)
 </code></pre>
 <p>For real finite matrices the language returns exactly <code>min(rows, columns)</code> singular values in descending order. The Rust decomposition API retains its original padded wide shape for existing callers. The script and WebAssembly paths rotate scaled columns using one-sided Jacobi sweeps. The native matrix evaluator uses a direct factorization from faer. The default cutoff for both is the larger dimension times binary64 machine epsilon times the largest singular value. Values at or below it are excluded from rank and reciprocal calculations. Near the cutoff, compare results under plausible perturbations.</p>
-<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-spectrum.jl">Julia suite</a> uses 75 inputs with five shapes, five scales from 10⁻¹⁰⁰ to 10¹⁰⁰, and full-rank, deficient and zero cases. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/spectrum.log">largest observed error</a> was 3.716 × 10⁻¹⁴. The suite checks rank, the spectrum, the pseudoinverse and the four Moore–Penrose identities. The acceptance limit is 10⁻¹⁰ for each Frobenius error divided by the norm of the reference, with a floor of the smallest positive normal binary64 value. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt">Rust tests</a> check QR and Cholesky reconstruction, generalized symmetric-definite eigenpairs and mass orthogonality at 10⁻¹¹. The generalized tests assume symmetric inputs and a positive definite mass matrix. They exclude general nonsymmetric pencils, complex Hermitian problems and singular mass matrices.</p>
+<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-spectrum.jl">Julia suite</a> uses 75 inputs with five shapes, five scales from 10⁻¹⁰⁰ to 10¹⁰⁰, and full-rank, deficient and zero cases. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/spectrum.log">largest observed error</a> was 3.716 × 10⁻¹⁴. The suite checks rank, the spectrum, the pseudoinverse and the four Moore–Penrose identities. The acceptance limit is 10⁻¹⁰ for each Frobenius error divided by the norm of the reference, with a floor of the smallest positive normal binary64 value. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/native.txt">Rust tests</a> check QR and Cholesky reconstruction, generalized symmetric-definite eigenpairs and mass orthogonality at 10⁻¹¹. The generalized tests assume symmetric inputs and a positive definite mass matrix. They exclude general nonsymmetric pencils, complex Hermitian problems and singular mass matrices.</p>
 <h2 id="complex-matrices-and-least-squares"><a class="header" href="#complex-matrices-and-least-squares">Complex matrices and least squares</a></h2>
 <p>Save one JSON request as <code>fit.json</code>. Run <code>jmax linalg fit.json</code> and read the JSON response on standard output. The native CLI accepts real numbers and complex pairs in the order <code>[real, imaginary]</code>. Matrices contain rows. Each column of <code>b</code> is one right-hand side.</p>
 <pre><code class="language-json">{"op":"lstsq","a":[[1,[0,1]]],"b":[[2]]}
@@ -1809,7 +1814,7 @@ pinv(a)
 </table>
 </div>
 <p>The solver retains singular values strictly above <code>rcond</code> times the largest singular value. The default is binary64 epsilon times the larger matrix dimension. Vary <code>rcond</code> between 0 and 1 to check sensitivity. Excluding a positive singular value changes the problem to a truncated approximation. The implementation scales matrices before factorization. Very different scales within one input can still cause loss of precision. The CLI limits each dimension to 1,024 and each request to 8 MiB. Check the exit status before using output. Studio does not yet read this JSON format.</p>
-<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-complex.py">comparison program</a> uses Julia LinearAlgebra and 70-digit mpmath. It checks unitary columns, eigenpair residuals, independent column selection, QR reconstruction, minimum-norm solutions and residuals. The corpus includes repeated eigenvalues, tall and wide matrices, dependence, a zero matrix, two right-hand sides and scales from 10⁻¹⁸⁰ to 10¹⁸⁰. The error limit is 10⁻¹⁰ relative to the reference norm, scaled by the input norm for eigenpair and least-squares residuals. Zero scales use an absolute tolerance. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/complex.log">Review the 24 results</a>.</p>
+<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-complex.py">comparison program</a> uses Julia LinearAlgebra and 70-digit mpmath. It checks unitary columns, eigenpair residuals, independent column selection, QR reconstruction, minimum-norm solutions and residuals. The corpus includes repeated eigenvalues, tall and wide matrices, dependence, a zero matrix, two right-hand sides and scales from 10⁻¹⁸⁰ to 10¹⁸⁰. The error limit is 10⁻¹⁰ relative to the reference norm, scaled by the input norm for eigenpair and least-squares residuals. Zero scales use an absolute tolerance. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/complex.log">Review the 24 results</a>.</p>
 <h2 id="solver-replay"><a class="header" href="#solver-replay">Solver replay</a></h2>
 <h3 id="sampling-a-trajectory-up-to-an-event"><a class="header" href="#sampling-a-trajectory-up-to-an-event">Sampling a trajectory up to an event</a></h3>
 <p>A decaying signal starts at 1 and falls by half in about 0.000693147 seconds. To stop there and inspect earlier samples, run</p>
@@ -1817,7 +1822,7 @@ pinv(a)
 </code></pre>
 <p>The output uses <code>jmax.ode.v1</code>. Read each pair as time followed by state. The last pair in <code>events</code> equals <code>final</code> when <code>terminated</code> is true. Without <code>--terminal</code>, integration continues to the target. An out-of-span sample is an error, including a time beyond a terminal event. <code>--h0</code> sets the starting step magnitude. <code>--max-steps</code> limits attempted steps, including rejected steps. The JSON field <code>accepted_steps</code> counts successful steps only.</p>
 <p>Use <code>--method rk45</code> for explicit integration and <code>--method rosenbrock</code> for stiff problems. The former uses a quartic interpolant and the latter uses cubic Hermite interpolation. Both check the signs at the ends of each accepted step, then bisect a crossing on the interpolant. An initial zero is ignored. A zero plateau fires once on entry. A tangency or multiple crossings inside one step can be missed. A solver may evaluate the right-hand side beyond an event while computing the enclosing step. The separate backward Euler mode <code>--stiff</code> cannot be combined with these adaptive controls.</p>
-<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/check-ivp.py">analytic replay</a> compares y = exp(−kt) at k = 1 and 1,000, and checks the half-life against ln(2)/k. At relative tolerances 10⁻⁵ and 10⁻⁸, the maximum absolute state error and the time error multiplied by k must each be below 25 times the requested relative tolerance. This is a regression threshold for these examples. Local integration tolerances do not bound global error. The corpus also checks forward and backward terminal events, a tiny rescaling of the event function and 20 invalid requests. A Rust test checks a coupled state vector with separate fast and slow decay rates at 2,001 times. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/ivp.log">See the CLI results</a>.</p>
+<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/check-ivp.py">analytic replay</a> compares y = exp(−kt) at k = 1 and 1,000, and checks the half-life against ln(2)/k. At relative tolerances 10⁻⁵ and 10⁻⁸, the maximum absolute state error and the time error multiplied by k must each be below 25 times the requested relative tolerance. This is a regression threshold for these examples. Local integration tolerances do not bound global error. The corpus also checks forward and backward terminal events, a tiny rescaling of the event function and 20 invalid requests. A Rust test checks a coupled state vector with separate fast and slow decay rates at 2,001 times. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/ivp.log">See the CLI results</a>.</p>
 <h3 id="checking-a-constrained-optimum"><a class="header" href="#checking-a-constrained-optimum">Checking a constrained optimum</a></h3>
 <p>Find the closest point in the unit disk to (3, 4).</p>
 <pre><code class="language-sh">jmax minimize "(x-3)^2+(y-4)^2" 0 0 --constraints "x^2+y^2&lt;=1" --json
@@ -1836,7 +1841,7 @@ pinv(a)
 </table>
 </div>
 <p>Require exit 0 and <code>converged=true</code> before using a result. Exit 1 indicates an invalid expression or numerical failure. For a finite candidate that fails a convergence check, exit 2 includes diagnostics. For example, <code>x&lt;=0;x&gt;=1</code> forces a violation of at least 0.5. Failure to converge by itself cannot prove infeasibility. Passing first-order checks cannot establish a global optimum.</p>
-<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/check-constrained.py">projection replay</a> uses four seeded starting points with both an interior and exterior target. It compares positions and multipliers to the analytic solution, verifies the gradient independently, recomputes the residuals and requires an identical repeat. It also covers mixed constraints, contradictory bounds and four invalid requests. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/constrained.log">See the results</a>.</p>
+<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/check-constrained.py">projection replay</a> uses four seeded starting points with both an interior and exterior target. It compares positions and multipliers to the analytic solution, verifies the gradient independently, recomputes the residuals and requires an identical repeat. It also covers mixed constraints, contradictory bounds and four invalid requests. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/constrained.log">See the results</a>.</p>
 <h2 id="regression-models"><a class="header" href="#regression-models">Regression models</a></h2>
 <p>The native <code>lm</code> and <code>glm</code> commands take a JSON file and write one JSON object to standard output. Both examples below are synthetic. They carry no evidence about physical hardware.</p>
 <h3 id="compare-two-mounting-configurations"><a class="header" href="#compare-two-mounting-configurations">Compare two mounting configurations</a></h3>
@@ -1867,7 +1872,7 @@ pinv(a)
 </ul>
 <h3 id="comparisons-with-r"><a class="header" href="#comparisons-with-r">Comparisons with R</a></h3>
 <p>The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-lm.py">linear comparison</a> uses R 4.5.2 with three interval levels, two categorical baselines and missing predictors and responses. It checks coefficient labels, row selection, coefficients, standard errors, fitted values, residuals, degrees of freedom, residual scale, Student t critical values and both interval types. The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-glm.py">generalized comparison</a> checks 75 values per fit, including standard errors and model diagnostics, with and without offsets. It exercises deliberately shortened iteration budgets and a separated dataset.</p>
-<p>Numeric error is the absolute difference divided by the larger of one and the absolute reference value. The limits are 10⁻⁹ for linear fits and 10⁻⁶ for generalized fits. Review the <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/lm.log">linear results</a> and <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/glm-release.log">generalized results</a> for this release.</p>
+<p>Numeric error is the absolute difference divided by the larger of one and the absolute reference value. The limits are 10⁻⁹ for linear fits and 10⁻⁶ for generalized fits. Review the <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/lm.log">linear results</a> and <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/glm-release.log">generalized results</a> for this release.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="numerics"><a class="header" href="#numerics">Numerics</a></h1>
 <p>JMax includes special functions, interpolation, polynomials, matrix decompositions, regression and signal processing. See the <a href="#scientific-computing-coverage">numerical checks</a> for current results and differences between interactive and script execution.</p>

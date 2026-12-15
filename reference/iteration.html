@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-b343436a.js";
+            window.path_to_searchindex_js = "../searchindex-6038a3e2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3004ef0c.js"></script>
@@ -225,7 +225,12 @@ n
 let a = triangular(700000)
 [a,a,a]
 </code></pre>
-<p>The browser returns 245000350000 three times. The native 0.1.14 executable can reject this example with an iteration limit error because it repeats the call for each use. On that release, placing the sum directly in the binding avoids the extra evaluations. This distinction is covered by the <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/function-reuse.log">browser replay</a>.</p>
+<p>The browser and JMax 0.1.15 return 245000350000 three times. The native 0.1.14 executable can reject this example with an iteration limit error because it repeats the call for each use. On that release, placing the sum directly in the binding avoids the extra evaluations. This distinction is covered by the <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/function-reuse.log">native and browser replay</a>.</p>
+<h3 id="reproduce-the-comparison"><a class="header" href="#reproduce-the-comparison">Reproduce the comparison</a></h3>
+<p>On one shared Linux x86-64 host, the 27-design <a href="https://github.com/openIE-dev/jmax/tree/main/examples/energy">energy study</a> took a median of 11.81 s with 0.1.14 and 1.30 s with 0.1.15. All six runs returned identical parsed output, including chart data and intermediate variables. Each timing starts a fresh process and includes reading the notebook and writing JSON. This is a single-host observation for one workload. Host load and operating-system caches can vary.</p>
+<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.15/shared-timing.log">measurement log</a> records the inputs, binary hashes and all timings. Run from the root of the <a href="https://github.com/openIE-dev/jmax">examples repository</a> with both executables available.</p>
+<pre><code class="language-sh">python3 examples/conformance/compare-shared.py /path/to/0.1.14/jmax /path/to/0.1.15/jmax examples/energy/energy.jmnb
+</code></pre>
 <h2 id="choose-a-method-by-type"><a class="header" href="#choose-a-method-by-type">Choose a method by type</a></h2>
 <pre><code class="language-text">struct Voltage:
   value: float
