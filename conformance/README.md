@@ -97,3 +97,7 @@ The [0.1.22 replay](partial/0.1.22/) adds E03 and repeats 42 earlier workflows. 
 ### Scientific dataset exchange in 0.1.23
 
 The [0.1.23 replay](partial/0.1.23/) adds E04 and repeats 43 prior workflows. The [dataset study](../examples/datasets/) checks all 45 combinations of nine sources and five binary outputs. Independent readers recover four arrays per result. The ledger checks dimensions, all 2,880 coordinates, source hashes and the tested executable against the release archives. R and Octave also read the conversions from an Octave HDF5 file. Evidence covers finite binary64 arrays in the supported layouts. Application metadata, arbitrary workspace objects and MATLAB execution remain outside this test.
+
+### Streaming queries in 0.1.24
+
+The [0.1.24 replay](partial/0.1.24/) adds E05 and repeats 44 prior workflows. The [streaming study](../examples/streaming/) checks two typed CSVs, five queries, source order and complete row digests against the [earlier SQLite reference](../examples/conformance/development/streaming/). Each Linux x86-64 JMax process runs with a 128 MiB address-space ceiling. Peak RSS includes child startup. The other targets verify the smaller functional cases. The checker rejects incomplete queries, incorrect projections, mismatched digests and invalid memory observations.

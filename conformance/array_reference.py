@@ -21,7 +21,7 @@ def validate_arrays(base, meta, logs, load, digest):
           "Mismatched array build")
     for name in ("bands.jm", "reference.jl", "reference.csv", "verify.py"):
         check(digest(source / name) + "  examples/arrays/" + name in lines, "Array study changed")
-    if version in ("0.1.20", "0.1.21", "0.1.22", "0.1.23"):
+    if version in ("0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24"):
         replay = source / f"verify_0{version.split('.')[-1]}.py"
         check(replay.read_bytes() == (source / "verify.py").read_bytes().replace(b"0.1.18", version.encode())
               and digest(replay) + "  examples/arrays/" + replay.name in lines, "Array replay changed")
@@ -87,7 +87,7 @@ def validate_arrays(base, meta, logs, load, digest):
 def validate_updates(base, meta, logs, load, digest):
     check = verify.check
     version = meta["version"]
-    check(version in ("0.1.20", "0.1.21", "0.1.22", "0.1.23"), "Unreviewed indexed assignment release")
+    check(version in ("0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24"), "Unreviewed indexed assignment release")
     path = base / "evidence" / version
     lines = logs["arrays.log"]
     for name in ("updates.jl", "updates.m", "updates.txt", "repair.jm", "verify_writes.py"):
@@ -95,7 +95,7 @@ def validate_updates(base, meta, logs, load, digest):
     check(logs["comparisons.txt"] == (source / "updates.txt").read_text().splitlines(),
           "Mutation reference changed")
     script = source / "verify_writes.py"
-    if version in ("0.1.21", "0.1.22", "0.1.23"):
+    if version in ("0.1.21", "0.1.22", "0.1.23", "0.1.24"):
         expected = script.read_bytes().replace(b"0.1.20", version.encode())
         script = source / f"verify_writes_0{version.split('.')[-1]}.py"
         check(script.read_bytes() == expected, "Update replay changed")
@@ -134,7 +134,7 @@ def validate_updates(base, meta, logs, load, digest):
 
 def validate_stations(base, meta, logs, load, digest):
     check = verify.check
-    check(meta["version"] in ("0.1.21", "0.1.22", "0.1.23"), "Unreviewed telemetry release")
+    check(meta["version"] in ("0.1.21", "0.1.22", "0.1.23", "0.1.24"), "Unreviewed telemetry release")
     path = base / "evidence" / meta["version"]
     folder = source.parent / "stations"
     files = ("readings.csv", "stations.csv", "reference.R", "reference.txt")
@@ -143,14 +143,19 @@ def validate_stations(base, meta, logs, load, digest):
     check(logs["station-r.log"] == expected + reference, "R reference or station inputs changed")
     names = sorted((*files, "README.md", "stations.jm", "verify_stations.py"))
     script = folder / "verify_stations.py"
-    if meta["version"] in ("0.1.22", "0.1.23"):
+    if meta["version"] in ("0.1.22", "0.1.23", "0.1.24"):
         expected = script.read_bytes().replace(b"0.1.21", b"0.1.22")
         script = folder / "verify_stations_022.py"
         check(script.read_bytes() == expected, "Station replay changed")
         names = sorted([*names, script.name])
-    if meta["version"] == "0.1.23":
+    if meta["version"] in ("0.1.23", "0.1.24"):
         expected = script.read_bytes().replace(b"0.1.22", b"0.1.23")
         script = folder / "verify_stations_023.py"
+        check(script.read_bytes() == expected, "Station replay changed")
+        names = sorted([*names, script.name])
+    if meta["version"] == "0.1.24":
+        expected = script.read_bytes().replace(b"0.1.23", b"0.1.24")
+        script = folder / "verify_stations_024.py"
         check(script.read_bytes() == expected, "Station replay changed")
         names = sorted([*names, script.name])
     receipts = [digest(folder / name) + "  examples/stations/" + name for name in names]
@@ -179,8 +184,8 @@ def validate_exchange(base, meta, logs, load, digest):
     """Match the four independent datasets and the five native release executables."""
     check = verify.check
     version = meta["version"]
-    check(version in ("0.1.22", "0.1.23"), "Unreviewed exchange release")
-    folder = source.parent / ("exchange" if version == "0.1.22" else "exchange_023")
+    check(version in ("0.1.22", "0.1.23", "0.1.24"), "Unreviewed exchange release")
+    folder = source.parent / ("exchange" if version == "0.1.22" else f"exchange_0{version.split('.')[-1]}")
     files = ("README.md", "fixtures.json", "readings.json", "reference.py", "verify_exchange.py")
     lines = [digest(folder / name) + f"  examples/{folder.name}/" + name for name in files]
     check(load(folder / "readings.json") == load(folder / "fixtures.json")["stations"], "Tutorial drift")
@@ -207,11 +212,11 @@ def validate_datasets(base, meta, logs, load, digest):
     """Check every coordinate and require the five distinct distribution targets."""
     check = verify.check
     version = meta["version"]
-    check(version == "0.1.23", "Unreviewed dataset release")
-    folder = source.parent / "datasets"
+    check(version in ("0.1.23","0.1.24"), "Unreviewed dataset release")
+    folder = source.parent / ("datasets" if version == "0.1.23" else "datasets_024")
     files = ("README.md", "compare.py", "dataset.py", "receiver.json", "reference.R",
              "reference.m", "verify_datasets.py")
-    lines = [digest(folder / name) + "  examples/datasets/" + name for name in files]
+    lines = [digest(folder / name) + f"  examples/{folder.name}/" + name for name in files]
     record = load(base / "evidence" / version / "dataset-results.json")
     check(record["version"] == version and record["readers"] == {
         "h5py": "3.13.0", "netCDF4": "1.7.2", "numpy": "2.2.4",
@@ -232,3 +237,48 @@ def validate_datasets(base, meta, logs, load, digest):
     spec.loader.exec_module(replay)
     expected = {f"{src}/{ext}":replay.expected_arrays() for src in replay.SOURCES for ext in replay.FORMATS}
     check(len(expected) == 45 and record["pairs"] == expected, "Dataset axes, values or pair inventory changed")
+
+
+def validate_queries(base, meta, logs, load, digest):
+    """Reconcile all per-query records with the prior SQLite reference."""
+    check = verify.check
+    version = meta["version"]
+    check(version == "0.1.24", "Streaming release not reviewed")
+    folder = source.parent / "streaming"
+    original = source.parent / "conformance/development/streaming"
+    files = ("README.md", "full.json", "measure.py", "power.csv", "power.schema.json",
+             "small.json", "stream.py", "verify_query.py")
+    lines = [digest(folder/name)+"  examples/streaming/"+name for name in files]
+    for name in ("stream.py", "small.json", "full.json"):
+        check(digest(folder/name) == digest(original/name), "Streaming SQLite reference changed")
+    record = load(base / "evidence" / version / "query-results.json")
+    cap = 128*1024**2
+    check(record["version"] == version and record["platform"] == "Linux x86_64"
+          and record["limit_bytes"] == cap, "Streaming version, platform or memory cap mismatch")
+    for target in ("x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "aarch64-apple-darwin",
+                   "x86_64-apple-darwin", "x86_64-pc-windows-msvc"):
+        binary = next(row.split()[-1] for row in logs["arrays.log"] if row.startswith(target+" PASS 47 array scripts"))
+        if target == "x86_64-unknown-linux-gnu":
+            check(record["binary"] == binary, "Streaming measurement binary mismatch")
+        lines.append(target+" PASS 5 query cases, 11 rejections, metadata and MCP isolation "+binary)
+    inputs = record["inputs"]
+    check(set(inputs) == {"small","full"}, "Streaming case inventory mismatch")
+    for name, rows in (("small",8192), ("full",524288)):
+        case = inputs[name]
+        ref = load(original/(name+".json"))
+        check(case["rows"] == ref["rows"] == rows and case["bytes"] == ref["bytes"]
+              and case["sqlite"] == ref["sqlite"], "Streaming fixture or engine mismatch")
+        check((case["bytes"] > 4*cap) == (name == "full"), "Streaming size control failed")
+        check(set(case["queries"]) == set(ref["expected"]) == set(ref["queries"])
+              and len(case["queries"]) == 5, "Streaming query inventory changed")
+        for key, sql in ref["queries"].items():
+            result = case["queries"][key]
+            peak = result["peak_rss_kib"]
+            check(type(peak) is int and 0 < peak*1024 <= cap, "Streaming RSS outside budget")
+            check(result["columns"] == sql.split(" FROM ")[0].removeprefix("SELECT ").split(", "),
+                  "Streaming projection mismatch")
+            check({k:result[k] for k in ("count","sha256")} == ref["expected"][key],
+                  "Streaming SQLite count, order or values mismatch")
+            lines.append(f"PASS {name} {key} {result['count']} {peak} KiB")
+    lines.append("PASS 10 SQLite comparisons under 128 MiB address-space limit")
+    check(logs["queries.log"] == lines, "Streaming receipts or platform mismatch")

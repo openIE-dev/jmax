@@ -1,0 +1,28 @@
+JMax SHA256 e9da54a6e50af3f400dc868929250624a743f3372e65b76174c772c1fde8ed80
+mpmath 1.3.0 70 digits
+Julia 1.11.9
+PASS 1 eigh 3x3
+PASS 2 qr 4x3
+PASS 3 qr 2x4
+PASS 4 lstsq 4x3
+PASS 5 lstsq 2x4
+PASS 6 lstsq 4x3
+PASS 7 eigh 3x3
+PASS 8 qr 4x3
+PASS 9 qr 2x4
+PASS 10 lstsq 4x3
+PASS 11 lstsq 2x4
+PASS 12 lstsq 4x3
+PASS 13 eigh 3x3
+PASS 14 qr 4x3
+PASS 15 qr 2x4
+PASS 16 lstsq 4x3
+PASS 17 lstsq 2x4
+PASS 18 lstsq 4x3
+PASS 19 eigh 2x2
+PASS 20 eigh 1x1
+PASS 21 lstsq 2x2
+PASS 22 lstsq 2x2
+PASS 23 lstsq 2x2
+PASS 24 lstsq 1x2
+PASS 24 complex matrices across Julia and mpmath, largest normalized error 1.08e-15 <= 1e-10
