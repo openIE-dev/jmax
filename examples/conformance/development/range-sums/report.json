@@ -1,0 +1,169 @@
+{
+  "blocks": 220,
+  "passed": true,
+  "protocol": "jmax-interactive-v1",
+  "regressions": [],
+  "replies": 5500,
+  "workloads": {
+    "delivery": {
+      "medians": {
+        "baseline": {
+          "cold_ns": 5608589,
+          "peak_kib": 10536,
+          "tail_ns": 3700924,
+          "warm_ns": 3062197
+        },
+        "candidate": {
+          "cold_ns": 2541753,
+          "peak_kib": 10444,
+          "tail_ns": 273647,
+          "warm_ns": 233271
+        },
+        "julia": {
+          "cold_ns": 361529657,
+          "peak_kib": 244264,
+          "tail_ns": 282484,
+          "warm_ns": 258769
+        },
+        "octave": {
+          "cold_ns": 59941305,
+          "peak_kib": 55896,
+          "tail_ns": 64501,
+          "warm_ns": 63570
+        },
+        "r": {
+          "cold_ns": 127463366,
+          "peak_kib": 66348,
+          "tail_ns": 223983,
+          "warm_ns": 200840
+        }
+      },
+      "paired_ratios": {
+        "cold_ns": 0.4570641563431743,
+        "peak_kib": 0.9916949792374481,
+        "tail_ns": 0.07095768307588748,
+        "warm_ns": 0.07091744152300389
+      }
+    },
+    "harvest": {
+      "medians": {
+        "baseline": {
+          "cold_ns": 2832343,
+          "peak_kib": 10472,
+          "tail_ns": 578533,
+          "warm_ns": 563946
+        },
+        "candidate": {
+          "cold_ns": 2458626,
+          "peak_kib": 10452,
+          "tail_ns": 59613,
+          "warm_ns": 56347
+        },
+        "julia": {
+          "cold_ns": 449829103,
+          "peak_kib": 250648,
+          "tail_ns": 239572,
+          "warm_ns": 219264
+        },
+        "octave": {
+          "cold_ns": 62481165,
+          "peak_kib": 55732,
+          "tail_ns": 64683,
+          "warm_ns": 62188
+        },
+        "r": {
+          "cold_ns": 132683972,
+          "peak_kib": 64456,
+          "tail_ns": 50696,
+          "warm_ns": 45897
+        }
+      },
+      "paired_ratios": {
+        "cold_ns": 0.8593721818860549,
+        "peak_kib": 1.0003813882532417,
+        "tail_ns": 0.10093958137018672,
+        "warm_ns": 0.10218074362235356
+      }
+    },
+    "projection": {
+      "medians": {
+        "baseline": {
+          "cold_ns": 4827593,
+          "peak_kib": 10424,
+          "tail_ns": 2665607,
+          "warm_ns": 2532936
+        },
+        "candidate": {
+          "cold_ns": 2432687,
+          "peak_kib": 10404,
+          "tail_ns": 231978,
+          "warm_ns": 211319
+        },
+        "julia": {
+          "cold_ns": 430082907,
+          "peak_kib": 247776,
+          "tail_ns": 405096,
+          "warm_ns": 379467
+        },
+        "octave": {
+          "cold_ns": 60040433,
+          "peak_kib": 55816,
+          "tail_ns": 172946,
+          "warm_ns": 157407
+        },
+        "r": {
+          "cold_ns": 136253438,
+          "peak_kib": 66476,
+          "tail_ns": 164561,
+          "warm_ns": 158550
+        }
+      },
+      "paired_ratios": {
+        "cold_ns": 0.5198737380911886,
+        "peak_kib": 0.9954459203036053,
+        "tail_ns": 0.08702633208871376,
+        "warm_ns": 0.08575342647948768
+      }
+    },
+    "variance": {
+      "medians": {
+        "baseline": {
+          "cold_ns": 9540790,
+          "peak_kib": 10432,
+          "tail_ns": 7525090,
+          "warm_ns": 6541943
+        },
+        "candidate": {
+          "cold_ns": 2772109,
+          "peak_kib": 10460,
+          "tail_ns": 530783,
+          "warm_ns": 505164
+        },
+        "julia": {
+          "cold_ns": 368538542,
+          "peak_kib": 243872,
+          "tail_ns": 307291,
+          "warm_ns": 260893
+        },
+        "octave": {
+          "cold_ns": 54899738,
+          "peak_kib": 56076,
+          "tail_ns": 87415,
+          "warm_ns": 81984
+        },
+        "r": {
+          "cold_ns": 129156165,
+          "peak_kib": 68776,
+          "tail_ns": 133733,
+          "warm_ns": 126920
+        }
+      },
+      "paired_ratios": {
+        "cold_ns": 0.3009064476404614,
+        "peak_kib": 0.998070987654321,
+        "tail_ns": 0.07032148047140144,
+        "warm_ns": 0.07634492714373456
+      }
+    }
+  }
+}

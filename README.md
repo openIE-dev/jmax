@@ -1,5 +1,7 @@
 # JMax
 
+[Inspect the native range-sum preview](examples/conformance/development/range-sums/). On four Linux workloads the preview reduced warm edit times by a factor of 9.8 to 14.1 compared with 0.1.33. The released binaries remain at 0.1.33.
+
 [Compare JMax with Julia, R and GNU Octave](https://openie-dev.github.io/jmax/reference/parity.html#interactive-performance) on four workloads. [Replay the regression check](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/performance) against the [raw timings and answers](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/performance-0.1.33).
 
 [Migrate a radio study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) from selected MATLAB, Octave, Julia, R and Wolfram inputs. The Rust companion reports unsupported syntax before execution. [View the two-platform results](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/migrate-0.1.0). Native MATLAB and Mathematica comparisons remain open.

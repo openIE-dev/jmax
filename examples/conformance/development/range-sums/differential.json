@@ -1,0 +1,12 @@
+{
+  "seed": 124113,
+  "cases": 399,
+  "ok": 388,
+  "errors": 11,
+  "source_hash": "0e5efc7d098cc77b6780675f3747f1d301a6b6fae918a59668a5ebcab08a9fa2",
+  "response_hash": "1ed99d870274a1f7e92c0b085e2bdc3e236273968c6fc32c0b56ab055097eaa3",
+  "binary_hashes": [
+    "ada240ef90d914d466034fdb2f30aa14dbb2f95dcc9ae4b454170566dcd709b6",
+    "b50d822eb0db08b9cc489595ab1b4ded26d5e4d7cee7e03bbfc61e5195b0d31f"
+  ]
+}
