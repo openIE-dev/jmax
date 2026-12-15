@@ -77,3 +77,25 @@ def check_limits(base, load, digest):
                 "limits recovery")
         engines.add((run["wasm"], run["bindings"]))
     require(len(engines) == 1, "different browser builds")
+
+
+def check_isolation(base, load, digest):
+    """Check scoped permissions evidence without certifying confinement."""
+    path = base / "evidence/isolation-v1/manifest.json"
+    require(path.is_file() and digest(path) == "7e52098aa241533e9fe1b8b370f182b8c0fb4eaaf21da9ee73caa0d70b156682", "isolation manifest")
+    info = load(path)
+    require(info["criterion"] == "U03" and info["complete"] is False and
+            info["credit"] == 0 and info["missing"], "isolation scope")
+    folder = SOURCE.parent / "isolation-v1"
+    for name, sha in info["inputs"].items():
+        require((folder/name).is_file() and digest(folder/name) == sha, name)
+    for platform in ("macos-arm64", "linux-x86_64"):
+        run = load(folder / f"{platform}-grants.json")
+        limits = load(folder / f"{platform}-limits.json")
+        transport = load(folder / f"{platform}.json")
+        require(run["native"] == limits["native"] == transport["executable"]
+                and transport["final_ping"] is True, "isolation executable")
+        require(run["tools"] == ["export", "stats"] and run["export_json"] is True
+                and run["default_denied"] == 6 and run["scoped_denied"] == 5
+                and run["startup_denied"] == run["private_markers"] == 3
+                and run["recovery"] is True, "permission replay")

@@ -1,0 +1,27 @@
+{
+  "criterion": "U03",
+  "complete": false,
+  "credit": 0,
+  "inputs": {
+    "README.md": "e88f50448b2498a186c11df42d7a2c575d5c40463efff0891b23711e5b1d34f3",
+    "check.py": "4b028d41ff31e9fa77dea95119b77847d71e9ef584cd55355a8e6faa658c6c9d",
+    "grants.py": "7b6864ce6808ffcac8d10ee478c742cbb90dde02acabbc50d767c4c210fc9129",
+    "limits.py": "7afe10bd57fda1a533e832003b26f05c5c32f86358d6b6a0d32a6d9ce5e586c5",
+    "linux-x86_64-grants.json": "8b600fcfafd49c807d1ab1aecef340e033254dae42d35a23db5d6c3a1ad4be22",
+    "linux-x86_64-limits.json": "51a756550f24e5ecfc8efc6fb65b147ecd149ba8158c166bebbfae3a924c6c31",
+    "linux-x86_64-science.json": "0b08a737fc120edc618e614871730102f0917530ee0e6401488db81636ba2fb2",
+    "linux-x86_64.json": "1ac208d11753286ece8541900357d822a6f9e42d1b53d4f3817694dfc46ebd7e",
+    "macos-arm64-grants.json": "93015f882f57b029bf8d360dd1fa9b930f3becfeef00b63fdbaeda9da9141191",
+    "macos-arm64-limits.json": "3146dcbd2fc29bddbba6b7eadca0d2fd38ecbb8fc09e8541ec0f52f80c16d3f4",
+    "macos-arm64-science.json": "8f2d33e2eb2ba2944ce6901c62d1f4f38ba5e2bef9246623e5d45f6bed97e08c",
+    "macos-arm64.json": "094248d6458b3dd6671fb4f6aa379aad43be5f0ba6c08954d19b35599984038d",
+    "privacy.mjs": "2699ffdca5b41b364360ecf6b895d28d532cc3add39f399795e91d4358ae9731"
+  },
+  "studio": "4834b2c57f095de7ff0e2a29d4add6ce0565fa48",
+  "native": "0bc6cbae122389c26768c8fa8fd740237b60e4ad",
+  "missing": [
+    "OS and network confinement",
+    "Full persistence and export review",
+    "All platforms and tool paths"
+  ]
+}

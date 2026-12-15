@@ -17,7 +17,7 @@ The full resource isolation criterion remains open.
 
 ## Native MCP preview
 
-The [transport replay and binary hashes](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/mcp-limits-v1)
+The [transport replay and binary hashes](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/isolation-v1)
 identify the updated Linux and Apple silicon builds. Run `jmax mcp` for
 newline-delimited JSON-RPC over standard input and output. The original
 0.1.33 installers predate these limits.
@@ -30,6 +30,32 @@ The encoded response limit is 8 MiB. Larger replies return −32002.
 A request without an ID cannot launch a tool. Use a dedicated working
 environment with trusted inputs. The process retains the permissions of
 the user who launched it.
+
+### Grant access to a specific file
+
+The preview starts each MCP tool in a fresh working directory. By default
+it stages no user files and publishes no exports. Narrow the tool list
+when the assistant needs only one operation.
+
+```sh
+jmax mcp --allow-tool stats --read ./experiment/measurements.csv
+jmax mcp --allow-tool export --read ./study.jm --save ./results.json
+```
+
+Use only the basename in tool requests. Each read grant snapshots a regular
+file at startup. The combined input limit is 32 MiB and the server accepts
+at most 128 read and save grants with distinct portable names. Only inputs
+selected by that call enter its temporary directory. A save grant permits
+one new file. A later call cannot overwrite it. Restart the server to
+change grants or reread modified inputs. External Lean execution requires
+a trusted local `--lean-dir`. The launcher filters recognizable credentials
+in requests, staged data, tool responses and published files. Keep secrets
+out of source and data. These controls do not confine arbitrary processes.
+
+Studio asks before merging files whose includes would connect to existing
+code in either direction. Cancel to keep the current files unchanged.
+The import and study checks can withhold inputs containing common credential
+patterns. Project storage remains shared within the browser origin.
 
 ## Format a source file
 
