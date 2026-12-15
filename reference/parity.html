@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-ef1bc016.js";
+            window.path_to_searchindex_js = "../searchindex-b1b1324a.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-3004ef0c.js"></script>
+        <script src="../toc-c711ba55.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -590,6 +590,10 @@ pinv(a)
 <p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/project-3f0dc0601167.json">Project and script round trips</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/project-3f0dc0601167.log">Native and headless comparisons</a></p>
 <p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/controller-3f0dc0601167.json">Generated controller and target traces</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/controller-3f0dc0601167.log">Builds and comparisons</a></p>
 <p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/learn-3f0dc0601167.json">Learning runs and predictions</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/learn-3f0dc0601167.log">Native, browser and scikit-learn comparisons</a></p>
+<h3 id="signed-package-study"><a class="header" href="#signed-package-study">Signed package study</a></h3>
+<p>The <a href="./packages.html">offline project example</a> resolves three packages from nine signed candidates. A simulated solar model returns 288 W before the update, 304 W afterward and 288 W after revocation and rollback. The fixed published catalog selects the 304 W version. All five companion builds produced the same assembled JMax source.</p>
+<p>In four fresh containers the only inputs were the companion, runtime, policy and bundle. The network namespace had only loopback. Each restore reproduced the corresponding lock and 304 W result. Debian 12 ARM64 rejected the runtime’s glibc requirement before creating the project. This exercise used the individual runtime archives. An installer that supplies different executable bytes requires its own lock.</p>
+<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.json">Inspect the captured bundles</a> or <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.log">review the platform and signature checks</a>.</p>
 
                     </main>
 
