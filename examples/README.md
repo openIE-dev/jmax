@@ -1,5 +1,7 @@
 # jmax examples
 
+[Typed file exchange](exchange/) covers nested JSON values, CSV with a companion schema, Arrow IPC and Parquet.
+
 [Station telemetry](stations/) includes the CSV inputs, R reference, JMax script and a verifier.
 
 [Receiver array](arrays/) covers reshaping, permutation, masking, broadcasting, slicing and reductions with a Julia reference.

@@ -1,15 +1,15 @@
 # Receiver calibration across bands, times and stations
 
-Use [Studio](https://charlot-lang.dev/studio/?example=bands) or JMax 0.1.21. The 24 readings are illustrative. They represent milliwatts in three frequency bands, sampled four times at each of two receivers. Calibration multiplies each band by its own dimensionless gain.
+Use [Studio](https://charlot-lang.dev/studio/?example=bands) or JMax 0.1.22. The 24 readings are illustrative. They represent milliwatts in three frequency bands, sampled four times at each of two receivers. Calibration multiplies each band by its own dimensionless gain.
 
 From this directory, with JMax on the path, run the example and the complete comparison.
 
 ```sh
 jmax run bands.jm
-python3 verify_021.py "$(command -v jmax)" --save report.json
+python3 verify_022.py "$(command -v jmax)" --save report.json
 ```
 
-For a historical replay on 0.1.18, use `verify.py`. For 0.1.19, use `verify_019.py`. For 0.1.20, use `verify_020.py` and `verify_writes.py`. The Python 3.11+ verifier uses only the standard library. You can pass the full path to jmax.exe on Windows. The pinned reference came from Julia 1.11.9. Regenerate it separately for comparison.
+For a historical replay on 0.1.18, use `verify.py`. For 0.1.19, use `verify_019.py`. For 0.1.21, use `verify_021.py` and `verify_writes_021.py`. For 0.1.20, use `verify_020.py` and `verify_writes.py`. The Python 3.11+ verifier uses only the standard library. You can pass the full path to jmax.exe on Windows. The pinned reference came from Julia 1.11.9. Regenerate it separately for comparison.
 
 ```sh
 julia --startup-file=no reference.jl > rerun.csv
@@ -25,10 +25,10 @@ Check the [array guide](https://openie-dev.github.io/jmax/reference/arrays.html)
 Open [Repair readings](https://charlot-lang.dev/studio/?example=repair) or run `jmax run repair.jm`. Inspect the second band before and after two corrections. The [guide](https://openie-dev.github.io/jmax/reference/arrays.html#repair-readings-without-losing-the-original) explains value copies, aliases and live iteration.
 
 ```sh
-python3 verify_writes_021.py "$(command -v jmax)" --save updates.json
+python3 verify_writes_022.py "$(command -v jmax)" --save updates.json
 julia --startup-file=no updates.jl > rerun.txt
 octave-cli -qf --no-history updates.m >> rerun.txt
 diff -u updates.txt rerun.txt
 ```
 
-The Python verifier compares both fresh and ordinary notebooks with the captured values in `updates.txt`. It exercises nine studies, twelve rejected assignments and three function writes on 0.1.21. The last three commands independently recreate the captured values with Julia 1.11.9 and GNU Octave 11.1.0. Compare both the values visited and the final stored vector.
+The Python verifier compares both fresh and ordinary notebooks with the captured values in `updates.txt`. It exercises nine studies, twelve rejected assignments and three function writes on 0.1.22. The last three commands independently recreate the captured values with Julia 1.11.9 and GNU Octave 11.1.0. Compare both the values visited and the final stored vector.

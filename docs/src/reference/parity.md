@@ -1,12 +1,16 @@
 # Scientific computing coverage
 
-> **Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.** Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.21 and rerun the original inputs. [Review the numerical checks](https://openie-dev.github.io/jmax/reference/parity.html).
+> **Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.** Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.22 and rerun the original inputs. [Review the numerical checks](https://openie-dev.github.io/jmax/reference/parity.html).
 
-> **Recompute studies that used loops in 0.1.8.** A four-term range sum could return 1 instead of 10. Upgrade to 0.1.21 and rerun the original inputs. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
+> **Recompute studies that used loops in 0.1.8.** A four-term range sum could return 1 instead of 10. Upgrade to 0.1.22 and rerun the original inputs. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
 
 [Completion blueprint](./blueprint.md) · [Percentage tracker](./completion.md)
 
 JMax targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
+
+## Typed file exchange
+
+The [CLI example](./cli.md#typed-table-conversion) follows a measurement through four file types. The [independent verifier](https://github.com/openIE-dev/jmax/tree/v0.1.22/examples/exchange) generates every input with Python and PyArrow 19.0.1 and reads the resulting JMax files. It checks all 16 ordered pairs on six station records, a second schema with lists of channel records, an empty table and a 2,064-row batch test. Comparisons cover schema metadata, exact numeric values, Unicode code points, nested nulls and row order.
 
 ## Station telemetry
 
@@ -28,13 +32,13 @@ pivot(joined, "station", "band", "mw", "mean")
 
 Download JSON to retain the types, declared levels and missing values. CSV carries the displayed columns as data and leaves missing fields empty. Importing CSV requires you to specify the date and category types again. The comparison covers calendar days, fixed row windows and ordered categories. Time zones, elapsed-time windows and preservation of type metadata across file formats remain outside this test.
 
-[Replay the R 4.5.2 reference and native study](https://github.com/openIE-dev/jmax/tree/v0.1.21/examples/stations). The verifier checks missing positions, ordering, labels and levels exactly. It uses absolute and relative tolerances of 1e-12 for numeric results.
+[Replay the R 4.5.2 reference and native study](https://github.com/openIE-dev/jmax/tree/v0.1.22/examples/stations). The verifier checks missing positions, ordering, labels and levels exactly. It uses absolute and relative tolerances of 1e-12 for numeric results.
 
 ## Multidimensional data
 
-Run the [receiver array](./arrays.md) on 0.1.21. The reference checks the 53 returned arrays from 47 scripts against Julia 1.11.9, including axis alignment, shape, rank and every numeric element. JMax also rejects 19 invalid requests. The [repair study](./arrays.md#repair-readings-without-losing-the-original) covers indexed mutation, copies and views.
+Run the [receiver array](./arrays.md) on 0.1.22. The reference checks the 53 returned arrays from 47 scripts against Julia 1.11.9, including axis alignment, shape, rank and every numeric element. JMax also rejects 19 invalid requests. The [repair study](./arrays.md#repair-readings-without-losing-the-original) covers indexed mutation, copies and views.
 
-Rerun affected 0.1.18 studies using 0.1.21. Use a normal loop for a snapshot or `live(a)` to read the latest values. The [assignment examples](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes) include independent runs in Julia and GNU Octave. When the next sample changed during iteration, Julia read the new value and Octave read the original value.
+Rerun affected 0.1.18 studies using 0.1.22. Use a normal loop for a snapshot or `live(a)` to read the latest values. The [assignment examples](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes) include independent runs in Julia and GNU Octave. When the next sample changed during iteration, Julia read the new value and Octave read the original value.
 
 ## Dense and sparse algebra
 

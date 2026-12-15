@@ -2,6 +2,12 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.22, 2026-12-15
+
+- [Transcode typed tables](examples/exchange/) between JSON, CSV with a schema file, Arrow IPC and Parquet. Preserve missing values, nested fields, units and source metadata.
+- Reject incompatible input and protect existing output files. Local file conversion stays outside the MCP tool list.
+- Initialize the Studio RF matrix readout even while its plot is hidden.
+
 ## 0.1.21, 2026-12-15
 
 - Parse calendar dates, compute day offsets and declare ordered categorical levels. Use typed keys for joins, sorting and filtering.
