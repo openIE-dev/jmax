@@ -1,0 +1,16 @@
+Studio a9926c07471466b8dd2f059940f54671167acb6d
+Independent replay on https://charlot-lang.dev/studio/?example=transient
+macOS, headless Chromium, Playwright 1.65.2
+Mac15,14 274877906944 bytes
+WASM 9e605a06118283d1ec616b936d91347916d44fb4abe7882b953915659e3f7547
+{"samples":1000000,"min":955044,"max":501237,"err":7.105427357601002e-15,"peak":3.996076344853946,"bytes":39277509,"ms":337}
+PASS publication million samples, linked table, extrema and three exports 390
+PASS publication million samples, linked table, extrema and three exports 1350
+Installed 2 packages in 27ms
+Verified physical exports publication-390-full 2058 vertices
+Verified physical exports publication-390-zoom 245 vertices
+Verified physical exports publication-390-units 5 vertices
+Verified physical exports publication-1350-full 2058 vertices
+Verified physical exports publication-1350-zoom 245 vertices
+Verified physical exports publication-1350-units 5 vertices
+Independent replay complete

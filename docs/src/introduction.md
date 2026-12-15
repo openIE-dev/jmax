@@ -1,5 +1,7 @@
 # Introduction
 
+[Find one sharp transient in a million samples](./reference/publication.md). Jump to an exact row and export a figure for print.
+
 [Follow a port across frequency and power](./reference/smith.md). Inspect the reflection disk, rotate the sphere and recover the exported coordinates.
 
 Find when an exponential pulse has a finite integral. Inspect each tail and replay the derivation from a JSON file. [Try conditional integration](./reference/cli.md#conditional-integration).

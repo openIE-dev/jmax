@@ -8,6 +8,10 @@
 
 JMax targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
 
+## Million-sample line charts in Studio
+
+[Inspect the original samples](./publication.md) and compare the visible data with [the exported files](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-a9926c074714). The M05 checks cover keyboard and pointer navigation, a linked table, and SVG, PNG and PDF output in Chromium at two widths. The study uses synthetic data.
+
 ## Smith projections in Studio
 
 [Inspect the study](./smith.md) and [independent rational controls](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/smith). The same marker links ten projections, a Smith plane, a rotatable sphere and signed power bounds. Tests exercise synthetic data. Physical VNA calibration and a complete RF Toolbox comparison are separate acceptance criteria.

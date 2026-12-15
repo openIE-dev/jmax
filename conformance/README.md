@@ -124,6 +124,10 @@ The [0.1.29 replay](partial/0.1.29/) adds H04 and repeats 49 prior workflows. Th
 
 Use the opt-in `jmax eval --digits` path for this study. Default notebook arithmetic is unchanged. The tested grammar and supported transform families are bounded. A verified polynomial root disk certifies its enclosed root count. It does not establish the domain of an arbitrary symbolic expression.
 
+### Studio line charts after 0.1.31
+
+The [million-sample study](../docs/src/reference/publication.md) adds M05 in Studio. The [manifest](publication.json) pins the original downloads and the [replay scripts](../examples/conformance/development/million/). The ledger checks the sample coordinates of every exported transient vertex and validates the window bounds and extrema against the analytic curve. The browser and rendering checks run separately. The earlier M04 snapshot remains in the history.
+
 ### Studio Smith study after 0.1.31
 
 The [linked study](../docs/src/reference/smith.md) adds M04 in Studio. The [manifest](smith.json) identifies the web and Rust revisions, deployed kernel and paired browser exports. [Exact controls](../examples/conformance/development/smith/) cover signed net power and reversible coordinates. The [validator](smith_reference.py) requires matching candidate and live downloads, 192 sampled boundary points at each width, 28 inverse vectors and complete browser runs. This entry leaves the native 0.1.31 results intact.

@@ -1252,6 +1252,18 @@ def render(base=BASE):
                            evidence=" ".join(f"{root}/{name}" for name in LABELS))
                 origins["M04"] = ID
                 partial.append((ID, [r.copy() for r in rows], 1))
+                from publication_reference import ID as chart_id, LABELS as chart_labels, check_studio as check_chart
+                chart = check_chart(base, load, digest)
+                date = max(date, chart["tested"])
+                row = next(r for r in rows if r["id"] == "M05")
+                require(row["state"] == "open", "Conflicting publication study")
+                study_labels.update(chart_labels)
+                root = f"{REPO}/blob/main/conformance/evidence/{chart_id}"
+                row.update(credit=1, completion="100%", state="verified",
+                           note="Studio only. Million-sample line navigation, linked table and three figure formats.",
+                           evidence=" ".join(f"{root}/{name}" for name in chart_labels))
+                origins["M05"] = chart_id
+                partial.append((chart_id, [r.copy() for r in rows], 1))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
@@ -1260,7 +1272,7 @@ def render(base=BASE):
         studio = sum(v.startswith("studio-") for v in origins.values())
         older = tally(rows)[0] - fresh - studio
         coverage = (f'{fresh} workflows passed on {latest}. '
-                    f'{studio} additional workflow passed in Studio. '
+                    f'{studio} additional workflows passed in Studio. '
                     f'{older} retain earlier evidence and await a new run. Each workflow counts once.')
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(rows[0]), lineterminator="\n")
