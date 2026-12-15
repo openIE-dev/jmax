@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-d3e5eb5f.js";
+            window.path_to_searchindex_js = "../searchindex-4ab76974.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3004ef0c.js"></script>
@@ -257,6 +257,8 @@ jmax notebook filter.jmnb --json
 <tr><th>Command</th><th>What it does</th></tr>
 </thead>
 <tbody>
+<tr><td><code>jmax lm</code></td><td>Fit <a href="./parity.html#regression-models">linear models</a> from JSON and predict with confidence and prediction intervals.</td></tr>
+<tr><td><code>jmax glm</code></td><td>Fit binary or count models with an optional offset and convergence diagnostics.</td></tr>
 <tr><td><code>jmax minimize</code></td><td>Minimize an expression from a starting point (gradient descent + AD). Start values bind to the variables in alphabetical order</td></tr>
 <tr><td><code>jmax lsq</code></td><td>Nonlinear least squares: minimize ½Σrᵢ² over arbitrary residual expressions (‘;’-separated) — SciPy least_squares / MATLAB lsqnonlin. Handles overdetermined systems</td></tr>
 <tr><td><code>jmax fit</code></td><td>Fit a model to (x, y) data by Levenberg-Marquardt (Jacobian via AD)</td></tr>
