@@ -600,6 +600,27 @@
       ]
     }
   },
+  "Q05": {
+    "version": "0.1.13",
+    "evidence": {
+      "city.log": [
+        "PASS 24 outputs and 16 site margins fresh",
+        "PASS 24 outputs and 16 site margins incremental",
+        "PASS USD 26503 depot and 32803 local, missed intervals 8 and 2",
+        "PASS city 24 outputs, two paths, cost report and PDF/HTML replay 390",
+        "PASS city 24 outputs, two paths, cost report and PDF/HTML replay 1350"
+      ],
+      "payload.log": [
+        "  jmax"
+      ],
+      "city-corridor.jmnb": [
+        "City weather corridor",
+        "Physical qualification is pending",
+        "Three-year cost",
+        "Hold field deployment"
+      ]
+    }
+  },
   "T01": {
     "version": "0.1.13",
     "evidence": {

@@ -147,6 +147,18 @@ def validate_replay(evidence, meta, key):
     require(len(binary) == 64 and rows[0] == binary + "  jmax"
             and rows[1].endswith("  " + archive)
             and rows[1] in evidence["download-revision.log"], "Wrong release payload")
+    if key == "Q05":
+        log = evidence["city.log"]
+        require(log[0] == "JMax SHA256 " + binary and "Web revision " + meta["web"] in log,
+                "City replay revision mismatch")
+        require("Notebook SHA256 " + meta["files"]["city-corridor.jmnb"] in log
+                and "Reference SHA256 " + meta["files"]["city-check.py"] in log,
+                "City input revision mismatch")
+        for mode in ("fresh", "incremental"):
+            prefix = "PASS 24 outputs and 16 site margins " + mode + " max_abs "
+            errors = [float(line[len(prefix):]) for line in log if line.startswith(prefix)]
+            require(len(errors) == 1 and 0 <= errors[0] < 1e-9, "City comparison out of tolerance")
+        return
     if key == "Q04":
         receipts = evidence["fleet.log"]
         require(receipts[0] == "JMax SHA256 " + binary and "Web revision " + meta["web"] in receipts,
@@ -308,7 +320,7 @@ def score(base=BASE, snapshot=None):
                         require(n is not None, f"{key} missing {line}")
                         positions.append(n)
                     links.append(f'{REPO}/blob/main/conformance/evidence/{meta["version"]}/{file}#L{min(positions)}')
-                if key in ("C03", "I05", "D02", "D04", "F02", "F03", "Q03", "Q04"):
+                if key in ("C03", "I05", "D02", "D04", "F02", "F03", "Q03", "Q04", "Q05"):
                     validate_replay(evidence, meta, key)
                 if key == "I02":
                     require("proof.json" in required, "Missing Lean receipts")

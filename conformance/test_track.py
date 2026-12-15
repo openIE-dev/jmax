@@ -237,6 +237,16 @@ class Coverage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Fleet digest mismatch"):
             validate_replay(files, meta, "Q04")
 
+    def test_city_tolerance(self):
+        from track import validate_replay
+        _, meta, _ = score(self.base)
+        files = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
+                 for f in meta['files']}
+        log = files["city.log"]
+        log[2] = log[2].split("max_abs ")[0] + "max_abs 0.01"
+        with self.assertRaisesRegex(ValueError, "tolerance"):
+            validate_replay(files, meta, "Q05")
+
     def test_scope_change(self):
         (self.base/'scope-v1.json').write_text("[]")
         with self.assertRaises(ValueError):score(self.base)

@@ -56,6 +56,9 @@
     "web-16ac86c51b6b.txt": "2a01967b21fec6aef449623d9da9a948ce9432c63374adb36ed691930c819889",
     "web-browser.txt": "4a9d2ce71f6db83891fa687dc5465b628a06cd79daaf9caee22bcfa80dd2dd83",
     "fleet.log": "fefb31e0cfdcf8724bd6befd4ea6d1f6b998dddbf1524fcfa5b5ae59c52fcfbd",
-    "fleet.json": "57fb933e126c79fcc863aeb3d5e9ac311b0a6fdc7034d2004e9f04a3a0346347"
+    "fleet.json": "57fb933e126c79fcc863aeb3d5e9ac311b0a6fdc7034d2004e9f04a3a0346347",
+    "city.log": "e4215275f33bfcc638a3f853217842fd246d369b3aa663eb279e5add5abc93d6",
+    "city-corridor.jmnb": "076aa5318f556f2962d430d475d63e214fdb3f55a445c61956d432c5bc2db838",
+    "city-check.py": "d30f15f6e7bb0dd157490823949fa4443c787716b934688bdbe41f100509c6b1"
   }
 }

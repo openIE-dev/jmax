@@ -1,6 +1,6 @@
 # JMax completion tracker
 
-**36.7% verified** · 44 of 120 criteria · 76 remaining · JMax 0.1.13 · 2026-12-14
+**37.5% verified** · 45 of 120 criteria · 75 remaining · JMax 0.1.13 · 2026-12-14
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
@@ -18,7 +18,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [0.1.12](https://github.com/openIE-dev/jmax/releases/tag/v0.1.12) | 37/120 | 30.8% | [D02](#track-d), [D04](#track-d) | — |
 | [0.1.13](https://github.com/openIE-dev/jmax/releases/tag/v0.1.13) · web 2ab45d54 | 39/120 | 32.5% | [F02](#track-f), [F03](#track-f) | — |
 | [0.1.13](https://github.com/openIE-dev/jmax/releases/tag/v0.1.13) · web 16ac86c5 | 40/120 | 33.3% | [M02](#track-m) | — |
-| [0.1.13](https://github.com/openIE-dev/jmax/releases/tag/v0.1.13) | 44/120 | 36.7% | [L03](#track-l), [L04](#track-l), [Q03](#track-q), [Q04](#track-q) | — |
+| [0.1.13](https://github.com/openIE-dev/jmax/releases/tag/v0.1.13) | 45/120 | 37.5% | [L03](#track-l), [L04](#track-l), [Q03](#track-q), [Q04](#track-q), [Q05](#track-q) | — |
 
 [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
@@ -29,7 +29,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | 1 · Foundations | 13/25 | 52% |
 | 2 · Scientific workflows | 24/50 | 48% |
 | 3 · Extension and scale | 4/30 | 13.3% |
-| 4 · Customer studies | 3/10 | 30% |
+| 4 · Customer studies | 4/10 | 40% |
 | 5 · Independent acceptance | 0/5 | 0% |
 
 ## Workstreams
@@ -52,7 +52,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [N · Signals and communications](#track-n) | MATLAB · Octave | 1/5 | 20% |
 | [O · RF networks and instruments](#track-o) | MATLAB RF Toolbox · ThermoEdge | 3/5 | 60% |
 | [P · Energy and harvesting](#track-p) | ThermoEdge · MATLAB | 1/5 | 20% |
-| [Q · Engineering delivery](#track-q) | ThermoEdge · GIS | 2/5 | 40% |
+| [Q · Engineering delivery](#track-q) | ThermoEdge · GIS | 3/5 | 60% |
 | [R · Graphical modeling](#track-r) | MathWorks Simulink | 0/5 | 0% |
 | [S · Packages and interoperation](#track-s) | Julia Pkg · R · Python | 0/5 | 0% |
 | [T · Performance and scale](#track-t) | Julia · GPU computing | 1/5 | 20% |
@@ -258,7 +258,7 @@ Phase 3 · Inputs from [D](#track-d), [E](#track-e) · [All workstreams](#workst
 
 <a id="track-q"></a>
 
-### Q · Engineering delivery — 40%
+### Q · Engineering delivery — 60%
 
 Phase 4 · Inputs from [O](#track-o), [P](#track-p) · [All workstreams](#workstreams)
 
@@ -266,7 +266,7 @@ Phase 4 · Inputs from [O](#track-o), [P](#track-p) · [All workstreams](#workst
 - **Q02 · Open · 0%** — Run a site study with terrain, coverage, availability, backhaul, installation constraints and map exports.
 - **Q03 · Verified · 100%** — Replay the released marker design and spare replacement plan, producing a bill of materials and installation checklist with physical results marked pending.  [marker](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/marker.log#L2) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/payload.log#L1) [marker-installation](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/marker-installation.csv#L2) [marker-inspection](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/marker-inspection.csv#L1) [marker-bom](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/marker-bom.csv#L2)
 - **Q04 · Verified · 100%** — Export an executable device configuration, simulated fleet rollout, rollback and telemetry replay with version and unit checks.  [fleet](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/fleet.log#L2) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/payload.log#L1) [fleet](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/fleet.json#L6)
-- **Q05 · Open · 0%** — Demonstrate an emergency or smart-city deployment study from power and communications design through maintenance, replacement and cost report.
+- **Q05 · Verified · 100%** — Demonstrate an emergency or smart-city deployment study from power and communications design through maintenance, replacement and cost report.  [city](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/city.log#L3) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/payload.log#L1) [city-corridor](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/city-corridor.jmnb#L6)
 
 <a id="track-r"></a>
 

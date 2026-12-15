@@ -56,6 +56,14 @@ The [fleet example](https://github.com/openIE-dev/jmax/tree/main/examples/fleet)
 | Recovery required | 12, 13, 12 | B has energy available but loses its receiver. The rollback cannot confirm B's recovery |
 
 The Rust simulator rejects inconsistent versions, units, ordering and incomplete recovery reports. The notebooks recompute headroom from milliwatts, minutes and remaining milliwatt-hours. They preserve the original event log even after edits. The study verifies the simulation path only. A field rollout requires independent observations and authorization.
+## City weather corridor
+
+[Run the eight-site study](https://github.com/openIE-dev/jmax/tree/main/examples/city). Compare storage under a 12-hour outage, solar production with one and three equivalent hours of sun, two receiver locations, packet airtime, crew time and a three-year cost estimate.
+
+Under the illustrative assumptions, a depot spare costs less but service misses eight reporting intervals during a replacement. On-site spares reduce that to two intervals if trained staff are already present. The direct path misses the fade allowance at two sites. The alternate receiver clears the modeled margin. Low-sun production still falls short. The report keeps the field decision on hold.
+
+The [reference calculation](https://github.com/openIE-dev/jmax/blob/main/examples/city/check.py) compares all 24 numeric results and 16 path margins. JMax 0.1.13 requires an explicit pairwise reduction for the vector minima in this study. The notebook uses that form. The comparison does not establish general one-argument vector support for `min`.
+
 ## Numerical checks
 
 | Acceptance set | Passed | Coverage |

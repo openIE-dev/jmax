@@ -1,0 +1,11 @@
+JMax SHA256 d422b62966839d6a2426fd91867820b04ff8094c6cff88d14b5c0e0cd6dbd072
+Notebook SHA256 076aa5318f556f2962d430d475d63e214fdb3f55a445c61956d432c5bc2db838
+PASS 24 outputs and 16 site margins fresh max_abs 1.4210854715202004e-14
+PASS 24 outputs and 16 site margins incremental max_abs 1.4210854715202004e-14
+PASS USD 26503 depot and 32803 local, missed intervals 8 and 2
+Web revision 0d4abe77fd8480915c588cc63b207f68695ec2ac
+PASS city 24 outputs, two paths, cost report and PDF/HTML replay 390
+PASS city 24 outputs, two paths, cost report and PDF/HTML replay 1350
+Reference SHA256 d30f15f6e7bb0dd157490823949fa4443c787716b934688bdbe41f100509c6b1
+The initial study used min(vector), which failed in JMax 0.1.13. The released example uses binary min in an explicit loop.
+The first independent checker used 200000 cents per site instead of the sum of the four quoted costs. The corrected reference sums them individually.
