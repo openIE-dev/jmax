@@ -10,6 +10,41 @@ or the Rust library expose the same operation. See [measured coverage](./parity.
 for tested cases and [matrix decompositions](./numerics.md#matrix-decompositions)
 for the factor outputs.
 
+## Receiver power from sampled data
+
+Use the [receiver notebook](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/science-v1/receiver.jmnb)
+with the current Studio kernel or the matching native preview. These
+synthetic codes each represent a quarter second. Calculate energy from
+the original power to avoid bias from the filter's initial zero history.
+
+```text
+let codes = [2,5,3,6,4,2,1,3]
+let watts = polyval([0.25,0.5,0.0625],codes)
+let filtered = fir_filter(watts,[0.5,0.25,0.25])
+let smooth = sma(filtered,3)
+let reference_w = [2.0,3.5,4.0,4.5,3.0,2.5]
+let energy_j = sum(watts) * 0.25
+[energy_j, percentile(smooth,0.9), variance(smooth), cov(smooth,reference_w), corr(smooth,reference_w)]
+```
+
+Expect 5.375 J, 3.5859375 W, 0.5173583984375 W², approximately
+0.6596354167 W² and a correlation of 0.9804019969. These are the
+[reference results](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/science-v1).
+
+| Function | Convention |
+|---|---|
+| `polyval(c,x)` | Constant coefficient first, unlike Octave's descending order. The query can be a scalar or vector. |
+| `fir_filter(x,b)` | Causal, zero initial history, one output for each input. The first tap multiplies the current sample. |
+| `sma(x,w)` | Complete windows only. An integer width from 1 to n gives n−w+1 results. |
+| `variance(x)`, `cov(x,y)`, `covariance(x,y)` | Sample statistic with divisor n−1. Supply at least two values and equal lengths for paired data. |
+| `corr(x,y)`, `correlation(x,y)`, `pearson(x,y)` | Pearson correlation. Constant samples are undefined. For `corr(matrix)` put observations in rows. |
+| `percentile(x,q)` | Use 0 to 1, including endpoints. Interpolate between adjacent sorted values at zero-based index (n−1)q. |
+| `cross(a,b)` | Right-handed cross product of two real three-element vectors. |
+| `erf(x)`, `erfc(x)` | Use `erfc` directly for small upper tails, including `erfc(8)` near 1.12243e−29. |
+| `ln(x)`, `gamma(x)`, `lgamma(x)`, `ln_gamma(x)` | The latter two compute the natural logarithm of the absolute gamma value. Poles and results outside the finite real domain raise an error. |
+| `factorial(n)` | Integer argument from 0 to 170. The result is floating point. |
+
+
 ## Linear Algebra
 
 [Inspect matrix factors and sparse solves](./matrix.md) in Studio or JMax scripts from 0.1.17.

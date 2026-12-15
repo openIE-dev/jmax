@@ -1,0 +1,42 @@
+{
+  "complete": false,
+  "controls": "dd7f66ba1825800d37c75e527fee9ed98eb02ffa32bff419bd99e0506e01bbdb",
+  "credit": 0,
+  "criterion": "X02",
+  "inputs": {
+    "common-v1/README.md": "bf516d5a511fc52a1e2d0062c7524fb0416af2790c8a9a658b6ec770b8543748",
+    "common-v1/check.py": "90aeac3ce44d926d4df0ed6590c4aa74c0f899f183eff6697a1a2b01ffb8b48d",
+    "common-v1/comparison.csv": "50c46f527a5eb85201640e0f56ae539bd733ca49eafc26b9bd6e5f0fa617d2cf",
+    "common-v1/raw.json": "338ac405368c912c2b7f64e3072165f7e41e41a2412b3645eb8a0615058096cb",
+    "common-v1/recipes.py": "0595dc1815ed860e48a6a39541109cc7371dbc1eab64efd34742c6d9271b50ba",
+    "common-v1/run.py": "d86f942a79c724afc0933ab8e5caaf0c40e87c801dc80805232e61ac5e61c80d",
+    "common-v1/run.sh": "5a7ec7e4484f0c9a2fece65db318ab8fa56d9fa860a82e03104ead65116e95a2",
+    "common-v1/summary.json": "76471dc0d67ef371904285a26a1cc3963ad198076a05b7016f4b8ea29a412e4d",
+    "science-v1/README.md": "0a26c475863dbef9dbb6d2d3bc7464e1d139745c2ee2552e35f98771d9560ed8",
+    "science-v1/browser.mjs": "a610e6cee4c5fffc1419f3de6ed2dea5b18b48292472ecb3233309e753dcf67f",
+    "science-v1/check.py": "138ac8a12f237ddec76667d09b14b6cc91590e98c7c789162849c2d29368bbbb",
+    "science-v1/comparison.csv": "9a0cedea037a80aa8a789b0acce2a27f817a81d65449f492f3415009b10323af",
+    "science-v1/linux-x86_64.json": "56eb94cf9c5d759ee39e7998c180302ef722f0e18c6c4ebe064d150e92838650",
+    "science-v1/macos-arm64.json": "6ec1e8b457880dee05fd115e15d285692b3e0b5d29e0cc5c00cb4bdcc26a3789",
+    "science-v1/receiver.R": "c5fb7d63ced9804dafa34d8a2b8fbd36f8691760fa65a0deee5e2107d4cbdb0e",
+    "science-v1/receiver.jl": "ba413fb33f92a12b501c70269cf0e0dbc675e125a630f1420acb23eb9263a79b",
+    "science-v1/receiver.jmnb": "22b124d21c3473d7cca948f15a1da2e52b37e2104cf59258779b8e15462f38f8",
+    "science-v1/receiver.m": "88b96b3bd2bed59a133b70391f47cf41027cc36e128104ccf197cfb4ea271fbd",
+    "science-v1/reference.txt": "27d227c6db8a7549f33dcf14617f40ca8dc1a9210aa89be977266499be39bb42",
+    "science-v1/references.sh": "ad2fa785ac09b7c95b79fc9772502d0588b2340657fa692d73638768b247f1c8",
+    "science-v1/run.py": "c517b16a32a355249da7a6b565c8f43fb7f2f44d590c6d44d48e50c93cf41543",
+    "science-v1/test_check.py": "8594cd4a93075d718938a55c792fd522176d0f2e97f16108f7f5f260b3fa8920"
+  },
+  "missing": [
+    "MATLAB",
+    "Simulink",
+    "Mathematica"
+  ],
+  "native_references": [
+    "GNU Octave 11.1.0",
+    "R 4.5.2",
+    "Julia 1.11.9"
+  ],
+  "rust": "c8c0bbc93387b8a0a43adc666e1019c612bf08f7",
+  "scope": "115 numerical fixtures and one synthetic receiver study. Formula equivalents are marked separately. Full workload coverage remains open."
+}

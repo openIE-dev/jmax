@@ -6,7 +6,7 @@ import sys
 ID = "inventory-v1"
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "examples/conformance" / ID
-MANIFEST = "35a1b5bcf1e56b0f66c86b95a28cbc14c80d37bfc1fc9c3d39daae6e0191c07d"
+MANIFEST = "f7ab8a322eefdf815bded709862b0fc8e58dae87bfe2fd7430ec312a2297fa3f"
 LABELS = {"manifest.json":"Inventory manifest", "catalog.json":"Scope and exclusions",
           "controls.json":"Inputs", "native.json":"Native results", "browser.json":"Browser results",
           "interfaces.json":"CLI and MCP"}
@@ -36,3 +36,21 @@ def check(base, load, digest):
                          capture_output=True, text=True, timeout=20)
     require(run.returncode == 0 and "Checked 1060 " in run.stdout, "catalog replay")
     return data
+
+SCIENCE_MANIFEST = "f563ce58492b831c6911edc9ed7a3b2a09f4816b9567b795e926b9d5548d59c1"
+
+
+def check_references(base, load, digest):
+    """Record partial X02 evidence without changing the acceptance denominator."""
+    path = base / "evidence/science-v1/manifest.json"
+    require(path.is_file() and digest(path) == SCIENCE_MANIFEST, "science manifest")
+    info = load(path)
+    require(info["criterion"] == "X02" and info["complete"] is False and
+            info["credit"] == 0 and info["missing"], "partial scope")
+    require(digest(base / "evidence/inventory-v1/controls.json") == info["controls"], "fixed inputs")
+    for name, value in info["inputs"].items():
+        file = SOURCE.parent / name
+        require(file.is_file() and digest(file) == value, name)
+    check = SOURCE.parent / "science-v1/check.py"
+    run = subprocess.run([sys.executable, "-B", check], capture_output=True, text=True, timeout=20)
+    require(run.returncode == 0 and run.stdout.count("115 inputs matched") == 4, "reference replay")

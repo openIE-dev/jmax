@@ -1444,6 +1444,13 @@ def render(base=BASE):
                    evidence=" ".join(f"{root}/{name}" for name in inventory.LABELS))
         origins["X01"] = inventory.ID
         partial.append((inventory.ID, [r.copy() for r in rows], 1))
+        inventory.check_references(base, load, digest)
+        row = next(r for r in rows if r["id"] == "X02")
+        require(row["state"] == "open" and not row["credit"], "Conflicting common workload evidence")
+        study = f"{REPO}/blob/main/examples/conformance/science-v1"
+        row.update(state="active",
+                   note="Linux x86-64, Apple silicon and WebAssembly match 115 fixed numerical examples and a receiver energy study against GNU Octave, R and Julia. The study identifies formula equivalents. Full workload replay including MATLAB, Simulink and Mathematica remains open.",
+                   evidence=f"{study}/README.md {study}/comparison.csv {study}/receiver.jmnb {study}/reference.txt")
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()

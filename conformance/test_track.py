@@ -1148,6 +1148,21 @@ class Coverage(unittest.TestCase):
         measured = next(line for line in lines if line.startswith(f"| [{inventory_id}]("))
         self.assertIn("Compatibility inventory | 102/120 | 85% | [X01](#track-x) | — |", measured)
 
+    def test_common_workload_replay_earns_no_partial_credit(self):
+        from inventory_evidence import check_references
+        from track import load, digest
+        rows = {r["id"]: r for r in csv.DictReader(io.StringIO(render(self.base)["completion.csv"]))}
+        self.assertEqual((rows["X02"]["state"], rows["X02"]["credit"]), ("active", "0"))
+        self.assertIn("comparison.csv", rows["X02"]["evidence"])
+        path = self.base / "evidence/science-v1/manifest.json"
+        old = path.read_bytes()
+        try:
+            path.write_text(json.dumps(dict(load(path), complete=True, credit=1)))
+            with self.assertRaisesRegex(ValueError, "science manifest"):
+                check_references(self.base, load, digest)
+        finally:
+            path.write_bytes(old)
+
     def test_inventory_requires_declarations_controls_and_exclusions(self):
         from inventory_evidence import check, ID, LABELS
         from track import load, digest
