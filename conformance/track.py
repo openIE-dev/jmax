@@ -1040,11 +1040,14 @@ def score(base=BASE, snapshot=None):
                     validate_runtime(evidence["runtime-proofs.log"], meta["rust"])
                 if key in WEB_TESTS:
                     validate_web(evidence, meta, key)
-                if key in ("B04","B05","E02","E03","E04","E05"):
+                if key in ("B04","B05","E02","E03","E04","E05","F04"):
                     from array_reference import validate_arrays
                     for feature in ("L03", "L04"):
                         validate_web(evidence, meta, feature)
                     validate_arrays(base, meta, evidence, load, digest)
+                    if key == "F04":
+                        from array_reference import validate_inference
+                        validate_inference(base, meta, evidence, load, digest)
                     if key == "E05":
                         from array_reference import validate_queries
                         validate_queries(base, meta, evidence, load, digest)
@@ -1161,7 +1164,7 @@ def render(base=BASE):
         study_labels = check_study(base, study, load, digest, validate_web)
         origins = {row["id"]:meta["version"] for row in rows if row["credit"]}
         # Only reviewed releases participate. A missing folder must stop generation.
-        releases = (study["version"], "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24")
+        releases = (study["version"], "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25")
         for version in releases:
             folder = base / "partial" / version
             _, replay, checked = score(base, folder)
@@ -1178,7 +1181,8 @@ def render(base=BASE):
                               evidence=" ".join(f"{root}/{name}" for name in study_labels))
             else:
                 tag = replay["web"][:12]
-                study_labels.update({"queries.log":"Query platforms", "query-results.json":"SQLite and peak memory",
+                study_labels.update({"inference.log":"Inference platforms", "inference-results.json":"Base R comparison",
+                                     "queries.log":"Query platforms", "query-results.json":"SQLite and peak memory",
                                      "datasets.log":"Dataset checks", "dataset-results.json":"Array coordinates",
                                      "exchange.log":"File conversion checks", "exchange-results.json":"PyArrow comparisons",
                                      "stations.log":"Station platforms", "station-r.log":"R comparison",

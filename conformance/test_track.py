@@ -506,9 +506,9 @@ class Coverage(unittest.TestCase):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["B04", "B05", "C05", "E02", "E03", "E04", "E05"])
+                          if int(r["credit"]) != b["credit"]], ["B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04"])
         assignment = next(r for r in rows if r["id"] == "B05")
-        self.assertEqual(assignment["note"], "Verified on 0.1.24.")
+        self.assertEqual(assignment["note"], "Verified on 0.1.25.")
         self.assertIn("mutation-native.json", assignment["evidence"])
         self.assertIn("mutation-wasm.json", assignment["evidence"])
         self.assertIn("mutation-browser.json", assignment["evidence"])
@@ -521,7 +521,7 @@ class Coverage(unittest.TestCase):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
         verified.add("C05")
-        for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24"):
+        for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
         self.assertEqual(verified, {r["id"] for r in rows if int(r["credit"])})
@@ -530,9 +530,9 @@ class Coverage(unittest.TestCase):
                 continue
             version = row["note"].split()[2].rstrip(".")
             self.assertTrue(all(f"/{version}/" in url for url in row["evidence"].split()))
-        for key in ("C01","C02","C03","C04","C05","B04","B05","E02","E03","E04","E05"):
+        for key in ("C01","C02","C03","C04","C05","B04","B05","E02","E03","E04","E05","F04"):
             self.assertIn(key, verified)
-        latest = {r["id"] for r in rows if "Verified on 0.1.24." in r["note"]}
+        latest = {r["id"] for r in rows if "Verified on 0.1.25." in r["note"]}
         self.assertEqual(latest, {r["id"] for r in partial if r["credit"]})
 
     def test_assignment_receipt_must_match_platform(self):
@@ -621,6 +621,33 @@ class Coverage(unittest.TestCase):
             meta["files"][path.name] = digest(path)
             manifest.write_text(json.dumps(meta))
             with self.subTest(defect=defect), self.assertRaisesRegex(ValueError, "Streaming"):
+                render(self.base)
+
+    def test_inference_requires_numerical_and_sampling_evidence(self):
+        from track import digest
+        manifest = self.base / "partial/0.1.25/baseline.json"
+        meta = json.loads(manifest.read_text())
+        path = self.base / "evidence/0.1.25/inference-results.json"
+        original = path.read_text()
+        for defect in ("binary", "replicates", "indices", "seed", "power", "adjustment", "interval", "effect"):
+            data = json.loads(original)
+            results = data["results"]
+            if defect == "seed":
+                results["percentile_19"]["seed"] = 20261215
+            elif defect == "power":
+                results["power_two.sample_8"]["power"] = 0.42
+            elif defect == "adjustment":
+                results["adjust"]["BY"].reverse()
+            elif defect == "interval":
+                results["binomial"]["interval"][1] = 1.0
+            elif defect == "effect":
+                results["paired"]["cohen_dz"] = 0.1
+            else:
+                data[defect] = "0"*64
+            path.write_text(json.dumps(data,indent=2))
+            meta["files"][path.name] = digest(path)
+            manifest.write_text(json.dumps(meta))
+            with self.subTest(defect=defect), self.assertRaisesRegex(ValueError, "Inference"):
                 render(self.base)
 
     def alter_exchange(self, change):
@@ -821,6 +848,7 @@ class Coverage(unittest.TestCase):
         self.assertEqual(record("0.1.22", 43), ["73/120", "60.8%", "[E03](#track-e)", "—"])
         self.assertEqual(record("0.1.23", 44), ["74/120", "61.7%", "[E04](#track-e)", "—"])
         self.assertEqual(record("0.1.24", 45), ["75/120", "62.5%", "[E05](#track-e)", "—"])
+        self.assertEqual(record("0.1.25", 46), ["76/120", "63.3%", "[F04](#track-f)", "—"])
 
     def test_history_is_recomputed(self):
         old = self.base/'history'/'0.1.7'/'results.json'

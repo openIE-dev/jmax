@@ -1,0 +1,2146 @@
+{
+  "web-390": {
+    "kernel": "c7fe36083f352e950de8",
+    "telemetry": {
+      "joined": {
+        "columns": [
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "sample",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "002",
+              "001",
+              "001",
+              "002",
+              "001",
+              "003",
+              "002"
+            ]
+          },
+          {
+            "kind": "date",
+            "missing": 0,
+            "name": "day",
+            "values": [
+              "2024-03-01",
+              "2024-02-28",
+              "2024-02-28",
+              "2024-02-29",
+              "2024-02-29",
+              "2024-03-01",
+              "2024-03-02",
+              "2024-03-02"
+            ]
+          },
+          {
+            "kind": "factor",
+            "levels": [
+              "mid",
+              "low",
+              "high"
+            ],
+            "missing": 0,
+            "name": "band",
+            "ordered": true,
+            "values": [
+              "mid",
+              "low",
+              "mid",
+              "low",
+              "mid",
+              "mid",
+              "low",
+              "low"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mw",
+            "values": [
+              8,
+              3,
+              4,
+              null,
+              7,
+              10,
+              12,
+              5
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 1,
+            "name": "label",
+            "values": [
+              "North",
+              "Sud",
+              "North",
+              "North",
+              "Sud",
+              "North",
+              null,
+              "Sud"
+            ]
+          }
+        ],
+        "name": "joined",
+        "rows": 8,
+        "type": "frame",
+        "value": "8 rows × 6 columns"
+      },
+      "elapsed": {
+        "columns": [
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "sample",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "002",
+              "001",
+              "001",
+              "002",
+              "001",
+              "003",
+              "002"
+            ]
+          },
+          {
+            "kind": "date",
+            "missing": 0,
+            "name": "day",
+            "values": [
+              "2024-03-01",
+              "2024-02-28",
+              "2024-02-28",
+              "2024-02-29",
+              "2024-02-29",
+              "2024-03-01",
+              "2024-03-02",
+              "2024-03-02"
+            ]
+          },
+          {
+            "kind": "factor",
+            "levels": [
+              "mid",
+              "low",
+              "high"
+            ],
+            "missing": 0,
+            "name": "band",
+            "ordered": true,
+            "values": [
+              "mid",
+              "low",
+              "mid",
+              "low",
+              "mid",
+              "mid",
+              "low",
+              "low"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mw",
+            "values": [
+              8,
+              3,
+              4,
+              null,
+              7,
+              10,
+              12,
+              5
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 1,
+            "name": "label",
+            "values": [
+              "North",
+              "Sud",
+              "North",
+              "North",
+              "Sud",
+              "North",
+              null,
+              "Sud"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "days",
+            "values": [
+              2,
+              0,
+              0,
+              1,
+              1,
+              2,
+              3,
+              3
+            ]
+          }
+        ],
+        "name": "elapsed",
+        "rows": 8,
+        "type": "frame",
+        "value": "8 rows × 7 columns"
+      },
+      "windows": {
+        "columns": [
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "sample",
+            "values": [
+              3,
+              4,
+              1,
+              6,
+              2,
+              5,
+              8,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "001",
+              "001",
+              "001",
+              "002",
+              "002",
+              "002",
+              "003"
+            ]
+          },
+          {
+            "kind": "date",
+            "missing": 0,
+            "name": "day",
+            "values": [
+              "2024-02-28",
+              "2024-02-29",
+              "2024-03-01",
+              "2024-03-01",
+              "2024-02-28",
+              "2024-02-29",
+              "2024-03-02",
+              "2024-03-02"
+            ]
+          },
+          {
+            "kind": "factor",
+            "levels": [
+              "mid",
+              "low",
+              "high"
+            ],
+            "missing": 0,
+            "name": "band",
+            "ordered": true,
+            "values": [
+              "mid",
+              "low",
+              "mid",
+              "mid",
+              "low",
+              "mid",
+              "low",
+              "low"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mw",
+            "values": [
+              4,
+              null,
+              8,
+              10,
+              3,
+              7,
+              5,
+              12
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 1,
+            "name": "label",
+            "values": [
+              "North",
+              "North",
+              "North",
+              "North",
+              "Sud",
+              "Sud",
+              "Sud",
+              null
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "days",
+            "values": [
+              0,
+              1,
+              2,
+              2,
+              0,
+              1,
+              3,
+              3
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "window",
+            "values": [
+              4,
+              4,
+              8,
+              9,
+              3,
+              5,
+              6,
+              12
+            ]
+          }
+        ],
+        "name": "windows",
+        "rows": 8,
+        "type": "frame",
+        "value": "8 rows × 8 columns"
+      },
+      "marked": {
+        "columns": [
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "sample",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "002",
+              "001",
+              "001",
+              "002",
+              "001",
+              "003",
+              "002"
+            ]
+          },
+          {
+            "kind": "date",
+            "missing": 0,
+            "name": "day",
+            "values": [
+              "2024-03-01",
+              "2024-02-28",
+              "2024-02-28",
+              "2024-02-29",
+              "2024-02-29",
+              "2024-03-01",
+              "2024-03-02",
+              "2024-03-02"
+            ]
+          },
+          {
+            "kind": "factor",
+            "levels": [
+              "mid",
+              "low",
+              "high"
+            ],
+            "missing": 0,
+            "name": "band",
+            "ordered": true,
+            "values": [
+              "mid",
+              "low",
+              "mid",
+              "low",
+              "mid",
+              "mid",
+              "low",
+              "low"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mw",
+            "values": [
+              8,
+              3,
+              4,
+              null,
+              7,
+              10,
+              12,
+              5
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 4,
+            "name": "flag",
+            "values": [
+              null,
+              null,
+              null,
+              1,
+              1,
+              null,
+              2,
+              2
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 4,
+            "name": "code",
+            "values": [
+              8,
+              null,
+              8,
+              null,
+              8,
+              8,
+              null,
+              null
+            ]
+          }
+        ],
+        "name": "marked",
+        "rows": 8,
+        "type": "frame",
+        "value": "8 rows × 7 columns"
+      },
+      "summary": {
+        "columns": [
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "002",
+              "003"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mid",
+            "values": [
+              7.333333333333333,
+              7,
+              null
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "low",
+            "values": [
+              null,
+              4,
+              12
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 3,
+            "name": "high",
+            "values": [
+              null,
+              null,
+              null
+            ]
+          }
+        ],
+        "name": "summary",
+        "rows": 3,
+        "type": "frame",
+        "value": "3 rows × 4 columns"
+      }
+    },
+    "files": {
+      "joined": "sample,station,day,band,mw,label\r\n1,001,2024-03-01,mid,8,North\r\n2,002,2024-02-28,low,3,Sud\r\n3,001,2024-02-28,mid,4,North\r\n4,001,2024-02-29,low,,North\r\n5,002,2024-02-29,mid,7,Sud\r\n6,001,2024-03-01,mid,10,North\r\n7,003,2024-03-02,low,12,\r\n8,002,2024-03-02,low,5,Sud",
+      "elapsed": "sample,station,day,band,mw,label,days\r\n1,001,2024-03-01,mid,8,North,2\r\n2,002,2024-02-28,low,3,Sud,0\r\n3,001,2024-02-28,mid,4,North,0\r\n4,001,2024-02-29,low,,North,1\r\n5,002,2024-02-29,mid,7,Sud,1\r\n6,001,2024-03-01,mid,10,North,2\r\n7,003,2024-03-02,low,12,,3\r\n8,002,2024-03-02,low,5,Sud,3",
+      "windows": "sample,station,day,band,mw,label,days,window\r\n3,001,2024-02-28,mid,4,North,0,4\r\n4,001,2024-02-29,low,,North,1,4\r\n1,001,2024-03-01,mid,8,North,2,8\r\n6,001,2024-03-01,mid,10,North,2,9\r\n2,002,2024-02-28,low,3,Sud,0,3\r\n5,002,2024-02-29,mid,7,Sud,1,5\r\n8,002,2024-03-02,low,5,Sud,3,6\r\n7,003,2024-03-02,low,12,,3,12",
+      "marked": "sample,station,day,band,mw,flag,code\r\n1,001,2024-03-01,mid,8,,8\r\n2,002,2024-02-28,low,3,,\r\n3,001,2024-02-28,mid,4,,8\r\n4,001,2024-02-29,low,,1,\r\n5,002,2024-02-29,mid,7,1,8\r\n6,001,2024-03-01,mid,10,,8\r\n7,003,2024-03-02,low,12,2,\r\n8,002,2024-03-02,low,5,2,",
+      "summary": "station,mid,low,high\r\n001,7.333333333333333,,\r\n002,7,4,\r\n003,,12,"
+    }
+  },
+  "web-1350": {
+    "kernel": "c7fe36083f352e950de8",
+    "telemetry": {
+      "joined": {
+        "columns": [
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "sample",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "002",
+              "001",
+              "001",
+              "002",
+              "001",
+              "003",
+              "002"
+            ]
+          },
+          {
+            "kind": "date",
+            "missing": 0,
+            "name": "day",
+            "values": [
+              "2024-03-01",
+              "2024-02-28",
+              "2024-02-28",
+              "2024-02-29",
+              "2024-02-29",
+              "2024-03-01",
+              "2024-03-02",
+              "2024-03-02"
+            ]
+          },
+          {
+            "kind": "factor",
+            "levels": [
+              "mid",
+              "low",
+              "high"
+            ],
+            "missing": 0,
+            "name": "band",
+            "ordered": true,
+            "values": [
+              "mid",
+              "low",
+              "mid",
+              "low",
+              "mid",
+              "mid",
+              "low",
+              "low"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mw",
+            "values": [
+              8,
+              3,
+              4,
+              null,
+              7,
+              10,
+              12,
+              5
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 1,
+            "name": "label",
+            "values": [
+              "North",
+              "Sud",
+              "North",
+              "North",
+              "Sud",
+              "North",
+              null,
+              "Sud"
+            ]
+          }
+        ],
+        "name": "joined",
+        "rows": 8,
+        "type": "frame",
+        "value": "8 rows × 6 columns"
+      },
+      "elapsed": {
+        "columns": [
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "sample",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "002",
+              "001",
+              "001",
+              "002",
+              "001",
+              "003",
+              "002"
+            ]
+          },
+          {
+            "kind": "date",
+            "missing": 0,
+            "name": "day",
+            "values": [
+              "2024-03-01",
+              "2024-02-28",
+              "2024-02-28",
+              "2024-02-29",
+              "2024-02-29",
+              "2024-03-01",
+              "2024-03-02",
+              "2024-03-02"
+            ]
+          },
+          {
+            "kind": "factor",
+            "levels": [
+              "mid",
+              "low",
+              "high"
+            ],
+            "missing": 0,
+            "name": "band",
+            "ordered": true,
+            "values": [
+              "mid",
+              "low",
+              "mid",
+              "low",
+              "mid",
+              "mid",
+              "low",
+              "low"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mw",
+            "values": [
+              8,
+              3,
+              4,
+              null,
+              7,
+              10,
+              12,
+              5
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 1,
+            "name": "label",
+            "values": [
+              "North",
+              "Sud",
+              "North",
+              "North",
+              "Sud",
+              "North",
+              null,
+              "Sud"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "days",
+            "values": [
+              2,
+              0,
+              0,
+              1,
+              1,
+              2,
+              3,
+              3
+            ]
+          }
+        ],
+        "name": "elapsed",
+        "rows": 8,
+        "type": "frame",
+        "value": "8 rows × 7 columns"
+      },
+      "windows": {
+        "columns": [
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "sample",
+            "values": [
+              3,
+              4,
+              1,
+              6,
+              2,
+              5,
+              8,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "001",
+              "001",
+              "001",
+              "002",
+              "002",
+              "002",
+              "003"
+            ]
+          },
+          {
+            "kind": "date",
+            "missing": 0,
+            "name": "day",
+            "values": [
+              "2024-02-28",
+              "2024-02-29",
+              "2024-03-01",
+              "2024-03-01",
+              "2024-02-28",
+              "2024-02-29",
+              "2024-03-02",
+              "2024-03-02"
+            ]
+          },
+          {
+            "kind": "factor",
+            "levels": [
+              "mid",
+              "low",
+              "high"
+            ],
+            "missing": 0,
+            "name": "band",
+            "ordered": true,
+            "values": [
+              "mid",
+              "low",
+              "mid",
+              "mid",
+              "low",
+              "mid",
+              "low",
+              "low"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mw",
+            "values": [
+              4,
+              null,
+              8,
+              10,
+              3,
+              7,
+              5,
+              12
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 1,
+            "name": "label",
+            "values": [
+              "North",
+              "North",
+              "North",
+              "North",
+              "Sud",
+              "Sud",
+              "Sud",
+              null
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "days",
+            "values": [
+              0,
+              1,
+              2,
+              2,
+              0,
+              1,
+              3,
+              3
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "window",
+            "values": [
+              4,
+              4,
+              8,
+              9,
+              3,
+              5,
+              6,
+              12
+            ]
+          }
+        ],
+        "name": "windows",
+        "rows": 8,
+        "type": "frame",
+        "value": "8 rows × 8 columns"
+      },
+      "marked": {
+        "columns": [
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "sample",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "002",
+              "001",
+              "001",
+              "002",
+              "001",
+              "003",
+              "002"
+            ]
+          },
+          {
+            "kind": "date",
+            "missing": 0,
+            "name": "day",
+            "values": [
+              "2024-03-01",
+              "2024-02-28",
+              "2024-02-28",
+              "2024-02-29",
+              "2024-02-29",
+              "2024-03-01",
+              "2024-03-02",
+              "2024-03-02"
+            ]
+          },
+          {
+            "kind": "factor",
+            "levels": [
+              "mid",
+              "low",
+              "high"
+            ],
+            "missing": 0,
+            "name": "band",
+            "ordered": true,
+            "values": [
+              "mid",
+              "low",
+              "mid",
+              "low",
+              "mid",
+              "mid",
+              "low",
+              "low"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mw",
+            "values": [
+              8,
+              3,
+              4,
+              null,
+              7,
+              10,
+              12,
+              5
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 4,
+            "name": "flag",
+            "values": [
+              null,
+              null,
+              null,
+              1,
+              1,
+              null,
+              2,
+              2
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 4,
+            "name": "code",
+            "values": [
+              8,
+              null,
+              8,
+              null,
+              8,
+              8,
+              null,
+              null
+            ]
+          }
+        ],
+        "name": "marked",
+        "rows": 8,
+        "type": "frame",
+        "value": "8 rows × 7 columns"
+      },
+      "summary": {
+        "columns": [
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "002",
+              "003"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mid",
+            "values": [
+              7.333333333333333,
+              7,
+              null
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "low",
+            "values": [
+              null,
+              4,
+              12
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 3,
+            "name": "high",
+            "values": [
+              null,
+              null,
+              null
+            ]
+          }
+        ],
+        "name": "summary",
+        "rows": 3,
+        "type": "frame",
+        "value": "3 rows × 4 columns"
+      }
+    },
+    "files": {
+      "joined": "sample,station,day,band,mw,label\r\n1,001,2024-03-01,mid,8,North\r\n2,002,2024-02-28,low,3,Sud\r\n3,001,2024-02-28,mid,4,North\r\n4,001,2024-02-29,low,,North\r\n5,002,2024-02-29,mid,7,Sud\r\n6,001,2024-03-01,mid,10,North\r\n7,003,2024-03-02,low,12,\r\n8,002,2024-03-02,low,5,Sud",
+      "elapsed": "sample,station,day,band,mw,label,days\r\n1,001,2024-03-01,mid,8,North,2\r\n2,002,2024-02-28,low,3,Sud,0\r\n3,001,2024-02-28,mid,4,North,0\r\n4,001,2024-02-29,low,,North,1\r\n5,002,2024-02-29,mid,7,Sud,1\r\n6,001,2024-03-01,mid,10,North,2\r\n7,003,2024-03-02,low,12,,3\r\n8,002,2024-03-02,low,5,Sud,3",
+      "windows": "sample,station,day,band,mw,label,days,window\r\n3,001,2024-02-28,mid,4,North,0,4\r\n4,001,2024-02-29,low,,North,1,4\r\n1,001,2024-03-01,mid,8,North,2,8\r\n6,001,2024-03-01,mid,10,North,2,9\r\n2,002,2024-02-28,low,3,Sud,0,3\r\n5,002,2024-02-29,mid,7,Sud,1,5\r\n8,002,2024-03-02,low,5,Sud,3,6\r\n7,003,2024-03-02,low,12,,3,12",
+      "marked": "sample,station,day,band,mw,flag,code\r\n1,001,2024-03-01,mid,8,,8\r\n2,002,2024-02-28,low,3,,\r\n3,001,2024-02-28,mid,4,,8\r\n4,001,2024-02-29,low,,1,\r\n5,002,2024-02-29,mid,7,1,8\r\n6,001,2024-03-01,mid,10,,8\r\n7,003,2024-03-02,low,12,2,\r\n8,002,2024-03-02,low,5,2,",
+      "summary": "station,mid,low,high\r\n001,7.333333333333333,,\r\n002,7,4,\r\n003,,12,"
+    }
+  },
+  "live-390": {
+    "kernel": "c7fe36083f352e950de8",
+    "telemetry": {
+      "joined": {
+        "columns": [
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "sample",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "002",
+              "001",
+              "001",
+              "002",
+              "001",
+              "003",
+              "002"
+            ]
+          },
+          {
+            "kind": "date",
+            "missing": 0,
+            "name": "day",
+            "values": [
+              "2024-03-01",
+              "2024-02-28",
+              "2024-02-28",
+              "2024-02-29",
+              "2024-02-29",
+              "2024-03-01",
+              "2024-03-02",
+              "2024-03-02"
+            ]
+          },
+          {
+            "kind": "factor",
+            "levels": [
+              "mid",
+              "low",
+              "high"
+            ],
+            "missing": 0,
+            "name": "band",
+            "ordered": true,
+            "values": [
+              "mid",
+              "low",
+              "mid",
+              "low",
+              "mid",
+              "mid",
+              "low",
+              "low"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mw",
+            "values": [
+              8,
+              3,
+              4,
+              null,
+              7,
+              10,
+              12,
+              5
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 1,
+            "name": "label",
+            "values": [
+              "North",
+              "Sud",
+              "North",
+              "North",
+              "Sud",
+              "North",
+              null,
+              "Sud"
+            ]
+          }
+        ],
+        "name": "joined",
+        "rows": 8,
+        "type": "frame",
+        "value": "8 rows × 6 columns"
+      },
+      "elapsed": {
+        "columns": [
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "sample",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "002",
+              "001",
+              "001",
+              "002",
+              "001",
+              "003",
+              "002"
+            ]
+          },
+          {
+            "kind": "date",
+            "missing": 0,
+            "name": "day",
+            "values": [
+              "2024-03-01",
+              "2024-02-28",
+              "2024-02-28",
+              "2024-02-29",
+              "2024-02-29",
+              "2024-03-01",
+              "2024-03-02",
+              "2024-03-02"
+            ]
+          },
+          {
+            "kind": "factor",
+            "levels": [
+              "mid",
+              "low",
+              "high"
+            ],
+            "missing": 0,
+            "name": "band",
+            "ordered": true,
+            "values": [
+              "mid",
+              "low",
+              "mid",
+              "low",
+              "mid",
+              "mid",
+              "low",
+              "low"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mw",
+            "values": [
+              8,
+              3,
+              4,
+              null,
+              7,
+              10,
+              12,
+              5
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 1,
+            "name": "label",
+            "values": [
+              "North",
+              "Sud",
+              "North",
+              "North",
+              "Sud",
+              "North",
+              null,
+              "Sud"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "days",
+            "values": [
+              2,
+              0,
+              0,
+              1,
+              1,
+              2,
+              3,
+              3
+            ]
+          }
+        ],
+        "name": "elapsed",
+        "rows": 8,
+        "type": "frame",
+        "value": "8 rows × 7 columns"
+      },
+      "windows": {
+        "columns": [
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "sample",
+            "values": [
+              3,
+              4,
+              1,
+              6,
+              2,
+              5,
+              8,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "001",
+              "001",
+              "001",
+              "002",
+              "002",
+              "002",
+              "003"
+            ]
+          },
+          {
+            "kind": "date",
+            "missing": 0,
+            "name": "day",
+            "values": [
+              "2024-02-28",
+              "2024-02-29",
+              "2024-03-01",
+              "2024-03-01",
+              "2024-02-28",
+              "2024-02-29",
+              "2024-03-02",
+              "2024-03-02"
+            ]
+          },
+          {
+            "kind": "factor",
+            "levels": [
+              "mid",
+              "low",
+              "high"
+            ],
+            "missing": 0,
+            "name": "band",
+            "ordered": true,
+            "values": [
+              "mid",
+              "low",
+              "mid",
+              "mid",
+              "low",
+              "mid",
+              "low",
+              "low"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mw",
+            "values": [
+              4,
+              null,
+              8,
+              10,
+              3,
+              7,
+              5,
+              12
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 1,
+            "name": "label",
+            "values": [
+              "North",
+              "North",
+              "North",
+              "North",
+              "Sud",
+              "Sud",
+              "Sud",
+              null
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "days",
+            "values": [
+              0,
+              1,
+              2,
+              2,
+              0,
+              1,
+              3,
+              3
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "window",
+            "values": [
+              4,
+              4,
+              8,
+              9,
+              3,
+              5,
+              6,
+              12
+            ]
+          }
+        ],
+        "name": "windows",
+        "rows": 8,
+        "type": "frame",
+        "value": "8 rows × 8 columns"
+      },
+      "marked": {
+        "columns": [
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "sample",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "002",
+              "001",
+              "001",
+              "002",
+              "001",
+              "003",
+              "002"
+            ]
+          },
+          {
+            "kind": "date",
+            "missing": 0,
+            "name": "day",
+            "values": [
+              "2024-03-01",
+              "2024-02-28",
+              "2024-02-28",
+              "2024-02-29",
+              "2024-02-29",
+              "2024-03-01",
+              "2024-03-02",
+              "2024-03-02"
+            ]
+          },
+          {
+            "kind": "factor",
+            "levels": [
+              "mid",
+              "low",
+              "high"
+            ],
+            "missing": 0,
+            "name": "band",
+            "ordered": true,
+            "values": [
+              "mid",
+              "low",
+              "mid",
+              "low",
+              "mid",
+              "mid",
+              "low",
+              "low"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mw",
+            "values": [
+              8,
+              3,
+              4,
+              null,
+              7,
+              10,
+              12,
+              5
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 4,
+            "name": "flag",
+            "values": [
+              null,
+              null,
+              null,
+              1,
+              1,
+              null,
+              2,
+              2
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 4,
+            "name": "code",
+            "values": [
+              8,
+              null,
+              8,
+              null,
+              8,
+              8,
+              null,
+              null
+            ]
+          }
+        ],
+        "name": "marked",
+        "rows": 8,
+        "type": "frame",
+        "value": "8 rows × 7 columns"
+      },
+      "summary": {
+        "columns": [
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "002",
+              "003"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mid",
+            "values": [
+              7.333333333333333,
+              7,
+              null
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "low",
+            "values": [
+              null,
+              4,
+              12
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 3,
+            "name": "high",
+            "values": [
+              null,
+              null,
+              null
+            ]
+          }
+        ],
+        "name": "summary",
+        "rows": 3,
+        "type": "frame",
+        "value": "3 rows × 4 columns"
+      }
+    },
+    "files": {
+      "joined": "sample,station,day,band,mw,label\r\n1,001,2024-03-01,mid,8,North\r\n2,002,2024-02-28,low,3,Sud\r\n3,001,2024-02-28,mid,4,North\r\n4,001,2024-02-29,low,,North\r\n5,002,2024-02-29,mid,7,Sud\r\n6,001,2024-03-01,mid,10,North\r\n7,003,2024-03-02,low,12,\r\n8,002,2024-03-02,low,5,Sud",
+      "elapsed": "sample,station,day,band,mw,label,days\r\n1,001,2024-03-01,mid,8,North,2\r\n2,002,2024-02-28,low,3,Sud,0\r\n3,001,2024-02-28,mid,4,North,0\r\n4,001,2024-02-29,low,,North,1\r\n5,002,2024-02-29,mid,7,Sud,1\r\n6,001,2024-03-01,mid,10,North,2\r\n7,003,2024-03-02,low,12,,3\r\n8,002,2024-03-02,low,5,Sud,3",
+      "windows": "sample,station,day,band,mw,label,days,window\r\n3,001,2024-02-28,mid,4,North,0,4\r\n4,001,2024-02-29,low,,North,1,4\r\n1,001,2024-03-01,mid,8,North,2,8\r\n6,001,2024-03-01,mid,10,North,2,9\r\n2,002,2024-02-28,low,3,Sud,0,3\r\n5,002,2024-02-29,mid,7,Sud,1,5\r\n8,002,2024-03-02,low,5,Sud,3,6\r\n7,003,2024-03-02,low,12,,3,12",
+      "marked": "sample,station,day,band,mw,flag,code\r\n1,001,2024-03-01,mid,8,,8\r\n2,002,2024-02-28,low,3,,\r\n3,001,2024-02-28,mid,4,,8\r\n4,001,2024-02-29,low,,1,\r\n5,002,2024-02-29,mid,7,1,8\r\n6,001,2024-03-01,mid,10,,8\r\n7,003,2024-03-02,low,12,2,\r\n8,002,2024-03-02,low,5,2,",
+      "summary": "station,mid,low,high\r\n001,7.333333333333333,,\r\n002,7,4,\r\n003,,12,"
+    }
+  },
+  "live-1350": {
+    "kernel": "c7fe36083f352e950de8",
+    "telemetry": {
+      "joined": {
+        "columns": [
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "sample",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "002",
+              "001",
+              "001",
+              "002",
+              "001",
+              "003",
+              "002"
+            ]
+          },
+          {
+            "kind": "date",
+            "missing": 0,
+            "name": "day",
+            "values": [
+              "2024-03-01",
+              "2024-02-28",
+              "2024-02-28",
+              "2024-02-29",
+              "2024-02-29",
+              "2024-03-01",
+              "2024-03-02",
+              "2024-03-02"
+            ]
+          },
+          {
+            "kind": "factor",
+            "levels": [
+              "mid",
+              "low",
+              "high"
+            ],
+            "missing": 0,
+            "name": "band",
+            "ordered": true,
+            "values": [
+              "mid",
+              "low",
+              "mid",
+              "low",
+              "mid",
+              "mid",
+              "low",
+              "low"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mw",
+            "values": [
+              8,
+              3,
+              4,
+              null,
+              7,
+              10,
+              12,
+              5
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 1,
+            "name": "label",
+            "values": [
+              "North",
+              "Sud",
+              "North",
+              "North",
+              "Sud",
+              "North",
+              null,
+              "Sud"
+            ]
+          }
+        ],
+        "name": "joined",
+        "rows": 8,
+        "type": "frame",
+        "value": "8 rows × 6 columns"
+      },
+      "elapsed": {
+        "columns": [
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "sample",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "002",
+              "001",
+              "001",
+              "002",
+              "001",
+              "003",
+              "002"
+            ]
+          },
+          {
+            "kind": "date",
+            "missing": 0,
+            "name": "day",
+            "values": [
+              "2024-03-01",
+              "2024-02-28",
+              "2024-02-28",
+              "2024-02-29",
+              "2024-02-29",
+              "2024-03-01",
+              "2024-03-02",
+              "2024-03-02"
+            ]
+          },
+          {
+            "kind": "factor",
+            "levels": [
+              "mid",
+              "low",
+              "high"
+            ],
+            "missing": 0,
+            "name": "band",
+            "ordered": true,
+            "values": [
+              "mid",
+              "low",
+              "mid",
+              "low",
+              "mid",
+              "mid",
+              "low",
+              "low"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mw",
+            "values": [
+              8,
+              3,
+              4,
+              null,
+              7,
+              10,
+              12,
+              5
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 1,
+            "name": "label",
+            "values": [
+              "North",
+              "Sud",
+              "North",
+              "North",
+              "Sud",
+              "North",
+              null,
+              "Sud"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "days",
+            "values": [
+              2,
+              0,
+              0,
+              1,
+              1,
+              2,
+              3,
+              3
+            ]
+          }
+        ],
+        "name": "elapsed",
+        "rows": 8,
+        "type": "frame",
+        "value": "8 rows × 7 columns"
+      },
+      "windows": {
+        "columns": [
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "sample",
+            "values": [
+              3,
+              4,
+              1,
+              6,
+              2,
+              5,
+              8,
+              7
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "001",
+              "001",
+              "001",
+              "002",
+              "002",
+              "002",
+              "003"
+            ]
+          },
+          {
+            "kind": "date",
+            "missing": 0,
+            "name": "day",
+            "values": [
+              "2024-02-28",
+              "2024-02-29",
+              "2024-03-01",
+              "2024-03-01",
+              "2024-02-28",
+              "2024-02-29",
+              "2024-03-02",
+              "2024-03-02"
+            ]
+          },
+          {
+            "kind": "factor",
+            "levels": [
+              "mid",
+              "low",
+              "high"
+            ],
+            "missing": 0,
+            "name": "band",
+            "ordered": true,
+            "values": [
+              "mid",
+              "low",
+              "mid",
+              "mid",
+              "low",
+              "mid",
+              "low",
+              "low"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mw",
+            "values": [
+              4,
+              null,
+              8,
+              10,
+              3,
+              7,
+              5,
+              12
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 1,
+            "name": "label",
+            "values": [
+              "North",
+              "North",
+              "North",
+              "North",
+              "Sud",
+              "Sud",
+              "Sud",
+              null
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "days",
+            "values": [
+              0,
+              1,
+              2,
+              2,
+              0,
+              1,
+              3,
+              3
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "window",
+            "values": [
+              4,
+              4,
+              8,
+              9,
+              3,
+              5,
+              6,
+              12
+            ]
+          }
+        ],
+        "name": "windows",
+        "rows": 8,
+        "type": "frame",
+        "value": "8 rows × 8 columns"
+      },
+      "marked": {
+        "columns": [
+          {
+            "kind": "float",
+            "missing": 0,
+            "name": "sample",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "002",
+              "001",
+              "001",
+              "002",
+              "001",
+              "003",
+              "002"
+            ]
+          },
+          {
+            "kind": "date",
+            "missing": 0,
+            "name": "day",
+            "values": [
+              "2024-03-01",
+              "2024-02-28",
+              "2024-02-28",
+              "2024-02-29",
+              "2024-02-29",
+              "2024-03-01",
+              "2024-03-02",
+              "2024-03-02"
+            ]
+          },
+          {
+            "kind": "factor",
+            "levels": [
+              "mid",
+              "low",
+              "high"
+            ],
+            "missing": 0,
+            "name": "band",
+            "ordered": true,
+            "values": [
+              "mid",
+              "low",
+              "mid",
+              "low",
+              "mid",
+              "mid",
+              "low",
+              "low"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mw",
+            "values": [
+              8,
+              3,
+              4,
+              null,
+              7,
+              10,
+              12,
+              5
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 4,
+            "name": "flag",
+            "values": [
+              null,
+              null,
+              null,
+              1,
+              1,
+              null,
+              2,
+              2
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 4,
+            "name": "code",
+            "values": [
+              8,
+              null,
+              8,
+              null,
+              8,
+              8,
+              null,
+              null
+            ]
+          }
+        ],
+        "name": "marked",
+        "rows": 8,
+        "type": "frame",
+        "value": "8 rows × 7 columns"
+      },
+      "summary": {
+        "columns": [
+          {
+            "kind": "text",
+            "missing": 0,
+            "name": "station",
+            "values": [
+              "001",
+              "002",
+              "003"
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "mid",
+            "values": [
+              7.333333333333333,
+              7,
+              null
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 1,
+            "name": "low",
+            "values": [
+              null,
+              4,
+              12
+            ]
+          },
+          {
+            "kind": "float",
+            "missing": 3,
+            "name": "high",
+            "values": [
+              null,
+              null,
+              null
+            ]
+          }
+        ],
+        "name": "summary",
+        "rows": 3,
+        "type": "frame",
+        "value": "3 rows × 4 columns"
+      }
+    },
+    "files": {
+      "joined": "sample,station,day,band,mw,label\r\n1,001,2024-03-01,mid,8,North\r\n2,002,2024-02-28,low,3,Sud\r\n3,001,2024-02-28,mid,4,North\r\n4,001,2024-02-29,low,,North\r\n5,002,2024-02-29,mid,7,Sud\r\n6,001,2024-03-01,mid,10,North\r\n7,003,2024-03-02,low,12,\r\n8,002,2024-03-02,low,5,Sud",
+      "elapsed": "sample,station,day,band,mw,label,days\r\n1,001,2024-03-01,mid,8,North,2\r\n2,002,2024-02-28,low,3,Sud,0\r\n3,001,2024-02-28,mid,4,North,0\r\n4,001,2024-02-29,low,,North,1\r\n5,002,2024-02-29,mid,7,Sud,1\r\n6,001,2024-03-01,mid,10,North,2\r\n7,003,2024-03-02,low,12,,3\r\n8,002,2024-03-02,low,5,Sud,3",
+      "windows": "sample,station,day,band,mw,label,days,window\r\n3,001,2024-02-28,mid,4,North,0,4\r\n4,001,2024-02-29,low,,North,1,4\r\n1,001,2024-03-01,mid,8,North,2,8\r\n6,001,2024-03-01,mid,10,North,2,9\r\n2,002,2024-02-28,low,3,Sud,0,3\r\n5,002,2024-02-29,mid,7,Sud,1,5\r\n8,002,2024-03-02,low,5,Sud,3,6\r\n7,003,2024-03-02,low,12,,3,12",
+      "marked": "sample,station,day,band,mw,flag,code\r\n1,001,2024-03-01,mid,8,,8\r\n2,002,2024-02-28,low,3,,\r\n3,001,2024-02-28,mid,4,,8\r\n4,001,2024-02-29,low,,1,\r\n5,002,2024-02-29,mid,7,1,8\r\n6,001,2024-03-01,mid,10,,8\r\n7,003,2024-03-02,low,12,2,\r\n8,002,2024-03-02,low,5,2,",
+      "summary": "station,mid,low,high\r\n001,7.333333333333333,,\r\n002,7,4,\r\n003,,12,"
+    }
+  }
+}
