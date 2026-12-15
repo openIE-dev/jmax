@@ -1,15 +1,18 @@
 # Scientific computing coverage
 
-> **Recompute studies that used loops in 0.1.8.** A four-term range sum could return 1 instead of 10. Upgrade to 0.1.9 and rerun the original inputs. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
+> **Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.** Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.10 and rerun the original inputs. [Review the numerical checks](https://openie-dev.github.io/jmax/reference/parity.html).
+
+> **Recompute studies that used loops in 0.1.8.** A four-term range sum could return 1 instead of 10. Upgrade to 0.1.10 and rerun the original inputs. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
 
 [Completion blueprint](./blueprint.md) · [Percentage tracker](./completion.md)
 
-JMax 0.1.9 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
+JMax 0.1.10 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
 
 ## Numerical checks
 
 | Acceptance set | Passed | Coverage |
 |---|---:|---:|
+| Julia 1.11.9 singular values, ranks and pseudoinverses | 75 / 75 | 100% |
 | Julia 1.11.9 comparison of matrix inverses | 60 / 60 | 100% |
 | Julia 1.11.9 comparison of linear solves | 60 / 60 | 100% |
 | R 4.5.2 summary statistics | 30 / 30 | 100% |
@@ -17,17 +20,17 @@ JMax 0.1.9 targets reproducible scientific workflows in Rust. We track evidence 
 | GNU Octave 11.1.0 vector and matrix selections | 19 / 19 | 100% |
 | Julia 1.11.9 typed method results | 72 / 72 | 100% |
 | Linux bounded-output iteration checks | 3 / 3 | 100% |
-| CLI and workspace regression groups | 15 / 15 | 100% |
+| CLI and workspace regression groups | 17 / 17 | 100% |
 
 The [iteration and dispatch checks](./iteration.md) compare four method calls across nine input pairs in two definition orders. Additional tests reject a missing method and an ambiguous call. Three regression groups exercise nominal types and four exercise iteration and failure recovery.
 
-For a separate Linux x86-64 measurement, GNU time reported the following peak resident memory in KiB for independent processes. Each million-term workload had a growth budget below 4 MiB relative to 1,000 terms. Small differences between processes can reflect startup and paging. The filter returns at most ten integers. The result does not bound memory for an unfiltered output vector.
+For a separate Linux x86-64 measurement, GNU time reported [these peak resident memory values](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.10/memory.log) in KiB. This run launched the binary directly from Bash to avoid including a Python parent process in the recorded peak. Each million-term workload had a growth budget below 4 MiB relative to 1,000 terms. Small differences between processes can reflect startup and paging. The filter returns at most ten integers. The result does not bound memory for an unfiltered output vector.
 
 | Workload | 1,000 inputs | 1,000,000 inputs |
 |---|---:|---:|
-| Generator sum | 7,432 | 6,624 |
-| Accumulator loop | 7,472 | 7,164 |
-| Filtered comprehension | 7,672 | 7,356 |
+| Generator sum | 7,516 | 7,508 |
+| Accumulator loop | 7,236 | 7,244 |
+| Filtered comprehension | 7,508 | 6,968 |
 
 The Julia matrix comparison uses a fixed random seed, real matrices of orders 2, 3, 5 and 8, three row rotations per order and five scales from 10⁻¹⁰⁰ to 10¹⁰⁰. It compares the entries against Julia, checks output dimensions and verifies both residuals. The largest error across those checks was 1.776 × 10⁻¹⁵ with a tolerance of 10⁻¹⁰. The sample does not establish accuracy on arbitrary ill-conditioned inputs.
 
@@ -68,10 +71,23 @@ Equivalent results, source compatibility, package support and interactive toolin
 
 ## Proof replay
 
-JMax 0.1.9 and Lean 4.36.0 verified six polynomial identities over commutative rings. Each of six false identities had a concrete integer counterexample. The [replay script](https://github.com/openIE-dev/jmax/tree/main/examples/conformance#replay-the-lean-corpus) checked that each theorem preserved its input, ran Lean on all twelve statements and checked the counterexamples independently. The [proof records](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/proof.json) name the axioms used. This corpus does not cover division, floating point or general symbolic reasoning.
+JMax 0.1.10 and Lean 4.36.0 verified six polynomial identities over commutative rings. Each of six false identities had a concrete integer counterexample. The [replay script](https://github.com/openIE-dev/jmax/tree/main/examples/conformance#replay-the-lean-corpus) checked that each theorem preserved its input, ran Lean on all twelve statements and checked the counterexamples independently. The [proof records](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.10/proof.json) name the axioms used. This corpus does not cover division, floating point or general symbolic reasoning.
 
 ## Rust verification
 
-Charon and Aeneas translated the selected Rust kernels from the 0.1.9 engine revision into Lean models. Lean checked 144 distinct theorem reports. These include ten integer arithmetic obligations, four graph bounds obligations and the session admission rule. The latter accepts an exact fit. Changing the comparison to reject an exact fit caused the proof to fail in a separate copy. See the [source digests, tool versions and axiom reports](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.9/runtime-proofs.log).
+Charon and Aeneas translated the selected Rust kernels from the 0.1.10 engine revision into Lean models. Lean checked 144 distinct theorem reports. These include ten integer arithmetic obligations, four graph bounds obligations and the session admission rule. The latter accepts an exact fit. Changing the comparison to reject an exact fit caused the proof to fail in a separate copy. See the [source digests, tool versions and axiom reports](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.10/runtime-proofs.log).
 
 The models abstract unused graph payloads and omit serialization and diagnostic attributes. The session theorem assumes the caller supplied the correct charge. These proofs do not establish the correctness of floating-point operations, allocation estimates, translation tools, compiled binaries or the entire runtime. Rebuilding them requires access to the private engine sources.
+
+## Rectangular matrices and numerical rank
+
+For `A = [[1.0,2.0,3.0],[2.0,4.0,6.0]]`, expect rank 1. Its pseudoinverse has rows `[1,2]`, `[2,4]` and `[3,6]`, all divided by 70. Scaling A by 10⁻¹⁰⁰ scales the pseudoinverse by 10¹⁰⁰. Test this by pasting the following into Studio or saving it as a script.
+
+```text
+let a = [[1e-100,2e-100,3e-100],[2e-100,4e-100,6e-100]]
+pinv(a)
+```
+
+For real finite matrices the language returns exactly `min(rows, columns)` singular values in descending order. The Rust decomposition API retains its original padded wide shape for existing callers. The script and WebAssembly paths rotate scaled columns using one-sided Jacobi sweeps. The native matrix evaluator uses a direct factorization from faer. The default cutoff for both is the larger dimension times binary64 machine epsilon times the largest singular value. Values at or below it are excluded from rank and reciprocal calculations. Near the cutoff, compare results under plausible perturbations.
+
+The [Julia suite](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/compare-spectrum.jl) uses 75 inputs with five shapes, five scales from 10⁻¹⁰⁰ to 10¹⁰⁰, and full-rank, deficient and zero cases. The [largest observed error](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.10/spectrum.log) was 3.716 × 10⁻¹⁴. The suite checks rank, the spectrum, the pseudoinverse and the four Moore–Penrose identities. The acceptance limit is 10⁻¹⁰ for each Frobenius error divided by the norm of the reference, with a floor of the smallest positive normal binary64 value. The [Rust tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.10/native.txt) check QR and Cholesky reconstruction, generalized symmetric-definite eigenpairs and mass orthogonality at 10⁻¹¹. The generalized tests assume symmetric inputs and a positive definite mass matrix. They exclude general nonsymmetric pencils, complex Hermitian problems and singular mass matrices.

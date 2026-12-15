@@ -79,7 +79,9 @@ def validate_linux(evidence, version):
         release = name.removeprefix("jmax_").removesuffix("_" + arch + ".deb")
         require(release == version or release.startswith(version + "-"), "Wrong package release")
         log = evidence["deb-" + arch + ".log"]
-        require(log.count("PASS notices installed and 0.1.9 executable preserved") == 4,
+        notice = ("PASS notices installed and 0.1.9 executable preserved" if version == "0.1.9"
+                  else f"PASS notices installed and {version} executable matches archive")
+        require(log.count(notice) == 4,
                 "Missing license or payload verification")
         require(sum(line.split() == ["Replayed", "sum", "10"] for line in log) == 4,
                 "Missing replay")

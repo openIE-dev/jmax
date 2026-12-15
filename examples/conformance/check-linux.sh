@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run on native Linux from a directory containing the published .deb files
-# and SHA256SUMS from each release under 0.1.8/ and 0.1.9/. Include the
-# revision and its own .sha256 file in 0.1.9/. Docker 29+ is required.
+# and SHA256SUMS from each release under 0.1.9/ and 0.1.10/. Include the
+# revision and its own .sha256 file in 0.1.9/, plus the 0.1.10 native tarball in 0.1.10/. Docker 29+ is required.
 set -euo pipefail
 case "$(uname -m)" in
   aarch64) arch=arm64 ;;
@@ -11,7 +11,7 @@ esac
 test "$(uname -s)" = Linux
 inputs=$(mktemp -d)
 trap 'rm -rf "$inputs"' EXIT
-for version in 0.1.8 0.1.9; do
+for version in 0.1.9 0.1.10; do
   file=jmax_${version}_${arch}.deb
   cp "$version/$file" "$inputs/"
   awk -v file="$file" '$2==file {print}' "$version/SHA256SUMS" >> "$inputs/checksums"
@@ -19,7 +19,10 @@ done
 file=jmax_0.1.9-1_${arch}.deb
 cp "0.1.9/$file" "$inputs/"
 awk -v file="$file" '$2==file {print}' "0.1.9/$file.sha256" >> "$inputs/checksums"
-(cd "$inputs";test "$(wc -l <checksums)" = 3;sha256sum -c checksums; cat checksums)
+tarball=jmax-0.1.10-$(uname -m)-unknown-linux-gnu.tar.gz
+cp "0.1.10/$tarball" "$inputs/"
+awk -v file="$tarball" '$2==file {print}' "0.1.10/SHA256SUMS" >> "$inputs/checksums"
+(cd "$inputs";test "$(wc -l <checksums)" = 4;sha256sum -c checksums; cat checksums)
 for image in ubuntu:24.04 debian:trixie debian:bookworm; do
   docker image inspect --platform "linux/$arch" "$image" >/dev/null 2>&1 || docker pull --platform "linux/$arch" "$image"
   id=$(docker image inspect --format '{{index .RepoDigests 0}}' "$image")
@@ -45,20 +48,21 @@ install_version() {
   apt-get check -qq
   test "$(dpkg-query -W -f='${Version}' jmax)" = "$1"
   test "$(jmax --version)" = "jmax ${1%%-*}"
-  if [ "$1" = 0.1.9-1 ]; then
+  if [ "$1" = 0.1.10 ]; then
     dpkg -V jmax >/tmp/verify
     test ! -s /tmp/verify
     notices=/usr/share/doc/jmax/copyright
     for label in Copyright LICENSE-MIT LICENSE-APACHE; do grep -Fq "$label" "$notices"; done
-    dpkg-deb -x "/packages/jmax_0.1.9_${arch}.deb" /tmp/original
-    test "$(sha256sum </tmp/original/usr/bin/jmax)" = "$(sha256sum </usr/bin/jmax)"
-    echo "PASS notices installed and 0.1.9 executable preserved"
+    base=jmax-0.1.10-$(uname -m)-unknown-linux-gnu
+    tar xzf "$base.tar.gz" -C /tmp "$base/jmax"
+    test "$(sha256sum </tmp/$base/jmax)" = "$(sha256sum </usr/bin/jmax)"
+    echo "PASS notices installed and 0.1.10 executable matches archive"
   fi
   echo "Installed $(jmax --version)"
 }
 clean
 if [ "$image" = debian:bookworm ]; then
-  if apt-get -y install "/packages/jmax_0.1.9-1_${arch}.deb" >/tmp/rejection 2>&1; then exit 1; fi
+  if apt-get -y install "/packages/jmax_0.1.10_${arch}.deb" >/tmp/rejection 2>&1; then exit 1; fi
   grep -F 'libc6 (>= 2.39)' /tmp/rejection
   clean
   echo "PASS $arch $image rejected unmet libc6 dependency"
@@ -66,9 +70,12 @@ if [ "$image" = debian:bookworm ]; then
 fi
 printf 'let total = 0\nfor i in [1..=4]:\n  total += i\ntotal\n' >/tmp/energy.jm
 sha256sum /tmp/energy.jm > /tmp/study
-if [ "$mode" = upgrade ]; then install_version 0.1.8; install_version 0.1.9; fi
-install_version 0.1.9-1
+if [ "$mode" = upgrade ]; then install_version 0.1.9; install_version 0.1.9-1; fi
+install_version 0.1.10
 sha256sum /usr/bin/jmax
+printf 'rank([[1.0,2.0,3.0],[2.0,4.0,6.0]])\n' >/tmp/rank.jm
+[[ "$(jmax run /tmp/rank.jm)" =~ ^[[:blank:]]*1[[:blank:]]*$ ]]
+echo "PASS proportional rows have rank 1"
 answer=$(jmax run /tmp/energy.jm)
 echo "Replayed sum $answer"
 [[ "$answer" =~ ^[[:blank:]]*10([.]0+)?[[:blank:]]*$ ]]

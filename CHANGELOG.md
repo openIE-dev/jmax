@@ -2,6 +2,14 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.10](https://github.com/openIE-dev/jmax/releases/tag/v0.1.10), 2026-12-14
+
+**Recompute studies that used rank, singular values or a pseudoinverse on earlier releases.** In 0.1.9 the evaluator could give rank 2 for two proportional rows and return an all-zero pseudoinverse for a small, wide matrix. A script could also return the wrong singular values for small inputs.
+
+- Use `pinv(A)` in scripts, sessions and notebooks. Singular values from `svd(A)` are now in descending order with length equal to the smaller dimension. Wide inputs no longer expose extra padded values through the language.
+- Rank and pseudoinverse use a cutoff of `max(rows, columns) × machine epsilon × largest singular value`. Near this cutoff two algorithms can disagree. Check sensitivity before relying on the result.
+- The `svd`, `rank` and `pinv` file commands now reject malformed and nonfinite inputs. Check the exit status before importing results. The two commands that print real values use scientific notation.
+
 ## [0.1.9](https://github.com/openIE-dev/jmax/releases/tag/v0.1.9), 2026-12-14
 
 **Recompute any 0.1.8 study that used loops inside functions.** A four-term range sum could return 1 instead of 10. 0.1.9 corrects the four [published failures](https://github.com/openIE-dev/jmax/tree/v0.1.9/examples/conformance/development/loops) and supports loops at the top level.
