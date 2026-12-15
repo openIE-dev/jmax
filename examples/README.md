@@ -1,18 +1,20 @@
 # jmax examples
 
-[Neural calibration](neural/) predicts packet delivery and compares gradients against Autograd.
+[High precision](precision/) compares rational and real arithmetic, complex roots, series, transforms and limits with SymPy and mpmath.
 
-[Seasonal forecasting](seasonal_028/) uses irregular receiver measurements and three held-out windows.
+[Neural calibration](neural_029/) predicts packet delivery and compares gradients against Autograd.
 
-[Receiver models](models_028/) compares time to first outage, power by site and Bayesian transmission forecasts with R.
+[Seasonal forecasting](seasonal_029/) uses irregular receiver measurements and three held-out windows.
 
-[Statistical inference](inference_028/) compares two receiver designs and checks the results against base R.
+[Receiver models](models_029/) compares time to first outage, power by site and Bayesian transmission forecasts with R.
 
-[Streaming queries](streaming_028/) filters a receiver log and compares bounded scans against SQLite.
+[Statistical inference](inference_029/) compares two receiver designs and checks the results against base R.
 
-[Scientific datasets](datasets_028/) shows how to preserve array dimensions in five binary formats.
+[Streaming queries](streaming_029/) filters a receiver log and compares bounded scans against SQLite.
 
-[Typed file exchange](exchange_028/) covers nested JSON values, CSV with a companion schema, Arrow IPC and Parquet.
+[Scientific datasets](datasets_029/) shows how to preserve array dimensions in five binary formats.
+
+[Typed file exchange](exchange_029/) covers nested JSON values, CSV with a companion schema, Arrow IPC and Parquet.
 
 [Station telemetry](stations/) includes the CSV inputs, R reference, JMax script and a verifier.
 

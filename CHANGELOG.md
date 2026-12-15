@@ -2,6 +2,11 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.29, 2026-12-15
+
+- Add [precision mode](examples/precision/) to `jmax eval`. Use `--digits 80` for exact fractions and interval-checked real values. Ordinary integer division still truncates.
+- Report complex root disks with multiplicities, Taylor coefficients, Laplace convergence conditions and exact finite limits.
+
 ## 0.1.28, 2026-12-15
 
 - [Train and calibrate a binary classifier](examples/neural/) from three explicit data splits. Reports include the loss history, gradients, probabilities and reliability bins.

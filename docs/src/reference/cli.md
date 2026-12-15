@@ -4,9 +4,38 @@
 
 Use `jmax --help` to list commands and `jmax <command> --help` for their options.
 
+## Precision mode
+
+Use `jmax eval --digits` when integer division or floating-point cancellation would change a result. [Explore all 27 calculations](./precision.html) or [download the comparison](https://github.com/openIE-dev/jmax/tree/v0.1.29/examples/precision). These examples run in the native CLI.
+
+```sh
+jmax eval --digits 40 'sin(1/3)'
+jmax eval --digits 80 'sqrt(10^70+1)-10^35'
+jmax eval --digits 80 '(-37/41)^57'
+jmax eval --digits 40 'roots((x^2+1)^2,x)'
+jmax eval --digits 40 'taylor(exp(-x)*cos(2*x),x,0,12)'
+jmax eval --digits 80 'laplace(exp(-2*t)*sin(3*t),t,w)'
+jmax eval --digits 40 'limit((1-cos(x))/x^2,x,0)'
+```
+
+In ordinary `eval`, `1/3` uses integer division and equals zero. In precision mode, it stays the exact fraction `1/3` and the sine is about 0.3271946968. The second example resolves a positive difference of about 5 × 10⁻³⁶ between numbers near 10³⁵. Ordinary evaluation lost this difference. Precision mode is opt-in. Existing scripts and notebook arithmetic retain their semantics.
+
+Read the JSON field `kind` in each `jmax.precision.v1` result. Keep numeric strings intact when loading reports. Converting them to binary64 discards precision.
+
+| Kind | Result and scope |
+|---|---|
+| `rational` | Reduced `exact` fraction and rounded `decimal`. Whole numbers, decimals, scientific notation, +, −, *, / and integral powers use rational arithmetic. |
+| `real` | The `decimal` value and `working_places` used for outward-rounded intervals. Both endpoints must agree at the requested significant digits. Supports `pi`, `sqrt`, `log`, `ln` and `exp`, `sin`, `cos` with arguments of magnitude at most 32 for the last three. |
+| `roots` | For a nonconstant rational polynomial through degree 12, each distinct root has real and imaginary coordinates, multiplicity and integer center coordinates. Divide `center` by `center_scale` to recover the exact center. Each disk has radius 10⁻⁽ᵈ⁺⁸⁾ for d requested digits. A coordinate within this radius of zero displays as zero. |
+| `series` | `series(f,x,c,n)` and `taylor(f,x,c,n)` give coefficients in ascending powers of x − c, including zeros through order n ≤ 64. Centers must be rational. Supports rational expressions regular at the center, exp, sin and cos at argument zero and log at argument one. |
+| `laplace` | Multiply a polynomial through degree 12 by optional real exponentials and one sine or cosine. Arguments must be rational multiples of time. Numerator and denominator coefficients use ascending powers of the transform variable. The answer for the example is 3 / (w² + 4w + 13) for Re(w) > −2. |
+| `rational` for `limit` | At rational points, compare analytic series of the numerator and denominator through denominator order 32. At `oo` or `-oo`, compare polynomial degrees and leading terms through degree 64. A pole or unresolved denominator returns an error. |
+
+Choose 2–200 significant digits. Rounding uses nearest with ties to even. Bounds include 4096 ASCII input bytes, 512 characters per number, decimal exponents within ±1024, integral powers within ±4096, 16384 bits for bounded rational intermediates and up to 1024 decimal places of interval work. Expression complexity, root convergence and coefficient sizes have separate limits. Precision mode can reject an expression even when its exact mathematical value exists. For example, interval subtraction of two independent enclosures of `pi` cannot determine significant digits of their zero difference.
+
 ## Neural classification
 
-How likely is a packet to arrive given signal margin, power reserve and channel load? [Download the study](https://github.com/openIE-dev/jmax/tree/v0.1.28/examples/neural) and run these commands from its directory. Each command writes a new file and prints the same JSON. Use a fresh output name for each run.
+How likely is a packet to arrive given signal margin, power reserve and channel load? [Download the study](https://github.com/openIE-dev/jmax/tree/v0.1.29/examples/neural_029) and run these commands from its directory. Each command writes a new file and prints the same JSON. Use a fresh output name for each run.
 
 ```sh
 jmax network input-719.json --out cpu.json
@@ -26,7 +55,7 @@ The `jmax.network.v1` request accepts up to 8 MiB, 1–64 features and hidden un
 
 ## Seasonal forecasts
 
-How much power will a receiver draw after its logger comes back online? [Download the forecasting study](https://github.com/openIE-dev/jmax/tree/v0.1.28/examples/seasonal_028). Run the native CLI from the example directory.
+How much power will a receiver draw after its logger comes back online? [Download the forecasting study](https://github.com/openIE-dev/jmax/tree/v0.1.29/examples/seasonal_029). Run the native CLI from the example directory.
 
 ```sh
 jmax forecast window.json --model seasonal --out predictions.json --plot power.svg
@@ -51,7 +80,7 @@ The request may contain up to 100,000 rows and 10,000 future times within 4 MiB.
 
 ## Receiver reliability and power
 
-[Download the model study](https://github.com/openIE-dev/jmax/tree/v0.1.28/examples/models_028). From that directory, run the native CLI twice to produce a JSON file for analysis and a standalone report for review.
+[Download the model study](https://github.com/openIE-dev/jmax/tree/v0.1.29/examples/models_029). From that directory, run the native CLI twice to produce a JSON file for analysis and a standalone report for review.
 
 ```sh
 jmax infer deployment.json > results.json
@@ -82,7 +111,7 @@ Use up to 100,000 trials, prior shapes between 0.25 and 10,000, and between 1 an
 
 ## Statistical inference
 
-Does a receiver redesign save power? [Download the study](https://github.com/openIE-dev/jmax/tree/v0.1.28/examples/inference_028) and run it from the example directory with the native CLI.
+Does a receiver redesign save power? [Download the study](https://github.com/openIE-dev/jmax/tree/v0.1.29/examples/inference_029) and run it from the example directory with the native CLI.
 
 ```sh
 jmax infer paired.json
@@ -115,7 +144,7 @@ One request accepts 1 to 64 named analyses in a regular JSON file up to 4 MiB. S
 
 ## Streaming SQL queries
 
-Download [power.csv](https://github.com/openIE-dev/jmax/blob/v0.1.28/examples/streaming_028/power.csv) and [power.schema.json](https://github.com/openIE-dev/jmax/blob/v0.1.28/examples/streaming_028/power.schema.json) to the same directory. Find readings of at least 8.25 mW from stations other than 003.
+Download [power.csv](https://github.com/openIE-dev/jmax/blob/v0.1.29/examples/streaming_029/power.csv) and [power.schema.json](https://github.com/openIE-dev/jmax/blob/v0.1.29/examples/streaming_029/power.schema.json) to the same directory. Find readings of at least 8.25 mW from stations other than 003.
 
 ```sh
 jmax query power.csv selected.csv --sql "SELECT seq, station, mw AS power FROM power WHERE mw >= 8.25 AND station <> '003'"
@@ -139,7 +168,7 @@ Use `query` for a single [typed CSV](#typed-table-conversion) with its companion
 
 ## Scientific datasets
 
-Keep the axes of a receiver sweep intact while moving it between tools. Download [receiver.json](https://github.com/openIE-dev/jmax/blob/v0.1.28/examples/datasets_028/receiver.json). Each of the three frequencies has a power reading for two receivers and one time slot.
+Keep the axes of a receiver sweep intact while moving it between tools. Download [receiver.json](https://github.com/openIE-dev/jmax/blob/v0.1.29/examples/datasets_029/receiver.json). Each of the three frequencies has a power reading for two receivers and one time slot.
 
 ```sh
 jmax dataset receiver.json sweep.mat
@@ -169,7 +198,7 @@ Only array names, logical dimensions and finite binary64 values travel between f
 
 Move a typed table between CSV, JSON, Arrow IPC and Parquet with `jmax transcode`. Keep units, nested records and missing measurements together.
 
-Download [readings.json](https://github.com/openIE-dev/jmax/blob/v0.1.28/examples/exchange_028/readings.json) and run these commands in a new directory.
+Download [readings.json](https://github.com/openIE-dev/jmax/blob/v0.1.29/examples/exchange_029/readings.json) and run these commands in a new directory.
 
 ```sh
 jmax transcode readings.json sample.parquet
@@ -197,7 +226,7 @@ The native command accepts regular files up to 32 MiB, 100,000 rows, 256 fields 
 
 Unsupported inputs include Arrow streams, dictionary-typed Arrow fields, timestamps, decimals, maps, unsigned integers and nonfinite numbers. Use `jmax convert` for unit arithmetic. Transcoding preserves the unit label and leaves the measurement unchanged.
 
-[Reproduce the comparison with PyArrow](https://github.com/openIE-dev/jmax/tree/v0.1.28/examples/exchange_028).
+[Reproduce the comparison with PyArrow](https://github.com/openIE-dev/jmax/tree/v0.1.29/examples/exchange_029).
 
 ## Studio and notebooks
 
@@ -225,7 +254,7 @@ jmax notebook filter.jmnb --json
 | Command | What it does |
 |---|---|
 | `jmax run` | Run a JMax source file |
-| `jmax eval` | Evaluate a single expression |
+| `jmax eval` | Evaluate an expression. [Use `--digits` for exact arithmetic](#precision-mode). |
 | `jmax plot` | Run a file and export plots to SVG Plot expression(s) over [from, to] (with --from/--to), or render the plot statements in a source file |
 | `jmax export` | Export data/plots to various formats |
 | `jmax emit` | Emit the compiled flowG graph to a target IR (onnx|stablehlo|wgsl|triton|mlir-linalg) |

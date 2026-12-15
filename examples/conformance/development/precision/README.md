@@ -1,6 +1,6 @@
 # Exact and high-precision controls
 
-H04 remains open. This folder supplies 27 independent reference cases for comparing JMax implementations. It records no JMax result or parity credit.
+The [0.1.29 precision study](../../../precision/) compares JMax with these 27 independent reference cases. The baseline below records the earlier 0.1.28 behavior.
 
 Run `python3 reference.py` with Python 3.12, SymPy 1.14.0 and mpmath 1.3.0 in a separate directory. Compare the generated `reference.json` to the copy here. The generator constructs each expression directly. The expression strings in the JSON describe the mathematics using mathematical notation or SymPy syntax.
 
@@ -13,7 +13,7 @@ Run `python3 reference.py` with Python 3.12, SymPy 1.14.0 and mpmath 1.3.0 in a 
 | Laplace transforms | Compare the expression on its domain and the convergence boundary. Check three rational sample points against independent integration for each input. |
 | Limits | Check both sides at every finite point, including removable singularities. Compare the rational function at positive infinity separately. |
 
-Report achieved significant digits alongside the requested precision. For future comparisons at 40 and 80 significant digits, require relative error ≤ 10⁻³⁸ and 10⁻⁷⁸ respectively on nonzero results. Use the corresponding absolute bound for zero components. Reject invalid requests, precision exhaustion and divergent evaluations explicitly. Agreement on the selected inputs alone cannot establish general computer algebra equivalence.
+Report achieved significant digits alongside the requested precision. For comparisons at 40 and 80 significant digits, require relative error ≤ 10⁻³⁸ and 10⁻⁷⁸ respectively on nonzero results. Use the corresponding absolute bound for zero components. Reject invalid requests, precision exhaustion and divergent evaluations explicitly. Agreement on the selected inputs alone cannot establish general computer algebra equivalence.
 
 ### Current numerical limits
 
