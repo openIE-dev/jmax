@@ -1,0 +1,12 @@
+# A hypothetical 1 km route. All elevations and distances are metres.
+# Compare two paths that share endpoints and the same midpoint elevation.
+let d = [0,100,200,250,300,400,500,600,700,800,900,1000]
+let valley = [100,99,98,97,96,95,94,95,96,97,98,100]
+let ridge = [100,99,98,115,96,95,94,95,96,97,98,100]
+let height_a = 112.0
+let height_b = 112.0
+let span = 1000.0
+let line = height_a + d * ((height_b - height_a) / span)
+let gap_a = line - valley
+let gap_b = line - ridge
+plot line d, gap_a, gap_b, title="Sampled geometric clearance", xlabel="Distance (m)", ylabel="Clearance (m)"
