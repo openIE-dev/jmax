@@ -1,5 +1,7 @@
 # JMax
 
+[Restore a JMax project offline](examples/packages/) with the [jmax-pkg companion](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.1.0). Resolve signed source packages, pin the runtime and roll back a withdrawn release.
+
 [Train and reuse a solar model](examples/learning/) in [Studio](https://charlot-lang.dev/studio/). Compare regression, classification and clustering on held-out observations and reopen the model with reordered feature columns.
 
 [Run a solar station as a diagram or script](examples/project/) with named settings and checkpoints. [Generate a standalone Rust controller](examples/controller/) from a sampled voltage loop and compare its x86-64 and ARM64 traces.

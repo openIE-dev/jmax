@@ -1,0 +1,7 @@
+__pycache__/
+canopy/.jmax/
+canopy/JMax.lock
+canopy/JMax.previous.lock
+canopy.jmb
+export/
+restored/

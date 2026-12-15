@@ -15,6 +15,7 @@
   - [Indexing and slicing](./reference/selection.md)
   - [Built-in functions](./reference/builtins.md)
   - [The jmax command line](./reference/cli.md)
+  - [Packages and offline projects](./reference/packages.md)
   - [Completion blueprint](./reference/blueprint.md)
   - [Percentage tracker](./reference/completion.md)
   - [Scientific computing coverage](./reference/parity.md)

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "inverter",
+  "version": "1.2.0",
+  "jmax": ">=0.1.16, <0.2.0",
+  "targets": [
+    "other-riscv64"
+  ],
+  "dependencies": {
+    "power": "^1"
+  }
+}

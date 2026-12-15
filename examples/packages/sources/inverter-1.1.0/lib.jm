@@ -1,0 +1,2 @@
+fn inverter__ac(dc: float) -> float:
+  power__fraction(dc, 0.95)

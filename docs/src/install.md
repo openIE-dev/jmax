@@ -86,6 +86,10 @@ Expand-Archive "$name.zip" -DestinationPath .
 
 Add the extracted directory to your user `Path` to use `jmax` from any folder.
 
+## Package companion
+
+[Install jmax-pkg](./reference/packages.md) separately to resolve signed source libraries and restore projects offline.
+
 ## First run
 
 `jmax --version` should print `jmax 0.1.16`. Run `jmax --help` to see the

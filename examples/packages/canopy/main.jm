@@ -1,0 +1,4 @@
+# Simulated incident power, panel efficiency and inverter losses
+fn main() -> float:
+  let dc = panel__dc(800.0, 2.0)
+  inverter__ac(dc)

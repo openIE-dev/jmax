@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "publishers": {
+    "inverter": [
+      "03bb0376e02bce492492113595fbb27ffaf1d00677b95cf82ac46db1207dafad"
+    ],
+    "panel": [
+      "03bb0376e02bce492492113595fbb27ffaf1d00677b95cf82ac46db1207dafad"
+    ],
+    "power": [
+      "03bb0376e02bce492492113595fbb27ffaf1d00677b95cf82ac46db1207dafad"
+    ]
+  },
+  "revoked_packages": [],
+  "revoked_keys": []
+}

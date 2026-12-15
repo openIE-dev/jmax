@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "name": "power",
+  "version": "2.0.0",
+  "jmax": ">=0.1.16, <0.2.0",
+  "targets": [
+    "linux-x86_64",
+    "linux-aarch64",
+    "macos-aarch64",
+    "macos-x86_64",
+    "windows-x86_64"
+  ],
+  "dependencies": {}
+}

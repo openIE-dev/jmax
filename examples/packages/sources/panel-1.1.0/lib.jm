@@ -1,0 +1,2 @@
+fn panel__dc(flux: float, area: float) -> float:
+  power__fraction(flux * area, 0.20)

@@ -2,6 +2,10 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## jmax-pkg 0.1.0, 2026-12-15
+
+A [separate package companion](examples/packages/) for JMax 0.1.16 supports local signed source catalogs, version constraints, locked offline restores, explicit trust policies and rollback. Downloads cover Linux and macOS on ARM64 and x86-64, plus Windows x86-64.
+
 ## Studio machine learning, 2026-12-15
 
 Train ridge regression, binary logistic classification and k-means with seeded cross-validation. Save a fitted model and score a named CSV batch in a new session. [Three studies](examples/learning/) include independent scikit-learn comparisons. The native learning command requires a source build. Released installers remain at 0.1.16.

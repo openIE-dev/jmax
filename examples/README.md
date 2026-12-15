@@ -11,6 +11,7 @@ Choose a [native release](https://github.com/openIE-dev/jmax/releases) or open a
 
 | Example | Shows | Run |
 |---|---|---|
+| [`packages/`](./packages/) | sign, resolve, restore and roll back a solar study | [install the companion](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.1.0) |
 | [`learning/`](./learning/) | train and reuse a model on synthetic solar data | `python3 examples/learning/check.py` |
 | [`hello/`](./hello/) | solve, eigenvalues, determinant | `jmax run examples/hello/hello.jm` |
 | [`linear-algebra/`](./linear-algebra/) | `\` solve, Cholesky, determinant | `jmax run examples/linear-algebra/solve.jm` |
