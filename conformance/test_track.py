@@ -1148,6 +1148,17 @@ class Coverage(unittest.TestCase):
         measured = next(line for line in lines if line.startswith(f"| [{inventory_id}]("))
         self.assertIn("Compatibility inventory | 102/120 | 85% | [X01](#track-x) | — |", measured)
 
+    def test_partial_engineer_require_intact_recovery_evidence(self):
+        from inventory_evidence import check_engineer
+        from track import load, digest
+        rows = {r["id"]: r for r in csv.DictReader(io.StringIO(render(self.base)["completion.csv"]))}
+        self.assertEqual((rows["W03"]["state"], rows["W03"]["credit"]), ("active", "0"))
+        self.assertIn("review.py", rows["W03"]["evidence"])
+        path = self.base / "evidence/engineer-v1/manifest.json"
+        path.write_text("{}")
+        with self.assertRaisesRegex(ValueError, "engineer manifest"):
+            check_engineer(self.base, load, digest)
+
     def test_partial_manual_require_intact_recovery_evidence(self):
         from inventory_evidence import check_manual
         from track import load, digest

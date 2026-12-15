@@ -139,3 +139,27 @@ def check_manual(base, load, digest):
     for view in views:
         require(view["errors"] == [] and view["panels"] ==
                 {"dist": 2, "flow": 1, "playground": 1, "descent": 1, "spec": 1}, "viewer panels")
+
+
+def check_engineer(base, load, digest):
+    """Check the observer's control without awarding human trial credit."""
+    import math
+    path = base / "evidence/engineer-v1/manifest.json"
+    require(path.is_file() and digest(path) == "e2a0b72c0f86ac1cbc633185490b775b07597f033629e7d64076555fbad7eebb", "engineer manifest")
+    info = load(path)
+    require(info["criterion"] == "W03" and info["credit"] == 0 and
+            info["independent_reproduction"] is False, "engineering scope")
+    folder = SOURCE.parent / "engineer-v1"
+    for name, sha in info["files"].items():
+        require((folder/name).is_file() and digest(folder/name) == sha, name)
+    target = [0.4, 0.2, 2, 0.76, 0.9424, 1.328, 0.14, 0.1728,
+              0.14/0.76, 0.1728/0.9424, 1536*0.9424/0.1728]
+    for platform in ("linux-x86_64", "macos-arm64"):
+        run = load(folder / f"{platform}.json")
+        preview = load(SOURCE.parent / "manual-v1" / f"{platform}-preview.json")
+        require(run["engine"] == preview["native"] and
+                run["notebook"] == digest(folder / "reference.jmnb"), "engineering builds")
+        for field in ("observed", "reference"):
+            require(len(run[field]) == len(target) and all(
+                math.isclose(x, y, rel_tol=1e-9, abs_tol=1e-10)
+                for x, y in zip(run[field], target)), "engineering model")

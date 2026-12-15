@@ -1,0 +1,14 @@
+{
+  "credit": 0,
+  "criterion": "W03",
+  "files": {
+    "README.md": "c0bf664f1840bcc7a0e9041d2c9eda8fbc8dcec26865ca6cc8b6535b92702c7e",
+    "TASK.md": "b6cac56316745bcfcd794179b14109034c1306c9373ff6d4321268e75c5c3bed",
+    "linux-x86_64.json": "5ee1d66350470c32e47e3f6672e4ec0d733f243074093eea244a5e06e0e361db",
+    "macos-arm64.json": "c94dc9279468fdc271bed12d224097cbfe9260c87b3c7f3b1326f92cb5bdd383",
+    "reference.jmnb": "8555fef9645fb7205c0d03ea13599fead1e763528a30b815b1a59c06a5628e71",
+    "review.py": "eb0b052187459fe8b1fb1d30d10039036c0c801b75760372c7793d418f810114",
+    "test_review.py": "ac33a63c3aea36998f8c5dc8871aa7fd75187529832f94a42f22e2d5da999d2d"
+  },
+  "independent_reproduction": false
+}

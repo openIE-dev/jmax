@@ -1,0 +1,13 @@
+{
+  "schema": "jmax.notebook.v1",
+  "cells": [
+    {
+      "type": "md",
+      "source": "# Marker energy and delivery\n\nSynthetic reference for TASK.md. The receiver test load and terminal battery are separate. The final cell returns the eleven requested outputs in order."
+    },
+    {
+      "type": "code",
+      "source": "let x = [0.4*sin(2.0*3.141592653589793*17.0*i/256.0) + 0.2*cos(2.0*3.141592653589793*41.0*i/256.0) for i in 0..256]\nlet mag = fft(x)\nlet a = 2.0 * mag[17] / 256.0\nlet b = 2.0 * mag[41] / 256.0\nlet power = 1000.0 * sum([v*v for v in x]) / (256.0 * 50.0)\nlet spectral = 1000.0 * (a*a+b*b) / (2.0 * 50.0)\nassert abs(power-spectral) < 0.00000001, \"Check FFT normalization\"\nlet blocked = 0.05\nlet clear = 1.0 - blocked\nlet miss = 0.2\nlet once = clear * (1.0-miss)\nlet retry = clear * (1.0-miss^3)\nlet attempts = 3.0*blocked + clear * (1.0 + miss + miss^2)\nlet e1 = 0.04 + 0.1\nlet e3 = 0.04 + 0.1*attempts\n[a,b,power,once,retry,attempts,e1,e3,e1/once,e3/retry,192.0*8.0*retry/e3]"
+    }
+  ]
+}
