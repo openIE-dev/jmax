@@ -18,6 +18,8 @@ let i = Current(3.0)
 
 Both results should be 12. A positional constructor takes fields in declaration order. Overloads use exact types or the explicit wildcard `Any`. A candidate wins only when it is at least as specific on every argument and more specific on at least one. This check covers static dispatch. Dynamic specialization, parametric types, type hierarchies and compatibility with Julia packages remain open.
 
+[Calibrate two instruments with numeric closures](closures/README.md). Compare two evaluation modes with Julia on 297 cases.
+
 ## Reproduce the development checks
 
 Use the JMax 0.1.9 CLI. Run the following command from this directory with Julia 1.11 or newer.

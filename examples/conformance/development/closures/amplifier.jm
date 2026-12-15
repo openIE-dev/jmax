@@ -1,0 +1,6 @@
+# Use independent calibration curves for two measurements.
+fn calibrate(gain: f64, offset: f64):
+  return |sample| gain*sample + offset
+let west = calibrate(1.25, -0.5)
+let east = calibrate(0.75, 0.5)
+[west(2.0),east(2.0),west(8.0),east(8.0)]

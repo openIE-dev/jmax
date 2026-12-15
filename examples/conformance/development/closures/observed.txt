@@ -1,0 +1,18 @@
+2026-12-15
+Rust 66a7e07fce915951b0cb25e8c8a8556a1eb2476f
+Studio f395fb572407843cd648f9d13f2d294dc5f34cac
+2404 passed, 0 failed, 1 ignored
+Ignored · crates/flowg-ingest-gguf/src/lib.rs - (line 14)
+Linux x86_64 JMax from source · amplifier.jm
+  [2.0, 2.0, 9.5, 6.5]
+WASM 16bedb063f4ffaf7d9dd9c62af45b773431a7d773fc3b481cc185d9f0d8f4fc6
+PASS closure snapshots, shadowing, factories, composition, comprehensions, recursion and recovery
+Julia 1.11.9
+PASS 297 Julia cases, 891 exact scalar comparisons in each of two JMax evaluation modes
+candidate · 155 passing checks
+Numeric closure capture, factory, arity and recovery PASS 1350
+Numeric closure capture, factory, arity and recovery PASS 390
+live · 155 passing checks
+Numeric closure capture, factory, arity and recovery PASS 1350
+Numeric closure capture, factory, arity and recovery PASS 390
+Production files · 64 of 64 matched
