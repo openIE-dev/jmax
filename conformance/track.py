@@ -1040,6 +1040,11 @@ def score(base=BASE, snapshot=None):
                     validate_runtime(evidence["runtime-proofs.log"], meta["rust"])
                 if key in WEB_TESTS:
                     validate_web(evidence, meta, key)
+                if key == "B04":
+                    from array_reference import validate_arrays
+                    for feature in ("L03", "L04"):
+                        validate_web(evidence, meta, feature)
+                    validate_arrays(base, meta, evidence, load, digest)
                 if key == "N04":
                     validate_iq(evidence, meta)
                 if key == "R01":
@@ -1134,33 +1139,46 @@ def render(base=BASE):
         from matrix_reference import check_study
         study = load(base / "matrix.json")
         study_labels = check_study(base, study, load, digest, validate_web)
-        version = study["version"]
-        folder = base / "partial" / version
-        _, replay, checked = score(base, folder)
-        require(all(study[k] == replay[k] for k in ("web", "rust", "release", "wasm", "kernel", "scope"))
-                and study["files"].items() <= replay["files"].items(), "Mismatched partial release")
-        require(set(load(folder / "checks.json")) == set(load(folder / "results.json")),
-                "Incomplete partial release")
-        date = max(date, replay["tested"], study["tested"])
-        root = f"{REPO}/blob/main/conformance/evidence/{version}"
-        fresh = 0
-        for row, current in zip(rows, checked, strict=True):
-            require(row["id"] == current["id"], "Partial release order changed")
-            if row["id"] == "C05":
-                require(row["state"] == current["state"] == "open", "Conflicting C05 records")
-                current.update(credit=1, completion="100%", state="verified",
-                               evidence=" ".join(f"{root}/{name}" for name in study_labels))
-            if current["state"] in ("blocked", "regressed", "active"):
-                row.update(current)
-            elif current["credit"] and row["state"] != "regressed":
-                row.update(current)
-                row["note"] = f"Verified on {version}."
-                fresh += 1
-            elif row["credit"]:
-                row["note"] = ("Verified on " + meta["version"] + ". " + row["note"]).strip()
+        origins = {row["id"]:meta["version"] for row in rows if row["credit"]}
+        # Only reviewed releases participate. A missing folder must stop generation.
+        releases = (study["version"], "0.1.18")
+        for version in releases:
+            folder = base / "partial" / version
+            _, replay, checked = score(base, folder)
+            require(set(load(folder / "checks.json")) == set(load(folder / "results.json")),
+                    "Incomplete partial release")
+            date = max(date, replay["tested"])
+            if version == study["version"]:
+                require(all(study[k] == replay[k] for k in ("web", "rust", "release", "wasm", "kernel", "scope"))
+                        and study["files"].items() <= replay["files"].items(), "Mismatched partial release")
+                root = f"{REPO}/blob/main/conformance/evidence/{version}"
+                matrix = next(r for r in checked if r["id"] == "C05")
+                require(matrix["state"] == "open", "Conflicting C05 records")
+                matrix.update(credit=1, completion="100%", state="verified",
+                              evidence=" ".join(f"{root}/{name}" for name in study_labels))
+            else:
+                tag = replay["web"][:12]
+                study_labels.update({"arrays.log":"Platform checks", "arrays-native.json":"Native arrays",
+                                     "arrays-wasm.json":"WebAssembly arrays", "arrays-browser.json":"Receiver exports",
+                                     f"web-{tag}.txt":"Candidate tests", f"live-{tag}.txt":"Production tests",
+                                     f"site-{tag}.log":"Deployed files"})
+            for row, current in zip(rows, checked, strict=True):
+                key = row["id"]
+                require(key == current["id"], "Partial release order changed")
+                if current["state"] in ("blocked", "regressed", "active"):
+                    row.update(current)
+                    origins.pop(key, None)
+                elif current["credit"] and row["state"] != "regressed":
+                    row.update(current)
+                    origins[key] = version
+        for row in rows:
+            if row["credit"]:
+                row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
+        latest = releases[-1]
+        fresh = sum(v == latest for v in origins.values())
         older = tally(rows)[0] - fresh
-        coverage = (f'{fresh} workflows passed on {version}. Another {older} have evidence from '
-                    f'{meta["version"]} and await a new run. Each workflow counts once.')
+        coverage = (f'{fresh} workflows passed on {latest}. Another {older} retain earlier evidence '
+                    'and await a new run. Each workflow counts once.')
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(rows[0]), lineterminator="\n")
     writer.writeheader()

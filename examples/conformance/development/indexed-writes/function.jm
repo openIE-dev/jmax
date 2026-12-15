@@ -1,0 +1,5 @@
+fn update(first: int) -> float:
+  let mut x = [1,2,3]
+  x[0] = first
+  x[0]
+update(9)

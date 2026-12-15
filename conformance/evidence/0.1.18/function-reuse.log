@@ -1,0 +1,37 @@
+Rust 30cec185f425f064744ecf10c35b6fdf85494be1
+Web revision 6f612e54e21dc17de996ac0f6224a15daa57599e
+Reproduction on 0.1.14
+budget.jm
+error: unsupported operation: Iteration budget exceeded
+exit 1
+double.jm
+exit 1
+error: unsupported operation: Iteration budget exceeded
+Shared call in JMax 0.1.18
+Source
+fn triangular(count: int) -> float:
+  sum(k for k in 1..=count)
+fn main():
+  let a = triangular(700000)
+  [a,a,a]
+Independent calls in JMax 0.1.18
+Source
+fn triangular(count: int) -> float:
+  sum(k for k in 1..=count)
+fn main():
+  let a = triangular(1000001)
+  let b = triangular(1000001)
+  a+b
+mac96
+  [245000350000.0, 245000350000.0, 245000350000.0]
+PASS impossible service constraint gives no design and no tie
+arm-final
+  [245000350000.0, 245000350000.0, 245000350000.0]
+PASS impossible service constraint gives no design and no tie
+fw1
+  [245000350000.0, 245000350000.0, 245000350000.0]
+PASS impossible service constraint gives no design and no tie
+PASS Windows shared user call
+PASS Windows shared user call
+Call reuse, distinct calls and per-iteration values PASS 1350
+Call reuse, distinct calls and per-iteration values PASS 390

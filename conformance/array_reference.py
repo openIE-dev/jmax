@@ -1,0 +1,66 @@
+"""Replay the B04 evidence with the same public verifier used on the native binaries."""
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
+import re
+
+source = Path(__file__).resolve().parents[1] / "examples" / "arrays"
+spec = spec_from_file_location("array_verifier", source / "verify.py")
+verify = module_from_spec(spec)
+spec.loader.exec_module(verify)
+
+
+def validate_arrays(base, meta, logs, load, digest):
+    check = verify.check
+    version = meta["version"]
+    path = base / "evidence" / version
+    lines = logs["arrays.log"]
+    for key in ("rust", "web", "release"):
+        check(re.fullmatch("[a-f0-9]{40}", meta[key]), "Missing array build identity")
+    check(lines[:4] == ["Rust " + meta["rust"], "Web revision " + meta["web"],
+                        "Public " + meta["release"], meta["wasm"] + "  jmax_wasm_bg.wasm"],
+          "Mismatched array build")
+    for name in ("bands.jm", "reference.jl", "reference.csv", "verify.py"):
+        check(digest(source / name) + "  examples/arrays/" + name in lines, "Array study changed")
+    targets = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "aarch64-apple-darwin",
+               "x86_64-apple-darwin", "x86_64-pc-windows-msvc"]
+    binaries = set()
+    for target in targets:
+        archive = f"  jmax-{version}-{target}" + (".zip" if "windows" in target else ".tar.gz")
+        matches = [s for s in logs["SHA256SUMS"] if s.endswith(archive)]
+        check(len(matches)==1 and matches[0] in lines and matches[0] in logs["download-revision.log"],
+              "Missing public array archive")
+        prefix = target + " PASS 47 array scripts against Julia, 19 rejections "
+        hashes = [s[len(prefix):] for s in lines if s.startswith(prefix)]
+        check(len(hashes)==1 and re.fullmatch("[a-f0-9]{64}", hashes[0]), "Missing array binary")
+        if target == targets[0]:
+            check(logs["payload.log"] == [hashes[0]+"  jmax", matches[0]], "Wrong array payload")
+        binaries.add(hashes[0])
+    check(len(binaries)==5, "Duplicate array binary")
+    tag = meta["web"][:12]
+    check("PASS " + meta["wasm"] + " https://charlot-lang.dev/wasm/jmax_wasm_bg.wasm" in logs[f"site-{tag}.log"],
+          "Unpublished array kernel")
+    reference = verify.references()
+    check(len(reference)==53 and len(verify.script_cases())==47 and len(verify.INVALID)==19,
+          "Array case inventory changed")
+    for surface in ("native", "wasm"):
+        verify.validate(load(path / f"arrays-{surface}.json"), reference)
+    studies = load(path / "arrays-browser.json")
+    check(set(studies)=={"web-390","web-1350","live-390","live-1350"}, "Missing receiver viewport")
+    for name, study in studies.items():
+        stage, width = name.split("-")
+        report = logs[f"{stage}-{tag}.txt"]
+        marker = f"PASS arrays {width} receiver cube, axis swap, slice bounds, CSV coordinates and JSON exports"
+        check(report.count(marker)==1 and study["kernel"]==meta["kernel"]
+              and "Kernel URL revision PASS "+meta["kernel"] in report, "Wrong Studio array build")
+        exported = study["captures"]
+        check(set(exported)=={"calibrated","power","above","band_average","station_first","last_station","selected"},
+              "Incomplete receiver study")
+        for key, item in exported.items():
+            check(item["name"]==key and item["type"]=="ndarray" and item["array"]==reference[key],
+                  "Receiver export differs from Julia")
+        csv = study["csv"].splitlines()
+        check(len(csv)==25 and csv[0]=="axis_0,axis_1,axis_2,value", "Receiver CSV header or length")
+        for i, line in enumerate(csv[1:]):
+            fields = line.split(",")
+            check(list(map(int,fields[:-1]))==[i%3,i//3%4,i//12]
+                  and float(fields[-1])==reference["calibrated"]["values"][i], "Receiver CSV coordinate mismatch")

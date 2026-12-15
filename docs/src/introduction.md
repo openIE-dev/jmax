@@ -1,5 +1,7 @@
 # Introduction
 
+> **JMax 0.1.18 can silently ignore indexed writes inside functions.** Avoid assignments such as `x[0] = 9` in functions. Recompute affected results using an explicit replacement value. [See the failing script](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
+
 [Interactive dashboard](./reference/dashboard.html) · [Completion blueprint](./reference/blueprint.md) · [Percentage tracker](./reference/completion.md)
 
 JMax is a mathematical programming language for scientific computing. Use [Studio](https://charlot-lang.dev/studio/) to compare engineering designs or [install the native CLI](./install.md) to run files and replay notebooks. Version 0.1.18 adds [multidimensional arrays](./reference/arrays.md). The handbook also covers [formula-based regression with R comparisons](./reference/parity.md#regression-models). Try [typed methods, loops and streaming sums](./reference/iteration.md). See [scientific computing coverage](./reference/parity.md).

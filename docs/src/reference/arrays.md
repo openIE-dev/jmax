@@ -1,5 +1,7 @@
 # Inspect multidimensional arrays
 
+> **JMax 0.1.18 can silently ignore indexed writes inside functions.** Avoid assignments such as `x[0] = 9` in functions. Recompute affected results using an explicit replacement value. [See the failing script](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
+
 Open [Receiver array in Studio](https://charlot-lang.dev/studio/?example=bands), or select **Files → Receiver array**. The input contains 24 simulated power readings in milliwatts. The axes represent three frequency bands, four times and two stations.
 
 ## Calibrate a receiver

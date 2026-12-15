@@ -1,0 +1,23 @@
+Rust 30cec185f425f064744ecf10c35b6fdf85494be1
+Web revision 6f612e54e21dc17de996ac0f6224a15daa57599e
+Public 24b804495649238d0bf5d68753cd8905b6583736
+a132005d4b589a2a49934d5995af284033202dabfcb0713b9245daaa5f3c5ff0  jmax_wasm_bg.wasm
+aae2690ab19b99e89df86eed0c3c4e45b825e8da766f35b7a95ed74323cdee94  examples/arrays/README.md
+c768f99afc76d1ca89a85eb1e95db2d50d081c5d2dbc6099935e5337d893c62f  examples/arrays/bands.jm
+aa7e76ebe40b4181d3cf8a760e381713aec59226d825d7d63dabfce7a78decc4  examples/arrays/reference.csv
+1b46662decd713b1119aefc0392f010c2d3c8eee66fd7d0402d49389adc350a4  examples/arrays/reference.jl
+2dcb023ae9184ab217c9aec479597d87e27f6b4f9fb2c5f3d108cb73fc9fb361  examples/arrays/verify.py
+jmax 0.1.18 / Julia 1.11.9
+PASS 60 inverses and 60 solves, maximum relative error or normalized residual 1.776e-15
+PASS WASM 47 fresh and repeated array scripts, 19 errors with recovery
+PASS WASM Julia values, ranks, masks, reductions and axis alignment
+d9cbbbb3f9870fb61436e3ce31e403d6da906cbb432f646ec5d390bd302251ad  jmax-0.1.18-x86_64-unknown-linux-gnu.tar.gz
+x86_64-unknown-linux-gnu PASS 47 array scripts against Julia, 19 rejections ad732bf4f0cc0eb4c6f5d047a6b47c3e1ddd77e8a2862b457f9dd9633f934268
+bdcf93bae27583588901432893fe1ea6a9f1e8d85d09aa5064fc8ae0b43112cb  jmax-0.1.18-aarch64-unknown-linux-gnu.tar.gz
+aarch64-unknown-linux-gnu PASS 47 array scripts against Julia, 19 rejections daf36046b312ffd32a345af4942bcb8ac158a50495332200b5603cc753f3ef22
+6d0837bd6640e9cbe35790fc546d6f22aceea84bac98903be7dbb1484be2eb39  jmax-0.1.18-aarch64-apple-darwin.tar.gz
+aarch64-apple-darwin PASS 47 array scripts against Julia, 19 rejections cf58b67c91cd8fb3eee2cb878edc3cd63aeb3a5bc2c9519d0def043f51d53445
+f5c0f276ee68316c7cba0a0252b7f8a47c7629fdd33403eaa585f2d66052b89d  jmax-0.1.18-x86_64-apple-darwin.tar.gz
+x86_64-apple-darwin PASS 47 array scripts against Julia, 19 rejections b39c31b66cf3299742884c36e2b5e841fc640405cda80b8f3eb62ebd719dad05
+62f46729e30333523e71cd175e707ce7d555d0a75bcb991a26b06a34024c8f89  jmax-0.1.18-x86_64-pc-windows-msvc.zip
+x86_64-pc-windows-msvc PASS 47 array scripts against Julia, 19 rejections 147290f106df49a03863c0225811c20a127e9676d38063aaba5a36feb2de8f2e

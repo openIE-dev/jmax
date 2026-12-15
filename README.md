@@ -1,5 +1,7 @@
 # JMax
 
+> **JMax 0.1.18 can silently ignore indexed writes inside functions.** Avoid assignments such as `x[0] = 9` in functions. Recompute affected results using an explicit replacement value. [See the failing script](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
+
 [Calibrate a receiver array](examples/arrays/) in JMax 0.1.18. Inspect one station at a time in [Studio](https://charlot-lang.dev/studio/?example=bands) and compare the results with Julia.
 
 [Solve a sparse network](examples/matrix/) in Studio or JMax 0.1.17. Inspect pivots, compare preconditioners and verify convergence against an independent reference.

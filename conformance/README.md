@@ -69,3 +69,11 @@ The full baseline is 0.1.16. The separate [matrix study](../examples/matrix/) on
 Keep the repository's examples/matrix directory alongside conformance. The checker uses the same numerical verifier as the downloadable study. It checks the input hashes, the Julia reference, native and WebAssembly outputs, four Studio captures, five distinct native binary receipts, archive checksums and the deployed kernel. The raw native sample is from Linux x86-64. The other platforms report their replay results and binary hashes. The Intel Mac binary ran under translation.
 
 When the next full baseline is ready, preserve this partial study, collect fresh evidence for each accepted outcome and include C05 through the normal results ledger. Never add the partial score to another release or carry a failed result forward.
+
+### Multidimensional arrays
+
+The [0.1.18 replay](partial/0.1.18/) includes B04 and 39 repeated checks. The [receiver study](../examples/arrays/) uses a pinned Julia 1.11.9 run. It covers rank zero, ranks one through six and a rank-16 case. The comparison requires exact values for the integer and binary-fraction fixtures, including empty output shapes. In particular a vector varies over the first dimension of a cube. Masking an integer grid tests whether interpolation accidentally crosses an equality boundary.
+
+Run the tracker from a checkout containing both examples/arrays and examples/matrix. The checker recomputes the comparison from native Linux and WebAssembly output, validates the platform binary hashes and archive receipts, checks both Studio deployments at both widths, and verifies every CSV coordinate against Julia. Intel macOS ran under translation. Indexed mutation and shared views remain separate in B05.
+
+The dashboard attributes each criterion to the newest accepted evidence from the full baseline and ordered partial releases. Missing required evidence stops publication. Explicit failures withdraw credit. The release history compares full baselines only. To qualify a new full release, replay the complete inventory, including the partial studies.

@@ -506,7 +506,7 @@ class Coverage(unittest.TestCase):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["C05"])
+                          if int(r["credit"]) != b["credit"]], ["B04", "C05"])
         row = next(r for r in rows if r["id"] == "C05")
         self.assertEqual(row["note"], "Verified on 0.1.17.")
         self.assertEqual(row["credit"], "1")
@@ -514,13 +514,57 @@ class Coverage(unittest.TestCase):
 
     def test_partial_release_cannot_double_count(self):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
-        newer = [r for r in rows if "Verified on 0.1.17." in r["note"]]
-        replay = score(self.base, self.base / "partial/0.1.17")[2]
-        self.assertEqual(len(newer), tally(replay)[0] + 1)
-        for row in newer:
-            self.assertTrue(all("/0.1.17/" in url for url in row["evidence"].split()))
-        self.assertEqual([r["id"] for r in newer if r["id"].startswith("C")],
-                         ["C01", "C02", "C03", "C04", "C05"])
+        verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
+        verified.add("C05")
+        for version in ("0.1.17","0.1.18"):
+            partial = score(self.base, self.base / "partial" / version)[2]
+            verified.update(r["id"] for r in partial if r["credit"])
+        self.assertEqual(verified, {r["id"] for r in rows if int(r["credit"])})
+        for row in rows:
+            if not int(row["credit"]):
+                continue
+            version = row["note"].split()[2].rstrip(".")
+            self.assertTrue(all(f"/{version}/" in url for url in row["evidence"].split()))
+        for key in ("C01","C02","C03","C04","C05","B04"):
+            self.assertIn(key, verified)
+        latest = {r["id"] for r in rows if "Verified on 0.1.18." in r["note"]}
+        self.assertEqual(latest, {r["id"] for r in partial if r["credit"]})
+
+    def alter_array(self, name, mutate):
+        from track import digest
+        manifest = self.base / "partial/0.1.18/baseline.json"
+        meta = json.loads(manifest.read_text())
+        p = self.base / "evidence" / meta["version"] / name
+        data = json.loads(p.read_text())
+        mutate(data)
+        p.write_text(json.dumps(data))
+        meta["files"][name] = digest(p)
+        manifest.write_text(json.dumps(meta))
+
+    def test_array_misaligned_broadcast(self):
+        self.alter_array("arrays-wasm.json", lambda d:
+                         d["broadcast2"]["result"]["array"]["values"].reverse())
+        with self.assertRaisesRegex(ValueError, "differs from Julia"):
+            render(self.base)
+
+    def test_array_rank_loss(self):
+        self.alter_array("arrays-native.json", lambda d:
+                         d["rankzero"]["result"]["array"].update(ndims=1,shape=[1]))
+        with self.assertRaisesRegex(ValueError, "differs from Julia"):
+            render(self.base)
+
+    def test_array_bad_csv_coordinate(self):
+        def corrupt(d):
+            item = d["live-390"]
+            item["csv"] = item["csv"].replace("0,0,0,2","1,0,0,2",1)
+        self.alter_array("arrays-browser.json", corrupt)
+        with self.assertRaisesRegex(ValueError, "coordinate"):
+            render(self.base)
+
+    def test_array_missing_capture(self):
+        self.alter_array("arrays-browser.json", lambda d:d.pop("web-1350"))
+        with self.assertRaisesRegex(ValueError, "viewport"):
+            render(self.base)
 
     def test_missing_replay_does_not_fall_back(self):
         p = self.base / "partial/0.1.17/results.json"

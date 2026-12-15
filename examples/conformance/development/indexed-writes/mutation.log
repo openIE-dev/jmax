@@ -1,0 +1,16 @@
+Julia 1.11.9
+alias [1, 9, 3, 4] copy [1, 2, 3, 4] view [9, 3, 4]
+write [1, 9, 7, 4]
+repeat [20, 9, 7, 30]
+overlap [20, 20, 9, 7]
+iteration [1, 8, 3]
+jmax 0.1.18
+mutate-array.jm
+rejected 1
+mutate.jm
+error: unsupported statement: Use local bindings and assignments in loop bodies
+error: unsupported statement: Use local bindings and assignments in loop bodies
+rejected 1
+write.jm
+error: parse error at 2:6: unexpected token: Eq
+rejected 1
