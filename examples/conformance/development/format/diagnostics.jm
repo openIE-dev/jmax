@@ -1,0 +1,8 @@
+fn   required( x:f64 )->f64:
+    assert   x>0.0,"positive input"
+    return  x
+
+fn   scale( x:f64 )->f64:
+    return  required(x)*1.25
+
+scale( -1.0 )

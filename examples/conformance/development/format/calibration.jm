@@ -1,0 +1,11 @@
+# %% Two calibrated inputs
+let   label="📡  keep # and \"quotes\""
+fn   calibrate( x:f64,gain:f64 )->f64:
+    assert  x>0.0,"nonpositive input"
+    return   x*gain
+
+# %% Two outputs
+let   gain=1.25e+0
+let west=|x|calibrate(x,gain)
+let east=|x|calibrate(x,0.75)
+[west(8.0),east(8.0),west(8.0)-east(8.0)] # seconds

@@ -1,0 +1,91 @@
+Debian 'dpkg-deb' package archive backend version 1.23.7 (amd64).
+a45b901d85c0f7ab108d0be73131fee070cbcceaaa397d26ca3252450a753879 jmax-0.1.33-x86_64-unknown-linux-gnu.tar.gz
+bd90eab1840b1937b43da51fc8bfc8801f9425682209465f218e0daf8594d3e8 jmax_0.1.33_amd64.deb
+e0c6c8485e14133a28543b8786d190417a5177c22f64319819d8574fe12bc33c jmax-0.1.33-aarch64-unknown-linux-gnu.tar.gz
+8a1880f988d79a6c4e086dca6b0c0b811b52c754404a1f6e746a7c51d6cb1e4e jmax_0.1.33_arm64.deb
+PASS 98 existing commands retain usage and long options. Added fmt.
+PASS 16 existing WebAssembly function declarations. Added format_module.
+c8052fd6dc1e5908c15cc8debd136967d2bf0a0e04638b27aae52ff41a23c54f  jmax_0.1.32_amd64.deb
+bd90eab1840b1937b43da51fc8bfc8801f9425682209465f218e0daf8594d3e8  jmax_0.1.33_amd64.deb
+a45b901d85c0f7ab108d0be73131fee070cbcceaaa397d26ca3252450a753879  jmax-0.1.33-x86_64-unknown-linux-gnu.tar.gz
+ubuntu:24.04 ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+Ubuntu 24.04.5 LTS amd64 new glibc 2.39
+PASS notices installed and 0.1.33 executable matches archive
+Installed jmax 0.1.33
+ada240ef90d914d466034fdb2f30aa14dbb2f95dcc9ae4b454170566dcd709b6  /usr/bin/jmax
+PASS proportional rows have rank 1
+PASS amd64 ubuntu:24.04 new replay and purge
+Ubuntu 24.04.5 LTS amd64 upgrade glibc 2.39
+Installed jmax 0.1.32
+PASS notices installed and 0.1.33 executable matches archive
+Installed jmax 0.1.33
+ada240ef90d914d466034fdb2f30aa14dbb2f95dcc9ae4b454170566dcd709b6  /usr/bin/jmax
+PASS proportional rows have rank 1
+Installed jmax 0.1.32
+PASS notices installed and 0.1.33 executable matches archive
+Installed jmax 0.1.33
+PASS amd64 ubuntu:24.04 rollback to 0.1.32 and return to 0.1.33 with identical executables and results
+PASS amd64 ubuntu:24.04 upgrade replay and purge
+debian:trixie debian@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+Debian GNU/Linux 13 (trixie) amd64 new glibc 2.41
+PASS notices installed and 0.1.33 executable matches archive
+Installed jmax 0.1.33
+ada240ef90d914d466034fdb2f30aa14dbb2f95dcc9ae4b454170566dcd709b6  /usr/bin/jmax
+PASS proportional rows have rank 1
+PASS amd64 debian:trixie new replay and purge
+Debian GNU/Linux 13 (trixie) amd64 upgrade glibc 2.41
+Installed jmax 0.1.32
+PASS notices installed and 0.1.33 executable matches archive
+Installed jmax 0.1.33
+ada240ef90d914d466034fdb2f30aa14dbb2f95dcc9ae4b454170566dcd709b6  /usr/bin/jmax
+PASS proportional rows have rank 1
+Installed jmax 0.1.32
+PASS notices installed and 0.1.33 executable matches archive
+Installed jmax 0.1.33
+PASS amd64 debian:trixie rollback to 0.1.32 and return to 0.1.33 with identical executables and results
+PASS amd64 debian:trixie upgrade replay and purge
+debian:bookworm debian@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+Debian GNU/Linux 12 (bookworm) amd64 new glibc 2.36
+PASS amd64 debian:bookworm rejected unmet libc6 dependency
+847882217143b39b98310ef6caf54086bff8fb932c39eb57351db176c9d34c03  jmax_0.1.32_arm64.deb
+8a1880f988d79a6c4e086dca6b0c0b811b52c754404a1f6e746a7c51d6cb1e4e  jmax_0.1.33_arm64.deb
+e0c6c8485e14133a28543b8786d190417a5177c22f64319819d8574fe12bc33c  jmax-0.1.33-aarch64-unknown-linux-gnu.tar.gz
+ubuntu:24.04 ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+Ubuntu 24.04.5 LTS arm64 new glibc 2.39
+PASS notices installed and 0.1.33 executable matches archive
+Installed jmax 0.1.33
+cbca66c6b94e14c401ed950d47a980a279c37031306103c1bd669844f9a74291  /usr/bin/jmax
+PASS proportional rows have rank 1
+PASS arm64 ubuntu:24.04 new replay and purge
+Ubuntu 24.04.5 LTS arm64 upgrade glibc 2.39
+Installed jmax 0.1.32
+PASS notices installed and 0.1.33 executable matches archive
+Installed jmax 0.1.33
+cbca66c6b94e14c401ed950d47a980a279c37031306103c1bd669844f9a74291  /usr/bin/jmax
+PASS proportional rows have rank 1
+Installed jmax 0.1.32
+PASS notices installed and 0.1.33 executable matches archive
+Installed jmax 0.1.33
+PASS arm64 ubuntu:24.04 rollback to 0.1.32 and return to 0.1.33 with identical executables and results
+PASS arm64 ubuntu:24.04 upgrade replay and purge
+debian:trixie debian@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+Debian GNU/Linux 13 (trixie) arm64 new glibc 2.41
+PASS notices installed and 0.1.33 executable matches archive
+Installed jmax 0.1.33
+cbca66c6b94e14c401ed950d47a980a279c37031306103c1bd669844f9a74291  /usr/bin/jmax
+PASS proportional rows have rank 1
+PASS arm64 debian:trixie new replay and purge
+Debian GNU/Linux 13 (trixie) arm64 upgrade glibc 2.41
+Installed jmax 0.1.32
+PASS notices installed and 0.1.33 executable matches archive
+Installed jmax 0.1.33
+cbca66c6b94e14c401ed950d47a980a279c37031306103c1bd669844f9a74291  /usr/bin/jmax
+PASS proportional rows have rank 1
+Installed jmax 0.1.32
+PASS notices installed and 0.1.33 executable matches archive
+Installed jmax 0.1.33
+PASS arm64 debian:trixie rollback to 0.1.32 and return to 0.1.33 with identical executables and results
+PASS arm64 debian:trixie upgrade replay and purge
+debian:bookworm debian@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+Debian GNU/Linux 12 (bookworm) arm64 new glibc 2.36
+PASS arm64 debian:bookworm rejected unmet libc6 dependency

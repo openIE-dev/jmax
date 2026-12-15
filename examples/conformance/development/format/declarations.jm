@@ -1,0 +1,9 @@
+import   engineering . receiver  as  rx
+type Gain=f64
+struct Reading:
+    value:f64
+    time:i64
+fn   amplify(x:f64,g:Gain)->f64:
+    return  x*g
+test "preserve  # references":
+    assert amplify(3.0,2.0)==6.0

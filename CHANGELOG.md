@@ -2,6 +2,12 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.33, 2026-12-15
+
+- Set explicit permissions on Linux packages. [Review package reconstruction, rollback and command compatibility](examples/conformance/0.1.33/).
+- Add [module formatting](examples/conformance/development/format/) to Studio and the CLI, including a source map, a check mode and one-step undo in the editor.
+- Support semicolon-separated matrix rows and correct source positions after multiline strings.
+
 ## 0.1.32, 2026-12-15
 
 - Fix silently skipped assertions inside functions. Recheck affected results from 0.1.31 with the [reproduction](examples/conformance/development/assertions/).

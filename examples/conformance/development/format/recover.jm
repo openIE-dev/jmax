@@ -1,0 +1,8 @@
+let mut v=[2.0,4.0]
+let value=try:
+    v[0]=99.0
+    raise "discard write"
+    0.0
+catch reason:
+    v[0]
+[v[0],v[1],value]
