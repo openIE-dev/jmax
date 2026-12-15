@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-6551a9d1.js";
+            window.path_to_searchindex_js = "../searchindex-0f013ce5.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3004ef0c.js"></script>
@@ -287,6 +287,7 @@ jmax notebook filter.jmnb --json
 <tbody>
 <tr><td><code>jmax linsolve</code></td><td>Solve A·x = b. A from matrix file, b from vector file</td></tr>
 <tr><td><code>jmax lusolve</code></td><td>Solve A·x = b by SPARSE DIRECT factorization: LU, or LDLᵀ/Cholesky with –spd. Exact, unlike the iterative solvers</td></tr>
+<tr><td><code>jmax linalg</code></td><td>Read a <a href="./parity.html#complex-matrices-and-least-squares">complex matrix JSON request</a> and return eigenpairs, pivoted QR or minimum-norm least squares.</td></tr>
 <tr><td><code>jmax svd</code></td><td>Singular values of a matrix (file: rows of numbers)</td></tr>
 <tr><td><code>jmax det</code></td><td>Determinant of a square matrix (file: rows of numbers)</td></tr>
 <tr><td><code>jmax rank</code></td><td>Numerical rank of a matrix file (via SVD)</td></tr>
@@ -482,6 +483,7 @@ jmax notebook filter.jmnb --json
 </code></pre>
 <h2 id="optimization-1"><a class="header" href="#optimization-1">Optimization</a></h2>
 <h3 id="jmax-minimize-f-x0"><a class="header" href="#jmax-minimize-f-x0"><code>jmax minimize "&lt;f&gt;" &lt;x0...&gt;</code></a></h3>
+<p>Use <code>--constraints "x^2+y^2&lt;=1" --json</code> for a <a href="./parity.html#checking-a-constrained-optimum">convergence report</a>. Inspect the exit code before using a candidate.</p>
 <p>Unconstrained minimization (gradient descent; –newton for the AD-Hessian Newton method).</p>
 <pre><code class="language-text">jmax minimize "(1-x)^2 + 100*(y-x^2)^2" -1.2 1 --newton
 </code></pre>
@@ -499,6 +501,7 @@ jmax notebook filter.jmnb --json
 </code></pre>
 <h2 id="differential-equations"><a class="header" href="#differential-equations">Differential Equations</a></h2>
 <h3 id="jmax-ode-dydt-y0"><a class="header" href="#jmax-ode-dydt-y0"><code>jmax ode "&lt;dy/dt&gt;" y0</code></a></h3>
+<p>For a <a href="./parity.html#sampling-a-trajectory-up-to-an-event">trajectory with dense output</a>, use <code>--method rk45</code> or <code>--method rosenbrock</code> with <code>--sample</code>, <code>--events</code> and <code>--json</code>.</p>
 <p>Integrate an ODE — adaptive Dormand-Prince RK45, or –stiff for an implicit solver with an AD Jacobian.</p>
 <pre><code class="language-text">jmax ode "1000*(cos(t) - y)" 2 --tf 1 --stiff
 </code></pre>
