@@ -1,0 +1,45 @@
+{
+  "schema": "jmax.notebook.v1",
+  "cells": [
+    {
+      "type": "md",
+      "source": "# Corridor Marker and spare\n\nPhysical qualification pending. This is a digital planning study. The released artifact covers the sign-back housing. The equipment service supplies a modeled assembly. Component ratings, fit, installation time, service and reserve require separate evidence.\n\nArchive SHA-256  7f9268b0e7a7b6470ed41463709bde03d73033a36fd2098dcf9a418afe7f9271\n\nHousing SHA-256  0a6e6b8c6fa5ee4e0c9d11cb07027fb77ce8649ef891745364d0686e8978148f"
+    },
+    {
+      "type": "code",
+      "source": "let housing_mm = [220.0, 140.0, 42.0]\nlet spare_reference_mm = housing_mm\nspare_reference_mm"
+    },
+    {
+      "type": "md",
+      "source": "## Geometry review\n\nBoth units reference the same digital drawing. Leave the field columns empty until an inspection. Nominal profiles are in millimetres."
+    },
+    {
+      "type": "code",
+      "source": "let inspection = read_csv(\"feature,nominal_mm,primary_mm,spare_mm\\nwidth,220.0,,\\nheight,140.0,,\\ndepth,42.0,,\\nrear diameter (8),7.0,,\\nside +X diameter (2),16.2,,\\nside -X diameter (1),12.4,,\")\ninspection"
+    },
+    {
+      "type": "md",
+      "source": "## Planning bill of materials\n\nEach line counts one assembly per model. Mounting hardware, storage sizing, part numbers and purchasing approval remain open. One primary and one cold spare require two assembly sets."
+    },
+    {
+      "type": "code",
+      "source": "let bom = read_csv(\"id,assembly,primary,spare,total\\nchassis_main,Corridor Marker Housing (CNC 6061-T6 Anodized Aluminum),1,1,2\\ncarrier_4l,4L Rail-Gate Carrier PCB (JLC04161H),1,1,2\\nte_core,TE-Core C3 Pro Mezzanine Module,1,1,2\\nsolar_harvest,Monocrystalline Solar & dT Harvester,1,1,2\\nrf_bulkhead,50-Ohm RF Bulkhead (Dual 12 dBi Road-Axis Yagi + Omni),1,1,2\\nheatsink_fins,Passive Conduction / Radiative Fins,1,1,2\\npod_wx,Modular TE-Pod: pod_wx,1,1,2\\npod_radar,Modular TE-Pod: pod_radar,1,1,2\")\nbom"
+    },
+    {
+      "type": "md",
+      "source": "## Active energy\n\nThe model uses 25 °C, a 350 mW base allowance, a 5.5 W C3 Pro, an 85 mW weather pod and a 240 mW radar pod. Change the hours below. The result is [active W, demand Wh] for one active unit. The spare stays off. No generation or autonomy is assumed."
+    },
+    {
+      "type": "code",
+      "source": "let hours = 24.0\nlet active_mw = [350, 5500, 85, 240]\nlet active_w = sum(active_mw) / 1000.0\n[active_w,active_w * hours]"
+    },
+    {
+      "type": "md",
+      "source": "## Installation and replacement checklist\n\nUse the approved fixture and owner procedures. No step records a completed installation or a measurement."
+    },
+    {
+      "type": "code",
+      "source": "let review = read_csv(\"stage,check,status,evidence\\nReview,\\\"Record the site owner and approved fixture, drawing revision, instrument, date and evidence reference.\\\",pending,\\nAcceptance,\\\"Agree on the service, outage limit, swap limit and energy reserve. Four minutes is a design target only.\\\",pending,\\nInventory,Record distinct primary and spare IDs. Verify each part and the approved software revision against owner records.,pending,\\nPrimary,Compare the housing and opening measurements against the approved drawing. Record exceptions.,pending,\\nSpare,Repeat the independent measurements and interface review for the spare.,pending,\\nInstallation,Use the owner-approved installation procedure on the approved fixture. Record installer sign-off.,pending,\\nBaseline,Record a timestamped weather reading and its arrival at the local receiver. Leave unavailable evidence blank.,pending,\\nReplacement,\\\"Use the approved swap procedure. Record the start, service interruption, restoration and any failed attempts.\\\",pending,\\nRecovery,Check a fresh weather reading and local delivery after the swap. Record reserve and exceptions.,pending,\\nRollback,\\\"If acceptance fails, follow the owner recovery plan and record the outcome separately.\\\",pending,\\nDisposition,Retain every observation and request independent review before field use.,pending,\")\nreview"
+    }
+  ]
+}
