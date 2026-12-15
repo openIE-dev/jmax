@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-3710e699.js";
+            window.path_to_searchindex_js = "../searchindex-b4490a9c.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-cb199753.js"></script>
+        <script src="../toc-fb214a85.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -263,7 +263,12 @@ bracketing or starting guesses — as the real eigenvalues of the function’s
 Chebyshev <em>colleague matrix</em> (the chebfun approach), which is what makes it
 robust for closely spaced or many roots.</p>
 <h2 id="matrix-decompositions"><a class="header" href="#matrix-decompositions">Matrix decompositions</a></h2>
-<p>On top of the core <code>det</code>, <code>inv</code>, <code>solve</code>, <code>eig</code>, <code>svd</code>, <code>rank</code>, and <code>pinv</code>:</p>
+<p>Use the native evaluator for these matrix decompositions. In JMax 0.1.16,
+<code>jmax eval 'qr([[4.0,1.0],[1.0,3.0]])'</code> returns R. The script interpreter
+and the browser kernel tested on 2026-12-15 reject <code>qr</code>, <code>chol</code> and
+<code>cholesky</code> as unknown functions. An unused binding can go unevaluated.
+Check the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/linear-algebra">worked example</a>
+to inspect factors directly.</p>
 <div class="table-wrapper">
 <table>
 <thead>

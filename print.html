@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-3710e699.js";
+            window.path_to_searchindex_js = "searchindex-b4490a9c.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-cb199753.js"></script>
+        <script src="toc-fb214a85.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -526,10 +526,11 @@ A[::2,1:]
 <p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance">reference suite</a> checks exact values and nested shapes after accounting for the distinct vector conventions. A zero-row result serializes as <code>[]</code> and carries no column count in that representation. A three-row result with no columns serializes as <code>[[],[],[]]</code>. Do not infer the missing column count from an empty JSON array. Higher ranks, logical masks, view aliasing and indexed assignment have separate <a href="#track-b">acceptance criteria</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="built-in-functions"><a class="header" href="#built-in-functions">Built-in functions</a></h1>
-<p>Every function below is built into the <code>jmax</code> binary — no packages to
-install. They run identically in the <a href="https://play.charlot-lang.dev">browser playground</a>,
-the CLI, and the Rust library. This page mirrors
-<a href="https://docs.charlot-lang.dev">docs.charlot-lang.dev</a>.</p>
+<p>JMax has several evaluation paths. A function can be available in native
+<code>jmax eval</code> before scripts, the <a href="https://charlot-lang.dev/studio/">browser</a>
+or the Rust library expose the same operation. See <a href="#scientific-computing-coverage">measured coverage</a>
+for tested cases and <a href="#matrix-decompositions">matrix decompositions</a>
+for the factor outputs.</p>
 <h2 id="linear-algebra"><a class="header" href="#linear-algebra">Linear Algebra</a></h2>
 <div class="table-wrapper">
 <table>
@@ -540,9 +541,9 @@ the CLI, and the Rust library. This page mirrors
 <tr><td><code>A * B</code></td><td>Matrix multiply. Use * operator on matrices.</td></tr>
 <tr><td><code>A \ b</code></td><td>Solve linear system Ax = b. NxN via LU decomposition.</td></tr>
 <tr><td><code>eig(A)</code></td><td>Eigenvalues of a symmetric matrix via QR algorithm.</td></tr>
-<tr><td><code>svd(A)</code></td><td>Singular values via eigendecomposition of A’A.</td></tr>
-<tr><td><code>qr(A)</code></td><td>QR decomposition via Gram-Schmidt.</td></tr>
-<tr><td><code>cholesky(A)</code></td><td>Cholesky decomposition. A must be symmetric positive definite.</td></tr>
+<tr><td><code>svd(A)</code></td><td>Singular values. Scripts and WebAssembly use a one-sided Jacobi iteration.</td></tr>
+<tr><td><code>qr(A)</code></td><td>Upper factor R in native <code>jmax eval</code>.</td></tr>
+<tr><td><code>cholesky(A)</code></td><td>Lower factor in native <code>jmax eval</code>. A must be symmetric positive definite.</td></tr>
 <tr><td><code>inv(A)</code></td><td>Matrix inverse. Singular or rectangular inputs produce an error.</td></tr>
 <tr><td><code>det(A)</code></td><td>Determinant via LU decomposition.</td></tr>
 <tr><td><code>trace(A)</code></td><td>Sum of diagonal elements.</td></tr>
@@ -1285,6 +1286,39 @@ jmax-pkg run copy catalog/trust.json "$engine"
 <p>Use the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/packages#publish-and-update">publisher guide and replay tests</a> to create a key, publish a JMax source library and authorize its name. Each run checks the locally provided policy and the signed artifacts. Deliver policy updates independently of project bundles. Keep offline machines current with revocations. Only run trusted code.</p>
 <p>An update keeps one previous lock. If a release is withdrawn, run <code>jmax-pkg rollback canopy catalog/trust.json "$engine"</code>. Rollback revalidates the previous graph before activating it. The checks cover source extensions in local registries. Native plugin loading and language-level module dispatch remain separate work.</p>
 <div style="break-before: page; page-break-before: always;"></div>
+<h1 id="profile-a-cell-or-script"><a class="header" href="#profile-a-cell-or-script">Profile a cell or script</a></h1>
+<p>Use <strong>Profile</strong> in <a href="https://charlot-lang.dev/notebook/">Notebook</a> or in the active code file in <a href="https://charlot-lang.dev/studio/">Studio</a>. A comparison runs in its own browser worker. It leaves the workspace, calculations and visible outputs alone.</p>
+<h2 id="follow-a-calculation"><a class="header" href="#follow-a-calculation">Follow a calculation</a></h2>
+<ol>
+<li>Download <a href="https://raw.githubusercontent.com/openIE-dev/jmax/main/examples/profiling/solar.jmnb">solar.jmnb</a> and open it in Notebook. Use a new tab if you have unsaved edits. The data are synthetic.</li>
+<li>Select <strong>Profile</strong>, leave all cells selected and choose <strong>Compare runs</strong>. The table includes cells 2, 3 and 4. Cell 1 is prose. Cell 3 has its own <code>fn main()</code> and cannot supply values to cell 4.</li>
+<li>Inspect cell 4. <strong>Fresh</strong> runs the prefix that creates the vector, squares it and multiplies its mean by the gain. Sort by <strong>Bytes</strong> to find vector work such as <code>elem_mul</code>. <strong>Repeat</strong> runs the same source in the same worker. Look at reused bindings and the remaining operations. A cached expression can disappear from the graph.</li>
+<li>Open <a href="https://raw.githubusercontent.com/openIE-dev/jmax/main/examples/profiling/solar.jm">solar.jm</a> in Studio and repeat. A line starting with <code># %%</code> starts a new section. Each row includes earlier sections. Adding row times would count earlier work more than once.</li>
+<li>Export <strong>CSV</strong> for a spreadsheet or <strong>JSON</strong> for the graph detail. Compare the source, kernel and result fingerprints before attributing a difference to a code change.</li>
+</ol>
+<p>Each fresh pass clears the calculation cache. Library loading and worker startup are outside the timing window. A standalone main can bypass reuse. A repeat can be slower. Repeat the experiment under comparable conditions to assess variability. Stop cancels the worker. If a pair fails or the result, variables or figures change, fix the source or select a smaller scope and run again.</p>
+<h2 id="read-the-numbers"><a class="header" href="#read-the-numbers">Read the numbers</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Field</th><th>Interpretation</th></tr>
+</thead>
+<tbody>
+<tr><td>Elapsed</td><td>Browser monotonic time during the instrumented workspace evaluation, including tracing overhead. A zero reading is below clock resolution.</td></tr>
+<tr><td>Self time</td><td>Time attributed to the active graph node, excluding its children and trace bookkeeping. Graph, function and node index identify a row. Visits count actual evaluations.</td></tr>
+<tr><td>Allocations and bytes</td><td>Successful Wasm allocation requests including the full new size of each reallocation. These measure traffic. They cannot estimate peak live memory, JavaScript heap size or GPU memory.</td></tr>
+<tr><td>Other</td><td>Work outside graph nodes, including preparation and result handling, plus omitted nodes. For each counter, displayed rows plus other reconcile to the recorded total.</td></tr>
+<tr><td>Coverage</td><td>At most 16,384 distinct graph nodes are tracked. JSON reports dropped visits and omitted nodes. The table ranks up to 64 nodes retained by self time. Sorting changes only their order.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="record-energy-honestly"><a class="header" href="#record-energy-honestly">Record energy honestly</a></h2>
+<p>By default energy is unavailable. To explore a scenario, enter a positive average power in watts and its source before running. The estimate is watts times elapsed seconds. For example, a 20 W assumption over 50 ms gives 1 J. A zero clock reading cannot support an estimate.</p>
+<p>For external data, download <strong>Meter template</strong> after a comparison. Match the instrument window to each UTC start and elapsed time. Record the instrument, measurement boundary and integrated joules for every pass. Keep identifying columns unchanged. If the instrument cannot resolve individual runs, leave the values unavailable. <strong>Import readings</strong> accepts the set together or preserves all previous values. External entries are user supplied. The browser cannot attest to instrument calibration, isolation or clock alignment.</p>
+<p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/profiling">example and checks</a> include simulated readings only. For native package dispatch and timing see <a href="#compose-two-packages-and-measure-dispatch">Typed packages and profiling</a>.</p>
+<h2 id="compare-several-exports-offline"><a class="header" href="#compare-several-exports-offline">Compare several exports offline</a></h2>
+<p>Run <a href="https://github.com/openIE-dev/jmax/blob/main/examples/profiling/compare.py">compare.py</a> with two or more independent JSON files from the same experiment. It checks the kernel, source, results and energy basis before reporting medians and median absolute deviations by pass. A repeated run ID is rejected. A reading below clock resolution suppresses the time summary for that pass.</p>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="compose-two-packages-and-measure-dispatch"><a class="header" href="#compose-two-packages-and-measure-dispatch">Compose two packages and measure dispatch</a></h1>
 <p>How much does the power delivered by a solar installation change when both the panel output and inverter efficiency vary? A dual number stores a value and its derivative. One pass through the calculation gives the net power and its sensitivity to a normalized input.</p>
 <p>This simulated study uses two local packages. The first defines a dual number, multiplication and addition. The second uses those operations in three overloads of the same function. JMax calls them through named functions. Julia defines a Number subtype and overloads arithmetic operators.</p>
@@ -1424,7 +1458,7 @@ python3 compare.py export measurements
 <p>The <a href="#scientific-computing-coverage">scientific coverage page</a> records numerical details and reproducible comparisons. The <a href="#jmax-completion-tracker">tracker</a> is the authoritative list of acceptance decisions.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="jmax-completion-tracker"><a class="header" href="#jmax-completion-tracker">JMax completion tracker</a></h1>
-<p><strong>55.8% verified</strong> · 67 of 120 criteria · 53 remaining · JMax 0.1.16 · 2026-12-15</p>
+<p><strong>56.7% verified</strong> · 68 of 120 criteria · 52 remaining · JMax 0.1.16 · 2026-12-15</p>
 <p><a href="reference/dashboard.html">Interactive dashboard</a> · <a href="#jmax-completion-blueprint">Blueprint</a> · <a href="reference/completion.csv">Download CSV</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/conformance">Scope and evidence</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance">Reproduce numerical comparisons</a></p>
 <p>Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.</p>
 <h2 id="release-history"><a class="header" href="#release-history">Release history</a></h2>
@@ -1454,6 +1488,7 @@ python3 compare.py export measurements
 <tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.16">0.1.16</a> · <a href="https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.1.0">pkg-v0.1.0</a></td><td style="text-align: right">65/120</td><td style="text-align: right">54.2%</td><td><a href="#track-s">S01</a>, <a href="#track-s">S02</a></td><td>—</td></tr>
 <tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.16">0.1.16</a> · <a href="https://github.com/openIE-dev/jmax/releases/tag/sdk-v0.1.0">sdk-v0.1.0</a></td><td style="text-align: right">66/120</td><td style="text-align: right">55%</td><td><a href="#track-s">S04</a></td><td>—</td></tr>
 <tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.16">0.1.16</a> · <a href="https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0">pkg-v0.2.0</a></td><td style="text-align: right">67/120</td><td style="text-align: right">55.8%</td><td><a href="#track-s">S03</a></td><td>—</td></tr>
+<tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.16">0.1.16</a></td><td style="text-align: right">68/120</td><td style="text-align: right">56.7%</td><td><a href="#track-k">K04</a></td><td>—</td></tr>
 </tbody>
 </table>
 </div>
@@ -1466,7 +1501,7 @@ python3 compare.py export measurements
 </thead>
 <tbody>
 <tr><td>1 · Foundations</td><td style="text-align: right">13/25</td><td style="text-align: right">52%</td></tr>
-<tr><td>2 · Scientific workflows</td><td style="text-align: right">30/50</td><td style="text-align: right">60%</td></tr>
+<tr><td>2 · Scientific workflows</td><td style="text-align: right">31/50</td><td style="text-align: right">62%</td></tr>
 <tr><td>3 · Extension and scale</td><td style="text-align: right">19/30</td><td style="text-align: right">63.3%</td></tr>
 <tr><td>4 · Customer studies</td><td style="text-align: right">5/10</td><td style="text-align: right">50%</td></tr>
 <tr><td>5 · Independent acceptance</td><td style="text-align: right">0/5</td><td style="text-align: right">0%</td></tr>
@@ -1490,7 +1525,7 @@ python3 compare.py export measurements
 <tr><td><a href="#track-h">H · Computer algebra</a></td><td>Mathematica · Octave</td><td style="text-align: right">2/5</td><td style="text-align: right">40%</td></tr>
 <tr><td><a href="#track-i">I · Proof and reasoning</a></td><td>Lean · Aeneas · Charon</td><td style="text-align: right">4/5</td><td style="text-align: right">80%</td></tr>
 <tr><td><a href="#track-j">J · AI scientific assistant</a></td><td>MCP · JMax</td><td style="text-align: right">1/5</td><td style="text-align: right">20%</td></tr>
-<tr><td><a href="#track-k">K · Studio and debugging</a></td><td>MATLAB · Julia · RStudio</td><td style="text-align: right">1/5</td><td style="text-align: right">20%</td></tr>
+<tr><td><a href="#track-k">K · Studio and debugging</a></td><td>MATLAB · Julia · RStudio</td><td style="text-align: right">2/5</td><td style="text-align: right">40%</td></tr>
 <tr><td><a href="#track-l">L · Notebooks and reports</a></td><td>Mathematica · Jupyter · Quarto</td><td style="text-align: right">4/5</td><td style="text-align: right">80%</td></tr>
 <tr><td><a href="#track-m">M · Visualization</a></td><td>Makie · MATLAB · ggplot2</td><td style="text-align: right">2/5</td><td style="text-align: right">40%</td></tr>
 <tr><td><a href="#track-n">N · Signals and communications</a></td><td>MATLAB · Octave</td><td style="text-align: right">5/5</td><td style="text-align: right">100%</td></tr>
@@ -1609,13 +1644,13 @@ python3 compare.py export measurements
 <li><strong>J05 · Open · 0%</strong> — Score a versioned set of unseen scientific tasks against reference answers with independent execution and failure analysis.</li>
 </ul>
 <p><a id="track-k"></a></p>
-<h3 id="k--studio-and-debugging--20"><a class="header" href="#k--studio-and-debugging--20">K · Studio and debugging — 20%</a></h3>
+<h3 id="k--studio-and-debugging--40"><a class="header" href="#k--studio-and-debugging--40">K · Studio and debugging — 40%</a></h3>
 <p>Phase 2 · Inputs from <a href="#track-a">A</a> · <a href="#workstreams">All workstreams</a></p>
 <ul>
 <li><strong>K01 · Verified · 100%</strong> — Check failed edits preserve prior state, independent branches agree with fresh runs and changed dependencies invalidate cached results.  <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/native.txt#L969">native.txt</a></li>
 <li><strong>K02 · Open · 0%</strong> — Run completion, type hints, help, rename, jump to definition and diagnostics on a multi-file project with Unicode paths.</li>
 <li><strong>K03 · Open · 0%</strong> — Step through functions with conditional breakpoints, call stack, watches and variable inspection. Recover from a runtime failure.</li>
-<li><strong>K04 · Open · 0%</strong> — Profile time, allocations, energy provenance and graph hotspots per cell with an exportable comparison.</li>
+<li><strong>K04 · Verified · 100%</strong> — Profile time, allocations, energy provenance and graph hotspots per cell with an exportable comparison.  <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/profile-8530533018db.json#L9">Cell measurements</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/profile-8530533018db.log#L15">Kernel and trace checks</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/web-8530533018db.txt#L18">Candidate tests</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/live-8530533018db.txt#L18">Production tests</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/site-8530533018db.log#L34">Deployed files</a></li>
 <li><strong>K05 · Open · 0%</strong> — Verify keyboard-only editing, screen reader labels, high contrast, zoom, small screens, offline restore and crash recovery.</li>
 </ul>
 <p><a id="track-l"></a></p>
@@ -2269,7 +2304,12 @@ bracketing or starting guesses — as the real eigenvalues of the function’s
 Chebyshev <em>colleague matrix</em> (the chebfun approach), which is what makes it
 robust for closely spaced or many roots.</p>
 <h2 id="matrix-decompositions"><a class="header" href="#matrix-decompositions">Matrix decompositions</a></h2>
-<p>On top of the core <code>det</code>, <code>inv</code>, <code>solve</code>, <code>eig</code>, <code>svd</code>, <code>rank</code>, and <code>pinv</code>:</p>
+<p>Use the native evaluator for these matrix decompositions. In JMax 0.1.16,
+<code>jmax eval 'qr([[4.0,1.0],[1.0,3.0]])'</code> returns R. The script interpreter
+and the browser kernel tested on 2026-12-15 reject <code>qr</code>, <code>chol</code> and
+<code>cholesky</code> as unknown functions. An unused binding can go unevaluated.
+Check the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/linear-algebra">worked example</a>
+to inspect factors directly.</p>
 <div class="table-wrapper">
 <table>
 <thead>

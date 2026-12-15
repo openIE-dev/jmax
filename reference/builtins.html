@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-3710e699.js";
+            window.path_to_searchindex_js = "../searchindex-b4490a9c.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-cb199753.js"></script>
+        <script src="../toc-fb214a85.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,10 +181,11 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="built-in-functions"><a class="header" href="#built-in-functions">Built-in functions</a></h1>
-<p>Every function below is built into the <code>jmax</code> binary — no packages to
-install. They run identically in the <a href="https://play.charlot-lang.dev">browser playground</a>,
-the CLI, and the Rust library. This page mirrors
-<a href="https://docs.charlot-lang.dev">docs.charlot-lang.dev</a>.</p>
+<p>JMax has several evaluation paths. A function can be available in native
+<code>jmax eval</code> before scripts, the <a href="https://charlot-lang.dev/studio/">browser</a>
+or the Rust library expose the same operation. See <a href="./parity.html">measured coverage</a>
+for tested cases and <a href="./numerics.html#matrix-decompositions">matrix decompositions</a>
+for the factor outputs.</p>
 <h2 id="linear-algebra"><a class="header" href="#linear-algebra">Linear Algebra</a></h2>
 <div class="table-wrapper">
 <table>
@@ -195,9 +196,9 @@ the CLI, and the Rust library. This page mirrors
 <tr><td><code>A * B</code></td><td>Matrix multiply. Use * operator on matrices.</td></tr>
 <tr><td><code>A \ b</code></td><td>Solve linear system Ax = b. NxN via LU decomposition.</td></tr>
 <tr><td><code>eig(A)</code></td><td>Eigenvalues of a symmetric matrix via QR algorithm.</td></tr>
-<tr><td><code>svd(A)</code></td><td>Singular values via eigendecomposition of A’A.</td></tr>
-<tr><td><code>qr(A)</code></td><td>QR decomposition via Gram-Schmidt.</td></tr>
-<tr><td><code>cholesky(A)</code></td><td>Cholesky decomposition. A must be symmetric positive definite.</td></tr>
+<tr><td><code>svd(A)</code></td><td>Singular values. Scripts and WebAssembly use a one-sided Jacobi iteration.</td></tr>
+<tr><td><code>qr(A)</code></td><td>Upper factor R in native <code>jmax eval</code>.</td></tr>
+<tr><td><code>cholesky(A)</code></td><td>Lower factor in native <code>jmax eval</code>. A must be symmetric positive definite.</td></tr>
 <tr><td><code>inv(A)</code></td><td>Matrix inverse. Singular or rectangular inputs produce an error.</td></tr>
 <tr><td><code>det(A)</code></td><td>Determinant via LU decomposition.</td></tr>
 <tr><td><code>trace(A)</code></td><td>Sum of diagonal elements.</td></tr>
