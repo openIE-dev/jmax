@@ -1,6 +1,8 @@
+> **Historical reproduction for 0.1.18 and 0.1.19.** JMax 0.1.20 supports indexed assignment, including the original function below. Use the [current study](../../../arrays/) to verify the corrected outputs. The verifier in this directory deliberately requires 0.1.19.
+
 # Assignment checks in 0.1.19
 
-In this directory, run `python3 verify_writes.py "$(command -v jmax)"`. Each invalid assignment inside a function must report an error and produce no value. The checks exercise an element, a compound update, a slice and a field. Ordinary scalar assignment must still return 9 in a script and in both notebook modes. A successful check confirms error reporting. Indexed mutation, views and aliasing remain open.
+In this directory, run `python3 verify_writes.py "$(command -v jmax)"`. Each invalid assignment inside a function must report an error and produce no value. The checks exercise an element, a compound update, a slice and a field. Ordinary scalar assignment must still return 9 in a script and in both notebook modes. A successful check confirms error reporting. At 0.1.19, indexed mutation, views and aliasing remained open.
 
 ## Indexed assignment in 0.1.18
 

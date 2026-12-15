@@ -2,6 +2,12 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.20, 2026-12-15
+
+- Write through an index, a slice or a vector of destinations. Overlapping writes read a snapshot and repeated destinations use the last supplied value.
+- Bind shared views explicitly with `view`. Ordinary assignments and slices preserve independent values. Vector loops read snapshots by default and support `live` for updates during iteration.
+- [Repair readings in Studio](https://charlot-lang.dev/studio/?example=repair) and [replay the Julia and GNU Octave comparisons](examples/arrays/). Recompute affected 0.1.18 functions.
+
 ## 0.1.19, 2026-12-15
 
 - Functions now report unsupported assignment targets. In 0.1.18 an indexed write could appear to succeed and leave the old value in place. Recompute affected results with an explicit replacement value.

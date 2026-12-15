@@ -26,7 +26,7 @@ while n < 4:
 n
 ```
 
-This returns 4. Define each accumulator before the loop. The current loop body accepts local bindings and assignments to named variables. Nested statements, conditional branches within the body, `break`, `continue`, indexed assignments and early returns are unsupported. Use the filter in a comprehension for conditional selection.
+This returns 4. Define each accumulator before the loop. Loop bodies accept local bindings, assignments, indexed updates and conditional branches. A normal vector loop reads a snapshot. [Use live iteration](./arrays.md#choose-what-a-loop-sees) to observe changes to upcoming elements. Nested loops, `break`, `continue` and early returns remain unsupported.
 
 ## Iterate without creating an input vector
 

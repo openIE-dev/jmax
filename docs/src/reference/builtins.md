@@ -214,3 +214,13 @@ An empty vector, nested matrix, scalar operand, nonfinite sample or nonfinite re
 | `convert(v, from, to)` | Dimensional unit conversion with compound units and metric prefixes. |
 | `Quantity{value, dim}` | Dimension-tracked arithmetic (SI base dimensions). |
 
+
+## Array updates
+
+See [copies, views and writes](./arrays.md#copies-views-and-writes) for usage and bounds.
+
+| Form | Meaning |
+|---|---|
+| `copy(x)` | Take a snapshot of the current value. |
+| `let v = view(x[1:])` | Share updates with a named array over the selected positions. |
+| `for y in live(x):` | Read the current value at each step of a fixed-length vector loop. |
