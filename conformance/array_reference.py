@@ -21,10 +21,10 @@ def validate_arrays(base, meta, logs, load, digest):
           "Mismatched array build")
     for name in ("bands.jm", "reference.jl", "reference.csv", "verify.py"):
         check(digest(source / name) + "  examples/arrays/" + name in lines, "Array study changed")
-    if version == "0.1.20":
-        replay = source / "verify_020.py"
-        check(replay.read_bytes() == (source / "verify.py").read_bytes().replace(b"0.1.18", b"0.1.20")
-              and digest(replay) + "  examples/arrays/verify_020.py" in lines, "Array replay changed")
+    if version in ("0.1.20", "0.1.21"):
+        replay = source / f"verify_0{version.split('.')[-1]}.py"
+        check(replay.read_bytes() == (source / "verify.py").read_bytes().replace(b"0.1.18", version.encode())
+              and digest(replay) + "  examples/arrays/" + replay.name in lines, "Array replay changed")
     if version == "0.1.19":
         replay = source / "verify_019.py"
         check(replay.read_bytes() == (source / "verify.py").read_bytes().replace(b"0.1.18", b"0.1.19")
@@ -87,7 +87,7 @@ def validate_arrays(base, meta, logs, load, digest):
 def validate_updates(base, meta, logs, load, digest):
     check = verify.check
     version = meta["version"]
-    check(version == "0.1.20", "Unreviewed indexed assignment release")
+    check(version in ("0.1.20", "0.1.21"), "Unreviewed indexed assignment release")
     path = base / "evidence" / version
     lines = logs["arrays.log"]
     for name in ("updates.jl", "updates.m", "updates.txt", "repair.jm", "verify_writes.py"):
@@ -95,7 +95,11 @@ def validate_updates(base, meta, logs, load, digest):
     check(logs["comparisons.txt"] == (source / "updates.txt").read_text().splitlines(),
           "Mutation reference changed")
     script = source / "verify_writes.py"
-    writes = [digest(script) + "  examples/arrays/verify_writes.py"]
+    if version == "0.1.21":
+        expected = script.read_bytes().replace(b"0.1.20", version.encode())
+        script = source / "verify_writes_021.py"
+        check(script.read_bytes() == expected, "Update replay changed")
+    writes = [digest(script) + "  examples/arrays/" + script.name]
     for target in ("x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "aarch64-apple-darwin",
                    "x86_64-apple-darwin", "x86_64-pc-windows-msvc"):
         binary = next(row.split()[-1] for row in lines if row.startswith(target+" PASS 47 array scripts"))
@@ -126,3 +130,35 @@ def validate_updates(base, meta, logs, load, digest):
             check(capture["name"] == field and capture["type"]=="ndarray" and
                   capture["array"] == dict(ndims=len(dims),shape=dims,order="column-major",values=expected),
                   "Receiver repair differs from Julia")
+
+
+def validate_stations(base, meta, logs, load, digest):
+    check = verify.check
+    check(meta["version"] == "0.1.21", "Unreviewed telemetry release")
+    path = base / "evidence" / meta["version"]
+    folder = source.parent / "stations"
+    files = ("readings.csv", "stations.csv", "reference.R", "reference.txt")
+    expected = [digest(folder / name) + "  " + name for name in files]
+    reference = (folder / "reference.txt").read_text().splitlines()
+    check(logs["station-r.log"] == expected + reference, "R reference or station inputs changed")
+    names = sorted((*files, "README.md", "stations.jm", "verify_stations.py"))
+    receipts = [digest(folder / name) + "  examples/stations/" + name for name in names]
+    for target in ("x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "aarch64-apple-darwin",
+                   "x86_64-apple-darwin", "x86_64-pc-windows-msvc"):
+        binary = next(row.split()[-1] for row in logs["arrays.log"] if row.startswith(target+" PASS 47 array scripts"))
+        receipts.append(target+" PASS station telemetry against R, 12 invalid inputs "+binary)
+    check(logs["stations.log"] == receipts, "Station study or platform mismatch")
+    spec = spec_from_file_location("station_verifier", folder / "verify_stations.py")
+    study = module_from_spec(spec)
+    spec.loader.exec_module(study)
+    check(len(study.INVALID) == 12, "Station rejection coverage changed")
+    for mode in ("native", "wasm"):
+        study.validate(load(path / f"station-{mode}.json"))
+    captures = load(path / "station-browser.json")
+    check(set(captures) == {"web-390", "web-1350", "live-390", "live-1350"}, "Missing station viewport")
+    for name, report in captures.items():
+        stage, width = name.split("-")
+        log = logs[f'{stage}-{meta["web"][:12]}.txt']
+        marker = f"PASS telemetry {width} dates, levels, joins, windows, pivot and exports"
+        check(log.count(marker) == 1 and report["kernel"] == meta["kernel"], "Station browser build mismatch")
+        study.validate_tables(report["telemetry"], report["files"])

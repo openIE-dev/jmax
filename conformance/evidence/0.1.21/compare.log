@@ -1,0 +1,6 @@
+jmax 0.1.21
+Rscript (R) version 4.5.2 (2025-10-31)
+GNU Octave (x86_64-pc-linux-gnu) version 11.1.0
+PASS R 30/30 cases, maximum scaled absolute error 6.521e-16
+PASS Octave 39/39 cases, maximum scaled absolute error 5.246e-15
+PASS Octave selections 19/19 exact values and nested shapes

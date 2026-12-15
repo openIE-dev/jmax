@@ -506,9 +506,9 @@ class Coverage(unittest.TestCase):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["B04", "B05", "C05"])
+                          if int(r["credit"]) != b["credit"]], ["B04", "B05", "C05", "E02"])
         assignment = next(r for r in rows if r["id"] == "B05")
-        self.assertEqual(assignment["note"], "Verified on 0.1.20.")
+        self.assertEqual(assignment["note"], "Verified on 0.1.21.")
         self.assertIn("mutation-native.json", assignment["evidence"])
         self.assertIn("mutation-wasm.json", assignment["evidence"])
         self.assertIn("mutation-browser.json", assignment["evidence"])
@@ -521,7 +521,7 @@ class Coverage(unittest.TestCase):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
         verified.add("C05")
-        for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20"):
+        for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
         self.assertEqual(verified, {r["id"] for r in rows if int(r["credit"])})
@@ -530,9 +530,9 @@ class Coverage(unittest.TestCase):
                 continue
             version = row["note"].split()[2].rstrip(".")
             self.assertTrue(all(f"/{version}/" in url for url in row["evidence"].split()))
-        for key in ("C01","C02","C03","C04","C05","B04","B05"):
+        for key in ("C01","C02","C03","C04","C05","B04","B05","E02"):
             self.assertIn(key, verified)
-        latest = {r["id"] for r in rows if "Verified on 0.1.20." in r["note"]}
+        latest = {r["id"] for r in rows if "Verified on 0.1.21." in r["note"]}
         self.assertEqual(latest, {r["id"] for r in partial if r["credit"]})
 
     def test_assignment_receipt_must_match_platform(self):
@@ -574,6 +574,44 @@ class Coverage(unittest.TestCase):
         p.write_text(json.dumps(data))
         meta["files"][filename] = digest(p)
         manifest.write_text(json.dumps(meta))
+
+    def alter_station(self, filename, change):
+        from track import digest
+        manifest = self.base / "partial/0.1.21/baseline.json"
+        meta = json.loads(manifest.read_text())
+        path = self.base / "evidence/0.1.21" / filename
+        data = json.loads(path.read_text())
+        change(data)
+        path.write_text(json.dumps(data))
+        meta["files"][filename] = digest(path)
+        manifest.write_text(json.dumps(meta))
+
+    def test_missing_station_measurement_cannot_turn_into_zero(self):
+        def replace(data):
+            joined = next(v for v in data["stations"]["variables"] if v["name"] == "joined")
+            mw = next(c for c in joined["columns"] if c["name"] == "mw")
+            mw["values"][3] = 0
+            mw["missing"] = 0
+        self.alter_station("station-native.json", replace)
+        with self.assertRaisesRegex(ValueError, "differs from R"):
+            render(self.base)
+
+    def test_unused_factor_level_must_survive_browser_export(self):
+        def drop(data):
+            frame = data["live-390"]["telemetry"]["windows"]
+            next(c for c in frame["columns"] if c["name"] == "band")["levels"].pop()
+        self.alter_station("station-browser.json", drop)
+        with self.assertRaisesRegex(ValueError, "levels"):
+            render(self.base)
+
+    def test_window_must_preserve_order_for_equal_days(self):
+        def swap(data):
+            frame = next(v for v in data["stations"]["variables"] if v["name"] == "windows")
+            values = next(c for c in frame["columns"] if c["name"] == "sample")["values"]
+            values[2], values[3] = values[3], values[2]
+        self.alter_station("station-wasm.json", swap)
+        with self.assertRaisesRegex(ValueError, "differs from R"):
+            render(self.base)
 
     def test_loop_update_must_observe_the_next_value(self):
         self.alter_update("mutation-native.json", lambda d: d["live"].update(result=d["snapshot"]["result"]))
@@ -703,6 +741,7 @@ class Coverage(unittest.TestCase):
         self.assertEqual(record("0.1.19"), ["70/120", "58.3%", "—", "—"])
 
         self.assertEqual(record("0.1.20", 41), ["71/120", "59.2%", "[B05](#track-b)", "—"])
+        self.assertEqual(record("0.1.21", 42), ["72/120", "60%", "[E02](#track-e)", "—"])
 
     def test_history_is_recomputed(self):
         old = self.base/'history'/'0.1.7'/'results.json'

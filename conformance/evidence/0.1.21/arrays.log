@@ -1,0 +1,37 @@
+Rust 4061aa188a13251596d2b18f953d66984ed5bf40
+Web revision c8727b8d0f43fbfd7a7b18905e02edace0c47bb8
+Public d22ed0a901d43536451d10cffea7e9d5c78751e0
+f6bab3976b5768fc5effc2dc34a58c4984e6c001cb87ebc3c88e1dcccdd2f76a  jmax_wasm_bg.wasm
+c7804c337c07c8ddaa40221d6d869baed65f227abeeb996eaadd540a8bf030d2  examples/arrays/README.md
+c768f99afc76d1ca89a85eb1e95db2d50d081c5d2dbc6099935e5337d893c62f  examples/arrays/bands.jm
+aa7e76ebe40b4181d3cf8a760e381713aec59226d825d7d63dabfce7a78decc4  examples/arrays/reference.csv
+1b46662decd713b1119aefc0392f010c2d3c8eee66fd7d0402d49389adc350a4  examples/arrays/reference.jl
+b03d76a1892fee7d7bdaf2eacaa8d8e2fcdd40f588cfb00d1e4ef78b4b83addd  examples/arrays/repair.jm
+9e4e91c6382dbd6dea4287f48ca98dd4a617a96e61be9e967669013d09768ef7  examples/arrays/updates.jl
+1cff28e317d481b78b37ad006b75fb45c4c538d3bf12fedae700b57697516b87  examples/arrays/updates.m
+e14912140453469db6aea459a6855faf9c3411ee4f2271584271193780bf7977  examples/arrays/updates.txt
+2dcb023ae9184ab217c9aec479597d87e27f6b4f9fb2c5f3d108cb73fc9fb361  examples/arrays/verify.py
+e68031560cfbdc38e801de256430e25371d36ff345b95309409ff5d6eef1cec4  examples/arrays/verify_019.py
+24d899e9d608abe9f6e2d885ec1ad0d64d6c7526fed5aada0a15720cf1051b08  examples/arrays/verify_020.py
+41f4ab0bbbb18ebf23ac8b5280dff5ca6739169dfc7dbc407d0a420d1e37ae10  examples/arrays/verify_021.py
+7f3220087450e8b0546d1c83254bca7316f449011228fafd7a305280cca8455a  examples/arrays/verify_writes.py
+dbb05e21b3c2645569ea1244a0706656e305644501c405b494bd65cf582a9ac3  examples/arrays/verify_writes_021.py
+jmax 0.1.21 / Julia 1.11.9
+PASS 60 inverses and 60 solves, maximum relative error or normalized residual 1.776e-15
+f6bab3976b5768fc5effc2dc34a58c4984e6c001cb87ebc3c88e1dcccdd2f76a  jmax_wasm_bg.wasm
+PASS WASM 47 fresh and repeated array scripts, 19 errors with recovery
+PASS WASM 9 mutation studies, 12 invalid writes with recovery
+PASS WASM 1 station studies, 12 invalid inputs with recovery
+PASS WASM Julia and Octave mutation results
+PASS WASM R station results
+PASS WASM Julia values, ranks, masks, reductions and axis alignment
+da708168b040c943c9d8ea1de7fe8544b1680aad834e8ecfe7c4f10ddbe12864  jmax-0.1.21-x86_64-unknown-linux-gnu.tar.gz
+x86_64-unknown-linux-gnu PASS 47 array scripts against Julia, 19 rejections e3e01ddddd07fbad1ce34890c80d8b89f10139f29595a4dd47a5e8e93dac68f3
+dbf1e0f8d317873db88f7908194b2ad50a1ca767c2ef901c53180a12b1f25901  jmax-0.1.21-aarch64-unknown-linux-gnu.tar.gz
+aarch64-unknown-linux-gnu PASS 47 array scripts against Julia, 19 rejections d7281175eaeec2d17cb25cdf3e5f6dfae99802f47d8b43489bbbc519a56f677e
+34ea03a22ec70215fbc669545d3009b986f9b41ae81099a83b5192bc0e6a6ced  jmax-0.1.21-aarch64-apple-darwin.tar.gz
+aarch64-apple-darwin PASS 47 array scripts against Julia, 19 rejections be03ee87ed8f97db35d305a2a6a038da90c7e3078d356b389863548eff87cf6a
+d2d86abeca7e3a274ad96bba2489e5065ef16292639b7908c168ef38ddc75707  jmax-0.1.21-x86_64-apple-darwin.tar.gz
+x86_64-apple-darwin PASS 47 array scripts against Julia, 19 rejections e37b93ed93827596db9e5b01d3dc635dfbd707c5b6c80109dfe630436dc2cb22
+b1209cf674e113bbe4b67cdc7f8eadb184e2b6cc4848329cc9987a2d0e0f80bf  jmax-0.1.21-x86_64-pc-windows-msvc.zip
+x86_64-pc-windows-msvc PASS 47 array scripts against Julia, 19 rejections 9280d07f8a4bf648c19aa301c60781afecd8e116dbd85b67ef09188baf054125
