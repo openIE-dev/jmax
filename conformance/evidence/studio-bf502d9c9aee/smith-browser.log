@@ -1,0 +1,27 @@
+Studio bf502d9c9aeeb29fc609312212f00c6f48f18385
+candidate 147 checks passed
+candidate PASS Smith 10 projections, 9 disk bounds, linked markers, SVG and CSV inverse replay, 28 vectors 390
+candidate PASS Smith 10 projections, 9 disk bounds, linked markers, SVG and CSV inverse replay, 28 vectors 1350
+candidate Kernel URL revision PASS 6573e9b7780731e405c9
+candidate JMax browser PASS
+candidate Validated Jupyter 4.5 390 63872b5ad5e3f425edb60fe057ecc1e9079d1e0a3bed013aa119be90d43289b2
+candidate Validated Jupyter 4.5 1350 63872b5ad5e3f425edb60fe057ecc1e9079d1e0a3bed013aa119be90d43289b2
+candidate Verified PDF text, figure, units, table and source 390 ed2908bfc0bf9aef3a030e093ca2da5de92fddc0488d1dcee0acf4262ca7572e
+candidate Verified PDF text, figure, units, table and source 1350 ed2908bfc0bf9aef3a030e093ca2da5de92fddc0488d1dcee0acf4262ca7572e
+candidate 62eb42d7f58b192a5bba53e1ddb8aaaf339d93503e31f03e7c43348a498e0461  smith-390.json
+candidate 8113531188e5ddfc2aee802bbdf2d31c6cdd95aaa569acc5fbf6aac571f277aa  smith-390.csv
+candidate 11b2906c9be2a1af5d9e739f38f842b793cfbcd261b0bb0be2960c92c75e92e9  smith-1350.json
+candidate 8113531188e5ddfc2aee802bbdf2d31c6cdd95aaa569acc5fbf6aac571f277aa  smith-1350.csv
+live 147 checks passed
+live PASS Smith 10 projections, 9 disk bounds, linked markers, SVG and CSV inverse replay, 28 vectors 390
+live PASS Smith 10 projections, 9 disk bounds, linked markers, SVG and CSV inverse replay, 28 vectors 1350
+live Kernel URL revision PASS 6573e9b7780731e405c9
+live JMax browser PASS
+live Validated Jupyter 4.5 390 63872b5ad5e3f425edb60fe057ecc1e9079d1e0a3bed013aa119be90d43289b2
+live Validated Jupyter 4.5 1350 63872b5ad5e3f425edb60fe057ecc1e9079d1e0a3bed013aa119be90d43289b2
+live Verified PDF text, figure, units, table and source 390 ed2908bfc0bf9aef3a030e093ca2da5de92fddc0488d1dcee0acf4262ca7572e
+live Verified PDF text, figure, units, table and source 1350 ed2908bfc0bf9aef3a030e093ca2da5de92fddc0488d1dcee0acf4262ca7572e
+live 62eb42d7f58b192a5bba53e1ddb8aaaf339d93503e31f03e7c43348a498e0461  smith-390.json
+live 8113531188e5ddfc2aee802bbdf2d31c6cdd95aaa569acc5fbf6aac571f277aa  smith-390.csv
+live 11b2906c9be2a1af5d9e739f38f842b793cfbcd261b0bb0be2960c92c75e92e9  smith-1350.json
+live 8113531188e5ddfc2aee802bbdf2d31c6cdd95aaa569acc5fbf6aac571f277aa  smith-1350.csv

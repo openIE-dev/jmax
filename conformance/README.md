@@ -124,6 +124,10 @@ The [0.1.29 replay](partial/0.1.29/) adds H04 and repeats 49 prior workflows. Th
 
 Use the opt-in `jmax eval --digits` path for this study. Default notebook arithmetic is unchanged. The tested grammar and supported transform families are bounded. A verified polynomial root disk certifies its enclosed root count. It does not establish the domain of an arbitrary symbolic expression.
 
+### Studio Smith study after 0.1.31
+
+The [linked study](../docs/src/reference/smith.md) adds M04 in Studio. The [manifest](smith.json) identifies the web and Rust revisions, deployed kernel and paired browser exports. [Exact controls](../examples/conformance/development/smith/) cover signed net power and reversible coordinates. The [validator](smith_reference.py) requires matching candidate and live downloads, 192 sampled boundary points at each width, 28 inverse vectors and complete browser runs. This entry leaves the native 0.1.31 results intact.
+
 ### Conditional integration in 0.1.31
 
 The [0.1.31 replay](partial/0.1.31/) repeats 51 verified workflows. [H05](../examples/integrals/) has a separate active record and earns zero credit. It checks the two tails, convergence, substitutions, moments and exported JSON on five native builds. [Reference generation](../examples/conformance/development/conditional/) documents the missing Wolfram comparison. A future release must record the real kernel version, the actual symbolic result and the independent comparison before claiming this criterion.

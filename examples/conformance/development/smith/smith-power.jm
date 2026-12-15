@@ -1,0 +1,8 @@
+# Synthetic one-port sweep. Each radius bounds the complex reflection error.
+let gamma = [[-0.15,0.2],[-0.3,-0.4],[0,0],[0.15,-0.2],[0.4,0.3],[0.6,0.25],[0,1],[0,1.25],[0,-0.05]]
+let freq = qty([701,715,755,830,860,915,972,990,999],"MHz")
+let incident = qty([20,5,4,80,0,60,100,8,50],"mW")
+let radius = [0.05,0.1,0.15,0.3,0,0.1,0.05,0.35,0]
+plot smith gamma, freq, incident, radius, title="Port power"
+let xyz = smith_sphere(gamma)
+inverse_stereographic(xyz)

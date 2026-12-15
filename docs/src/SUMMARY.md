@@ -18,6 +18,7 @@
   - [C, Rust and Python SDK](./reference/interop.md)
   - [Packages and offline projects](./reference/packages.md)
   - [Inspect multidimensional arrays](./reference/arrays.md)
+  - [Explore Smith power bounds](./reference/smith.md)
   - [Solve a sparse network](./reference/matrix.md)
   - [Profile a cell or script](./reference/profiling.md)
   - [Typed packages and profiling](./reference/composition.md)

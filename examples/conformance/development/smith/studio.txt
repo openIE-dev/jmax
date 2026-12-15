@@ -1,0 +1,8 @@
+0c0263dc3f437c847e5b9edd49a56da0c8f843dec88c35a4e4ef314af01b4b27  kernel.mjs
+9e605a06118283d1ec616b936d91347916d44fb4abe7882b953915659e3f7547  jmax_wasm_bg.wasm
+WASM 9e605a06118283d1ec616b936d91347916d44fb4abe7882b953915659e3f7547
+PASS 9 Smith spheres, 9 frequency/power lifts and 28 general lifts
+Maximum absolute forward error 2.220446049250313e-16
+PASS 28 inverses, 9 signed power intervals, 9 four-coordinate recoveries, 11 rejections, 3 warm sessions
+PASS smith-390.csv · 9 samples × 20 fields
+PASS smith-1350.csv · 9 samples × 20 fields

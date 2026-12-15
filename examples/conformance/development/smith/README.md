@@ -1,6 +1,6 @@
 # Reversible Smith coordinates
 
-M04 remains open. These controls cover the forward transform of the deployed Studio kernel. They also give independent targets for inverse coordinates, synchronized markers and power bounds. All samples are synthetic.
+These controls cover the forward transform of the deployed Studio kernel. They also give independent targets for inverse coordinates, synchronized markers and power bounds. All samples are synthetic.
 
 ## Read the data
 
@@ -19,18 +19,20 @@ At 755 MHz the disk covers the origin. Net power ranges from 3.91 to 4 mW. At 97
 
 ## Reproduce the forward comparison
 
-Use Python 3 and Node.js in a clean copy of this directory. Check the downloaded hashes against [forward.txt](forward.txt) before running the module.
+Use Python 3 and Node.js in a clean copy of this directory. Check the downloaded hashes against [the Studio replay](studio.txt) before running the module. The [original forward results](forward.txt) retain the earlier kernel identifier.
 
 ```sh
 python3 reference.py | cmp - smith.json
-curl -fsSLo kernel.mjs https://charlot-lang.dev/wasm/jmax_wasm.7e8ea494fc9d.js
-curl -fsSLo jmax_wasm_bg.wasm https://charlot-lang.dev/wasm/jmax_wasm_bg.f6bab3976b57.wasm
+curl -fsSLo kernel.mjs https://charlot-lang.dev/wasm/jmax_wasm.0c0263dc3f43.js
+curl -fsSLo jmax_wasm_bg.wasm https://charlot-lang.dev/wasm/jmax_wasm_bg.9e605a061182.wasm
 shasum -a 256 smith.json kernel.mjs jmax_wasm_bg.wasm
 node check.mjs
 ```
 
 The [forward comparison](check.mjs) tests nine planar lifts, nine four-dimensional lifts and 28 additional vectors of dimensions 1 through 32 at an absolute tolerance of 2 × 10⁻¹⁴. It exercises the deployed WebAssembly evaluator. The inverse in the Python control is independent of the product.
 
-## Remaining acceptance work
+## Reproduce the Studio study
 
-Recover the inputs in JMax, including a near-pole case, and reject invalid projections. Link frequency, the Smith plane, the sphere, net power and the uncertainty region by sample identity. Verify that changing the selection from each view updates the other views, including at zero incident power. Compare all limits to this study, replay the exported coordinates and test at phone and desktop widths.
+[Open the example](https://charlot-lang.dev/studio/?example=smith-power) or load [smith-power.jm](smith-power.jm) in Studio. Run `node validate.mjs` with the files downloaded above. Save the CSV from Studio, then run `python3 check-export.py smith-power.csv` for an independent comparison of all 180 fields. The test covers signed power bounds, invalid inputs, matrix inversion and session reuse. The four-coordinate reference above uses a fixed 150 MHz scale. The plot computes its own 149 MHz half-range and saves the actual scales in every CSV row.
+
+[Interpret the chart and recover each exported sample](https://openie-dev.github.io/jmax/reference/smith.html). These synthetic comparisons do not establish instrument accuracy.

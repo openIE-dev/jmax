@@ -1,12 +1,12 @@
 # JMax completion tracker
 
-**67.5% verified** · 81 of 120 criteria · 39 remaining · 2026-12-15
+**68.3% verified** · 82 of 120 criteria · 38 remaining · 2026-12-15
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
 Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.
 
-51 workflows passed on 0.1.31. Another 30 retain earlier evidence and await a new run. Each workflow counts once.
+51 workflows passed on 0.1.31. 1 additional workflow passed in Studio. 30 retain earlier evidence and await a new run. Each workflow counts once.
 
 ## Release history
 
@@ -48,6 +48,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [0.1.29](https://github.com/openIE-dev/jmax/releases/tag/v0.1.29) · 50 verified on this release | 80/120 | 66.7% | [H04](#track-h) | — |
 | [0.1.30](https://github.com/openIE-dev/jmax/releases/tag/v0.1.30) · 51 verified on this release | 81/120 | 67.5% | [H03](#track-h) | — |
 | [0.1.31](https://github.com/openIE-dev/jmax/releases/tag/v0.1.31) · 51 verified on this release | 81/120 | 67.5% | — | — |
+| [studio-bf502d9c9aee](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-bf502d9c9aee) · Studio only | 82/120 | 68.3% | [M04](#track-m) | — |
 
 [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
@@ -56,7 +57,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | Phase | Verified | Progress |
 |---|---:|---:|
 | 1 · Foundations | 16/25 | 64% |
-| 2 · Scientific workflows | 39/50 | 78% |
+| 2 · Scientific workflows | 40/50 | 80% |
 | 3 · Extension and scale | 21/30 | 70% |
 | 4 · Customer studies | 5/10 | 50% |
 | 5 · Independent acceptance | 0/5 | 0% |
@@ -77,7 +78,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [J · AI scientific assistant](#track-j) | MCP · JMax | 1/5 | 20% |
 | [K · Studio and debugging](#track-k) | MATLAB · Julia · RStudio | 2/5 | 40% |
 | [L · Notebooks and reports](#track-l) | Mathematica · Jupyter · Quarto | 4/5 | 80% |
-| [M · Visualization](#track-m) | Makie · MATLAB · ggplot2 | 2/5 | 40% |
+| [M · Visualization](#track-m) | Makie · MATLAB · ggplot2 | 3/5 | 60% |
 | [N · Signals and communications](#track-n) | MATLAB · Octave | 5/5 | 100% |
 | [O · RF networks and instruments](#track-o) | MATLAB RF Toolbox · ThermoEdge | 3/5 | 60% |
 | [P · Energy and harvesting](#track-p) | ThermoEdge · MATLAB | 5/5 | 100% |
@@ -239,14 +240,14 @@ Phase 2 · Inputs from [K](#track-k) · [All workstreams](#workstreams)
 
 <a id="track-m"></a>
 
-### M · Visualization — 40%
+### M · Visualization — 60%
 
 Phase 2 · Inputs from [B](#track-b) · [All workstreams](#workstreams)
 
 - **M01 · Verified · 100%** — Render RF planes, rotate the sphere, move markers and export CSV and SVG on desktop and mobile. Verified on 0.1.31. [Production tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/live-170cf7c93381.txt#L47)
 - **M02 · Verified · 100%** — Create linked histograms, scatterplots, distributions and uncertainty bands from a typed table using composable layers and scales. Verified on 0.1.31. [Candidate tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/web-170cf7c93381.txt#L38) [Production tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/live-170cf7c93381.txt#L38) [Deployed files](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/site-170cf7c93381.log#L1)
 - **M03 · Open · 0%** — Explore 3D surfaces, volumes and vector fields with slicing, physical units, clipping, picking and deterministic camera export.
-- **M04 · Open · 0%** — Compare high-dimensional Smith projections with reversible coordinates, uncertainty regions and linked frequency and power views.
+- **M04 · Verified · 100%** — Compare high-dimensional Smith projections with reversible coordinates, uncertainty regions and linked frequency and power views. Verified on studio-bf502d9c9aee. Studio only. Synthetic sweep with signed bounds and reversible coordinates. [Offline replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-offline.log) [Rust and WebAssembly](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-kernel.log) [Linked views](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-browser.log) [Live files](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-site.log) [Phone CSV](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-390.csv) [Desktop CSV](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-1350.csv) [Phone inverses](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-390.json) [Desktop inverses](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-1350.json)
 - **M05 · Open · 0%** — Verify publication-quality SVG, PNG, PDF and accessible data tables plus interactive navigation at a million samples.
 
 <a id="track-n"></a>

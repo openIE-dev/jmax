@@ -1152,9 +1152,14 @@ def history(base, current, partial=()):
         for revision, previous in revisions.get(version, []):
             timeline.append((version, previous, " · web " + revision[:8]))
         timeline.append((version, rows, ""))
+    previous_version = timeline[-1][0]
     for version, rows, tested in partial:
-        require(tuple(map(int, version.split("."))) > tuple(map(int, timeline[-1][0].split("."))),
+        if version.startswith("studio-"):
+            timeline.append((version, rows, " · Studio only"))
+            continue
+        require(tuple(map(int, version.split("."))) > tuple(map(int, previous_version.split("."))),
                 "Partial releases must follow the full baseline in order")
+        previous_version = version
         timeline.append((version, rows, f" · {tested} verified on this release"))
     for version, rows, suffix in timeline:
         a,b,percent = tally(rows)
@@ -1167,7 +1172,9 @@ def history(base, current, partial=()):
                     suffix = f" · [{tag}]({REPO}/releases/tag/{tag})"
         gains = "Baseline" if prior is None else links(ids - prior)
         losses = "—" if prior is None else links(prior - ids)
-        output.append(f"| [{version}]({REPO}/releases/tag/v{version}){suffix} | {a}/{b} | {percent} | {gains} | {losses} |")
+        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith("studio-")
+                else f"{REPO}/releases/tag/v{version}")
+        output.append(f"| [{version}]({link}){suffix} | {a}/{b} | {percent} | {gains} | {losses} |")
         prior = ids
     return output
 
@@ -1232,14 +1239,29 @@ def render(base=BASE):
                     origins[key] = version
             # Record the distinct cumulative score before later releases replace any evidence.
             partial.append((version, [r.copy() for r in rows], sum(v == version for v in origins.values())))
+            if version == "0.1.31":
+                from smith_reference import ID, LABELS, check_studio
+                smith = check_studio(base, load, digest)
+                date = max(date, smith["tested"])
+                row = next(r for r in rows if r["id"] == "M04")
+                require(row["state"] == "open", "Conflicting Smith study")
+                study_labels.update(LABELS)
+                root = f"{REPO}/blob/main/conformance/evidence/{ID}"
+                row.update(credit=1, completion="100%", state="verified",
+                           note="Studio only. Synthetic sweep with signed bounds and reversible coordinates.",
+                           evidence=" ".join(f"{root}/{name}" for name in LABELS))
+                origins["M04"] = ID
+                partial.append((ID, [r.copy() for r in rows], 1))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
         latest = releases[-1]
         fresh = sum(v == latest for v in origins.values())
-        older = tally(rows)[0] - fresh
-        coverage = (f'{fresh} workflows passed on {latest}. Another {older} retain earlier evidence '
-                    'and await a new run. Each workflow counts once.')
+        studio = sum(v.startswith("studio-") for v in origins.values())
+        older = tally(rows)[0] - fresh - studio
+        coverage = (f'{fresh} workflows passed on {latest}. '
+                    f'{studio} additional workflow passed in Studio. '
+                    f'{older} retain earlier evidence and await a new run. Each workflow counts once.')
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(rows[0]), lineterminator="\n")
     writer.writeheader()

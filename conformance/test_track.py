@@ -506,7 +506,7 @@ class Coverage(unittest.TestCase):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04"])
+                          if int(r["credit"]) != b["credit"]], ["B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "M04"])
         assignment = next(r for r in rows if r["id"] == "B05")
         self.assertEqual(assignment["note"], "Verified on 0.1.31.")
         self.assertIn("mutation-native.json", assignment["evidence"])
@@ -520,7 +520,7 @@ class Coverage(unittest.TestCase):
     def test_partial_release_cannot_double_count(self):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
-        verified.add("C05")
+        verified.update(("C05", "M04"))
         for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
@@ -846,6 +846,42 @@ class Coverage(unittest.TestCase):
             with self.subTest(defect=defect), self.assertRaisesRegex(ValueError, "Integral"):
                 score(self.base, folder)
 
+    def test_smith_controls_and_exports(self):
+        from smith_reference import ID, check_studio
+        from track import load, digest
+        folder = self.base/"evidence"/ID
+        manifest = self.base/"smith.json"
+        record = load(manifest)
+        for key in ("frequency", "signed", "lift", "disk", "inverse", "missing"):
+            packet = folder/"smith-390.json"
+            raw = packet.read_text()
+            d = json.loads(raw)
+            if key == "frequency":
+                d["rows"][0][1] /= 1e6
+            elif key == "signed":
+                d["rows"][7][7] = 0
+            elif key == "lift":
+                d["rows"][0][-1] = 1
+            elif key == "disk":
+                d["boundary"][16] = 0.06
+            elif key == "inverse":
+                d["decoded"][3][3] = 0
+            else:
+                d["inverses"].pop()
+            packet.write_text(json.dumps(d))
+            record["files"][packet.name] = digest(packet)
+            manifest.write_text(json.dumps(record))
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "Smith"):
+                check_studio(self.base, load, digest)
+            packet.write_text(raw)
+        record["files"][packet.name] = digest(packet)
+        manifest.write_text(json.dumps(record))
+        check_studio(self.base, load, digest)
+        record["web"] = "0"*40
+        manifest.write_text(json.dumps(record))
+        with self.assertRaisesRegex(ValueError, "Smith"):
+            check_studio(self.base, load, digest)
+
     def alter_exchange(self, change):
         from track import digest
         manifest = self.base / "partial/0.1.22/baseline.json"
@@ -1051,6 +1087,9 @@ class Coverage(unittest.TestCase):
         self.assertEqual(record("0.1.29", 50), ["80/120", "66.7%", "[H04](#track-h)", "—"])
         self.assertEqual(record("0.1.30", 51), ["81/120", "67.5%", "[H03](#track-h)", "—"])
         self.assertEqual(record("0.1.31", 51), ["81/120", "67.5%", "—", "—"])
+        from smith_reference import ID
+        studio = next(line for line in lines if line.startswith(f"| [{ID}]("))
+        self.assertIn("Studio only | 82/120 | 68.3% | [M04](#track-m) | — |", studio)
 
     def test_history_is_recomputed(self):
         old = self.base/'history'/'0.1.7'/'results.json'

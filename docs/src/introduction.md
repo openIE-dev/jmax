@@ -1,5 +1,7 @@
 # Introduction
 
+[Follow a port across frequency and power](./reference/smith.md). Inspect the reflection disk, rotate the sphere and recover the exported coordinates.
+
 Find when an exponential pulse has a finite integral. Inspect each tail and replay the derivation from a JSON file. [Try conditional integration](./reference/cli.md#conditional-integration).
 
 Solve real inequalities, preserve excluded points and inspect parameter values where a two-equation system changes rank. [Try real algebra](./reference/cli.md#real-algebra).

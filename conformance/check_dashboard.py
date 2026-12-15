@@ -161,6 +161,13 @@ with sync_playwright() as tool:
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
    assert all("/0.1.31/" in link for link in row["evidence"].split())
    check()
+   page.fill("#query","M04")
+   item=page.locator("#M04")
+   assert item.is_visible() and "Studio only." in item.locator(".note").inner_text()
+   row=next(r for r in data["rows"] if r["id"]=="M04")
+   assert row["state"]=="verified" and row["credit"]==1
+   assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
+   assert "smith-390.csv" in row["evidence"] and "smith-1350.csv" in row["evidence"]
    page.fill("#query","H05")
    item=page.locator("#H05")
    assert item.is_visible() and "Wolfram kernel comparison pending" in item.locator(".note").inner_text()
