@@ -1,5 +1,7 @@
 # jmax examples
 
+[Scientific datasets](datasets/) shows how to preserve array dimensions in five binary formats.
+
 [Typed file exchange](exchange/) covers nested JSON values, CSV with a companion schema, Arrow IPC and Parquet.
 
 [Station telemetry](stations/) includes the CSV inputs, R reference, JMax script and a verifier.

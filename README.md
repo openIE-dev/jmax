@@ -1,6 +1,8 @@
 # JMax
 
-> **Recompute results that used indexed writes inside functions.** JMax 0.1.18 could ignore an assignment such as `x[0] = 9` and return the old value. Version 0.1.19 rejects this operation. Upgrade to 0.1.22 and rerun the original script. [Reproduce the issue and verify the fix](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
+> **Recompute results that used indexed writes inside functions.** JMax 0.1.18 could ignore an assignment such as `x[0] = 9` and return the old value. Version 0.1.19 rejects this operation. Upgrade to 0.1.23 and rerun the original script. [Reproduce the issue and verify the fix](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
+
+Use `jmax dataset` to inspect named arrays and convert between MAT, HDF5, NetCDF and R files. [Run a receiver example](examples/datasets/).
 
 Move a typed table between CSV, JSON, Arrow IPC and Parquet with `jmax transcode`. Keep units, nested records and missing measurements together. [Try the four-file round trip](examples/exchange/).
 
@@ -8,7 +10,7 @@ Move a typed table between CSV, JSON, Arrow IPC and Parquet with `jmax transcode
 
 [Repair flagged readings in Studio](https://charlot-lang.dev/studio/?example=repair) with snapshots, shared views and indexed writes. [Compare loop behavior with Julia and Octave](https://openie-dev.github.io/jmax/reference/arrays.html#choose-what-a-loop-sees).
 
-[Calibrate a receiver array](examples/arrays/) in JMax 0.1.22. Inspect one station at a time in [Studio](https://charlot-lang.dev/studio/?example=bands) and compare the results with Julia.
+[Calibrate a receiver array](examples/arrays/) in JMax 0.1.23. Inspect one station at a time in [Studio](https://charlot-lang.dev/studio/?example=bands) and compare the results with Julia.
 
 [Solve a sparse network](examples/matrix/) in Studio or JMax 0.1.17. Inspect pivots, compare preconditioners and verify convergence against an independent reference.
 
@@ -34,9 +36,9 @@ Move a typed table between CSV, JSON, Arrow IPC and Parquet with `jmax transcode
 
 Use `jmax linalg` for Hermitian eigenpairs, pivoted QR and least squares. [Try a complex example](https://openie-dev.github.io/jmax/reference/parity.html#complex-matrices-and-least-squares). Recheck older `rrqr` results at extreme scales.
 
-> **Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.** Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.22 and rerun the original inputs. [Review the numerical checks](https://openie-dev.github.io/jmax/reference/parity.html).
+> **Recompute rank, singular values and pseudoinverses from 0.1.9 and earlier.** Proportional rows could have the wrong rank. Small wide inputs could produce an all-zero pseudoinverse. Upgrade to 0.1.23 and rerun the original inputs. [Review the numerical checks](https://openie-dev.github.io/jmax/reference/parity.html).
 
-> **Recompute studies that used loops in 0.1.8.** A four-term range sum could return 1 instead of 10. Upgrade to 0.1.22 and rerun the original inputs. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
+> **Recompute studies that used loops in 0.1.8.** A four-term range sum could return 1 instead of 10. Upgrade to 0.1.23 and rerun the original inputs. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
 
 [Interactive dashboard](https://openie-dev.github.io/jmax/reference/dashboard.html) · [Completion blueprint](docs/src/reference/blueprint.md) · [Percentage tracker](docs/src/reference/completion.md)
 
@@ -63,7 +65,7 @@ Use [Studio](https://charlot-lang.dev/studio/) to explore designs in the browser
 
 ## Install
 
-Download [JMax 0.1.22](https://github.com/openIE-dev/jmax/releases/tag/v0.1.22) for macOS (Apple silicon or Intel), Linux (x86-64 or ARM64) or Windows (x86-64). The [installation guide](https://openie-dev.github.io/jmax/install.html) covers checksum verification and setup.
+Download [JMax 0.1.23](https://github.com/openIE-dev/jmax/releases/tag/v0.1.23) for macOS (Apple silicon or Intel), Linux (x86-64 or ARM64) or Windows (x86-64). The [installation guide](https://openie-dev.github.io/jmax/install.html) covers checksum verification and setup.
 
 ```sh
 brew install openie-dev/jmax/jmax

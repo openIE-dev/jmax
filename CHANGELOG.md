@@ -2,6 +2,11 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.23, 2026-12-15
+
+- [Inspect and convert scientific arrays](examples/datasets/) across MAT, HDF5, NetCDF, RDS and RData. Export a selected array as a JMax script.
+- Check axis order and singleton dimensions independently on nine input layouts. Reject duplicate names, shape mismatches and existing destinations.
+
 ## 0.1.22, 2026-12-15
 
 - [Transcode typed tables](examples/exchange/) between JSON, CSV with a schema file, Arrow IPC and Parquet. Preserve missing values, nested fields, units and source metadata.

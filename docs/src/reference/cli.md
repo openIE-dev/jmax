@@ -4,11 +4,39 @@
 
 Use `jmax --help` to list commands and `jmax <command> --help` for their options.
 
+## Scientific datasets
+
+Keep the axes of a receiver sweep intact while moving it between tools. Download [receiver.json](https://github.com/openIE-dev/jmax/blob/v0.1.23/examples/datasets/receiver.json). Each of the three frequencies has a power reading for two receivers and one time slot.
+
+```sh
+jmax dataset receiver.json sweep.mat
+jmax dataset sweep.mat
+jmax dataset sweep.mat power.nc --array power
+jmax dataset power.nc results.h5
+jmax dataset results.h5 study.rds
+jmax dataset study.rds study.RData
+jmax dataset study.RData power.jm --array power
+jmax run power.jm
+```
+
+The inventory prints `{"gain":[2,3],"power":[2,1,3]}`. The selection keeps the singleton time axis. In R, `readRDS("study.rds")$power[2,1,3]` returns 60. The generated script binds `data_power` to a JMax array. For multiple arrays, it creates one binding per name and returns the last in alphabetical order. Choose a new output path for each conversion.
+
+| File | Supported storage |
+|---|---|
+| `.mat` | Little-endian MAT Level 5, real dense double arrays. Accept zlib members and write uncompressed matrices. Excludes v7.3, cells, structs, complex and sparse data. |
+| `.h5`, `.hdf5` | Unfiltered binary64 root datasets or Octave matrix groups on input. Write plain root datasets in logical axis order. Octave's raw HDF5 loader displays these axes in reverse order. |
+| `.nc` | NetCDF classic CDF-1 and 64-bit-offset CDF-2 input. Write CDF-1 with generated dimension names. No attributes, fill values, unlimited axes or NetCDF-4. |
+| `.rds`, `.RData`, `.rda` | XDR versions 2 and 3, plain or gzip input. RDS holds a named list, workspaces hold array bindings. Write uncompressed version 3 lists or version 2 workspaces. Only the dim attribute is supported on arrays. |
+| `.json` | `jmax.dataset.v1` with `column-major` order. Every array carries its shape and flat binary64 values. Axis zero varies fastest. |
+| `.jm` | Output only. Import the generated script into JMax to compute on the values. |
+
+Only array names, logical dimensions and finite binary64 values travel between formats. Keep units, axis labels and other metadata separately. Use trusted local files up to 32 MiB, 1–128 arrays, ranks 2–16, positive dimensions, at most 262,144 values per array and one million in total. Names start with an ASCII letter and contain up to 63 ASCII letters, digits or underscores. Selection validates the entire input before writing. File conversion is unavailable over MCP.
+
 ## Typed table conversion
 
 Move a typed table between CSV, JSON, Arrow IPC and Parquet with `jmax transcode`. Keep units, nested records and missing measurements together.
 
-Download [readings.json](https://github.com/openIE-dev/jmax/blob/v0.1.22/examples/exchange/readings.json) and run these commands in a new directory.
+Download [readings.json](https://github.com/openIE-dev/jmax/blob/v0.1.23/examples/exchange_023/readings.json) and run these commands in a new directory.
 
 ```sh
 jmax transcode readings.json sample.parquet
@@ -36,7 +64,7 @@ The native command accepts regular files up to 32 MiB, 100,000 rows, 256 fields 
 
 Unsupported inputs include Arrow streams, dictionary-typed Arrow fields, timestamps, decimals, maps, unsigned integers and nonfinite numbers. Use `jmax convert` for unit arithmetic. Transcoding preserves the unit label and leaves the measurement unchanged.
 
-[Reproduce the comparison with PyArrow](https://github.com/openIE-dev/jmax/tree/v0.1.22/examples/exchange).
+[Reproduce the comparison with PyArrow](https://github.com/openIE-dev/jmax/tree/v0.1.23/examples/exchange_023).
 
 ## Studio and notebooks
 
