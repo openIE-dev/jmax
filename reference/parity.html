@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-4954f44d.js";
+            window.path_to_searchindex_js = "../searchindex-3710e699.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-e12d21a2.js"></script>
+        <script src="../toc-cb199753.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -612,6 +612,10 @@ pinv(a)
 </div>
 <p>The Linux x86-64 replay also checked NumPy copies and ran the C client with address, undefined behavior and leak sanitizers. The sanitizer result covers the instrumented C client. The SDK uses copied buffers and supports dense real arrays and nullable numeric and text columns. Broader type interoperability and zero-copy sharing remain outside these measurements.</p>
 <p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/bridge-0.1.0.json">Review the output values</a> and <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/bridge-0.1.0.log">inspect ownership checks and archive hashes</a>.</p>
+<h2 id="numeric-packages-and-julia-dispatch"><a class="header" href="#numeric-packages-and-julia-dispatch">Numeric packages and Julia dispatch</a></h2>
+<p><a href="./composition.html">Reproduce the S03 comparison</a> with a two-package solar calculation. The runtime and companion returned 295 W on five targets. Three argument combinations produce sensitivities of 1, 1.625 and −0.875. The outputs agree with Julia 1.11.9. Both systems rejected calls with missing or ambiguous methods.</p>
+<p>On one AMD Ryzen AI Max+ 395 Linux host, the joint derivative took a median of 7.234 µs and 144 allocation requests for a warm JMax interpretation. Julia took 0.060 µs and reported one allocation at its invocation boundary. JMax compilation plus first interpretation took 129.675 µs. Julia first invocation with specialization took 7,334.871 µs. Both exclude process launch and package loading. This example exposes a warm execution gap. The memory counters cover different allocators, and a single calculation cannot predict performance on larger studies.</p>
+<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/composition-0.2.0.json">Inspect the six cases and raw samples</a> or <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/composition-0.2.0.log">check artifact hashes and dispatch errors</a>.</p>
 
                     </main>
 

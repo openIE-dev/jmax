@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-4954f44d.js";
+            window.path_to_searchindex_js = "../searchindex-3710e699.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-e12d21a2.js"></script>
+        <script src="../toc-cb199753.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,24 +181,25 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="signed-packages-and-offline-projects"><a class="header" href="#signed-packages-and-offline-projects">Signed packages and offline projects</a></h1>
-<p><a href="https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.1.0">Download jmax-pkg 0.1.0</a> alongside the <a href="../install.html">JMax 0.1.16 runtime</a>. Choose the package archive matching your CPU and operating system. Check its SHA-256 against the release checksums, extract it and put the executable on your PATH. The current installers ship the runtime separately.</p>
+<p><a href="https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0">Download jmax-pkg 0.2.0</a> alongside the <a href="../install.html">JMax 0.1.16 runtime</a>. Choose the package archive matching your CPU and operating system. Check its SHA-256 against the release checksums, extract it and put the executable on your PATH. The current installers ship the runtime separately.</p>
 <div class="table-wrapper">
 <table>
 <thead>
 <tr><th>System</th><th>Companion archive</th><th>Tested runtime</th></tr>
 </thead>
 <tbody>
-<tr><td>Apple silicon</td><td><a href="https://github.com/openIE-dev/jmax/releases/download/pkg-v0.1.0/jmax-pkg-0.1.0-macos-aarch64.tar.gz">macOS ARM64</a></td><td>Native ARM64</td></tr>
-<tr><td>Intel macOS</td><td><a href="https://github.com/openIE-dev/jmax/releases/download/pkg-v0.1.0/jmax-pkg-0.1.0-macos-x86_64.tar.gz">macOS x86-64</a></td><td>x86-64 under Rosetta</td></tr>
-<tr><td>Linux x86-64</td><td><a href="https://github.com/openIE-dev/jmax/releases/download/pkg-v0.1.0/jmax-pkg-0.1.0-linux-x86_64.tar.gz">Linux x86-64</a></td><td>Debian 12 and 13</td></tr>
-<tr><td>Linux ARM64</td><td><a href="https://github.com/openIE-dev/jmax/releases/download/pkg-v0.1.0/jmax-pkg-0.1.0-linux-aarch64.tar.gz">Linux ARM64</a></td><td>Debian 13 and Ubuntu 24.04</td></tr>
-<tr><td>Windows</td><td><a href="https://github.com/openIE-dev/jmax/releases/download/pkg-v0.1.0/jmax-pkg-0.1.0-windows-x86_64.zip">Windows x86-64</a></td><td>Windows x86-64</td></tr>
+<tr><td>Apple silicon</td><td><a href="https://github.com/openIE-dev/jmax/releases/download/pkg-v0.2.0/jmax-pkg-0.2.0-macos-aarch64.tar.gz">macOS ARM64</a></td><td>Native ARM64</td></tr>
+<tr><td>Intel macOS</td><td><a href="https://github.com/openIE-dev/jmax/releases/download/pkg-v0.2.0/jmax-pkg-0.2.0-macos-x86_64.tar.gz">macOS x86-64</a></td><td>x86-64 under Rosetta</td></tr>
+<tr><td>Linux x86-64</td><td><a href="https://github.com/openIE-dev/jmax/releases/download/pkg-v0.2.0/jmax-pkg-0.2.0-linux-x86_64.tar.gz">Linux x86-64</a></td><td>Debian 12 and 13</td></tr>
+<tr><td>Linux ARM64</td><td><a href="https://github.com/openIE-dev/jmax/releases/download/pkg-v0.2.0/jmax-pkg-0.2.0-linux-aarch64.tar.gz">Linux ARM64</a></td><td>Debian 13 and Ubuntu 24.04</td></tr>
+<tr><td>Windows</td><td><a href="https://github.com/openIE-dev/jmax/releases/download/pkg-v0.2.0/jmax-pkg-0.2.0-windows-x86_64.zip">Windows x86-64</a></td><td>Windows x86-64</td></tr>
 </tbody>
 </table>
 </div>
 <p>Both macOS companion executables have Developer ID signatures. Notarization is unverified. The Windows companion is unsigned. On ARM64 Linux, JMax 0.1.16 requires glibc 2.39. A restore on Debian 12 ARM64 stops before creating the project.</p>
+<p>The companion supports <a href="./composition.html">custom types, method dispatch and execution profiling</a>.</p>
 <h2 id="reproduce-the-304-w-example"><a class="header" href="#reproduce-the-304-w-example">Reproduce the 304 W example</a></h2>
-<p>Open the archive’s example directory, or use <a href="https://github.com/openIE-dev/jmax/tree/main/examples/packages">the example in the repository</a>. Select only a trusted local JMax executable. PowerShell users can set <code>$engine = (Get-Command jmax.exe).Source</code>.</p>
+<p>Open the archive’s packages directory, or use <a href="https://github.com/openIE-dev/jmax/tree/main/examples/packages">the example in the repository</a>. Select only a trusted local JMax executable. PowerShell users can set <code>$engine = (Get-Command jmax.exe).Source</code>.</p>
 <pre><code class="language-sh">engine="$(command -v jmax)"
 jmax-pkg lock canopy catalog/registry catalog/trust.json "$engine"
 jmax-pkg run canopy catalog/trust.json "$engine"
@@ -219,7 +220,7 @@ jmax-pkg run copy catalog/trust.json "$engine"
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
-                            <a rel="next prefetch" href="../reference/blueprint.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="../reference/composition.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
@@ -233,7 +234,7 @@ jmax-pkg run copy catalog/trust.json "$engine"
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
-                    <a rel="next prefetch" href="../reference/blueprint.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="../reference/composition.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>
