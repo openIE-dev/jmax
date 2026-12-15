@@ -93,3 +93,7 @@ The [0.1.21 replay](partial/0.1.21/) adds E02 and repeats 41 prior workflows. Th
 ### Typed file exchange in 0.1.22
 
 The [0.1.22 replay](partial/0.1.22/) adds E03 and repeats 42 earlier workflows. [The independent verifier](../examples/exchange/) writes and reads every ordered pair of CSV with a companion schema, JSON, Arrow IPC and Parquet using Python and PyArrow 19.0.1. For each of four datasets, 16 decoded document hashes must match. Canonical JSON sorts keys and preserves field order in arrays. The test compares values, Unicode, nested null positions and metadata. All five native executables must pass portable conversion, rejection and recovery checks. Local file creation remains excluded from MCP. The in-memory exchange study leaves E04 and E05 open.
+
+### Scientific dataset exchange in 0.1.23
+
+The [0.1.23 replay](partial/0.1.23/) adds E04 and repeats 43 prior workflows. The [dataset study](../examples/datasets/) checks all 45 combinations of nine sources and five binary outputs. Independent readers recover four arrays per result. The ledger checks dimensions, all 2,880 coordinates, source hashes and the tested executable against the release archives. R and Octave also read the conversions from an Octave HDF5 file. Evidence covers finite binary64 arrays in the supported layouts. Application metadata, arbitrary workspace objects and MATLAB execution remain outside this test.

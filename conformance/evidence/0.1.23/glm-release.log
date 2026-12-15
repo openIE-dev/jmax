@@ -1,0 +1,7 @@
+JMax SHA256 bd89f688173a0ec72320c9f09433f44c29de6d85cd823af7dc0a81776d9ccbec
+R version 4.5.2 (2025-10-31)
+PASS binomial offset=False df=19 values=75 error=6.407e-13
+PASS binomial offset=True df=19 values=75 error=1.11e-08
+PASS poisson offset=False df=19 values=75 error=3.701e-09
+PASS poisson offset=True df=19 values=75 error=2.834e-14
+PASS 4 R GLMs, 4 iteration warnings, separation and 8 rejected inputs

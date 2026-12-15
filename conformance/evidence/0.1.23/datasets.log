@@ -1,0 +1,18 @@
+985a86073acfa414cb8dadae41d196750c8928b52dc14b3b87f8fd562dc170f7  examples/datasets/README.md
+0f5b6bdcec4c0322fcbfa82ba32609c5b675b6ecb4b25550c5f864b24fbfc7d1  examples/datasets/compare.py
+0b2021626efc76f6add9af1007f950da655a38d66798901281c8f086a159109f  examples/datasets/dataset.py
+9e094a58c8b4ad7db0b6d02d49f23b6fca7e6e67bec847c49e5c46d0c9873b59  examples/datasets/receiver.json
+21407eb06e334eb6006caeefedea2a269152889ca031103ba7adc5f60aeb20c1  examples/datasets/reference.R
+995e53ab4eff4925d83424e206b6e3d0bfa49e87fe7db635ebbd2525bb5a77d8  examples/datasets/reference.m
+ac6586e872eeb14356b47046daee8914d0c4b87c1144a13597d4c587ee449a65  examples/datasets/verify_datasets.py
+x86_64-unknown-linux-gnu PASS 5 dataset formats, JMax script, 11 rejections and MCP isolation bd89f688173a0ec72320c9f09433f44c29de6d85cd823af7dc0a81776d9ccbec
+aarch64-unknown-linux-gnu PASS 5 dataset formats, JMax script, 11 rejections and MCP isolation c0d16c95de4fc8d716013a467ad756631ed9d87d056aec1f742bb317b0be99cc
+aarch64-apple-darwin PASS 5 dataset formats, JMax script, 11 rejections and MCP isolation 8c5321c54af4764572f87e5b6fff0fb7da54b73527eb3efcc86e5bfbe4146a96
+x86_64-apple-darwin PASS 5 dataset formats, JMax script, 11 rejections and MCP isolation efd0170e7845ed384710c89912ec80e7ea73cf3c524e2e688365b4f6c0118105
+x86_64-pc-windows-msvc PASS 5 dataset formats, JMax script, 11 rejections and MCP isolation e30e2fefa593628549204023f37164b702921c1df9a0dce4454fb837a98da99f
+PASS 45 dataset conversions, 2880 exact coordinates
+R version 4.5.2 (2025-10-31)
+PASS RDS dimensions, double storage and all values
+PASS RData matches RDS by array name, type, dimensions and coordinates
+11.1.0
+PASS Octave MAT and HDF5 shape and coordinates

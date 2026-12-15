@@ -21,7 +21,7 @@ def validate_arrays(base, meta, logs, load, digest):
           "Mismatched array build")
     for name in ("bands.jm", "reference.jl", "reference.csv", "verify.py"):
         check(digest(source / name) + "  examples/arrays/" + name in lines, "Array study changed")
-    if version in ("0.1.20", "0.1.21", "0.1.22"):
+    if version in ("0.1.20", "0.1.21", "0.1.22", "0.1.23"):
         replay = source / f"verify_0{version.split('.')[-1]}.py"
         check(replay.read_bytes() == (source / "verify.py").read_bytes().replace(b"0.1.18", version.encode())
               and digest(replay) + "  examples/arrays/" + replay.name in lines, "Array replay changed")
@@ -87,7 +87,7 @@ def validate_arrays(base, meta, logs, load, digest):
 def validate_updates(base, meta, logs, load, digest):
     check = verify.check
     version = meta["version"]
-    check(version in ("0.1.20", "0.1.21", "0.1.22"), "Unreviewed indexed assignment release")
+    check(version in ("0.1.20", "0.1.21", "0.1.22", "0.1.23"), "Unreviewed indexed assignment release")
     path = base / "evidence" / version
     lines = logs["arrays.log"]
     for name in ("updates.jl", "updates.m", "updates.txt", "repair.jm", "verify_writes.py"):
@@ -95,7 +95,7 @@ def validate_updates(base, meta, logs, load, digest):
     check(logs["comparisons.txt"] == (source / "updates.txt").read_text().splitlines(),
           "Mutation reference changed")
     script = source / "verify_writes.py"
-    if version in ("0.1.21", "0.1.22"):
+    if version in ("0.1.21", "0.1.22", "0.1.23"):
         expected = script.read_bytes().replace(b"0.1.20", version.encode())
         script = source / f"verify_writes_0{version.split('.')[-1]}.py"
         check(script.read_bytes() == expected, "Update replay changed")
@@ -134,7 +134,7 @@ def validate_updates(base, meta, logs, load, digest):
 
 def validate_stations(base, meta, logs, load, digest):
     check = verify.check
-    check(meta["version"] in ("0.1.21", "0.1.22"), "Unreviewed telemetry release")
+    check(meta["version"] in ("0.1.21", "0.1.22", "0.1.23"), "Unreviewed telemetry release")
     path = base / "evidence" / meta["version"]
     folder = source.parent / "stations"
     files = ("readings.csv", "stations.csv", "reference.R", "reference.txt")
@@ -143,9 +143,14 @@ def validate_stations(base, meta, logs, load, digest):
     check(logs["station-r.log"] == expected + reference, "R reference or station inputs changed")
     names = sorted((*files, "README.md", "stations.jm", "verify_stations.py"))
     script = folder / "verify_stations.py"
-    if meta["version"] == "0.1.22":
+    if meta["version"] in ("0.1.22", "0.1.23"):
         expected = script.read_bytes().replace(b"0.1.21", b"0.1.22")
         script = folder / "verify_stations_022.py"
+        check(script.read_bytes() == expected, "Station replay changed")
+        names = sorted([*names, script.name])
+    if meta["version"] == "0.1.23":
+        expected = script.read_bytes().replace(b"0.1.22", b"0.1.23")
+        script = folder / "verify_stations_023.py"
         check(script.read_bytes() == expected, "Station replay changed")
         names = sorted([*names, script.name])
     receipts = [digest(folder / name) + "  examples/stations/" + name for name in names]
@@ -174,10 +179,10 @@ def validate_exchange(base, meta, logs, load, digest):
     """Match the four independent datasets and the five native release executables."""
     check = verify.check
     version = meta["version"]
-    check(version == "0.1.22", "Unreviewed exchange release")
-    folder = source.parent / "exchange"
+    check(version in ("0.1.22", "0.1.23"), "Unreviewed exchange release")
+    folder = source.parent / ("exchange" if version == "0.1.22" else "exchange_023")
     files = ("README.md", "fixtures.json", "readings.json", "reference.py", "verify_exchange.py")
-    lines = [digest(folder / name) + "  examples/exchange/" + name for name in files]
+    lines = [digest(folder / name) + f"  examples/{folder.name}/" + name for name in files]
     check(load(folder / "readings.json") == load(folder / "fixtures.json")["stations"], "Tutorial drift")
     record = load(base / "evidence" / version / "exchange-results.json")
     check(record["version"] == version and record["pyarrow"] == "19.0.1", "Unexpected exchange engine")
@@ -196,3 +201,34 @@ def validate_exchange(base, meta, logs, load, digest):
     pairs = replay.expected_pairs()
     check(len(pairs) == 64 and len(set(pairs.values())) == 4 and record["pairs"] == pairs,
           "Exchange values, schema or conversion inventory changed")
+
+
+def validate_datasets(base, meta, logs, load, digest):
+    """Check every coordinate and require the five distinct distribution targets."""
+    check = verify.check
+    version = meta["version"]
+    check(version == "0.1.23", "Unreviewed dataset release")
+    folder = source.parent / "datasets"
+    files = ("README.md", "compare.py", "dataset.py", "receiver.json", "reference.R",
+             "reference.m", "verify_datasets.py")
+    lines = [digest(folder / name) + "  examples/datasets/" + name for name in files]
+    record = load(base / "evidence" / version / "dataset-results.json")
+    check(record["version"] == version and record["readers"] == {
+        "h5py": "3.13.0", "netCDF4": "1.7.2", "numpy": "2.2.4",
+        "rdata": "1.0.0", "scipy": "1.15.2"}, "Dataset reader mismatch")
+    for target in ("x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "aarch64-apple-darwin",
+                   "x86_64-apple-darwin", "x86_64-pc-windows-msvc"):
+        binary = next(row.split()[-1] for row in logs["arrays.log"] if row.startswith(target+" PASS 47 array scripts"))
+        if target == "x86_64-unknown-linux-gnu":
+            check(record["binary"] == binary, "Dataset comparison binary mismatch")
+        lines.append(target+" PASS 5 dataset formats, JMax script, 11 rejections and MCP isolation "+binary)
+    lines.extend(["PASS 45 dataset conversions, 2880 exact coordinates", "R version 4.5.2 (2025-10-31)",
+                  "PASS RDS dimensions, double storage and all values",
+                  "PASS RData matches RDS by array name, type, dimensions and coordinates", "11.1.0",
+                  "PASS Octave MAT and HDF5 shape and coordinates"])
+    check([line.rstrip() for line in logs["datasets.log"]] == lines, "Dataset platform or source mismatch")
+    spec = spec_from_file_location("dataset_verifier", folder / "verify_datasets.py")
+    replay = module_from_spec(spec)
+    spec.loader.exec_module(replay)
+    expected = {f"{src}/{ext}":replay.expected_arrays() for src in replay.SOURCES for ext in replay.FORMATS}
+    check(len(expected) == 45 and record["pairs"] == expected, "Dataset axes, values or pair inventory changed")

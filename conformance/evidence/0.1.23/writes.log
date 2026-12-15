@@ -1,0 +1,6 @@
+79e70290d64bc9db89e9e8db2eb1bb49f0fc8b4d8fa83d0ee7a5b7a9dd59a9d6  examples/arrays/verify_writes_023.py
+x86_64-unknown-linux-gnu PASS 9 mutation studies, 12 invalid writes, 3 function updates bd89f688173a0ec72320c9f09433f44c29de6d85cd823af7dc0a81776d9ccbec
+aarch64-unknown-linux-gnu PASS 9 mutation studies, 12 invalid writes, 3 function updates c0d16c95de4fc8d716013a467ad756631ed9d87d056aec1f742bb317b0be99cc
+aarch64-apple-darwin PASS 9 mutation studies, 12 invalid writes, 3 function updates 8c5321c54af4764572f87e5b6fff0fb7da54b73527eb3efcc86e5bfbe4146a96
+x86_64-apple-darwin PASS 9 mutation studies, 12 invalid writes, 3 function updates efd0170e7845ed384710c89912ec80e7ea73cf3c524e2e688365b4f6c0118105
+x86_64-pc-windows-msvc PASS 9 mutation studies, 12 invalid writes, 3 function updates e30e2fefa593628549204023f37164b702921c1df9a0dce4454fb837a98da99f

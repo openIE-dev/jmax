@@ -79,31 +79,38 @@ with sync_playwright() as tool:
    assert page.locator("#coverage").inner_text()==data["coverage"]
    page.fill("#query","B04")
    item=page.locator("#B04")
-   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.22."
+   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.23."
    row=next(r for r in data["rows"] if r["id"]=="B04")
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
-   assert all("/0.1.22/" in link for link in row["evidence"].split())
+   assert all("/0.1.23/" in link for link in row["evidence"].split())
    check()
    page.fill("#query","B05")
    item=page.locator("#B05")
-   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.22."
+   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.23."
    row=next(r for r in data["rows"] if r["id"]=="B05")
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
-   assert all("/0.1.22/" in link for link in row["evidence"].split())
+   assert all("/0.1.23/" in link for link in row["evidence"].split())
    check()
    page.fill("#query","E02")
    item=page.locator("#E02")
-   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.22."
+   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.23."
    row=next(r for r in data["rows"] if r["id"]=="E02")
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
-   assert all("/0.1.22/" in link for link in row["evidence"].split())
+   assert all("/0.1.23/" in link for link in row["evidence"].split())
    check()
    page.fill("#query","E03")
    item=page.locator("#E03")
-   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.22."
+   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.23."
    row=next(r for r in data["rows"] if r["id"]=="E03")
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
-   assert all("/0.1.22/" in link for link in row["evidence"].split())
+   assert all("/0.1.23/" in link for link in row["evidence"].split())
+   check()
+   page.fill("#query","E04")
+   item=page.locator("#E04")
+   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.23."
+   row=next(r for r in data["rows"] if r["id"]=="E04")
+   assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
+   assert all("/0.1.23/" in link for link in row["evidence"].split())
    check()
    page.fill("#query","C05")
    item=page.locator("#C05")

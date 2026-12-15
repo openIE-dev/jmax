@@ -1040,11 +1040,14 @@ def score(base=BASE, snapshot=None):
                     validate_runtime(evidence["runtime-proofs.log"], meta["rust"])
                 if key in WEB_TESTS:
                     validate_web(evidence, meta, key)
-                if key in ("B04","B05","E02","E03"):
+                if key in ("B04","B05","E02","E03","E04"):
                     from array_reference import validate_arrays
                     for feature in ("L03", "L04"):
                         validate_web(evidence, meta, feature)
                     validate_arrays(base, meta, evidence, load, digest)
+                    if key == "E04":
+                        from array_reference import validate_datasets
+                        validate_datasets(base, meta, evidence, load, digest)
                     if key == "E03":
                         from array_reference import validate_exchange
                         validate_exchange(base, meta, evidence, load, digest)
@@ -1155,7 +1158,7 @@ def render(base=BASE):
         study_labels = check_study(base, study, load, digest, validate_web)
         origins = {row["id"]:meta["version"] for row in rows if row["credit"]}
         # Only reviewed releases participate. A missing folder must stop generation.
-        releases = (study["version"], "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22")
+        releases = (study["version"], "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23")
         for version in releases:
             folder = base / "partial" / version
             _, replay, checked = score(base, folder)
@@ -1172,7 +1175,8 @@ def render(base=BASE):
                               evidence=" ".join(f"{root}/{name}" for name in study_labels))
             else:
                 tag = replay["web"][:12]
-                study_labels.update({"exchange.log":"File conversion checks", "exchange-results.json":"PyArrow comparisons",
+                study_labels.update({"datasets.log":"Dataset checks", "dataset-results.json":"Array coordinates",
+                                     "exchange.log":"File conversion checks", "exchange-results.json":"PyArrow comparisons",
                                      "stations.log":"Station platforms", "station-r.log":"R comparison",
                                      "station-native.json":"Native tables", "station-wasm.json":"WebAssembly tables",
                                      "station-browser.json":"Studio tables", "mutation-native.json":"Native updates", "mutation-wasm.json":"WebAssembly updates",
