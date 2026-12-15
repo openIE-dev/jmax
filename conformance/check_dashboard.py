@@ -79,88 +79,93 @@ with sync_playwright() as tool:
    assert page.locator("#coverage").inner_text()==data["coverage"]
    page.fill("#query","B04")
    item=page.locator("#B04")
-   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.30."
+   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.31."
    row=next(r for r in data["rows"] if r["id"]=="B04")
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
-   assert all("/0.1.30/" in link for link in row["evidence"].split())
+   assert all("/0.1.31/" in link for link in row["evidence"].split())
    check()
    page.fill("#query","B05")
    item=page.locator("#B05")
-   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.30."
+   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.31."
    row=next(r for r in data["rows"] if r["id"]=="B05")
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
-   assert all("/0.1.30/" in link for link in row["evidence"].split())
+   assert all("/0.1.31/" in link for link in row["evidence"].split())
    check()
    page.fill("#query","E02")
    item=page.locator("#E02")
-   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.30."
+   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.31."
    row=next(r for r in data["rows"] if r["id"]=="E02")
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
-   assert all("/0.1.30/" in link for link in row["evidence"].split())
+   assert all("/0.1.31/" in link for link in row["evidence"].split())
    check()
    page.fill("#query","E03")
    item=page.locator("#E03")
-   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.30."
+   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.31."
    row=next(r for r in data["rows"] if r["id"]=="E03")
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
-   assert all("/0.1.30/" in link for link in row["evidence"].split())
+   assert all("/0.1.31/" in link for link in row["evidence"].split())
    check()
    page.fill("#query","E04")
    item=page.locator("#E04")
-   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.30."
+   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.31."
    row=next(r for r in data["rows"] if r["id"]=="E04")
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
-   assert all("/0.1.30/" in link for link in row["evidence"].split())
+   assert all("/0.1.31/" in link for link in row["evidence"].split())
    check()
    page.fill("#query","E05")
    item=page.locator("#E05")
-   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.30."
+   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.31."
    row=next(r for r in data["rows"] if r["id"]=="E05")
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
-   assert all("/0.1.30/" in link for link in row["evidence"].split())
+   assert all("/0.1.31/" in link for link in row["evidence"].split())
    check()
    page.fill("#query","F04")
    item=page.locator("#F04")
-   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.30."
+   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.31."
    row=next(r for r in data["rows"] if r["id"]=="F04")
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
-   assert all("/0.1.30/" in link for link in row["evidence"].split())
+   assert all("/0.1.31/" in link for link in row["evidence"].split())
    check()
    page.fill("#query","F05")
    item=page.locator("#F05")
-   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.30."
+   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.31."
    row=next(r for r in data["rows"] if r["id"]=="F05")
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
-   assert all("/0.1.30/" in link for link in row["evidence"].split())
+   assert all("/0.1.31/" in link for link in row["evidence"].split())
    check()
    page.fill("#query","G02")
    item=page.locator("#G02")
-   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.30."
+   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.31."
    row=next(r for r in data["rows"] if r["id"]=="G02")
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
-   assert all("/0.1.30/" in link for link in row["evidence"].split())
+   assert all("/0.1.31/" in link for link in row["evidence"].split())
    check()
    page.fill("#query","G05")
    item=page.locator("#G05")
-   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.30."
+   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.31."
    row=next(r for r in data["rows"] if r["id"]=="G05")
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
-   assert all("/0.1.30/" in link for link in row["evidence"].split())
+   assert all("/0.1.31/" in link for link in row["evidence"].split())
    check()
    page.fill("#query","H04")
    item=page.locator("#H04")
-   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.30."
+   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.31."
    row=next(r for r in data["rows"] if r["id"]=="H04")
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
-   assert all("/0.1.30/" in link for link in row["evidence"].split())
+   assert all("/0.1.31/" in link for link in row["evidence"].split())
    check()
    page.fill("#query","H03")
    item=page.locator("#H03")
-   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.30."
+   assert item.is_visible() and item.locator(".note").inner_text()=="Verified on 0.1.31."
    row=next(r for r in data["rows"] if r["id"]=="H03")
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
-   assert all("/0.1.30/" in link for link in row["evidence"].split())
+   assert all("/0.1.31/" in link for link in row["evidence"].split())
    check()
+   page.fill("#query","H05")
+   item=page.locator("#H05")
+   assert item.is_visible() and "Wolfram kernel comparison pending" in item.locator(".note").inner_text()
+   row=next(r for r in data["rows"] if r["id"]=="H05")
+   assert row["state"]=="active" and int(row["credit"])==0 and "integrals.log" in row["evidence"]
    page.fill("#query","C05")
    item=page.locator("#C05")
    assert item.is_visible()

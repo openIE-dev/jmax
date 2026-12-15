@@ -1,0 +1,19 @@
+d0d622c686893e3d6d7d90adf4dd4028e57a065f4d4909eba88edea2aab78658  examples/seasonal_031/README.md
+fff09168418525ef1ab2b32e32fc57c96d7ea445c46b82db2cbdf5f7ac97bdb1  examples/seasonal_031/receiver.csv
+6649f449cd7471290460cb3dc5ad4f875b444faf6dc61cedc4b77f4bc51c38dc  examples/seasonal_031/reference.R
+5eacec926a1761f0f57e7f8e1eedf426ca41a27637f49f9323ea85193f019c2c  examples/seasonal_031/reference.txt
+a0a65136aac61f07a13737412842e5321199c8137f5dff0679c9e168aef7997e  examples/seasonal_031/simulate.R
+2ed82853bad219b548775a9d0261cabfc5aef875884dbe0baf797da1fb18e36c  examples/seasonal_031/verify_seasonal.py
+13d146c0ae5b55481880c976d1b2a2b80d0f92a3d64092be00051dcd1f6f32a7  examples/seasonal_031/window.json
+x86_64-unknown-linux-gnu PASS 3 seasonal windows, 103 R values, SVG, 16 rejections and 3 legacy models 3e7eb19cfc9bd017f4bb670aa06d295519bbd76af6778532634d9b719d263807
+aarch64-unknown-linux-gnu PASS 3 seasonal windows, 103 R values, SVG, 16 rejections and 3 legacy models 3c48f50472e5faef3f03f25e3f011e3f2b02ec74ba12769c1a5a1b7a34a9d6b3
+aarch64-apple-darwin PASS 3 seasonal windows, 103 R values, SVG, 16 rejections and 3 legacy models dd7c9eb82d39a77f84fa781aedd7be20c6353352c563fd49bff8c8ddaa009990
+x86_64-apple-darwin PASS 3 seasonal windows, 103 R values, SVG, 16 rejections and 3 legacy models 5a498ee90ef4f464ad120ef957d556670ffde43e9d176c40c927183d350a4786
+x86_64-pc-windows-msvc PASS 3 seasonal windows, 103 R values, SVG, 16 rejections and 3 legacy models 42c3d3deac8b12d280160494fa3f1afcf1b61a44296ad62e6c2da0b29c7ad1b7
+6649f449cd7471290460cb3dc5ad4f875b444faf6dc61cedc4b77f4bc51c38dc  reference.R
+a0a65136aac61f07a13737412842e5321199c8137f5dff0679c9e168aef7997e  simulate.R
+fff09168418525ef1ab2b32e32fc57c96d7ea445c46b82db2cbdf5f7ac97bdb1  receiver.csv
+5eacec926a1761f0f57e7f8e1eedf426ca41a27637f49f9323ea85193f019c2c  reference.txt
+PASS nlme 3.1-168 regenerated 3 forecast windows
+PASS offline SVG 390 73 observations, 6 forecasts 563c143262ccf5b2a6a9e4068fa6a04d28b58f0fd9ce5c428c656992fd1be18c
+PASS offline SVG 1280 73 observations, 6 forecasts 563c143262ccf5b2a6a9e4068fa6a04d28b58f0fd9ce5c428c656992fd1be18c

@@ -1,0 +1,6348 @@
+{
+  "binary": "3e7eb19cfc9bd017f4bb670aa06d295519bbd76af6778532634d9b719d263807",
+  "corruptions": 9,
+  "rejected": [
+    "integrate(exp(x*x),x,0,oo)",
+    "integrate(exp(a*x),x,-oo,oo)",
+    "integrate(exp(-x),x,0,2)",
+    "integrate(1/x,x,0,oo)",
+    "integrate(x^33*exp(-x),x,0,oo)",
+    "integrate(x^-1*exp(-x),x,0,oo)",
+    "integrate(exp(a*b*x),x,0,oo)",
+    "integrate(exp(x/x),x,0,oo)",
+    "integrate(exp(a*abs(x-x)),x,-oo,oo)",
+    "integrate(exp(abs(x))*abs(x-1),x,-oo,oo)",
+    "integrate(exp(-x)*exp(x),x,0,oo)",
+    "integrate(x/x*exp(-x),x,0,oo)"
+  ],
+  "results": {
+    "affine": {
+      "bounds": [
+        "0",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "0",
+      "condition": {
+        "bound": "2/3",
+        "relation": "gt",
+        "variable": "k"
+      },
+      "digits": 80,
+      "input": "integrate(t^3*exp((2-3*k)*t),t,0,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "otherwise": "divergent",
+      "parameter": "k",
+      "rate": [
+        "2",
+        "-3"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "conditional",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "2",
+              "-3"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 3,
+            "rate": [
+              "2",
+              "-3"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "bound": "2/3",
+            "relation": "gt",
+            "variable": "k"
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 2,
+            "previous_factor": "1",
+            "previous_order": 1
+          },
+          "output": {
+            "factor": "2",
+            "negative_rate_power": 3,
+            "order": 2
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 3,
+            "previous_factor": "2",
+            "previous_order": 2
+          },
+          "output": {
+            "factor": "6",
+            "negative_rate_power": 4,
+            "order": 3
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "output": [
+            {
+              "factor": "6",
+              "negative_rate_power": 4
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "6",
+          "negative_rate_power": 4
+        }
+      ],
+      "variable": "t"
+    },
+    "balance": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "-1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "0",
+      "condition": {
+        "always": true
+      },
+      "decimal": "0",
+      "digits": 80,
+      "exact": "0",
+      "input": "integrate(t*exp(-abs(t)),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-1"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "-1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1"
+            ],
+            "weight": [
+              "0",
+              "-1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1"
+            ],
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 1,
+            "rate": [
+              "-1"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [],
+          "output": [],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [],
+      "variable": "t"
+    },
+    "half": {
+      "bounds": [
+        "0",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "1"
+          ]
+        }
+      ],
+      "center": "0",
+      "condition": {
+        "bound": "0",
+        "relation": "lt",
+        "variable": "a"
+      },
+      "digits": 80,
+      "input": "integrate(exp(a*x),x,0,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "otherwise": "divergent",
+      "parameter": "a",
+      "rate": [
+        "0",
+        "1"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "conditional",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "0",
+              "1"
+            ],
+            "weight": [
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 0,
+            "rate": [
+              "0",
+              "1"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "bound": "0",
+            "relation": "lt",
+            "variable": "a"
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": [
+            "1"
+          ],
+          "output": [
+            {
+              "factor": "1",
+              "negative_rate_power": 1
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "1",
+          "negative_rate_power": 1
+        }
+      ],
+      "variable": "x"
+    },
+    "mixture": {
+      "bounds": [
+        "0",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "1",
+            "0",
+            "2"
+          ]
+        }
+      ],
+      "center": "0",
+      "condition": {
+        "always": true
+      },
+      "decimal": "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000e0",
+      "digits": 80,
+      "exact": "1",
+      "input": "integrate((2*t^2+1)*exp(-2*t),t,0,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-2"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "1",
+              "0",
+              "2"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-2"
+            ],
+            "weight": [
+              "1",
+              "0",
+              "2"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 2,
+            "rate": [
+              "-2"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 2,
+            "previous_factor": "1",
+            "previous_order": 1
+          },
+          "output": {
+            "factor": "2",
+            "negative_rate_power": 3,
+            "order": 2
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "1",
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "1",
+              "negative_rate_power": 1
+            },
+            {
+              "factor": "4",
+              "negative_rate_power": 3
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "1",
+          "negative_rate_power": 1
+        },
+        {
+          "factor": "4",
+          "negative_rate_power": 3
+        }
+      ],
+      "variable": "t"
+    },
+    "odd": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "-1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "0",
+      "condition": {
+        "always": false
+      },
+      "digits": 80,
+      "input": "integrate(t*exp(abs(t)),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "1"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "divergent",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "-1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "1"
+            ],
+            "weight": [
+              "0",
+              "-1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "1"
+            ],
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 1,
+            "rate": [
+              "1"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": false
+          },
+          "rule": "tail_convergence"
+        }
+      ],
+      "variable": "t"
+    },
+    "polynomial": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "9",
+            "-6",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "9",
+            "6",
+            "1"
+          ]
+        }
+      ],
+      "center": "3",
+      "condition": {
+        "always": true
+      },
+      "decimal": "2.2000000000000000000000000000000000000000000000000000000000000000000000000000000e1",
+      "digits": 80,
+      "exact": "22",
+      "input": "integrate(t^2*exp(-abs(t-3)),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-1"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "9",
+              "-6",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1"
+            ],
+            "weight": [
+              "9",
+              "-6",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "9",
+              "6",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1"
+            ],
+            "weight": [
+              "9",
+              "6",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 2,
+            "rate": [
+              "-1"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 2,
+            "previous_factor": "1",
+            "previous_order": 1
+          },
+          "output": {
+            "factor": "2",
+            "negative_rate_power": 3,
+            "order": 2
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "18",
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "18",
+              "negative_rate_power": 1
+            },
+            {
+              "factor": "4",
+              "negative_rate_power": 3
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "18",
+          "negative_rate_power": 1
+        },
+        {
+          "factor": "4",
+          "negative_rate_power": 3
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-00": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "1"
+          ]
+        }
+      ],
+      "center": "-7/2",
+      "condition": {
+        "always": true
+      },
+      "decimal": "1.6000000000000000000000000000000000000000000000000000000000000000000000000000000e1",
+      "digits": 80,
+      "exact": "16",
+      "input": "integrate(exp((-1/8)*abs(t-(-7/2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-1/8"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1/8"
+            ],
+            "weight": [
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1/8"
+            ],
+            "weight": [
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 0,
+            "rate": [
+              "-1/8"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": [
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "2",
+              "negative_rate_power": 1
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "2",
+          "negative_rate_power": 1
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-01": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "1"
+          ]
+        }
+      ],
+      "center": "0",
+      "condition": {
+        "always": true
+      },
+      "decimal": "2.0000000000000000000000000000000000000000000000000000000000000000000000000000000e0",
+      "digits": 80,
+      "exact": "2",
+      "input": "integrate(exp((-1)*abs(t-(0))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-1"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1"
+            ],
+            "weight": [
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1"
+            ],
+            "weight": [
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 0,
+            "rate": [
+              "-1"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": [
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "2",
+              "negative_rate_power": 1
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "2",
+          "negative_rate_power": 1
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-02": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "1"
+          ]
+        }
+      ],
+      "center": "5/4",
+      "condition": {
+        "always": true
+      },
+      "decimal": "5.4545454545454545454545454545454545454545454545454545454545454545454545454545455e-1",
+      "digits": 80,
+      "exact": "6/11",
+      "input": "integrate(exp((-11/3)*abs(t-(5/4))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-11/3"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-11/3"
+            ],
+            "weight": [
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-11/3"
+            ],
+            "weight": [
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 0,
+            "rate": [
+              "-11/3"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": [
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "2",
+              "negative_rate_power": 1
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "2",
+          "negative_rate_power": 1
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-03": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "1"
+          ]
+        }
+      ],
+      "center": "2",
+      "condition": {
+        "always": false
+      },
+      "digits": 80,
+      "input": "integrate(exp((0)*abs(t-(2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [],
+      "schema": "jmax.precision.v1",
+      "status": "divergent",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [],
+            "weight": [
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [],
+            "weight": [
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 0,
+            "rate": [],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": false
+          },
+          "rule": "tail_convergence"
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-04": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "1"
+          ]
+        }
+      ],
+      "center": "-1/2",
+      "condition": {
+        "always": false
+      },
+      "digits": 80,
+      "input": "integrate(exp((3/2)*abs(t-(-1/2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "3/2"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "divergent",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "3/2"
+            ],
+            "weight": [
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "3/2"
+            ],
+            "weight": [
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 0,
+            "rate": [
+              "3/2"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": false
+          },
+          "rule": "tail_convergence"
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-05": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "-7/2",
+      "condition": {
+        "always": true
+      },
+      "decimal": "1.2800000000000000000000000000000000000000000000000000000000000000000000000000000e2",
+      "digits": 80,
+      "exact": "128",
+      "input": "integrate(abs(t-(-7/2))^1*exp((-1/8)*abs(t-(-7/2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-1/8"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1/8"
+            ],
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1/8"
+            ],
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 1,
+            "rate": [
+              "-1/8"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "2",
+              "negative_rate_power": 2
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "2",
+          "negative_rate_power": 2
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-06": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "0",
+      "condition": {
+        "always": true
+      },
+      "decimal": "2.0000000000000000000000000000000000000000000000000000000000000000000000000000000e0",
+      "digits": 80,
+      "exact": "2",
+      "input": "integrate(abs(t-(0))^1*exp((-1)*abs(t-(0))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-1"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1"
+            ],
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1"
+            ],
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 1,
+            "rate": [
+              "-1"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "2",
+              "negative_rate_power": 2
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "2",
+          "negative_rate_power": 2
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-07": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "5/4",
+      "condition": {
+        "always": true
+      },
+      "decimal": "1.4876033057851239669421487603305785123966942148760330578512396694214876033057851e-1",
+      "digits": 80,
+      "exact": "18/121",
+      "input": "integrate(abs(t-(5/4))^1*exp((-11/3)*abs(t-(5/4))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-11/3"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-11/3"
+            ],
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-11/3"
+            ],
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 1,
+            "rate": [
+              "-11/3"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "2",
+              "negative_rate_power": 2
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "2",
+          "negative_rate_power": 2
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-08": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "2",
+      "condition": {
+        "always": false
+      },
+      "digits": 80,
+      "input": "integrate(abs(t-(2))^1*exp((0)*abs(t-(2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [],
+      "schema": "jmax.precision.v1",
+      "status": "divergent",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [],
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [],
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 1,
+            "rate": [],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": false
+          },
+          "rule": "tail_convergence"
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-09": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "-1/2",
+      "condition": {
+        "always": false
+      },
+      "digits": 80,
+      "input": "integrate(abs(t-(-1/2))^1*exp((3/2)*abs(t-(-1/2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "3/2"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "divergent",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "3/2"
+            ],
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "3/2"
+            ],
+            "weight": [
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 1,
+            "rate": [
+              "3/2"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": false
+          },
+          "rule": "tail_convergence"
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-10": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "-7/2",
+      "condition": {
+        "always": true
+      },
+      "decimal": "2.0480000000000000000000000000000000000000000000000000000000000000000000000000000e3",
+      "digits": 80,
+      "exact": "2048",
+      "input": "integrate(abs(t-(-7/2))^2*exp((-1/8)*abs(t-(-7/2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-1/8"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1/8"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1/8"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 2,
+            "rate": [
+              "-1/8"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 2,
+            "previous_factor": "1",
+            "previous_order": 1
+          },
+          "output": {
+            "factor": "2",
+            "negative_rate_power": 3,
+            "order": 2
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "4",
+              "negative_rate_power": 3
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "4",
+          "negative_rate_power": 3
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-11": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "0",
+      "condition": {
+        "always": true
+      },
+      "decimal": "4.0000000000000000000000000000000000000000000000000000000000000000000000000000000e0",
+      "digits": 80,
+      "exact": "4",
+      "input": "integrate(abs(t-(0))^2*exp((-1)*abs(t-(0))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-1"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 2,
+            "rate": [
+              "-1"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 2,
+            "previous_factor": "1",
+            "previous_order": 1
+          },
+          "output": {
+            "factor": "2",
+            "negative_rate_power": 3,
+            "order": 2
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "4",
+              "negative_rate_power": 3
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "4",
+          "negative_rate_power": 3
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-12": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "5/4",
+      "condition": {
+        "always": true
+      },
+      "decimal": "8.1141998497370398196844477836213373403456048084147257700976709241172051089406461e-2",
+      "digits": 80,
+      "exact": "108/1331",
+      "input": "integrate(abs(t-(5/4))^2*exp((-11/3)*abs(t-(5/4))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-11/3"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-11/3"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-11/3"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 2,
+            "rate": [
+              "-11/3"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 2,
+            "previous_factor": "1",
+            "previous_order": 1
+          },
+          "output": {
+            "factor": "2",
+            "negative_rate_power": 3,
+            "order": 2
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "4",
+              "negative_rate_power": 3
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "4",
+          "negative_rate_power": 3
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-13": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "2",
+      "condition": {
+        "always": false
+      },
+      "digits": 80,
+      "input": "integrate(abs(t-(2))^2*exp((0)*abs(t-(2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [],
+      "schema": "jmax.precision.v1",
+      "status": "divergent",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [],
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [],
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 2,
+            "rate": [],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": false
+          },
+          "rule": "tail_convergence"
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-14": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "-1/2",
+      "condition": {
+        "always": false
+      },
+      "digits": 80,
+      "input": "integrate(abs(t-(-1/2))^2*exp((3/2)*abs(t-(-1/2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "3/2"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "divergent",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "3/2"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "3/2"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 2,
+            "rate": [
+              "3/2"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": false
+          },
+          "rule": "tail_convergence"
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-15": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "-7/2",
+      "condition": {
+        "always": true
+      },
+      "decimal": "4.9152000000000000000000000000000000000000000000000000000000000000000000000000000e4",
+      "digits": 80,
+      "exact": "49152",
+      "input": "integrate(abs(t-(-7/2))^3*exp((-1/8)*abs(t-(-7/2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-1/8"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1/8"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1/8"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 3,
+            "rate": [
+              "-1/8"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 2,
+            "previous_factor": "1",
+            "previous_order": 1
+          },
+          "output": {
+            "factor": "2",
+            "negative_rate_power": 3,
+            "order": 2
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 3,
+            "previous_factor": "2",
+            "previous_order": 2
+          },
+          "output": {
+            "factor": "6",
+            "negative_rate_power": 4,
+            "order": 3
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "12",
+              "negative_rate_power": 4
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "12",
+          "negative_rate_power": 4
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-16": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "0",
+      "condition": {
+        "always": true
+      },
+      "decimal": "1.2000000000000000000000000000000000000000000000000000000000000000000000000000000e1",
+      "digits": 80,
+      "exact": "12",
+      "input": "integrate(abs(t-(0))^3*exp((-1)*abs(t-(0))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-1"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 3,
+            "rate": [
+              "-1"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 2,
+            "previous_factor": "1",
+            "previous_order": 1
+          },
+          "output": {
+            "factor": "2",
+            "negative_rate_power": 3,
+            "order": 2
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 3,
+            "previous_factor": "2",
+            "previous_order": 2
+          },
+          "output": {
+            "factor": "6",
+            "negative_rate_power": 4,
+            "order": 3
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "12",
+              "negative_rate_power": 4
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "12",
+          "negative_rate_power": 4
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-17": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "5/4",
+      "condition": {
+        "always": true
+      },
+      "decimal": "6.6388907861484871251963663684174578239191312068847756300799125742777132709514377e-2",
+      "digits": 80,
+      "exact": "972/14641",
+      "input": "integrate(abs(t-(5/4))^3*exp((-11/3)*abs(t-(5/4))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-11/3"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-11/3"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-11/3"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 3,
+            "rate": [
+              "-11/3"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 2,
+            "previous_factor": "1",
+            "previous_order": 1
+          },
+          "output": {
+            "factor": "2",
+            "negative_rate_power": 3,
+            "order": 2
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 3,
+            "previous_factor": "2",
+            "previous_order": 2
+          },
+          "output": {
+            "factor": "6",
+            "negative_rate_power": 4,
+            "order": 3
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "12",
+              "negative_rate_power": 4
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "12",
+          "negative_rate_power": 4
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-18": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "2",
+      "condition": {
+        "always": false
+      },
+      "digits": 80,
+      "input": "integrate(abs(t-(2))^3*exp((0)*abs(t-(2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [],
+      "schema": "jmax.precision.v1",
+      "status": "divergent",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 3,
+            "rate": [],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": false
+          },
+          "rule": "tail_convergence"
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-19": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "-1/2",
+      "condition": {
+        "always": false
+      },
+      "digits": 80,
+      "input": "integrate(abs(t-(-1/2))^3*exp((3/2)*abs(t-(-1/2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "3/2"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "divergent",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "3/2"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "3/2"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 3,
+            "rate": [
+              "3/2"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": false
+          },
+          "rule": "tail_convergence"
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-20": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "-7/2",
+      "condition": {
+        "always": true
+      },
+      "decimal": "1.5728640000000000000000000000000000000000000000000000000000000000000000000000000e6",
+      "digits": 80,
+      "exact": "1572864",
+      "input": "integrate(abs(t-(-7/2))^4*exp((-1/8)*abs(t-(-7/2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-1/8"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1/8"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1/8"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 4,
+            "rate": [
+              "-1/8"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 2,
+            "previous_factor": "1",
+            "previous_order": 1
+          },
+          "output": {
+            "factor": "2",
+            "negative_rate_power": 3,
+            "order": 2
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 3,
+            "previous_factor": "2",
+            "previous_order": 2
+          },
+          "output": {
+            "factor": "6",
+            "negative_rate_power": 4,
+            "order": 3
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 4,
+            "previous_factor": "6",
+            "previous_order": 3
+          },
+          "output": {
+            "factor": "24",
+            "negative_rate_power": 5,
+            "order": 4
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "48",
+              "negative_rate_power": 5
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "48",
+          "negative_rate_power": 5
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-21": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "0",
+      "condition": {
+        "always": true
+      },
+      "decimal": "4.8000000000000000000000000000000000000000000000000000000000000000000000000000000e1",
+      "digits": 80,
+      "exact": "48",
+      "input": "integrate(abs(t-(0))^4*exp((-1)*abs(t-(0))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-1"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 4,
+            "rate": [
+              "-1"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 2,
+            "previous_factor": "1",
+            "previous_order": 1
+          },
+          "output": {
+            "factor": "2",
+            "negative_rate_power": 3,
+            "order": 2
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 3,
+            "previous_factor": "2",
+            "previous_order": 2
+          },
+          "output": {
+            "factor": "6",
+            "negative_rate_power": 4,
+            "order": 3
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 4,
+            "previous_factor": "6",
+            "previous_order": 3
+          },
+          "output": {
+            "factor": "24",
+            "negative_rate_power": 5,
+            "order": 4
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "48",
+              "negative_rate_power": 5
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "48",
+          "negative_rate_power": 5
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-22": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "5/4",
+      "condition": {
+        "always": true
+      },
+      "decimal": "7.2424263121619859547596724019099539897299613166015734146326318992120508410379321e-2",
+      "digits": 80,
+      "exact": "11664/161051",
+      "input": "integrate(abs(t-(5/4))^4*exp((-11/3)*abs(t-(5/4))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-11/3"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-11/3"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-11/3"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 4,
+            "rate": [
+              "-11/3"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 2,
+            "previous_factor": "1",
+            "previous_order": 1
+          },
+          "output": {
+            "factor": "2",
+            "negative_rate_power": 3,
+            "order": 2
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 3,
+            "previous_factor": "2",
+            "previous_order": 2
+          },
+          "output": {
+            "factor": "6",
+            "negative_rate_power": 4,
+            "order": 3
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 4,
+            "previous_factor": "6",
+            "previous_order": 3
+          },
+          "output": {
+            "factor": "24",
+            "negative_rate_power": 5,
+            "order": 4
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "48",
+              "negative_rate_power": 5
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "48",
+          "negative_rate_power": 5
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-23": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "2",
+      "condition": {
+        "always": false
+      },
+      "digits": 80,
+      "input": "integrate(abs(t-(2))^4*exp((0)*abs(t-(2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [],
+      "schema": "jmax.precision.v1",
+      "status": "divergent",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 4,
+            "rate": [],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": false
+          },
+          "rule": "tail_convergence"
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-24": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "-1/2",
+      "condition": {
+        "always": false
+      },
+      "digits": 80,
+      "input": "integrate(abs(t-(-1/2))^4*exp((3/2)*abs(t-(-1/2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "3/2"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "divergent",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "3/2"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "3/2"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 4,
+            "rate": [
+              "3/2"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": false
+          },
+          "rule": "tail_convergence"
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-25": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "-7/2",
+      "condition": {
+        "always": true
+      },
+      "decimal": "3.0198988800000000000000000000000000000000000000000000000000000000000000000000000e9",
+      "digits": 80,
+      "exact": "3019898880",
+      "input": "integrate(abs(t-(-7/2))^6*exp((-1/8)*abs(t-(-7/2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-1/8"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1/8"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1/8"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 6,
+            "rate": [
+              "-1/8"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 2,
+            "previous_factor": "1",
+            "previous_order": 1
+          },
+          "output": {
+            "factor": "2",
+            "negative_rate_power": 3,
+            "order": 2
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 3,
+            "previous_factor": "2",
+            "previous_order": 2
+          },
+          "output": {
+            "factor": "6",
+            "negative_rate_power": 4,
+            "order": 3
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 4,
+            "previous_factor": "6",
+            "previous_order": 3
+          },
+          "output": {
+            "factor": "24",
+            "negative_rate_power": 5,
+            "order": 4
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 5,
+            "previous_factor": "24",
+            "previous_order": 4
+          },
+          "output": {
+            "factor": "120",
+            "negative_rate_power": 6,
+            "order": 5
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 6,
+            "previous_factor": "120",
+            "previous_order": 5
+          },
+          "output": {
+            "factor": "720",
+            "negative_rate_power": 7,
+            "order": 6
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "1440",
+              "negative_rate_power": 7
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "1440",
+          "negative_rate_power": 7
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-26": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "0",
+      "condition": {
+        "always": true
+      },
+      "decimal": "1.4400000000000000000000000000000000000000000000000000000000000000000000000000000e3",
+      "digits": 80,
+      "exact": "1440",
+      "input": "integrate(abs(t-(0))^6*exp((-1)*abs(t-(0))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-1"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-1"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 6,
+            "rate": [
+              "-1"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 2,
+            "previous_factor": "1",
+            "previous_order": 1
+          },
+          "output": {
+            "factor": "2",
+            "negative_rate_power": 3,
+            "order": 2
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 3,
+            "previous_factor": "2",
+            "previous_order": 2
+          },
+          "output": {
+            "factor": "6",
+            "negative_rate_power": 4,
+            "order": 3
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 4,
+            "previous_factor": "6",
+            "previous_order": 3
+          },
+          "output": {
+            "factor": "24",
+            "negative_rate_power": 5,
+            "order": 4
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 5,
+            "previous_factor": "24",
+            "previous_order": 4
+          },
+          "output": {
+            "factor": "120",
+            "negative_rate_power": 6,
+            "order": 5
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 6,
+            "previous_factor": "120",
+            "previous_order": 5
+          },
+          "output": {
+            "factor": "720",
+            "negative_rate_power": 7,
+            "order": 6
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "1440",
+              "negative_rate_power": 7
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "1440",
+          "negative_rate_power": 7
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-27": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "5/4",
+      "condition": {
+        "always": true
+      },
+      "decimal": "1.6160785985816001717232326847237087415099913681672932412816616634605402703142493e-1",
+      "digits": 80,
+      "exact": "3149280/19487171",
+      "input": "integrate(abs(t-(5/4))^6*exp((-11/3)*abs(t-(5/4))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-11/3"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-11/3"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-11/3"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 6,
+            "rate": [
+              "-11/3"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 2,
+            "previous_factor": "1",
+            "previous_order": 1
+          },
+          "output": {
+            "factor": "2",
+            "negative_rate_power": 3,
+            "order": 2
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 3,
+            "previous_factor": "2",
+            "previous_order": 2
+          },
+          "output": {
+            "factor": "6",
+            "negative_rate_power": 4,
+            "order": 3
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 4,
+            "previous_factor": "6",
+            "previous_order": 3
+          },
+          "output": {
+            "factor": "24",
+            "negative_rate_power": 5,
+            "order": 4
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 5,
+            "previous_factor": "24",
+            "previous_order": 4
+          },
+          "output": {
+            "factor": "120",
+            "negative_rate_power": 6,
+            "order": 5
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 6,
+            "previous_factor": "120",
+            "previous_order": 5
+          },
+          "output": {
+            "factor": "720",
+            "negative_rate_power": 7,
+            "order": 6
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "1440",
+              "negative_rate_power": 7
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "1440",
+          "negative_rate_power": 7
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-28": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "2",
+      "condition": {
+        "always": false
+      },
+      "digits": 80,
+      "input": "integrate(abs(t-(2))^6*exp((0)*abs(t-(2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [],
+      "schema": "jmax.precision.v1",
+      "status": "divergent",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 6,
+            "rate": [],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": false
+          },
+          "rule": "tail_convergence"
+        }
+      ],
+      "variable": "t"
+    },
+    "pulse-29": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "-1/2",
+      "condition": {
+        "always": false
+      },
+      "digits": 80,
+      "input": "integrate(abs(t-(-1/2))^6*exp((3/2)*abs(t-(-1/2))),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "3/2"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "divergent",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "3/2"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "3/2"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 6,
+            "rate": [
+              "3/2"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": false
+          },
+          "rule": "tail_convergence"
+        }
+      ],
+      "variable": "t"
+    },
+    "symbolic": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "b",
+      "condition": {
+        "bound": "0",
+        "relation": "lt",
+        "variable": "a"
+      },
+      "digits": 80,
+      "input": "integrate(abs(t-b)^2*exp(a*abs(t-b)),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "otherwise": "divergent",
+      "parameter": "a",
+      "rate": [
+        "0",
+        "1"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "conditional",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "0",
+              "1"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "0",
+              "1"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 2,
+            "rate": [
+              "0",
+              "1"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "bound": "0",
+            "relation": "lt",
+            "variable": "a"
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 2,
+            "previous_factor": "1",
+            "previous_order": 1
+          },
+          "output": {
+            "factor": "2",
+            "negative_rate_power": 3,
+            "order": 2
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "4",
+              "negative_rate_power": 3
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "4",
+          "negative_rate_power": 3
+        }
+      ],
+      "variable": "t"
+    },
+    "translation": {
+      "bounds": [
+        "-oo",
+        "oo"
+      ],
+      "branches": [
+        {
+          "coordinate": "center - distance",
+          "distance": "center - coordinate",
+          "jacobian": -1,
+          "region": "below_center",
+          "reverse_bounds": true,
+          "side": "left",
+          "weight": [
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "coordinate": "center + distance",
+          "distance": "coordinate - center",
+          "jacobian": 1,
+          "region": "at_or_above_center",
+          "reverse_bounds": false,
+          "side": "right",
+          "weight": [
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "center": "19",
+      "condition": {
+        "always": true
+      },
+      "decimal": "5.0000000000000000000000000000000000000000000000000000000000000000000000000000000e-1",
+      "digits": 80,
+      "exact": "1/2",
+      "input": "integrate(abs(t-19)^2*exp(-2*abs(t-19)),t,-oo,oo)",
+      "kind": "integral",
+      "method": "exponential_moments_v1",
+      "parameter": null,
+      "rate": [
+        "-2"
+      ],
+      "schema": "jmax.precision.v1",
+      "status": "finite",
+      "steps": [
+        {
+          "input": {
+            "coordinate": "center - distance",
+            "distance": "center - coordinate",
+            "jacobian": -1,
+            "region": "below_center",
+            "reverse_bounds": true,
+            "side": "left",
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-2"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "coordinate": "center + distance",
+            "distance": "coordinate - center",
+            "jacobian": 1,
+            "region": "at_or_above_center",
+            "reverse_bounds": false,
+            "side": "right",
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "output": {
+            "bounds": [
+              "0",
+              "oo"
+            ],
+            "rate": [
+              "-2"
+            ],
+            "weight": [
+              "0",
+              "0",
+              "1"
+            ]
+          },
+          "rule": "substitute"
+        },
+        {
+          "input": {
+            "highest_nonzero_degree": 2,
+            "rate": [
+              "-2"
+            ],
+            "require_each_tail": true
+          },
+          "output": {
+            "always": true
+          },
+          "rule": "tail_convergence"
+        },
+        {
+          "input": {
+            "lower": "0",
+            "rate_negative": true,
+            "upper": "oo"
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 1,
+            "order": 0
+          },
+          "rule": "exponential_limit"
+        },
+        {
+          "input": {
+            "multiplier": 1,
+            "previous_factor": "1",
+            "previous_order": 0
+          },
+          "output": {
+            "factor": "1",
+            "negative_rate_power": 2,
+            "order": 1
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": {
+            "multiplier": 2,
+            "previous_factor": "1",
+            "previous_order": 1
+          },
+          "output": {
+            "factor": "2",
+            "negative_rate_power": 3,
+            "order": 2
+          },
+          "rule": "integration_by_parts"
+        },
+        {
+          "input": [
+            "0",
+            "0",
+            "2"
+          ],
+          "output": [
+            {
+              "factor": "4",
+              "negative_rate_power": 3
+            }
+          ],
+          "rule": "sum_moments"
+        }
+      ],
+      "terms": [
+        {
+          "factor": "4",
+          "negative_rate_power": 3
+        }
+      ],
+      "variable": "t"
+    }
+  },
+  "version": "0.1.31"
+}

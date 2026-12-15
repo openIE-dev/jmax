@@ -21,7 +21,7 @@ def validate_arrays(base, meta, logs, load, digest):
           "Mismatched array build")
     for name in ("bands.jm", "reference.jl", "reference.csv", "verify.py"):
         check(digest(source / name) + "  examples/arrays/" + name in lines, "Array study changed")
-    if version in ("0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"):
+    if version in ("0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
         replay = source / f"verify_0{version.split('.')[-1]}.py"
         check(replay.read_bytes() == (source / "verify.py").read_bytes().replace(b"0.1.18", version.encode())
               and digest(replay) + "  examples/arrays/" + replay.name in lines, "Array replay changed")
@@ -87,7 +87,7 @@ def validate_arrays(base, meta, logs, load, digest):
 def validate_updates(base, meta, logs, load, digest):
     check = verify.check
     version = meta["version"]
-    check(version in ("0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"), "Unreviewed indexed assignment release")
+    check(version in ("0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"), "Unreviewed indexed assignment release")
     path = base / "evidence" / version
     lines = logs["arrays.log"]
     for name in ("updates.jl", "updates.m", "updates.txt", "repair.jm", "verify_writes.py"):
@@ -95,7 +95,7 @@ def validate_updates(base, meta, logs, load, digest):
     check(logs["comparisons.txt"] == (source / "updates.txt").read_text().splitlines(),
           "Mutation reference changed")
     script = source / "verify_writes.py"
-    if version in ("0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"):
+    if version in ("0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
         expected = script.read_bytes().replace(b"0.1.20", version.encode())
         script = source / f"verify_writes_0{version.split('.')[-1]}.py"
         check(script.read_bytes() == expected, "Update replay changed")
@@ -134,7 +134,7 @@ def validate_updates(base, meta, logs, load, digest):
 
 def validate_stations(base, meta, logs, load, digest):
     check = verify.check
-    check(meta["version"] in ("0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"), "Unreviewed telemetry release")
+    check(meta["version"] in ("0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"), "Unreviewed telemetry release")
     path = base / "evidence" / meta["version"]
     folder = source.parent / "stations"
     files = ("readings.csv", "stations.csv", "reference.R", "reference.txt")
@@ -143,49 +143,54 @@ def validate_stations(base, meta, logs, load, digest):
     check(logs["station-r.log"] == expected + reference, "R reference or station inputs changed")
     names = sorted((*files, "README.md", "stations.jm", "verify_stations.py"))
     script = folder / "verify_stations.py"
-    if meta["version"] in ("0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"):
+    if meta["version"] in ("0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
         expected = script.read_bytes().replace(b"0.1.21", b"0.1.22")
         script = folder / "verify_stations_022.py"
         check(script.read_bytes() == expected, "Station replay changed")
         names = sorted([*names, script.name])
-    if meta["version"] in ("0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"):
+    if meta["version"] in ("0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
         expected = script.read_bytes().replace(b"0.1.22", b"0.1.23")
         script = folder / "verify_stations_023.py"
         check(script.read_bytes() == expected, "Station replay changed")
         names = sorted([*names, script.name])
-    if meta["version"] in ("0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"):
+    if meta["version"] in ("0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
         expected = script.read_bytes().replace(b"0.1.23", b"0.1.24")
         script = folder / "verify_stations_024.py"
         check(script.read_bytes() == expected, "Station replay changed")
         names = sorted([*names, script.name])
-    if meta["version"] in ("0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"):
+    if meta["version"] in ("0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
         expected = script.read_bytes().replace(b"0.1.24", b"0.1.25")
         script = folder / "verify_stations_025.py"
         check(script.read_bytes() == expected, "Station replay changed")
         names = sorted([*names, script.name])
-    if meta["version"] in ("0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"):
+    if meta["version"] in ("0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
         expected = script.read_bytes().replace(b"0.1.25", b"0.1.26")
         script = folder / "verify_stations_026.py"
         check(script.read_bytes() == expected, "Station replay changed")
         names = sorted([*names, script.name])
-    if meta["version"] in ("0.1.27", "0.1.28", "0.1.29", "0.1.30"):
+    if meta["version"] in ("0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
         expected = script.read_bytes().replace(b"0.1.26", b"0.1.27")
         script = folder / "verify_stations_027.py"
         check(script.read_bytes() == expected, "Station replay changed")
         names = sorted([*names, script.name])
-    if meta["version"] in ("0.1.28", "0.1.29", "0.1.30"):
+    if meta["version"] in ("0.1.28", "0.1.29", "0.1.30", "0.1.31"):
         expected = script.read_bytes().replace(b"0.1.27", b"0.1.28")
         script = folder / "verify_stations_028.py"
         check(script.read_bytes() == expected, "Station replay changed")
         names = sorted([*names, script.name])
-    if meta["version"] in ("0.1.29", "0.1.30"):
+    if meta["version"] in ("0.1.29", "0.1.30", "0.1.31"):
         expected = script.read_bytes().replace(b"0.1.28", b"0.1.29")
         script = folder / "verify_stations_029.py"
         check(script.read_bytes() == expected, "Station replay changed")
         names = sorted([*names, script.name])
-    if meta["version"] == "0.1.30":
+    if meta["version"] in ("0.1.30", "0.1.31"):
         expected = script.read_bytes().replace(b"0.1.29", b"0.1.30")
         script = folder / "verify_stations_030.py"
+        check(script.read_bytes() == expected, "Station replay changed")
+        names = sorted([*names, script.name])
+    if meta["version"] == "0.1.31":
+        expected = script.read_bytes().replace(b"0.1.30", b"0.1.31")
+        script = folder / "verify_stations_031.py"
         check(script.read_bytes() == expected, "Station replay changed")
         names = sorted([*names, script.name])
     receipts = [digest(folder / name) + "  examples/stations/" + name for name in names]
@@ -214,7 +219,7 @@ def validate_exchange(base, meta, logs, load, digest):
     """Match the four independent datasets and the five native release executables."""
     check = verify.check
     version = meta["version"]
-    check(version in ("0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"), "Unreviewed exchange release")
+    check(version in ("0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"), "Unreviewed exchange release")
     folder = source.parent / ("exchange" if version == "0.1.22" else f"exchange_0{version.split('.')[-1]}")
     files = ("README.md", "fixtures.json", "readings.json", "reference.py", "verify_exchange.py")
     lines = [digest(folder / name) + f"  examples/{folder.name}/" + name for name in files]
@@ -242,7 +247,7 @@ def validate_datasets(base, meta, logs, load, digest):
     """Check every coordinate and require the five distinct distribution targets."""
     check = verify.check
     version = meta["version"]
-    check(version in ("0.1.23","0.1.24","0.1.25","0.1.26","0.1.27","0.1.28","0.1.29","0.1.30"), "Unreviewed dataset release")
+    check(version in ("0.1.23","0.1.24","0.1.25","0.1.26","0.1.27","0.1.28","0.1.29","0.1.30","0.1.31"), "Unreviewed dataset release")
     folder = source.parent / ("datasets" if version == "0.1.23" else f"datasets_0{version.split('.')[-1]}")
     files = ("README.md", "compare.py", "dataset.py", "receiver.json", "reference.R",
              "reference.m", "verify_datasets.py")
@@ -273,7 +278,7 @@ def validate_queries(base, meta, logs, load, digest):
     """Reconcile all per-query records with the prior SQLite reference."""
     check = verify.check
     version = meta["version"]
-    check(version in ("0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"), "Streaming release not reviewed")
+    check(version in ("0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"), "Streaming release not reviewed")
     folder = source.parent / ("streaming" if version == "0.1.24" else f"streaming_0{version.split('.')[-1]}")
     original = source.parent / "conformance/development/streaming"
     files = ("README.md", "full.json", "measure.py", "power.csv", "power.schema.json",
@@ -318,7 +323,7 @@ def validate_inference(base, meta, logs, load, digest):
     """Recompute the comparison from versioned R controls and native outputs."""
     check = verify.check
     version = meta["version"]
-    check(version in ("0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"), "Inference release not reviewed")
+    check(version in ("0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"), "Inference release not reviewed")
     folder = source.parent / ("inference" if version == "0.1.25" else f"inference_0{version.split('.')[-1]}")
     original = source.parent / "conformance/development/inference"
     files = ("README.md", "paired.json", "reference.R", "reference.txt",
@@ -354,7 +359,7 @@ def validate_models(base, meta, logs, load, digest):
     """Check the R outputs, fitted statistics, HTML tables, and browser replay."""
     check = verify.check
     version = meta["version"]
-    check(version in ("0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"), "Model release not reviewed")
+    check(version in ("0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"), "Model release not reviewed")
     folder = source.parent / ("models" if version == "0.1.26" else f"models_0{version.split('.')[-1]}")
     original = source.parent / "conformance/development/models"
     files = ("README.md", "deployment.json", "reference.R", "reference.txt", "render.py", "verify_models.py")
@@ -390,7 +395,7 @@ def validate_seasonal(base, meta, logs, load, digest):
     """Check training cutoffs, missing rows, actual times, intervals and scores."""
     check = verify.check
     version = meta["version"]
-    check(version in ("0.1.27", "0.1.28", "0.1.29", "0.1.30"), "Seasonal release not reviewed")
+    check(version in ("0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"), "Seasonal release not reviewed")
     folder = source.parent / ("seasonal" if version == "0.1.27" else f"seasonal_0{version.split('.')[-1]}")
     original = source.parent / "conformance/development/seasonal"
     files = ("README.md","receiver.csv","reference.R","reference.txt","simulate.R","verify_seasonal.py","window.json")
@@ -428,7 +433,7 @@ def validate_neural(base, meta, logs, load, digest):
     """Bind numerical reports to both adapters and all five released binaries."""
     check = verify.check
     version = meta["version"]
-    check(version in ("0.1.28", "0.1.29", "0.1.30"), "Network release not reviewed")
+    check(version in ("0.1.28", "0.1.29", "0.1.30", "0.1.31"), "Network release not reviewed")
     folder = source.parent / ("neural" if version == "0.1.28" else f"neural_0{version.split('.')[-1]}")
     original = source.parent / "conformance/development/neural"
     evidence = base / "evidence" / version
@@ -481,8 +486,8 @@ def validate_precision(base, meta, logs, load, digest):
     import json
     check = verify.check
     version = meta["version"]
-    check(version in ("0.1.29", "0.1.30"), "Precision release not reviewed")
-    folder = source.parent / ("precision" if version == "0.1.29" else "precision_030")
+    check(version in ("0.1.29", "0.1.30", "0.1.31"), "Precision release not reviewed")
+    folder = source.parent / ("precision" if version == "0.1.29" else f"precision_0{version.split('.')[-1]}")
     original = source.parent / "conformance/development/precision"
     evidence = base / "evidence" / version
     fixtures = {
@@ -498,6 +503,7 @@ def validate_precision(base, meta, logs, load, digest):
     check(digest(folder/"verify_precision.py") == {
         "0.1.29": "2a035f37707f4e44de56cf676c81cc200aa0eb015a542acc075aa41ce853f968",
         "0.1.30": "262abc8a2de39611c9d827f191b70f73f8765bb20a558e5ce2fdff9116a5ab0b",
+        "0.1.31": "56d233a92569209c32ea27fb93789082b3727edee514bc3ab380bede79da6a8d",
     }[version],
           "Precision verifier changed")
     spec = spec_from_file_location("precision_verifier", folder/"verify_precision.py")
@@ -526,8 +532,8 @@ def validate_domains(base, meta, logs, load, digest):
     import json
     check = verify.check
     version = meta["version"]
-    check(version == "0.1.30", "Domain release not reviewed")
-    folder = source.parent / "domains"
+    check(version in ("0.1.30", "0.1.31"), "Domain release not reviewed")
+    folder = source.parent / ("domains" if version == "0.1.30" else "domains_031")
     original = source.parent / "conformance/development/domains"
     evidence = base / "evidence" / version
     fixtures = {
@@ -538,10 +544,13 @@ def validate_domains(base, meta, logs, load, digest):
         local = "domains.json" if name == "reference.json" else name
         check(digest(folder/local) == digest(original/name) == sha, "Domain independent input changed")
     names = ["README.md", "domains.json", "reference.py", "render.py", "report.py", "verify_domains.py"]
-    lines = [digest(folder/name)+"  examples/domains/"+name for name in names]
+    lines = [digest(folder/name)+f"  examples/{folder.name}/"+name for name in names]
     lines.extend(["13 rational cases, 12 assumption cases, 5 systems with SymPy 1.14.0"] * 2)
     lines.extend(sha+"  "+name for name,sha in fixtures.items())
-    check(digest(folder/"verify_domains.py") == "86d8572053898c3a781d30166e2860c109e8ce86360b102b15caf4f0de8be0d6",
+    check(digest(folder/"verify_domains.py") == {
+        "0.1.30": "86d8572053898c3a781d30166e2860c109e8ce86360b102b15caf4f0de8be0d6",
+        "0.1.31": "7a058800d7079b07eb08a8c8b98ef01a42dcc391650308d587a996ef4a1da6fa",
+    }[version],
           "Domain verifier changed")
     spec = spec_from_file_location("domain_verifier", folder/"verify_domains.py")
     verifier = module_from_spec(spec)
@@ -575,3 +584,40 @@ def validate_domains(base, meta, logs, load, digest):
         lines.append(target+" PASS domains 30 controls, 16 rejections and recovery "+binary)
     lines.extend(f"PASS domains browser {width} 30 cases "+digest(chart) for width in (390,1280))
     check(logs["domains.log"] == lines, "Domain platform evidence mismatch")
+
+
+def validate_integrals(base, meta, logs, load, digest):
+    """Require replayable evidence even though the kernel comparison has no credit."""
+    import json
+    check = verify.check
+    version = meta["version"]
+    check(version == "0.1.31", "Integral release not reviewed")
+    folder = source.parent / "integrals"
+    original = source.parent / "conformance/development/conditional"
+    evidence = base / "evidence" / version
+    names = ["README.md", "check_wolfram.py", "pulse.json", "pulse.wls", "reference.py",
+             "render.py", "report.py", "test_export.py", "verify_integrals.py"]
+    lines = [digest(folder/name)+"  examples/integrals/"+name for name in names]
+    check(digest(folder/"pulse.json") == digest(original/"reference.json") ==
+          "b2d3dd836f22b0ecd84e2aa10d8c036af2b27a4bcc4ddb7df7733dff3719c548", "Integral controls changed")
+    check(digest(folder/"verify_integrals.py") == "63e655a7792b8d461349826bd32d510fd54e15e7abd8483df7146200a592da8e", "Integral verifier changed")
+    spec = spec_from_file_location("integral_verifier", folder/"verify_integrals.py")
+    verifier = module_from_spec(spec)
+    spec.loader.exec_module(verifier)
+    data = load(evidence/"integral-results.json")
+    chart = evidence/"integrals.html"
+    try:
+        verifier.validate(data)
+        cases = [list(c) for c in verifier.controls()] + [[k,v,None] for k,v in verifier.EXTRA.items()]
+        payload = chart.read_text().split("const [data,cases]=",1)[1].split(";\n",1)[0]
+        check(json.loads(payload) == [data,cases], "Integral viewer changed")
+    except (ArithmeticError, ValueError, TypeError, IndexError, KeyError, AttributeError) as exc:
+        raise ValueError(f"Integral study mismatch: {exc}") from exc
+    for target in ("x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "aarch64-apple-darwin",
+                   "x86_64-apple-darwin", "x86_64-pc-windows-msvc"):
+        binary = next(row.split()[-1] for row in logs["arrays.log"] if row.startswith(target+" PASS 47 array scripts"))
+        if target == "x86_64-unknown-linux-gnu":
+            check(data["binary"] == binary, "Integral binary mismatch")
+        lines.append(target+" PASS integrals 38 replays, 12 unsupported inputs and 9 altered records "+binary)
+    lines.extend(f"PASS integrals browser {width} 38 CLI downloads "+digest(chart) for width in (390,1280))
+    check(logs["integrals.log"] == lines, "Integral platform evidence mismatch")

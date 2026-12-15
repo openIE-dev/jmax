@@ -508,7 +508,7 @@ class Coverage(unittest.TestCase):
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
                           if int(r["credit"]) != b["credit"]], ["B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04"])
         assignment = next(r for r in rows if r["id"] == "B05")
-        self.assertEqual(assignment["note"], "Verified on 0.1.30.")
+        self.assertEqual(assignment["note"], "Verified on 0.1.31.")
         self.assertIn("mutation-native.json", assignment["evidence"])
         self.assertIn("mutation-wasm.json", assignment["evidence"])
         self.assertIn("mutation-browser.json", assignment["evidence"])
@@ -521,7 +521,7 @@ class Coverage(unittest.TestCase):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
         verified.add("C05")
-        for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30"):
+        for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
         self.assertEqual(verified, {r["id"] for r in rows if int(r["credit"])})
@@ -532,7 +532,7 @@ class Coverage(unittest.TestCase):
             self.assertTrue(all(f"/{version}/" in url for url in row["evidence"].split()))
         for key in ("C01","C02","C03","C04","C05","B04","B05","E02","E03","E04","E05","F04","F05","G02","G05","H03","H04"):
             self.assertIn(key, verified)
-        latest = {r["id"] for r in rows if "Verified on 0.1.30." in r["note"]}
+        latest = {r["id"] for r in rows if "Verified on 0.1.31." in r["note"]}
         self.assertEqual(latest, {r["id"] for r in partial if r["credit"]})
 
     def test_assignment_receipt_must_match_platform(self):
@@ -807,6 +807,45 @@ class Coverage(unittest.TestCase):
             with self.subTest(defect=defect), self.assertRaisesRegex(ValueError, "Domain"):
                 render(self.base)
 
+    def test_conditional_integral_requires_kernel_and_intact_replays(self):
+        from track import digest
+        folder = self.base / "partial/0.1.31"
+        row = next(r for r in score(self.base, folder)[2] if r["id"] == "H05")
+        self.assertEqual((row["state"], row["credit"]), ("active", 0))
+        self.assertIn("integrals.log", row["evidence"])
+        results = folder / "results.json"
+        saved = results.read_text()
+        records = json.loads(saved)
+        records["H05"]["state"] = "verified"
+        results.write_text(json.dumps(records))
+        with self.assertRaisesRegex(ValueError, "Integral"):
+            score(self.base, folder)
+        results.write_text(saved)
+        manifest = folder / "baseline.json"
+        meta = json.loads(manifest.read_text())
+        path = self.base / "evidence/0.1.31/integral-results.json"
+        original = path.read_text()
+        for defect in ("binary", "condition", "branch", "step", "value", "divergence"):
+            data = json.loads(original)
+            rows = data["results"]
+            if defect == "binary":
+                data["binary"] = "0"*64
+            elif defect == "condition":
+                rows["symbolic"]["condition"]["relation"] = "gt"
+            elif defect == "branch":
+                rows["pulse-11"]["branches"].pop()
+            elif defect == "step":
+                rows["pulse-11"]["steps"].pop()
+            elif defect == "value":
+                rows["polynomial"]["exact"] = "0"
+            else:
+                rows["odd"]["status"] = "finite"
+            path.write_text(json.dumps(data,indent=2))
+            meta["files"][path.name] = digest(path)
+            manifest.write_text(json.dumps(meta))
+            with self.subTest(defect=defect), self.assertRaisesRegex(ValueError, "Integral"):
+                score(self.base, folder)
+
     def alter_exchange(self, change):
         from track import digest
         manifest = self.base / "partial/0.1.22/baseline.json"
@@ -1011,6 +1050,7 @@ class Coverage(unittest.TestCase):
         self.assertEqual(record("0.1.28", 49), ["79/120", "65.8%", "[G05](#track-g)", "—"])
         self.assertEqual(record("0.1.29", 50), ["80/120", "66.7%", "[H04](#track-h)", "—"])
         self.assertEqual(record("0.1.30", 51), ["81/120", "67.5%", "[H03](#track-h)", "—"])
+        self.assertEqual(record("0.1.31", 51), ["81/120", "67.5%", "—", "—"])
 
     def test_history_is_recomputed(self):
         old = self.base/'history'/'0.1.7'/'results.json'

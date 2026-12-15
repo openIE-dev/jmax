@@ -1,0 +1,1572 @@
+{
+  "binary": "3e7eb19cfc9bd017f4bb670aa06d295519bbd76af6778532634d9b719d263807",
+  "recovery": "x = 6",
+  "rejected": [
+    "reduce_real(x,x,approx)",
+    "reduce_real(1/(x-x),x,eq)",
+    "reduce_real(y,x,eq)",
+    "reduce_real(x^13,x,gt)",
+    "reduce_real(x,x,le,closed(2,1))",
+    "refine_real(0^0,x)",
+    "refine_real(sin(x),x)",
+    "refine_real(x,x,unknown)",
+    "solve_system(x*y,x+y,x,y,a)",
+    "solve_system(x,y,x,x,a)",
+    "solve_system(x/a,y,x,y,a)",
+    "solve_system(x,y,x,y)",
+    "solve(x/x-1,x)",
+    "solve((x-1)^2/(x-1),x)",
+    "solve(x*(1/x)-1,x)",
+    "solve(0/x,x)"
+  ],
+  "results": {
+    "cancelled-root": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "-1",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "-oo",
+          "1",
+          false,
+          false
+        ],
+        [
+          "1",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "excluded": [
+        [
+          "1",
+          "1",
+          true,
+          true
+        ]
+      ],
+      "input": "reduce_real(((x - 1)^2)/(x - 1),x,eq,real)",
+      "kind": "reduce_real",
+      "operation": "rational",
+      "relation": "eq",
+      "schema": "jmax.precision.v1",
+      "solution": [],
+      "variable": "x"
+    },
+    "closed-zero": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "2",
+          "1"
+        ],
+        "numerator": [
+          "-3",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "-oo",
+          "-2",
+          false,
+          false
+        ],
+        [
+          "-2",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "excluded": [
+        [
+          "-2",
+          "-2",
+          true,
+          true
+        ]
+      ],
+      "input": "reduce_real((x - 3)/(x + 2),x,ge,real)",
+      "kind": "reduce_real",
+      "operation": "rational",
+      "relation": "ge",
+      "schema": "jmax.precision.v1",
+      "solution": [
+        [
+          "-oo",
+          "-2",
+          false,
+          false
+        ],
+        [
+          "3",
+          "oo",
+          true,
+          false
+        ]
+      ],
+      "variable": "x"
+    },
+    "double-hole": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "-2",
+          "1"
+        ],
+        "numerator": [
+          "1",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "-oo",
+          "2",
+          false,
+          false
+        ],
+        [
+          "2",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "excluded": [
+        [
+          "2",
+          "2",
+          true,
+          true
+        ]
+      ],
+      "input": "reduce_real(((x - 2)*(x + 1))/((x - 2)^2),x,ge,real)",
+      "kind": "reduce_real",
+      "operation": "rational",
+      "relation": "ge",
+      "schema": "jmax.precision.v1",
+      "solution": [
+        [
+          "-oo",
+          "-1",
+          false,
+          true
+        ],
+        [
+          "2",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "variable": "x"
+    },
+    "excluded-isolated": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "1",
+          "2",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "0",
+          "oo",
+          true,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "0",
+          "oo",
+          true,
+          false
+        ]
+      ],
+      "excluded": [],
+      "input": "reduce_real(((x + 1)^2)/(1),x,le,nonnegative)",
+      "kind": "reduce_real",
+      "operation": "rational",
+      "relation": "le",
+      "schema": "jmax.precision.v1",
+      "solution": [],
+      "variable": "x"
+    },
+    "function-0": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "0",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "excluded": [],
+      "input": "refine_real(sqrt(x^2),x,real)",
+      "kind": "refine_real",
+      "operation": "abs",
+      "schema": "jmax.precision.v1",
+      "variable": "x"
+    },
+    "function-1": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "0",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "excluded": [],
+      "input": "refine_real(sqrt(x^2),x,positive)",
+      "kind": "refine_real",
+      "operation": "rational",
+      "schema": "jmax.precision.v1",
+      "variable": "x"
+    },
+    "function-10": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "-1",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "1",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "excluded": [],
+      "input": "refine_real(1/sqrt(x - 1),x,positive)",
+      "kind": "refine_real",
+      "operation": "inverse_sqrt",
+      "schema": "jmax.precision.v1",
+      "variable": "x"
+    },
+    "function-11": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "-1",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "-oo",
+          "0",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [],
+      "excluded": [],
+      "input": "refine_real(1/sqrt(x - 1),x,negative)",
+      "kind": "refine_real",
+      "operation": "inverse_sqrt",
+      "schema": "jmax.precision.v1",
+      "variable": "x"
+    },
+    "function-2": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "0",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "-oo",
+          "0",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "-oo",
+          "0",
+          false,
+          false
+        ]
+      ],
+      "excluded": [],
+      "input": "refine_real(sqrt(x^2),x,negative)",
+      "kind": "refine_real",
+      "operation": "negate",
+      "schema": "jmax.precision.v1",
+      "variable": "x"
+    },
+    "function-3": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "-2",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "2",
+          "oo",
+          true,
+          false
+        ]
+      ],
+      "excluded": [],
+      "input": "refine_real(sqrt(x - 2),x,real)",
+      "kind": "refine_real",
+      "operation": "sqrt",
+      "schema": "jmax.precision.v1",
+      "variable": "x"
+    },
+    "function-4": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "-2",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "2",
+          "oo",
+          true,
+          false
+        ]
+      ],
+      "excluded": [],
+      "input": "refine_real(sqrt(x - 2),x,positive)",
+      "kind": "refine_real",
+      "operation": "sqrt",
+      "schema": "jmax.precision.v1",
+      "variable": "x"
+    },
+    "function-5": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "-2",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "-oo",
+          "0",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [],
+      "excluded": [],
+      "input": "refine_real(sqrt(x - 2),x,negative)",
+      "kind": "refine_real",
+      "operation": "sqrt",
+      "schema": "jmax.precision.v1",
+      "variable": "x"
+    },
+    "function-6": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "1",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "-1",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "excluded": [],
+      "input": "refine_real(log(x + 1),x,real)",
+      "kind": "refine_real",
+      "operation": "log",
+      "schema": "jmax.precision.v1",
+      "variable": "x"
+    },
+    "function-7": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "1",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "excluded": [],
+      "input": "refine_real(log(x + 1),x,positive)",
+      "kind": "refine_real",
+      "operation": "log",
+      "schema": "jmax.precision.v1",
+      "variable": "x"
+    },
+    "function-8": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "1",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "-oo",
+          "0",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "-1",
+          "0",
+          false,
+          false
+        ]
+      ],
+      "excluded": [],
+      "input": "refine_real(log(x + 1),x,negative)",
+      "kind": "refine_real",
+      "operation": "log",
+      "schema": "jmax.precision.v1",
+      "variable": "x"
+    },
+    "function-9": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "-1",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "1",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "excluded": [],
+      "input": "refine_real(1/sqrt(x - 1),x,real)",
+      "kind": "refine_real",
+      "operation": "inverse_sqrt",
+      "schema": "jmax.precision.v1",
+      "variable": "x"
+    },
+    "identity": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": []
+      },
+      "assumption": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "-oo",
+          "0",
+          false,
+          false
+        ],
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "excluded": [
+        [
+          "0",
+          "0",
+          true,
+          true
+        ]
+      ],
+      "input": "reduce_real(x/x-1,x,eq,real)",
+      "kind": "reduce_real",
+      "operation": "rational",
+      "relation": "eq",
+      "schema": "jmax.precision.v1",
+      "solution": [
+        [
+          "-oo",
+          "0",
+          false,
+          false
+        ],
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "variable": "x"
+    },
+    "inconsistent": {
+      "algebraic": {},
+      "branches": [
+        {
+          "kind": "unique",
+          "values": [
+            {
+              "denominator": [
+                "-1",
+                "0",
+                "1"
+              ],
+              "numerator": [
+                "-2",
+                "1"
+              ]
+            },
+            {
+              "denominator": [
+                "-1",
+                "0",
+                "1"
+              ],
+              "numerator": [
+                "-1",
+                "2"
+              ]
+            }
+          ],
+          "when": [
+            [
+              "-oo",
+              "-1",
+              false,
+              false
+            ],
+            [
+              "-1",
+              "1",
+              false,
+              false
+            ],
+            [
+              "1",
+              "oo",
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "kind": "none",
+          "when": [
+            [
+              "-1",
+              "-1",
+              true,
+              true
+            ],
+            [
+              "1",
+              "1",
+              true,
+              true
+            ]
+          ]
+        }
+      ],
+      "determinant": [
+        "-1",
+        "0",
+        "1"
+      ],
+      "digits": 40,
+      "input": "solve_system(a*x + y - 1,a*y + x - 2,x,y,a)",
+      "kind": "solve_system",
+      "parameter": "a",
+      "schema": "jmax.precision.v1",
+      "variables": [
+        "x",
+        "y"
+      ]
+    },
+    "isolated": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "1",
+          "2",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "excluded": [],
+      "input": "reduce_real(((x + 1)^2)/(1),x,le,real)",
+      "kind": "reduce_real",
+      "operation": "rational",
+      "relation": "le",
+      "schema": "jmax.precision.v1",
+      "solution": [
+        [
+          "-1",
+          "-1",
+          true,
+          true
+        ]
+      ],
+      "variable": "x"
+    },
+    "multiple-exclusions": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "-1",
+          "0",
+          "1"
+        ],
+        "numerator": [
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "-oo",
+          "-1",
+          false,
+          false
+        ],
+        [
+          "-1",
+          "1",
+          false,
+          false
+        ],
+        [
+          "1",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "excluded": [
+        [
+          "-1",
+          "-1",
+          true,
+          true
+        ],
+        [
+          "1",
+          "1",
+          true,
+          true
+        ]
+      ],
+      "input": "reduce_real((1)/((x - 1)*(x + 1)),x,ne,real)",
+      "kind": "reduce_real",
+      "operation": "rational",
+      "relation": "ne",
+      "schema": "jmax.precision.v1",
+      "solution": [
+        [
+          "-oo",
+          "-1",
+          false,
+          false
+        ],
+        [
+          "-1",
+          "1",
+          false,
+          false
+        ],
+        [
+          "1",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "variable": "x"
+    },
+    "positive": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "2",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "0",
+          "2",
+          false,
+          false
+        ],
+        [
+          "2",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "excluded": [
+        [
+          "2",
+          "2",
+          true,
+          true
+        ]
+      ],
+      "input": "reduce_real((x^2 - 4)/(x - 2),x,gt,positive)",
+      "kind": "reduce_real",
+      "operation": "rational",
+      "relation": "gt",
+      "schema": "jmax.precision.v1",
+      "solution": [
+        [
+          "0",
+          "2",
+          false,
+          false
+        ],
+        [
+          "2",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "variable": "x"
+    },
+    "rational-cut": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "4/3",
+          "1"
+        ],
+        "numerator": [
+          "-1/3",
+          "2/3"
+        ]
+      },
+      "assumption": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "-oo",
+          "-4/3",
+          false,
+          false
+        ],
+        [
+          "-4/3",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "excluded": [
+        [
+          "-4/3",
+          "-4/3",
+          true,
+          true
+        ]
+      ],
+      "input": "reduce_real((2*x - 1)/(3*x + 4),x,le,real)",
+      "kind": "reduce_real",
+      "operation": "rational",
+      "relation": "le",
+      "schema": "jmax.precision.v1",
+      "solution": [
+        [
+          "-4/3",
+          "1/2",
+          false,
+          true
+        ]
+      ],
+      "variable": "x"
+    },
+    "sign-change": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "numerator": [
+          "-6",
+          "-1",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "-oo",
+          "0",
+          false,
+          false
+        ],
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "excluded": [
+        [
+          "0",
+          "0",
+          true,
+          true
+        ]
+      ],
+      "input": "reduce_real(((x - 3)*(x + 2))/(x),x,lt,real)",
+      "kind": "reduce_real",
+      "operation": "rational",
+      "relation": "lt",
+      "schema": "jmax.precision.v1",
+      "solution": [
+        [
+          "-oo",
+          "-2",
+          false,
+          false
+        ],
+        [
+          "0",
+          "3",
+          false,
+          false
+        ]
+      ],
+      "variable": "x"
+    },
+    "simple-hole": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "1",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "-oo",
+          "1",
+          false,
+          false
+        ],
+        [
+          "1",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "excluded": [
+        [
+          "1",
+          "1",
+          true,
+          true
+        ]
+      ],
+      "input": "reduce_real((x^2 - 1)/(x - 1),x,eq,real)",
+      "kind": "reduce_real",
+      "operation": "rational",
+      "relation": "eq",
+      "schema": "jmax.precision.v1",
+      "solution": [
+        [
+          "-1",
+          "-1",
+          true,
+          true
+        ]
+      ],
+      "variable": "x"
+    },
+    "strict": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "2",
+          "1"
+        ],
+        "numerator": [
+          "-3",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "-oo",
+          "-2",
+          false,
+          false
+        ],
+        [
+          "-2",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "excluded": [
+        [
+          "-2",
+          "-2",
+          true,
+          true
+        ]
+      ],
+      "input": "reduce_real((x - 3)/(x + 2),x,gt,real)",
+      "kind": "reduce_real",
+      "operation": "rational",
+      "relation": "gt",
+      "schema": "jmax.precision.v1",
+      "solution": [
+        [
+          "-oo",
+          "-2",
+          false,
+          false
+        ],
+        [
+          "3",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "variable": "x"
+    },
+    "symmetric": {
+      "algebraic": {},
+      "branches": [
+        {
+          "kind": "unique",
+          "values": [
+            {
+              "denominator": [
+                "1",
+                "1"
+              ],
+              "numerator": [
+                "1"
+              ]
+            },
+            {
+              "denominator": [
+                "1",
+                "1"
+              ],
+              "numerator": [
+                "1"
+              ]
+            }
+          ],
+          "when": [
+            [
+              "-oo",
+              "-1",
+              false,
+              false
+            ],
+            [
+              "-1",
+              "1",
+              false,
+              false
+            ],
+            [
+              "1",
+              "oo",
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "kind": "none",
+          "when": [
+            [
+              "-1",
+              "-1",
+              true,
+              true
+            ]
+          ]
+        },
+        {
+          "dependent": "x",
+          "free": [
+            "y"
+          ],
+          "kind": "infinite",
+          "offset": {
+            "denominator": [
+              "0",
+              "1"
+            ],
+            "numerator": [
+              "1"
+            ]
+          },
+          "slope": {
+            "denominator": [
+              "0",
+              "1"
+            ],
+            "numerator": [
+              "-1"
+            ]
+          },
+          "when": [
+            [
+              "1",
+              "1",
+              true,
+              true
+            ]
+          ]
+        }
+      ],
+      "determinant": [
+        "-1",
+        "0",
+        "1"
+      ],
+      "digits": 40,
+      "input": "solve_system(a*x + y - 1,a*y + x - 1,x,y,a)",
+      "kind": "solve_system",
+      "parameter": "a",
+      "schema": "jmax.precision.v1",
+      "variables": [
+        "x",
+        "y"
+      ]
+    },
+    "unique": {
+      "algebraic": {},
+      "branches": [
+        {
+          "kind": "unique",
+          "values": [
+            {
+              "denominator": [
+                "1"
+              ],
+              "numerator": [
+                "1/2",
+                "1/2"
+              ]
+            },
+            {
+              "denominator": [
+                "1"
+              ],
+              "numerator": [
+                "-1/2",
+                "1/2"
+              ]
+            }
+          ],
+          "when": [
+            [
+              "-oo",
+              "oo",
+              false,
+              false
+            ]
+          ]
+        }
+      ],
+      "determinant": [
+        "-2"
+      ],
+      "digits": 40,
+      "input": "solve_system(-a + x + y,x - y - 1,x,y,a)",
+      "kind": "solve_system",
+      "parameter": "a",
+      "schema": "jmax.precision.v1",
+      "variables": [
+        "x",
+        "y"
+      ]
+    },
+    "window": {
+      "algebraic": {},
+      "argument": {
+        "denominator": [
+          "1"
+        ],
+        "numerator": [
+          "1",
+          "1"
+        ]
+      },
+      "assumption": [
+        [
+          "-2",
+          "2",
+          true,
+          true
+        ]
+      ],
+      "digits": 40,
+      "domain": [
+        [
+          "-2",
+          "1",
+          true,
+          false
+        ],
+        [
+          "1",
+          "2",
+          false,
+          true
+        ]
+      ],
+      "excluded": [
+        [
+          "1",
+          "1",
+          true,
+          true
+        ]
+      ],
+      "input": "reduce_real((x^2 - 1)/(x - 1),x,ge,closed(-2,2))",
+      "kind": "reduce_real",
+      "operation": "rational",
+      "relation": "ge",
+      "schema": "jmax.precision.v1",
+      "solution": [
+        [
+          "-1",
+          "1",
+          true,
+          false
+        ],
+        [
+          "1",
+          "2",
+          false,
+          true
+        ]
+      ],
+      "variable": "x"
+    },
+    "zero-matrix": {
+      "algebraic": {},
+      "branches": [
+        {
+          "kind": "unique",
+          "values": [
+            {
+              "denominator": [
+                "1"
+              ],
+              "numerator": []
+            },
+            {
+              "denominator": [
+                "1"
+              ],
+              "numerator": []
+            }
+          ],
+          "when": [
+            [
+              "-oo",
+              "0",
+              false,
+              false
+            ],
+            [
+              "0",
+              "oo",
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "free": [
+            "x",
+            "y"
+          ],
+          "kind": "infinite",
+          "when": [
+            [
+              "0",
+              "0",
+              true,
+              true
+            ]
+          ]
+        }
+      ],
+      "determinant": [
+        "0",
+        "0",
+        "1"
+      ],
+      "digits": 40,
+      "input": "solve_system(a*x,a*y,x,y,a)",
+      "kind": "solve_system",
+      "parameter": "a",
+      "schema": "jmax.precision.v1",
+      "variables": [
+        "x",
+        "y"
+      ]
+    },
+    "zero-pivot": {
+      "algebraic": {},
+      "branches": [
+        {
+          "kind": "unique",
+          "values": [
+            {
+              "denominator": [
+                "0",
+                "1"
+              ],
+              "numerator": [
+                "1"
+              ]
+            },
+            {
+              "denominator": [
+                "0",
+                "1"
+              ],
+              "numerator": [
+                "1"
+              ]
+            }
+          ],
+          "when": [
+            [
+              "-oo",
+              "0",
+              false,
+              false
+            ],
+            [
+              "0",
+              "oo",
+              false,
+              false
+            ]
+          ]
+        },
+        {
+          "kind": "none",
+          "when": [
+            [
+              "0",
+              "0",
+              true,
+              true
+            ]
+          ]
+        }
+      ],
+      "determinant": [
+        "0",
+        "1"
+      ],
+      "digits": 40,
+      "input": "solve_system(a*x - 1,-x + y,x,y,a)",
+      "kind": "solve_system",
+      "parameter": "a",
+      "schema": "jmax.precision.v1",
+      "variables": [
+        "x",
+        "y"
+      ]
+    }
+  },
+  "version": "0.1.31"
+}

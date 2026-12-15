@@ -1018,7 +1018,13 @@ def score(base=BASE, snapshot=None):
             status = result.get("state", "verified" if "evidence" in result else "open")
             require(status in ("open", "verified", "active", "blocked", "regressed"), f"Invalid status {key}")
             links = []
-            if status == "verified":
+            partial_integral = key == "H05" and meta["version"] == "0.1.31"
+            if partial_integral:
+                require(status == "active" and "Wolfram kernel comparison pending" in result.get("reason",""),
+                        "Integral comparison has no native kernel evidence")
+                from array_reference import validate_integrals
+                validate_integrals(base, meta, evidence, load, digest)
+            if status == "verified" or partial_integral:
                 require(result["version"] == meta["version"], f"Stale result {key}")
                 required = rules.get(key)
                 require(required and required == result["evidence"], f"Unreviewed evidence for {key}")
@@ -1179,7 +1185,7 @@ def render(base=BASE):
         study_labels = check_study(base, study, load, digest, validate_web)
         origins = {row["id"]:meta["version"] for row in rows if row["credit"]}
         # Only reviewed releases participate. A missing folder must stop generation.
-        releases = (study["version"], "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30")
+        releases = (study["version"], "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31")
         for version in releases:
             folder = base / "partial" / version
             _, replay, checked = score(base, folder)
@@ -1196,7 +1202,8 @@ def render(base=BASE):
                               evidence=" ".join(f"{root}/{name}" for name in study_labels))
             else:
                 tag = replay["web"][:12]
-                study_labels.update({"domains.log":"Domain platforms", "domains-results.json":"Conditional solutions",
+                study_labels.update({"integrals.log":"Integral platforms", "integral-results.json":"Derivations",
+                                     "integrals.html":"Integral explorer", "domains.log":"Domain platforms", "domains-results.json":"Conditional solutions",
                                      "domains.html":"Domain explorer", "precision.log":"Precision platforms", "precision-results.json":"Numeric comparisons",
                                      "precision.html":"Precision explorer", "calibration.html":"Calibration chart", "neural.log":"Neural platforms", "neural-vulkan.json":"Vulkan training",
                                      "neural-metal.json":"Metal training", "seasonal.log":"Forecast platforms", "seasonal-results.json":"Held-out predictions",

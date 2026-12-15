@@ -124,6 +124,10 @@ The [0.1.29 replay](partial/0.1.29/) adds H04 and repeats 49 prior workflows. Th
 
 Use the opt-in `jmax eval --digits` path for this study. Default notebook arithmetic is unchanged. The tested grammar and supported transform families are bounded. A verified polynomial root disk certifies its enclosed root count. It does not establish the domain of an arbitrary symbolic expression.
 
+### Conditional integration in 0.1.31
+
+The [0.1.31 replay](partial/0.1.31/) repeats 51 verified workflows. [H05](../examples/integrals/) has a separate active record and earns zero credit. It checks the two tails, convergence, substitutions, moments and exported JSON on five native builds. [Reference generation](../examples/conformance/development/conditional/) documents the missing Wolfram comparison. A future release must record the real kernel version, the actual symbolic result and the independent comparison before claiming this criterion.
+
 ### Real algebra in 0.1.30
 
 The [0.1.30 replay](partial/0.1.30/) adds H03 and repeats 50 earlier workflows. The [independent examples](../examples/conformance/development/domains/) include a solver regression in 0.1.29. The [study](../examples/domains/) checks 13 rational inequalities and equations, 12 assumption and domain examples and five parameterized linear systems. All five native binaries reject 16 unsupported or unsafe requests before a successful linear solve. Review the [platforms](evidence/0.1.30/domains.log), [native JSON](evidence/0.1.30/domains-results.json) and [interactive report](https://openie-dev.github.io/jmax/reference/domains.html).
