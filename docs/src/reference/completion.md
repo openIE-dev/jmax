@@ -1,6 +1,6 @@
 # JMax completion tracker
 
-**37.5% verified** · 45 of 120 criteria · 75 remaining · JMax 0.1.13 · 2026-12-14
+**39.2% verified** · 47 of 120 criteria · 73 remaining · JMax 0.1.14 · 2026-12-15
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
@@ -19,6 +19,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [0.1.13](https://github.com/openIE-dev/jmax/releases/tag/v0.1.13) · web 2ab45d54 | 39/120 | 32.5% | [F02](#track-f), [F03](#track-f) | — |
 | [0.1.13](https://github.com/openIE-dev/jmax/releases/tag/v0.1.13) · web 16ac86c5 | 40/120 | 33.3% | [M02](#track-m) | — |
 | [0.1.13](https://github.com/openIE-dev/jmax/releases/tag/v0.1.13) | 45/120 | 37.5% | [L03](#track-l), [L04](#track-l), [Q03](#track-q), [Q04](#track-q), [Q05](#track-q) | — |
+| [0.1.14](https://github.com/openIE-dev/jmax/releases/tag/v0.1.14) | 47/120 | 39.2% | [D03](#track-d), [D05](#track-d) | — |
 
 [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
@@ -27,7 +28,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | Phase | Verified | Progress |
 |---|---:|---:|
 | 1 · Foundations | 13/25 | 52% |
-| 2 · Scientific workflows | 24/50 | 48% |
+| 2 · Scientific workflows | 26/50 | 52% |
 | 3 · Extension and scale | 4/30 | 13.3% |
 | 4 · Customer studies | 4/10 | 40% |
 | 5 · Independent acceptance | 0/5 | 0% |
@@ -39,7 +40,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [A · Language and types](#track-a) | Julia · MATLAB | 3/5 | 60% |
 | [B · Indexing and arrays](#track-b) | Octave · MATLAB · Julia | 3/5 | 60% |
 | [C · Dense and sparse algebra](#track-c) | Julia · Octave | 4/5 | 80% |
-| [D · Analysis and solvers](#track-d) | Julia SciML · MATLAB | 3/5 | 60% |
+| [D · Analysis and solvers](#track-d) | Julia SciML · MATLAB | 5/5 | 100% |
 | [E · Tabular data and interchange](#track-e) | R · Python | 1/5 | 20% |
 | [F · Inference and statistics](#track-f) | R · Octave | 3/5 | 60% |
 | [G · Time series and learning](#track-g) | R · Julia · Python | 1/5 | 20% |
@@ -70,10 +71,10 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 
 Phase 1 · Inputs from None · [All workstreams](#workstreams)
 
-- **A01 · Verified · 100%** — Evaluate variable bindings, functions and matrix expressions in a script with regression checks for matrix multiplication and symbolic output.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L274)
-- **A02 · Verified · 100%** — Dispatch a user-defined type through two methods and diagnose missing and ambiguous matches.  [methods-julia](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/methods-julia.log#L1) [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L75) [wasm-result](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/wasm-result.log#L1) [live-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/live-0d4abe77fd84.txt#L107)
+- **A01 · Verified · 100%** — Evaluate variable bindings, functions and matrix expressions in a script with regression checks for matrix multiplication and symbolic output.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L270) [web-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/web-7d735e3c48dc.txt#L108) [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L108)
+- **A02 · Verified · 100%** — Dispatch a user-defined type through two methods and diagnose missing and ambiguous matches.  [methods-julia](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/methods-julia.log#L1) [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L77) [wasm-result](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/wasm-result.log#L1) [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L112)
 - **A03 · Open · 0%** — Implement closures, lexical scopes, recursion and exceptions with stack locations and reproducible error recovery.
-- **A04 · Verified · 100%** — Run comprehensions, iterators and generators without materializing a million-element range.  [iteration](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/iteration.log#L2) [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L76) [wasm-result](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/wasm-result.log#L6) [live-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/live-0d4abe77fd84.txt#L110)
+- **A04 · Verified · 100%** — Run comprehensions, iterators and generators without materializing a million-element range.  [iteration](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/iteration.log#L2) [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L75) [wasm-result](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/wasm-result.log#L6) [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L114)
 - **A05 · Open · 0%** — Round-trip modules through parse, format and reparse with stable semantics and source spans.
 
 <a id="track-b"></a>
@@ -82,9 +83,9 @@ Phase 1 · Inputs from None · [All workstreams](#workstreams)
 
 Phase 1 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 
-- **B01 · Verified · 100%** — Compare vector ranges, strides, reverse traversal, open ends, empty selections and bounds errors in scripts, eval and sessions.  [compare](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/compare.log#L6) [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L74) [live-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/live-0d4abe77fd84.txt#L104)
-- **B02 · Verified · 100%** — Extract rows, columns and rectangular submatrices. Match Octave values and document orientation and rank rules.  [compare](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/compare.log#L6) [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L88) [live-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/live-0d4abe77fd84.txt#L104)
-- **B03 · Verified · 100%** — Check tensor library broadcasting for the four arithmetic operations and contraction against matrix multiplication.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L848)
+- **B01 · Verified · 100%** — Compare vector ranges, strides, reverse traversal, open ends, empty selections and bounds errors in scripts, eval and sessions.  [compare](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/compare.log#L6) [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L74) [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L104)
+- **B02 · Verified · 100%** — Extract rows, columns and rectangular submatrices. Match Octave values and document orientation and rank rules.  [compare](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/compare.log#L6) [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L87) [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L104)
+- **B03 · Verified · 100%** — Check tensor library broadcasting for the four arithmetic operations and contraction against matrix multiplication.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L874)
 - **B04 · Open · 0%** — Expose N-dimensional reshape, permutation, masks, reductions and broadcasting through scripts. Compare ranks and missing axes against Julia.
 - **B05 · Open · 0%** — Check copy, view and indexed assignment semantics, including duplicate indices, aliases and mutation during iteration.
 
@@ -94,23 +95,23 @@ Phase 1 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 
 Phase 1 · Inputs from [B](#track-b) · [All workstreams](#workstreams)
 
-- **C01 · Verified · 100%** — Compare 60 scaled inverses and 60 systems against Julia at 1e-10 relative error and residual limits. Reject singular and rectangular inverses.  [linux-pack](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/linux-pack.log#L2) [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L77)
-- **C02 · Verified · 100%** — Check sparse CSR products against dense results, singular LU rejection and a Lanczos eigenvector residual in Rust.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L641)
-- **C03 · Verified · 100%** — Compare complex Hermitian, rectangular least squares, rank-deficient and pivoted QR cases against two independent libraries.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L79) [complex](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/complex.log#L2) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/payload.log#L1)
-- **C04 · Verified · 100%** — Check SVD, generalized eigenvalues, decompositions and pseudoinverses using normalized residuals and documented rank cutoffs.  [spectrum](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/spectrum.log#L1) [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L87) [wasm-result](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/wasm-result.log#L9) [live-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/live-0d4abe77fd84.txt#L105)
+- **C01 · Verified · 100%** — Compare 60 scaled inverses and 60 systems against Julia at 1e-10 relative error and residual limits. Reject singular and rectangular inverses.  [linux-pack](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/linux-pack.log#L2) [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L76)
+- **C02 · Verified · 100%** — Check sparse CSR products against dense results, singular LU rejection and a Lanczos eigenvector residual in Rust.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L645)
+- **C03 · Verified · 100%** — Compare complex Hermitian, rectangular least squares, rank-deficient and pivoted QR cases against two independent libraries.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L83) [complex](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/complex.log#L2) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/payload.log#L1)
+- **C04 · Verified · 100%** — Check SVD, generalized eigenvalues, decompositions and pseudoinverses using normalized residuals and documented rank cutoffs.  [spectrum](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/spectrum.log#L1) [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L89) [wasm-result](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/wasm-result.log#L9) [live-browser](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-browser.txt#L105)
 - **C05 · Open · 0%** — Expose sparse construction, factorization, preconditioners, conditioning warnings and iterative stopping reports in Studio and native scripts.
 
 <a id="track-d"></a>
 
-### D · Analysis and solvers — 60%
+### D · Analysis and solvers — 100%
 
 Phase 2 · Inputs from [C](#track-c) · [All workstreams](#workstreams)
 
-- **D01 · Verified · 100%** — Compare gradients, Hessian-vector products and adjoints against finite differences using the existing independent tests.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L178)
-- **D02 · Verified · 100%** — Replay stiff and nonstiff initial value problems with events, tolerances, dense output and failure paths against analytic references.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L567) [ivp](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/ivp.log#L4) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/payload.log#L1)
-- **D03 · Open · 0%** — Verify quadrature, interpolation, special functions and nonlinear roots at singularities, discontinuities and extrapolation boundaries.
-- **D04 · Verified · 100%** — Solve a constrained nonlinear problem with gradient checks, feasibility residuals, reproducible seeds and an infeasible case.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L571) [constrained](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/constrained.log#L10) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/payload.log#L1)
-- **D05 · Open · 0%** — Run a mesh convergence study with boundary conditions and errors for thermal, electromagnetic and fluid equations.
+- **D01 · Verified · 100%** — Compare gradients, Hessian-vector products and adjoints against finite differences using the existing independent tests.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L161)
+- **D02 · Verified · 100%** — Replay stiff and nonstiff initial value problems with events, tolerances, dense output and failure paths against analytic references.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L568) [ivp](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/ivp.log#L4) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/payload.log#L1)
+- **D03 · Verified · 100%** — Verify quadrature, interpolation, special functions and nonlinear roots at singularities, discontinuities and extrapolation boundaries.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L88) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/payload.log#L1) [boundary](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/boundary.log#L1)
+- **D04 · Verified · 100%** — Solve a constrained nonlinear problem with gradient checks, feasibility residuals, reproducible seeds and an infeasible case.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L574) [constrained](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/constrained.log#L10) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/payload.log#L1)
+- **D05 · Verified · 100%** — Run a mesh convergence study with boundary conditions and errors for thermal, electromagnetic and fluid equations.  [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/payload.log#L1) [arm-payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/arm-payload.log#L1) [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L970) [mesh-x64](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/mesh-x64.log#L18) [mesh-arm](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/mesh-arm.log#L18) [web-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/web-7d735e3c48dc.txt#L109) [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L110) [mesh-web](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/mesh-web.log#L1) [mesh-audit](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/mesh-audit.log#L1)
 
 <a id="track-e"></a>
 
@@ -118,7 +119,7 @@ Phase 2 · Inputs from [C](#track-c) · [All workstreams](#workstreams)
 
 Phase 2 · Inputs from [B](#track-b) · [All workstreams](#workstreams)
 
-- **E01 · Verified · 100%** — Replay a table workflow in Studio at both widths and reproduce the native notebook with fresh state.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L2287) [live-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/live-0d4abe77fd84.txt#L42)
+- **E01 · Verified · 100%** — Replay a table workflow in Studio at both widths and reproduce the native notebook with fresh state.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L2292) [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L42)
 - **E02 · Open · 0%** — Compare typed joins, pivots, grouped windows, categorical levels, dates and missing values with R on shared fixtures.
 - **E03 · Open · 0%** — Round-trip nested types, nulls, units and metadata through CSV, JSON, Arrow and Parquet with Unicode and malformed input cases.
 - **E04 · Open · 0%** — Read and write supported MAT, HDF5, NetCDF and R datasets with independently checked dimensions and explicit exclusions.
@@ -130,9 +131,9 @@ Phase 2 · Inputs from [B](#track-b) · [All workstreams](#workstreams)
 
 Phase 2 · Inputs from [E](#track-e) · [All workstreams](#workstreams)
 
-- **F01 · Verified · 100%** — Match six datasets across mean, median, sum, sample standard deviation and variance in R and Octave within 1e-10.  [compare](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/compare.log#L4)
-- **F02 · Verified · 100%** — Compare formula-based least squares with R including interactions, categorical baselines, missing rows, predictions, intervals and residuals.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L716) [lm](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/lm.log#L2) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/payload.log#L1)
-- **F03 · Verified · 100%** — Match binomial and Poisson generalized linear models including offsets, convergence warnings, standard errors and diagnostics.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L715) [glm-release](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/glm-release.log#L2) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/payload.log#L1)
+- **F01 · Verified · 100%** — Match six datasets across mean, median, sum, sample standard deviation and variance in R and Octave within 1e-10.  [compare](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/compare.log#L4)
+- **F02 · Verified · 100%** — Compare formula-based least squares with R including interactions, categorical baselines, missing rows, predictions, intervals and residuals.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L720) [lm](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/lm.log#L2) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/payload.log#L1)
+- **F03 · Verified · 100%** — Match binomial and Poisson generalized linear models including offsets, convergence warnings, standard errors and diagnostics.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L721) [glm-release](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/glm-release.log#L2) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/payload.log#L1)
 - **F04 · Open · 0%** — Cross-check exact and asymptotic tests, bootstrap intervals, multiplicity corrections, power and effect sizes with recorded seeds.
 - **F05 · Open · 0%** — Reproduce survival, mixed-effects and Bayesian analyses with uncertainty diagnostics and a rendered report.
 
@@ -142,7 +143,7 @@ Phase 2 · Inputs from [E](#track-e) · [All workstreams](#workstreams)
 
 Phase 3 · Inputs from [F](#track-f) · [All workstreams](#workstreams)
 
-- **G01 · Verified · 100%** — Test differenced ARIMA forecasts, zero-order agreement and finite moving-average results in the Rust library.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L734)
+- **G01 · Verified · 100%** — Test differenced ARIMA forecasts, zero-order agreement and finite moving-average results in the Rust library.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L727)
 - **G02 · Open · 0%** — Match seasonal forecasts, irregular timestamps, gaps and prediction intervals against independent held-out predictions.
 - **G03 · Open · 0%** — Train regression, classification and clustering pipelines with fold isolation, explicit seeds and reproducible metrics.
 - **G04 · Open · 0%** — Export, import and execute a model with named features and verify prediction agreement and handling of invalid shapes.
@@ -154,8 +155,8 @@ Phase 3 · Inputs from [F](#track-f) · [All workstreams](#workstreams)
 
 Phase 2 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 
-- **H01 · Verified · 100%** — Separate matrix and polynomial dispatch. Check linear, repeated, two-root and no-real-root results and reject unsupported degrees.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L85) [live-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/live-0d4abe77fd84.txt#L111)
-- **H02 · Verified · 100%** — Test integration by parts, partial fractions, substitution and refusal of unsupported integrals in the symbolic library.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L745)
+- **H01 · Verified · 100%** — Separate matrix and polynomial dispatch. Check linear, repeated, two-root and no-real-root results and reject unsupported degrees.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L85) [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L115)
+- **H02 · Verified · 100%** — Test integration by parts, partial fractions, substitution and refusal of unsupported integrals in the symbolic library.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L745)
 - **H03 · Open · 0%** — Preserve domains, assumptions, singular points and conditional branches in simplification, inequalities and equation systems.
 - **H04 · Open · 0%** — Compare exact rationals, arbitrary precision, complex roots, series, transforms and limits against independent high-precision references.
 - **H05 · Open · 0%** — Reproduce a Mathematica study with conditional integration, piecewise identities, substitution checks and export of symbolic steps.
@@ -166,11 +167,11 @@ Phase 2 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 
 Phase 2 · Inputs from [H](#track-h) · [All workstreams](#workstreams)
 
-- **I01 · Verified · 100%** — Check domain preservation, an exact counterexample and proof generation from the original expression in the reasoner.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L755)
-- **I02 · Verified · 100%** — Run Lean on a corpus of valid and invalid claims. Bind results to the exact input, theorem, axioms, tool version and exit status.  [lean](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/lean.log#L15) [proof](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/proof.json#L2)
-- **I03 · Verified · 100%** — Translate selected Rust arithmetic and bounds kernels through Charon and Aeneas. Check their Lean obligations without admitted claims.  [runtime-proofs](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/runtime-proofs.log#L62)
+- **I01 · Verified · 100%** — Check domain preservation, an exact counterexample and proof generation from the original expression in the reasoner.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L774)
+- **I02 · Verified · 100%** — Run Lean on a corpus of valid and invalid claims. Bind results to the exact input, theorem, axioms, tool version and exit status.  [lean](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/lean.log#L15) [proof](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/proof.json#L2)
+- **I03 · Verified · 100%** — Translate selected Rust arithmetic and bounds kernels through Charon and Aeneas. Check their Lean obligations without admitted claims.  [runtime-proofs](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/runtime-proofs.log#L62)
 - **I04 · Open · 0%** — Propagate units, intervals, assumptions and proof dependencies through a notebook and invalidate certificates after edits.
-- **I05 · Verified · 100%** — Reproduce an end-to-end proof bundle on a clean host with counterexamples, timeouts and unavailable-verifier states.  [offline](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/offline.log#L1) [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L2245) [proof](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/proof.json#L3) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/payload.log#L1)
+- **I05 · Verified · 100%** — Reproduce an end-to-end proof bundle on a clean host with counterexamples, timeouts and unavailable-verifier states.  [offline](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/offline.log#L1) [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L2250) [proof](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/proof.json#L3) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/payload.log#L1)
 
 <a id="track-j"></a>
 
@@ -178,7 +179,7 @@ Phase 2 · Inputs from [H](#track-h) · [All workstreams](#workstreams)
 
 Phase 3 · Inputs from [I](#track-i), [E](#track-e) · [All workstreams](#workstreams)
 
-- **J01 · Verified · 100%** — Verify tool discovery, typed arguments, missing required inputs and rejection of hidden or unknown tools.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L69)
+- **J01 · Verified · 100%** — Verify tool discovery, typed arguments, missing required inputs and rejection of hidden or unknown tools.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L69)
 - **J02 · Open · 0%** — Turn a natural-language study request into editable JMax code with explicit units, datasets, assumptions and a repeatable run.
 - **J03 · Open · 0%** — Trace every reported number to a cell, source and run. Refuse unsupported citations and distinguish hypotheses from verified facts.
 - **J04 · Open · 0%** — Sandbox generated code, filesystem access, network and compute budgets. Demonstrate cancellation, denial and recovery.
@@ -190,7 +191,7 @@ Phase 3 · Inputs from [I](#track-i), [E](#track-e) · [All workstreams](#workst
 
 Phase 2 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 
-- **K01 · Verified · 100%** — Check failed edits preserve prior state, independent branches agree with fresh runs and changed dependencies invalidate cached results.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L960)
+- **K01 · Verified · 100%** — Check failed edits preserve prior state, independent branches agree with fresh runs and changed dependencies invalidate cached results.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L965)
 - **K02 · Open · 0%** — Run completion, type hints, help, rename, jump to definition and diagnostics on a multi-file project with Unicode paths.
 - **K03 · Open · 0%** — Step through functions with conditional breakpoints, call stack, watches and variable inspection. Recover from a runtime failure.
 - **K04 · Open · 0%** — Profile time, allocations, energy provenance and graph hotspots per cell with an exportable comparison.
@@ -202,10 +203,10 @@ Phase 2 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 
 Phase 2 · Inputs from [K](#track-k) · [All workstreams](#workstreams)
 
-- **L01 · Verified · 100%** — Test cell reorder, cancellation, fresh replay, export and reload in desktop and mobile browsers.  [live-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/live-0d4abe77fd84.txt#L33)
-- **L02 · Verified · 100%** — Verify a notebook survives UTF-8 and marked UTF-16 encodings, invalid text rejection and native fresh versus cached replay.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L67)
-- **L03 · Verified · 100%** — Round-trip a notebook through source, Markdown, self-contained HTML and PDF with deterministic data, units and figure references.  [web-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/web-0d4abe77fd84.txt#L22) [live-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/live-0d4abe77fd84.txt#L22) [site-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/site-0d4abe77fd84.log#L1) [pdf-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/pdf-0d4abe77fd84.log#L1)
-- **L04 · Verified · 100%** — Import and export supported Jupyter cells with explicit language boundaries and missing-kernel diagnostics.  [web-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/web-0d4abe77fd84.txt#L20) [live-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/live-0d4abe77fd84.txt#L20) [site-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/site-0d4abe77fd84.log#L1) [nbformat-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/nbformat-0d4abe77fd84.log#L1)
+- **L01 · Verified · 100%** — Test cell reorder, cancellation, fresh replay, export and reload in desktop and mobile browsers.  [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L33)
+- **L02 · Verified · 100%** — Verify a notebook survives UTF-8 and marked UTF-16 encodings, invalid text rejection and native fresh versus cached replay.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L67)
+- **L03 · Verified · 100%** — Round-trip a notebook through source, Markdown, self-contained HTML and PDF with deterministic data, units and figure references.  [web-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/web-7d735e3c48dc.txt#L22) [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L22) [site-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/site-7d735e3c48dc.log#L1) [pdf-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/pdf-7d735e3c48dc.log#L1)
+- **L04 · Verified · 100%** — Import and export supported Jupyter cells with explicit language boundaries and missing-kernel diagnostics.  [web-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/web-7d735e3c48dc.txt#L20) [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L20) [site-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/site-7d735e3c48dc.log#L1) [nbformat-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/nbformat-7d735e3c48dc.log#L1)
 - **L05 · Open · 0%** — Restore a collaborative project from history with conflict handling, permissions, provenance and a reproducible environment.
 
 <a id="track-m"></a>
@@ -214,8 +215,8 @@ Phase 2 · Inputs from [K](#track-k) · [All workstreams](#workstreams)
 
 Phase 2 · Inputs from [B](#track-b) · [All workstreams](#workstreams)
 
-- **M01 · Verified · 100%** — Render RF planes, rotate the sphere, move markers and export CSV and SVG on desktop and mobile.  [live-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/live-0d4abe77fd84.txt#L28)
-- **M02 · Verified · 100%** — Create linked histograms, scatterplots, distributions and uncertainty bands from a typed table using composable layers and scales.  [web-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/web-0d4abe77fd84.txt#L18) [live-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/live-0d4abe77fd84.txt#L18) [site-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/site-0d4abe77fd84.log#L1)
+- **M01 · Verified · 100%** — Render RF planes, rotate the sphere, move markers and export CSV and SVG on desktop and mobile.  [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L27)
+- **M02 · Verified · 100%** — Create linked histograms, scatterplots, distributions and uncertainty bands from a typed table using composable layers and scales.  [web-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/web-7d735e3c48dc.txt#L18) [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L18) [site-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/site-7d735e3c48dc.log#L1)
 - **M03 · Open · 0%** — Explore 3D surfaces, volumes and vector fields with slicing, physical units, clipping, picking and deterministic camera export.
 - **M04 · Open · 0%** — Compare high-dimensional Smith projections with reversible coordinates, uncertainty regions and linked frequency and power views.
 - **M05 · Open · 0%** — Verify publication-quality SVG, PNG, PDF and accessible data tables plus interactive navigation at a million samples.
@@ -226,7 +227,7 @@ Phase 2 · Inputs from [B](#track-b) · [All workstreams](#workstreams)
 
 Phase 2 · Inputs from [C](#track-c) · [All workstreams](#workstreams)
 
-- **N01 · Verified · 100%** — Compare FFT magnitudes for five signal lengths and four matrix solves with Octave. Check inverse FFT round-trip in Rust.  [compare](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/compare.log#L5) [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L126)
+- **N01 · Verified · 100%** — Compare FFT magnitudes for five signal lengths and four matrix solves with Octave. Check inverse FFT round-trip in Rust.  [compare](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/compare.log#L5) [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L129)
 - **N02 · Open · 0%** — Compare FIR and IIR synthesis, phase, group delay, windowing, PSD and multirate processing against trusted reference vectors.
 - **N03 · Open · 0%** — Reproduce modulation, synchronization, equalization, coding and channel models with seeded BER, EVM and link-budget checks.
 - **N04 · Open · 0%** — Stream timestamped IQ samples with drop counts, replay, calibration and spectrum or waterfall views under a documented latency budget.
@@ -238,9 +239,9 @@ Phase 2 · Inputs from [C](#track-c) · [All workstreams](#workstreams)
 
 Phase 2 · Inputs from [N](#track-n), [M](#track-m) · [All workstreams](#workstreams)
 
-- **O01 · Verified · 100%** — Verify Touchstone ordering, conversions, unequal references, multiport replay and rejection of incomplete instrument records.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L2294) [live-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/live-0d4abe77fd84.txt#L30)
-- **O02 · Verified · 100%** — Check fixture removal, cascade, Gram matrix export and one-port calibration across desktop and mobile.  [live-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/live-0d4abe77fd84.txt#L53)
-- **O03 · Verified · 100%** — Verify tolerance sweeps, two-sided half-power bounds, adaptive narrow resonances and uncertainty-aware tie handling on both widths.  [live-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/live-0d4abe77fd84.txt#L57)
+- **O01 · Verified · 100%** — Verify Touchstone ordering, conversions, unequal references, multiport replay and rejection of incomplete instrument records.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L2299) [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L29)
+- **O02 · Verified · 100%** — Check fixture removal, cascade, Gram matrix export and one-port calibration across desktop and mobile.  [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L53)
+- **O03 · Verified · 100%** — Verify tolerance sweeps, two-sided half-power bounds, adaptive narrow resonances and uncertainty-aware tie handling on both widths.  [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L57)
 - **O04 · Open · 0%** — Cross-check a complete MATLAB RF Toolbox workflow from instrument import through matching, bandwidth, uncertainty and exported results.
 - **O05 · Open · 0%** — Compare calibrated VNA and spectrum data with predicted traces. Publish residuals, reference planes and uncertainty using approved measurements.
 
@@ -250,7 +251,7 @@ Phase 2 · Inputs from [N](#track-n), [M](#track-m) · [All workstreams](#workst
 
 Phase 3 · Inputs from [D](#track-d), [E](#track-e) · [All workstreams](#workstreams)
 
-- **P01 · Verified · 100%** — Check SI energy, 1,001-point derivative estimates and invalid edit rollback on the native solar fixture.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L2291)
+- **P01 · Verified · 100%** — Check SI energy, 1,001-point derivative estimates and invalid edit rollback on the native solar fixture.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L2296)
 - **P02 · Open · 0%** — Verify solar I-V curves, temperature, shading, MPPT losses and irradiance time series against published or measured curves.
 - **P03 · Open · 0%** — Compare thermal, vibration, optical and RF harvester models with conversion efficiency, startup thresholds and uncertainty bounds.
 - **P04 · Open · 0%** — Run a stateful storage and duty-cycle simulation including leakage, degradation, brownouts, outages and seasonal sensitivity.
@@ -264,9 +265,9 @@ Phase 4 · Inputs from [O](#track-o), [P](#track-p) · [All workstreams](#workst
 
 - **Q01 · Open · 0%** — Compare ground, aerial, orbital, underground, underwater and optical link scenarios with declared path-loss and environmental assumptions.
 - **Q02 · Open · 0%** — Run a site study with terrain, coverage, availability, backhaul, installation constraints and map exports.
-- **Q03 · Verified · 100%** — Replay the released marker design and spare replacement plan, producing a bill of materials and installation checklist with physical results marked pending.  [marker](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/marker.log#L2) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/payload.log#L1) [marker-installation](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/marker-installation.csv#L2) [marker-inspection](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/marker-inspection.csv#L1) [marker-bom](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/marker-bom.csv#L2)
-- **Q04 · Verified · 100%** — Export an executable device configuration, simulated fleet rollout, rollback and telemetry replay with version and unit checks.  [fleet](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/fleet.log#L2) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/payload.log#L1) [fleet](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/fleet.json#L6)
-- **Q05 · Verified · 100%** — Demonstrate an emergency or smart-city deployment study from power and communications design through maintenance, replacement and cost report.  [city](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/city.log#L3) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/payload.log#L1) [city-corridor](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/city-corridor.jmnb#L6)
+- **Q03 · Verified · 100%** — Replay the released marker design and spare replacement plan, producing a bill of materials and installation checklist with physical results marked pending.  [marker](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/marker.log#L2) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/payload.log#L1) [marker-installation](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/marker-installation.csv#L2) [marker-inspection](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/marker-inspection.csv#L1) [marker-bom](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/marker-bom.csv#L2)
+- **Q04 · Verified · 100%** — Export an executable device configuration, simulated fleet rollout, rollback and telemetry replay with version and unit checks.  [fleet](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/fleet.log#L2) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/payload.log#L1) [fleet](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/fleet.json#L6)
+- **Q05 · Verified · 100%** — Demonstrate an emergency or smart-city deployment study from power and communications design through maintenance, replacement and cost report.  [city](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/city.log#L3) [payload](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/payload.log#L1) [city-corridor](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/city-corridor.jmnb#L6)
 
 <a id="track-r"></a>
 
@@ -298,7 +299,7 @@ Phase 3 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 
 Phase 3 · Inputs from [C](#track-c), [S](#track-s) · [All workstreams](#workstreams)
 
-- **T01 · Verified · 100%** — Check sparse parallel multiplication determinism, tensor operations and bounded session cache eviction in the Rust library.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L675)
+- **T01 · Verified · 100%** — Check sparse parallel multiplication determinism, tensor operations and bounded session cache eviction in the Rust library.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L676)
 - **T02 · Open · 0%** — Record cold startup, warm latency, peak memory, throughput and energy on pinned hosts with raw, repeatable baselines.
 - **T03 · Open · 0%** — Check CPU, Metal, WebGPU and CUDA results, fallbacks, error bounds and allocation limits on appropriate hardware.
 - **T04 · Open · 0%** — Schedule parallel jobs with seeds, checkpoints, cancellation, recovery and reproducible reductions across machines.
@@ -310,7 +311,7 @@ Phase 3 · Inputs from [C](#track-c), [S](#track-s) · [All workstreams](#workst
 
 Phase 1 · Inputs from None · [All workstreams](#workstreams)
 
-- **U01 · Verified · 100%** — Verify failed inverses produce diagnostics and failing CLI exit codes. Preserve matrix shape and recover in both browser sizes.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/native.txt#L77) [live-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/live-0d4abe77fd84.txt#L111)
+- **U01 · Verified · 100%** — Verify failed inverses produce diagnostics and failing CLI exit codes. Preserve matrix shape and recover in both browser sizes.  [native](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/native.txt#L76) [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L115)
 - **U02 · Open · 0%** — Enforce input size, recursion, allocation, compute and output limits with deterministic errors across CLI, browser and MCP.
 - **U03 · Open · 0%** — Verify project isolation, explicit permissions, least privilege, offline execution and secret redaction for data and assistant tools.
 - **U04 · Open · 0%** — Run dependency and license review, signed provenance, software bill of materials, clean builds and remediation checks.
@@ -322,10 +323,10 @@ Phase 1 · Inputs from None · [All workstreams](#workstreams)
 
 Phase 1 · Inputs from [U](#track-u) · [All workstreams](#workstreams)
 
-- **V01 · Verified · 100%** — Verify nine native payload checksums and four Homebrew archives. Confirm 50 deployed files and 18 manual pages against the release build.  [checksums](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/checksums.log#L1) [docs-check](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/docs-check.log#L1) [tap-check](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/tap-check.log#L1) [site-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/site-0d4abe77fd84.log#L54)
+- **V01 · Verified · 100%** — Verify nine native payload checksums and four Homebrew archives. Confirm 50 deployed files and 18 manual pages against the release build.  [checksums](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/checksums.log#L1) [docs-check](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/docs-check.log#L1) [tap-check](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/tap-check.log#L1) [site-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/site-7d735e3c48dc.log#L54)
 - **V02 · Open · 0%** — Execute Apple silicon and Intel builds on compatible hardware, validate signatures, notarization and clean install, update and removal.
 - **V03 · Open · 0%** — Validate a signed Windows installer on clean hardware with install, update, repair, replay and removal.
-- **V04 · Verified · 100%** — Test Linux x64 and ARM64 packages on clean declared distributions including dependency resolution, upgrade and removal.  [download-revision](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/download-revision.log#L20) [deb-amd64](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/deb-amd64.log#L9) [deb-arm64](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/deb-arm64.log#L9) [rev-arm](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/rev-arm.log#L2) [rev-fw1](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/rev-fw1.log#L1)
+- **V04 · Verified · 100%** — Test Linux x64 and ARM64 packages on clean declared distributions including dependency resolution, upgrade and removal.  [download-revision](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/download-revision.log#L20) [deb-amd64](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/deb-amd64.log#L9) [deb-arm64](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/deb-arm64.log#L9) [rev-arm](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/rev-arm.log#L2) [rev-fw1](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/rev-fw1.log#L1)
 - **V05 · Open · 0%** — Publish reproducible installers, rollback artifacts, changelog, API compatibility and a versioned cross-platform acceptance matrix.
 
 <a id="track-w"></a>
@@ -334,7 +335,7 @@ Phase 1 · Inputs from [U](#track-u) · [All workstreams](#workstreams)
 
 Phase 4 · Inputs from [G](#track-g), [J](#track-j), [L](#track-l), [Q](#track-q), [R](#track-r) · [All workstreams](#workstreams)
 
-- **W01 · Verified · 100%** — Reproduce parameter sweeps, constrained Pareto choices, signed costs, operating ranges, pinned designs and project history at both widths.  [live-0d4abe77fd84](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.13/live-0d4abe77fd84.txt#L44)
+- **W01 · Verified · 100%** — Reproduce parameter sweeps, constrained Pareto choices, signed costs, operating ranges, pinned designs and project history at both widths.  [live-7d735e3c48dc](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.14/live-7d735e3c48dc.txt#L44)
 - **W02 · Open · 0%** — Complete a statistical report from raw data with a scientist unfamiliar with JMax. Record task success, time and failure points.
 - **W03 · Open · 0%** — Have an engineer reproduce a saved signal and power design from scratch, compare against a reference and explain the result.
 - **W04 · Open · 0%** — Demonstrate a researcher moving from a symbolic derivation through independent proof, numerical validation and publication.

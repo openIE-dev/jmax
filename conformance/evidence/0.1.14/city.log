@@ -1,0 +1,9 @@
+JMax SHA256 1ec7ea12e0dfbe303ad68f5a0b7e0bc8d6fb6b51a55380ba6c875265f4acdb87
+Notebook SHA256 076aa5318f556f2962d430d475d63e214fdb3f55a445c61956d432c5bc2db838
+PASS 24 outputs and 16 site margins fresh max_abs 1.4210854715202004e-14
+PASS 24 outputs and 16 site margins incremental max_abs 1.4210854715202004e-14
+PASS USD 26503 depot and 32803 local, missed intervals 8 and 2
+Web revision 7d735e3c48dc49c602878a8c824cf069c0afb1a3
+PASS city 24 outputs, two paths, cost report and PDF/HTML replay 390
+PASS city 24 outputs, two paths, cost report and PDF/HTML replay 1350
+Reference SHA256 d30f15f6e7bb0dd157490823949fa4443c787716b934688bdbe41f100509c6b1

@@ -4,7 +4,17 @@
       "test interpret_function_call ... ok",
       "test matrix_multiply ... ok",
       "standalone_symbolic_expression_evaluates",
-      "script_results_reach_the_browser"
+      "script_results_reach_the_browser",
+      "extrema_require_nonempty_finite_numeric_data ... ok",
+      "extrema_reduce_vectors_and_rectangular_matrices ... ok"
+    ],
+    "web-7d735e3c48dc.txt": [
+      "Extrema, invalid vector and recovery PASS 390",
+      "Extrema, invalid vector and recovery PASS 1350"
+    ],
+    "live-7d735e3c48dc.txt": [
+      "Extrema, invalid vector and recovery PASS 390",
+      "Extrema, invalid vector and recovery PASS 1350"
     ]
   },
   "A02": {
@@ -19,7 +29,7 @@
     "wasm-result.log": [
       "PASS typed method dispatch, missing/ambiguous diagnostics and recovery"
     ],
-    "live-0d4abe77fd84.txt": [
+    "live-7d735e3c48dc.txt": [
       "Typed methods and missing signature recovery PASS 390",
       "Typed methods and missing signature recovery PASS 1350"
     ]
@@ -42,7 +52,7 @@
       "PASS 500000500000",
       "PASS [500000,1000000]"
     ],
-    "live-0d4abe77fd84.txt": [
+    "live-7d735e3c48dc.txt": [
       "Loop state and million-term generator PASS 390",
       "Loop state and million-term generator PASS 1350"
     ]
@@ -56,7 +66,7 @@
       "test invalid_subscripts_always_fail ... ok",
       "test edited_bounds_invalidate_cached_values_and_recover_after_errors ... ok"
     ],
-    "live-0d4abe77fd84.txt": [
+    "live-7d735e3c48dc.txt": [
       "Array slicing and bounds recovery PASS 390",
       "Array slicing and bounds recovery PASS 1350"
     ]
@@ -68,7 +78,7 @@
     "native.txt": [
       "test matrix_selection_drops_only_scalar_axes ... ok"
     ],
-    "live-0d4abe77fd84.txt": [
+    "live-7d735e3c48dc.txt": [
       "Array slicing and bounds recovery PASS 390",
       "Array slicing and bounds recovery PASS 1350"
     ]
@@ -125,7 +135,7 @@
     "wasm-result.log": [
       "PASS rank-deficient wide SVD, pseudoinverse and failure recovery"
     ],
-    "live-0d4abe77fd84.txt": [
+    "live-browser.txt": [
       "Wide matrix rank, scaled singular values and pseudoinverse PASS 390",
       "Wide matrix rank, scaled singular values and pseudoinverse PASS 1350"
     ]
@@ -157,6 +167,21 @@
       "  jmax"
     ]
   },
+  "D03": {
+    "native.txt": [
+      "test boundary_results_require_finite_values_and_convergence ... ok"
+    ],
+    "payload.log": [
+      "  jmax",
+      "x86_64-unknown-linux-gnu.tar.gz"
+    ],
+    "boundary.log": [
+      "mpmath 1.3.0 digits 80",
+      "PASS boundary comparisons",
+      "rejections 45",
+      "Maximum scaled errors"
+    ]
+  },
   "D04": {
     "native.txt": [
       "feasibility_cannot_mask_failed_optimization_or_invalid_callbacks ... ok",
@@ -170,11 +195,56 @@
       "  jmax"
     ]
   },
+  "D05": {
+    "payload.log": [
+      "  jmax"
+    ],
+    "arm-payload.log": [
+      "  jmax",
+      "aarch64-unknown-linux-gnu.tar.gz"
+    ],
+    "native.txt": [
+      "test iteration_reuse_tests::many_small_comprehensions_share_captured_results ... ok",
+      "test iteration_reuse_tests::generator_results_are_charged_once_but_distinct_loops_keep_the_budget ... ok"
+    ],
+    "mesh-x64.log": [
+      "PASS fresh 12 grids",
+      "PASS incremental 12 grids",
+      "PASS fresh 15 shared cells",
+      "PASS incremental 15 shared cells"
+    ],
+    "mesh-arm.log": [
+      "PASS fresh 12 grids",
+      "PASS incremental 12 grids",
+      "PASS fresh 15 shared cells",
+      "PASS incremental 15 shared cells"
+    ],
+    "web-7d735e3c48dc.txt": [
+      "Captured comprehensions reuse each loop PASS 390",
+      "Captured comprehensions reuse each loop PASS 1350"
+    ],
+    "live-7d735e3c48dc.txt": [
+      "Captured comprehensions reuse each loop PASS 390",
+      "Captured comprehensions reuse each loop PASS 1350"
+    ],
+    "mesh-web.log": [
+      "Web revision 7d735e3c48dc49c602878a8c824cf069c0afb1a3",
+      "PASS 12 grids, fields, second-order convergence and PDF 390",
+      "PASS 15 shared cells and identical field summaries 390",
+      "PASS 12 grids, fields, second-order convergence and PDF 1350",
+      "PASS 15 shared cells and identical field summaries 1350"
+    ],
+    "mesh-audit.log": [
+      "Web revision 7d735e3c48dc49c602878a8c824cf069c0afb1a3",
+      "PASS verified 16 cells, 12 plots and units 390 21 pages 44f65f78500a9ccd309c48c32b4aa74fc6eb3bf88876d6d70339c08837dff0dc",
+      "PASS verified 16 cells, 12 plots and units 1350 16 pages 3bf108252768dc0ac110d0790847e2e5f6fac1c4a1d8f274051f396da2741846"
+    ]
+  },
   "E01": {
     "native.txt": [
       "Native notebook and fresh results PASS"
     ],
-    "live-0d4abe77fd84.txt": [
+    "live-7d735e3c48dc.txt": [
       "Table workflow PASS 390",
       "Table workflow PASS 1350"
     ]
@@ -223,7 +293,7 @@
     "native.txt": [
       "polynomial_and_matrix_solve_are_distinct"
     ],
-    "live-0d4abe77fd84.txt": [
+    "live-7d735e3c48dc.txt": [
       "Scientific result and failure recovery PASS 390",
       "Scientific result and failure recovery PASS 1350"
     ]
@@ -280,7 +350,7 @@
   "I05": {
     "offline.log": [
       "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
-      "jmax 0.1.13",
+      "jmax 0.1.14",
       "PASS missing verifier returned unverified and exit 2",
       "PASS counterexample returned without verifier and exit 1",
       "PASS deadline returned unverified and released temporary files",
@@ -291,7 +361,7 @@
       "test process_checks::excessive_diagnostics_cannot_earn_a_receipt ... ok"
     ],
     "proof.json": [
-      "\"jmax\": \"jmax 0.1.13\"",
+      "\"jmax\": \"jmax 0.1.14\"",
       "\"binary_sha256\":"
     ],
     "payload.log": [
@@ -314,7 +384,7 @@
     ]
   },
   "L01": {
-    "live-0d4abe77fd84.txt": [
+    "live-7d735e3c48dc.txt": [
       "Notebook edits, fresh run, reorder, stop, export and reload PASS 390",
       "Notebook edits, fresh run, reorder, stop, export and reload PASS 1350"
     ]
@@ -326,66 +396,66 @@
     ]
   },
   "L03": {
-    "web-0d4abe77fd84.txt": [
+    "web-7d735e3c48dc.txt": [
       "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 390",
       "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 1350",
       "JMax browser PASS"
     ],
-    "live-0d4abe77fd84.txt": [
+    "live-7d735e3c48dc.txt": [
       "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 390",
       "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 1350",
       "JMax browser PASS"
     ],
-    "site-0d4abe77fd84.log": [
-      "Web revision 0d4abe77fd8480915c588cc63b207f68695ec2ac",
+    "site-7d735e3c48dc.log": [
+      "Web revision 7d735e3c48dc49c602878a8c824cf069c0afb1a3",
       "52 of 52 matched"
     ],
-    "pdf-0d4abe77fd84.log": [
+    "pdf-7d735e3c48dc.log": [
       "pypdf 6.4.0",
       "Verified PDF text, figure, units, table and source 390",
       "Verified PDF text, figure, units, table and source 1350"
     ]
   },
   "L04": {
-    "web-0d4abe77fd84.txt": [
+    "web-7d735e3c48dc.txt": [
       "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 390",
       "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 1350",
       "JMax browser PASS"
     ],
-    "live-0d4abe77fd84.txt": [
+    "live-7d735e3c48dc.txt": [
       "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 390",
       "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 1350",
       "JMax browser PASS"
     ],
-    "site-0d4abe77fd84.log": [
-      "Web revision 0d4abe77fd8480915c588cc63b207f68695ec2ac",
+    "site-7d735e3c48dc.log": [
+      "Web revision 7d735e3c48dc49c602878a8c824cf069c0afb1a3",
       "52 of 52 matched"
     ],
-    "nbformat-0d4abe77fd84.log": [
+    "nbformat-7d735e3c48dc.log": [
       "nbformat 5.10.4",
       "Validated Jupyter 4.5 390",
       "Validated Jupyter 4.5 1350"
     ]
   },
   "M01": {
-    "live-0d4abe77fd84.txt": [
+    "live-7d735e3c48dc.txt": [
       "RF plane, sphere rotation, marker, match, solve, CSV and SVG PASS 390",
       "RF plane, sphere rotation, marker, match, solve, CSV and SVG PASS 1350"
     ]
   },
   "M02": {
-    "web-0d4abe77fd84.txt": [
+    "web-7d735e3c48dc.txt": [
       "Linked scatter, histogram, cumulative distribution, band and row export PASS 390",
       "Linked scatter, histogram, cumulative distribution, band and row export PASS 1350",
       "JMax browser PASS"
     ],
-    "live-0d4abe77fd84.txt": [
+    "live-7d735e3c48dc.txt": [
       "Linked scatter, histogram, cumulative distribution, band and row export PASS 390",
       "Linked scatter, histogram, cumulative distribution, band and row export PASS 1350",
       "JMax browser PASS"
     ],
-    "site-0d4abe77fd84.log": [
-      "Web revision 0d4abe77fd8480915c588cc63b207f68695ec2ac",
+    "site-7d735e3c48dc.log": [
+      "Web revision 7d735e3c48dc49c602878a8c824cf069c0afb1a3",
       "52 of 52 matched"
     ]
   },
@@ -402,13 +472,13 @@
       "Import and clean replay PASS coupler.ts",
       "Incomplete record rejected PASS"
     ],
-    "live-0d4abe77fd84.txt": [
+    "live-7d735e3c48dc.txt": [
       "Network notebook, DB angles, 12_21 order, marker and replay PASS 390",
       "Network notebook, DB angles, 12_21 order, marker and replay PASS 1350"
     ]
   },
   "O02": {
-    "live-0d4abe77fd84.txt": [
+    "live-7d735e3c48dc.txt": [
       "Line power, tolerance search, CSV, tune rollback, Smith sphere and one-port SOL PASS 390",
       "Line power, tolerance search, CSV, tune rollback, Smith sphere and one-port SOL PASS 1350",
       "Circuit overlay, Gram matrix CSV, Touchstone roundtrip, unequal grids, cascade and fixture removal PASS 390",
@@ -416,7 +486,7 @@
     ]
   },
   "O03": {
-    "live-0d4abe77fd84.txt": [
+    "live-7d735e3c48dc.txt": [
       "Two-sided bandwidth export and restoration PASS phase 390",
       "Two-sided bandwidth export and restoration PASS phase 1350",
       "Adaptive resonance, comparison and history PASS 390",
@@ -441,7 +511,7 @@
       "PASS 8 assemblies for each unit, 12 blank readings, 11 pending installation checks",
       "Physical qualification pending",
       "PASS online and offline outputs identical",
-      "Web revision 0d4abe77fd8480915c588cc63b207f68695ec2ac",
+      "Web revision 7d735e3c48dc49c602878a8c824cf069c0afb1a3",
       "PASS marker replayed on production 390",
       "PASS marker replayed on production 1350"
     ],
@@ -514,34 +584,34 @@
       "invalid_matrix_is_an_error_on_every_surface",
       "inverse_keeps_matrix_shape"
     ],
-    "live-0d4abe77fd84.txt": [
+    "live-7d735e3c48dc.txt": [
       "Scientific result and failure recovery PASS 390",
       "Scientific result and failure recovery PASS 1350"
     ]
   },
   "V01": {
     "checksums.log": [
-      "jmax-0.1.13-aarch64-apple-darwin.tar.gz: OK",
-      "jmax-0.1.13-aarch64-unknown-linux-gnu.tar.gz: OK",
-      "jmax-0.1.13-universal-macos.pkg: OK",
-      "jmax-0.1.13-x86_64-apple-darwin.tar.gz: OK",
-      "jmax-0.1.13-x86_64-pc-windows-msvc.msi: OK",
-      "jmax-0.1.13-x86_64-pc-windows-msvc.zip: OK",
-      "jmax-0.1.13-x86_64-unknown-linux-gnu.tar.gz: OK",
-      "jmax_0.1.13_amd64.deb: OK",
-      "jmax_0.1.13_arm64.deb: OK"
+      "jmax-0.1.14-aarch64-apple-darwin.tar.gz: OK",
+      "jmax-0.1.14-aarch64-unknown-linux-gnu.tar.gz: OK",
+      "jmax-0.1.14-universal-macos.pkg: OK",
+      "jmax-0.1.14-x86_64-apple-darwin.tar.gz: OK",
+      "jmax-0.1.14-x86_64-pc-windows-msvc.msi: OK",
+      "jmax-0.1.14-x86_64-pc-windows-msvc.zip: OK",
+      "jmax-0.1.14-x86_64-unknown-linux-gnu.tar.gz: OK",
+      "jmax_0.1.14_amd64.deb: OK",
+      "jmax_0.1.14_arm64.deb: OK"
     ],
     "docs-check.log": [
       "HTML byte matches 24 / 24"
     ],
     "tap-check.log": [
       "Syntax OK",
-      "Verified jmax-0.1.13-aarch64-apple-darwin.tar.gz",
-      "Verified jmax-0.1.13-x86_64-apple-darwin.tar.gz",
-      "Verified jmax-0.1.13-aarch64-unknown-linux-gnu.tar.gz",
-      "Verified jmax-0.1.13-x86_64-unknown-linux-gnu.tar.gz"
+      "Verified jmax-0.1.14-aarch64-apple-darwin.tar.gz",
+      "Verified jmax-0.1.14-x86_64-apple-darwin.tar.gz",
+      "Verified jmax-0.1.14-aarch64-unknown-linux-gnu.tar.gz",
+      "Verified jmax-0.1.14-x86_64-unknown-linux-gnu.tar.gz"
     ],
-    "site-0d4abe77fd84.log": [
+    "site-7d735e3c48dc.log": [
       "52 of 52 matched"
     ]
   },
@@ -555,7 +625,7 @@
       "PASS amd64 debian:trixie new replay and purge",
       "PASS amd64 debian:trixie upgrade replay and purge",
       "PASS amd64 debian:bookworm rejected unmet libc6 dependency",
-      "PASS notices installed and 0.1.13 executable matches archive",
+      "PASS notices installed and 0.1.14 executable matches archive",
       "PASS proportional rows have rank 1"
     ],
     "deb-arm64.log": [
@@ -564,20 +634,20 @@
       "PASS arm64 debian:trixie new replay and purge",
       "PASS arm64 debian:trixie upgrade replay and purge",
       "PASS arm64 debian:bookworm rejected unmet libc6 dependency",
-      "PASS notices installed and 0.1.13 executable matches archive",
+      "PASS notices installed and 0.1.14 executable matches archive",
       "PASS proportional rows have rank 1"
     ],
     "rev-arm.log": [
-      "fb4819369a9c667aee1dbefa715beeaba7aff4113f0da61736868674a2cbf05f  jmax_0.1.13_amd64.deb",
-      "93d9694be298a3d9cac47b754e5e0a0bc1b1d2fe87a4cadaf59b337e5cf5f7fa  jmax_0.1.13_arm64.deb"
+      "a0b370faeca833e4cd3365b394b05cc352c5d0cebed2f014b5fc3ef8c0e67114  jmax_0.1.14_amd64.deb",
+      "b6014e06c9ffb0f294ac516572b460f3161d6218de24bf65e8fafee274dc6445  jmax_0.1.14_arm64.deb"
     ],
     "rev-fw1.log": [
-      "fb4819369a9c667aee1dbefa715beeaba7aff4113f0da61736868674a2cbf05f  jmax_0.1.13_amd64.deb",
-      "93d9694be298a3d9cac47b754e5e0a0bc1b1d2fe87a4cadaf59b337e5cf5f7fa  jmax_0.1.13_arm64.deb"
+      "a0b370faeca833e4cd3365b394b05cc352c5d0cebed2f014b5fc3ef8c0e67114  jmax_0.1.14_amd64.deb",
+      "b6014e06c9ffb0f294ac516572b460f3161d6218de24bf65e8fafee274dc6445  jmax_0.1.14_arm64.deb"
     ]
   },
   "W01": {
-    "live-0d4abe77fd84.txt": [
+    "live-7d735e3c48dc.txt": [
       "Tradeoff constraints, Pareto set, refinement and replay PASS 390",
       "Tradeoff constraints, Pareto set, refinement and replay PASS 1350",
       "Held baseline, signed cost, release and replay PASS 390",

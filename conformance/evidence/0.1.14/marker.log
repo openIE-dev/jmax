@@ -1,0 +1,24 @@
+JMax SHA256 1ec7ea12e0dfbe303ad68f5a0b7e0bc8d6fb6b51a55380ba6c875265f4acdb87
+PASS changed archive, mesh, drawing and duplicate assembly rejected
+PASS released housing 0a6e6b8c6fa5ee4e0c9d11cb07027fb77ce8649ef891745364d0686e8978148f 1930 triangles
+PASS public model te_core_c3_pro pod_wx pod_radar 6.18 W
+PASS modeled single-unit power 6.175 W and day demand 148.2 Wh
+PASS 8 assemblies for each unit, 12 blank readings, 11 pending installation checks
+Physical qualification pending
+PASS online and offline outputs identical
+Web revision 7d735e3c48dc49c602878a8c824cf069c0afb1a3
+PASS marker replayed on production 390
+PASS marker replayed on production 1350
+PASS matching browser and native bom 390 8 rows
+PASS matching browser and native inspection 390 6 rows
+PASS matching browser and native installation 390 11 rows
+PASS matching browser and native bom 1350 8 rows
+PASS matching browser and native inspection 1350 6 rows
+PASS matching browser and native installation 1350 11 rows
+348e966a42fd3aa69e9b32877cb2f0e54a66dca8c9aaff3836ab50b37b342794  bom.csv
+157e8d39440f7bc2dbb3b8252ae153ae457e5cf03ff2b04ba69bc702b583bdf8  inspection.csv
+d493040f9c78d041b10dd071920253499c3dd23f5c258284f08a54acfc367d05  installation.csv
+7ea832fb373ddd855933bc6d698149ade639c6dbdc09d41dbfea1a409915f1a0  marker.jmnb
+9df99cff6e9f0ce2aed7bc62848cca98e3c197e97542d01ca2189551b9b32c5e  reference.json
+276ccfb55bbe5320eb17244b6c4b6d0c6870e15b2eff399a7a799206da31d217  study.py
+91144c67b88f2acfc17b33b4643cffe297aab61672ac94635f1f07f1f40c580f  test_study.py
