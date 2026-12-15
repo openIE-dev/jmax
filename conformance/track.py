@@ -93,6 +93,32 @@ def validate_linux(evidence, version):
         require(len(set(hashes)) == 1, "Build, download and installed package disagree")
 
 
+def validate_regression(evidence, binary, key):
+    """Require each reference combination once and bound every scaled difference."""
+    if key == "F02":
+        log = evidence["lm.log"]
+        expected = set()
+        for level in (0.9,0.95,0.99):
+            expected.add(f"PASS y ~ x baseline=- level={level} df=14")
+            for baseline in ("east","north"):
+                for terms, df in (("site + x",11), ("x * site",9), ("site + x + x:site",9)):
+                    expected.add(f"PASS y ~ {terms} baseline={baseline} level={level} df={df}")
+        limit = 1e-9
+    else:
+        log = evidence["glm-release.log"]
+        expected = {f"PASS {family} offset={enabled} df=19 values=75"
+                    for family in ("binomial","poisson") for enabled in (False,True)}
+        limit = 1e-6
+    require(log[0] == "JMax SHA256 " + binary, "Wrong regression executable")
+    require(log[1].startswith("R version 4.5.2 "), "Unreviewed reference version")
+    for line in log[2:-1]:
+        label, separator, error = line.partition(" error=")
+        require(separator and label in expected, "Duplicate or unreviewed fit")
+        expected.remove(label)
+        require(0 <= float(error) < limit, "Regression error exceeds tolerance")
+    require(not expected, "Missing model fits")
+
+
 def validate_solver(evidence, binary, key):
     log = evidence["ivp.log" if key == "D02" else "constrained.log"]
     require(log[0] == "JMax SHA256 " + binary, "Wrong solver executable")
@@ -121,6 +147,8 @@ def validate_replay(evidence, meta, key):
     require(len(binary) == 64 and rows[0] == binary + "  jmax"
             and rows[1].endswith("  " + archive)
             and rows[1] in evidence["download-revision.log"], "Wrong release payload")
+    if key in ("F02", "F03"):
+        return validate_regression(evidence, binary, key)
     if key in ("D02", "D04"):
         return validate_solver(evidence, binary, key)
     if key == "C03":
@@ -180,7 +208,7 @@ def score(base=BASE, snapshot=None):
                         require(n is not None, f"{key} missing {line}")
                         positions.append(n)
                     links.append(f'{REPO}/blob/main/conformance/evidence/{meta["version"]}/{file}#L{min(positions)}')
-                if key in ("C03", "I05", "D02", "D04"):
+                if key in ("C03", "I05", "D02", "D04", "F02", "F03"):
                     validate_replay(evidence, meta, key)
                 if key == "I02":
                     require("proof.json" in required, "Missing Lean receipts")

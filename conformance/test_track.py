@@ -161,6 +161,24 @@ class Coverage(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate_solver({name:lines+lines}, binary, key)
 
+    def test_regression_combinations(self):
+        from track import validate_regression
+        path = self.base/'evidence/0.1.13'
+        binary = (path/'payload.log').read_text().split()[0]
+        for key, name in [("F02", "lm.log"), ("F03", "glm-release.log")]:
+            with self.subTest(key=key):
+                lines = (path/name).read_text().splitlines()
+                validate_regression({name:lines}, binary, key)
+                with self.assertRaisesRegex(ValueError, "executable"):
+                    validate_regression({name:lines}, "other", key)
+                with self.assertRaisesRegex(ValueError, "tolerance"):
+                    altered = lines[:2] + [lines[2].split(" error=")[0]+" error=0.01"] + lines[3:]
+                    validate_regression({name:altered}, binary, key)
+                with self.assertRaisesRegex(ValueError, "Missing"):
+                    validate_regression({name:lines[:2]+lines[3:]}, binary, key)
+                with self.assertRaisesRegex(ValueError, "Duplicate"):
+                    validate_regression({name:lines[:3]+lines[2:]}, binary, key)
+
     def test_scope_change(self):
         (self.base/'scope-v1.json').write_text("[]")
         with self.assertRaises(ValueError):score(self.base)
