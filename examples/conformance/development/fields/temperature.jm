@@ -1,0 +1,10 @@
+# Temperature in K on a 3 by 2 by 2 grid. The first axis changes fastest.
+let x = [0,2,5]
+let y = [0,3]
+let z = [0,4]
+let temperature = reshape([290,294,300,287,291,297,302,306,312,299,303,309],[3,2,2])
+let dx = reshape([0,0,0,3,3,3,0,0,0,3,3,3],[3,2,2])
+let dy = reshape([0,-2,-5,0,-2,-5,0,-2,-5,0,-2,-5],[3,2,2])
+let dz = reshape([0,0,0,0,0,0,4,4,4,4,4,4],[3,2,2])
+let plane = to_matrix(temperature[:,:,1])
+plot surface plane, title="Temperature at z = 4 m", xlabel="x (m)", ylabel="y (m)"
