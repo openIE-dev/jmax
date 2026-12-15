@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-80a08184.js";
+            window.path_to_searchindex_js = "../searchindex-e46648a5.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-17e36f9f.js"></script>
@@ -181,8 +181,11 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="jmax-completion-blueprint"><a class="header" href="#jmax-completion-blueprint">JMax completion blueprint</a></h1>
+<blockquote>
+<p><strong>0.1.8 loop warning.</strong> Recheck studies that rely on loops inside functions. A four-term range sum returned 1 instead of 10. <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018">See the reproductions</a>.</p>
+</blockquote>
 <p><strong>Scope v1 · 24 workstreams · 120 acceptance criteria</strong></p>
-<p><a href="./completion.html">View the percentage tracker</a> · <a href="../architecture.html">Open the architecture diagram</a> · <a href="./completion.csv">Download the tracker</a></p>
+<p><a href="./dashboard.html">Filter the dashboard</a> · <a href="./completion.html">View the percentage tracker</a> · <a href="../architecture.html">Open the architecture diagram</a> · <a href="./completion.csv">Download the tracker</a></p>
 <p>A researcher should be able to take a measurement, explore a model, derive a result, check its assumptions and hand another person a study they can run again. A ThermoEdge engineer should be able to use the same tools to decide which design delivers the required signal within a power, cost and deployment budget.</p>
 <h2 id="what-100-means"><a class="header" href="#what-100-means">What 100% means</a></h2>
 <p>Every <a href="./completion.html#acceptance-criteria">criterion</a> must pass in the declared scope. Each letter identifies a workstream. Each workstream contains five acceptance tests. A verified test earns one point, worth 20% of its workstream. Overall completion is the number of verified points divided by 120. Weights are equal across outcomes. Points measure accepted capabilities, not person-hours or feature counts.</p>
