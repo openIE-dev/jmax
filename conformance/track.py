@@ -1154,7 +1154,7 @@ def history(base, current, partial=()):
         timeline.append((version, rows, ""))
     previous_version = timeline[-1][0]
     for version, rows, tested in partial:
-        if version.startswith("batch-"):
+        if version.startswith(("batch-", "certify-")):
             timeline.append((version, rows, " · Rust companion"))
             continue
         if version.startswith("studio-"):
@@ -1175,7 +1175,7 @@ def history(base, current, partial=()):
                     suffix = f" · [{tag}]({REPO}/releases/tag/{tag})"
         gains = "Baseline" if prior is None else links(ids - prior)
         losses = "—" if prior is None else links(prior - ids)
-        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith(("studio-", "batch-"))
+        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith(("studio-", "batch-", "certify-"))
                 else f"{REPO}/releases/tag/v{version}")
         output.append(f"| [{version}]({link}){suffix} | {a}/{b} | {percent} | {gains} | {losses} |")
         prior = ids
@@ -1354,17 +1354,29 @@ def render(base=BASE):
                    evidence=" ".join(f"{root}/{name}" for name in batch.LABELS))
         origins["T04"] = batch.ID
         partial.append((batch.ID, [r.copy() for r in rows], 1))
+        import notebook_proofs as proofs
+        record = proofs.check(base, load, digest)
+        date = max(date, record["tested"])
+        root = f"{REPO}/blob/main/conformance/evidence/{proofs.ID}"
+        study_labels.update(proofs.LABELS)
+        row = next(r for r in rows if r["id"] == "I04")
+        require(row["state"] == "open", "Conflicting notebook proof")
+        row.update(credit=1, completion="100%", state="verified",
+                   note="JMax 0.1.33 with Rust companion and Lean 4.36.0. 22 rational bounds, target and dimension checks across 13 scalar cells. Linux and Apple silicon, 64 corners and selective invalidation. Browser compares sources only.",
+                   evidence=" ".join(f"{root}/{name}" for name in proofs.LABELS))
+        origins["I04"] = proofs.ID
+        partial.append((proofs.ID, [r.copy() for r in rows], 1))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
         latest = formatting.VERSION
         fresh = sum(v == latest for v in origins.values())
         studio = sum(v.startswith("studio-") for v in origins.values())
-        companions = sum(v.startswith("batch-") for v in origins.values())
+        companions = sum(v.startswith(("batch-", "certify-")) for v in origins.values())
         older = tally(rows)[0] - fresh - studio - companions
         coverage = (f'{fresh} workflow passed on {latest}. '
                     f'{studio} additional workflows passed in Studio. '
-                    f'{companions} workflow passed with the Rust companion. '
+                    f'{companions} workflows passed with Rust companions. '
                     f'{older} retain earlier evidence and await a new run. Each workflow counts once.')
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(rows[0]), lineterminator="\n")
@@ -1382,6 +1394,7 @@ def render(base=BASE):
         "A library check earns credit only for the library behavior it names.", "",
         coverage, "",
         *history(base, (meta["version"], baseline), partial), "",
+        "[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · "
         "[Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · "
         "[Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · "
         "[Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · "

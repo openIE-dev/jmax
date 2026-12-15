@@ -1,5 +1,7 @@
 # JMax
 
+[Check a power budget in JMax Notebook](https://charlot-lang.dev/notebook/?example=proof). The nominal 5.25 J reserve can fall to −1.942 J within the stated input limits. [Replay the Lean proofs and edit tests](examples/conformance/development/certified/).
+
 [Run seeded notebooks in parallel](examples/conformance/development/parallel/). Build the Rust companion to checkpoint, cancel and resume a batch, including transfer to a second machine.
 
 [Use Studio offline](https://charlot-lang.dev/studio/). Open **Workspace settings** in Explorer or press Alt + Shift + 0. Choose **Save offline** while connected, then wait for **Ready offline**. [Keyboard guide and recovery test](examples/conformance/development/studio-access/).

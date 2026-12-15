@@ -173,3 +173,7 @@ The [K05 replay](../examples/conformance/development/studio-access/) checks the 
 ### Parallel notebook jobs
 
 The [Rust batch runner](../examples/conformance/development/parallel/) runs on trusted scalar notebooks. The T04 evidence covers 128 seeded jobs on two Linux x86-64 machines. Both machines matched independent Python arithmetic and detected three damaged checkpoints. A separate run moved 32 completed jobs between hosts and finished the remaining 96. The runner ships as companion source. GPU parity and a distributed scheduler remain outside this evidence.
+
+### Certified notebook studies
+
+[I04](../examples/conformance/development/certified) follows the assumptions and units of a synthetic radio power budget through 13 cells and 22 Lean checks. Replay the original notebook with fresh JMax evaluation and Lean 4.36.0. The test enumerates 64 input corners, rejects a false nonnegative reserve claim and checks changed dependencies and tampered evidence. The browser compares sources and displays receipts. Verification runs through the Rust companion. This evidence covers the annotated scalar arithmetic profile and assumes that the declared input intervals, units and physical model are valid.

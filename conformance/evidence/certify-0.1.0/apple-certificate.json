@@ -1,0 +1,595 @@
+{
+  "axioms_sha256": "42f9fc1a40d503cd2f905cb350713bef1b154fb095e01ce9ff037675ce7f8ce5",
+  "cells": [
+    {
+      "annotation": "#@input V 4.8 5.2 Bench supply tolerance S1",
+      "assumptions": [
+        {
+          "annotation": "#@input V 4.8 5.2 Bench supply tolerance S1",
+          "cell": 2
+        }
+      ],
+      "bound": null,
+      "cell": 2,
+      "dependencies": [],
+      "dimension_and_scale": [
+        2,
+        1,
+        -3,
+        -1,
+        0,
+        0
+      ],
+      "fingerprint": "52073898d60b6b26cceff9d7389b897a8818a8a7b622d9bf8c7e4ce0081b47f8",
+      "interval": [
+        "24/5",
+        "26/5"
+      ],
+      "lean_sha256": "2001302e5d84b007cd0c526cddbe21d7a0d63289d04e18086a66f4962cbce5bd",
+      "name": "supply",
+      "nominal": "5",
+      "observed": 5.0,
+      "source_sha256": "cf151d5d36855f1c9a113e1c3f003aced0a5b9d4a5c5b839d1b39fcd4e1e0648",
+      "theorem": "p2",
+      "unit": "V"
+    },
+    {
+      "annotation": "#@input A 0.18 0.22 Radio current envelope R1",
+      "assumptions": [
+        {
+          "annotation": "#@input A 0.18 0.22 Radio current envelope R1",
+          "cell": 3
+        }
+      ],
+      "bound": null,
+      "cell": 3,
+      "dependencies": [],
+      "dimension_and_scale": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "fingerprint": "89aefc26b0f0a64825ae87bade56f095474e0d186737307a471fd8badc4fa886",
+      "interval": [
+        "9/50",
+        "11/50"
+      ],
+      "lean_sha256": "35844eced9137944b35b1dcfb55c3253fc4fa48d9116f158d6f59e52dcb29bce",
+      "name": "radio",
+      "nominal": "1/5",
+      "observed": 0.2,
+      "source_sha256": "07c109e4191b37685f4929679c699630b3988d0efcae1f25bca255c00e837671",
+      "theorem": "p3",
+      "unit": "A"
+    },
+    {
+      "annotation": "#@bound W 0.86 1.15",
+      "assumptions": [
+        {
+          "annotation": "#@input V 4.8 5.2 Bench supply tolerance S1",
+          "cell": 2
+        },
+        {
+          "annotation": "#@input A 0.18 0.22 Radio current envelope R1",
+          "cell": 3
+        }
+      ],
+      "bound": [
+        "43/50",
+        "23/20"
+      ],
+      "cell": 4,
+      "dependencies": [
+        {
+          "cell": 2,
+          "fingerprint": "52073898d60b6b26cceff9d7389b897a8818a8a7b622d9bf8c7e4ce0081b47f8",
+          "name": "supply"
+        },
+        {
+          "cell": 3,
+          "fingerprint": "89aefc26b0f0a64825ae87bade56f095474e0d186737307a471fd8badc4fa886",
+          "name": "radio"
+        }
+      ],
+      "dimension_and_scale": [
+        2,
+        1,
+        -3,
+        0,
+        0,
+        0
+      ],
+      "fingerprint": "a3a879a64b5d0825e15d017ccd593addaf82175600f0cb4a362db037f2f95c4c",
+      "interval": [
+        "108/125",
+        "143/125"
+      ],
+      "lean_sha256": "af2da4f51d2dd293a7ff80cd07eecc9ad69d65d539108657ea10f5e9cc5714ed",
+      "name": "power",
+      "nominal": "1",
+      "observed": 1.0,
+      "source_sha256": "f7564d0f15d380575e0aee8ec89050be9b32b7589df0e2a2b1b41c54cf2721dd",
+      "theorem": "p4",
+      "unit": "W"
+    },
+    {
+      "annotation": "#@input W 0.05 0.1 Auxiliary load L1",
+      "assumptions": [
+        {
+          "annotation": "#@input W 0.05 0.1 Auxiliary load L1",
+          "cell": 5
+        }
+      ],
+      "bound": null,
+      "cell": 5,
+      "dependencies": [],
+      "dimension_and_scale": [
+        2,
+        1,
+        -3,
+        0,
+        0,
+        0
+      ],
+      "fingerprint": "023be5df1d93863c3ed83b55e8c8b737c7cdc1377edfb7b44e284f47aec16ada",
+      "interval": [
+        "1/20",
+        "1/10"
+      ],
+      "lean_sha256": "0bc27a79caaaf483f165750a80c786d429bb9c130d24a98b2282370f50371b22",
+      "name": "standby",
+      "nominal": "3/40",
+      "observed": 0.075,
+      "source_sha256": "0c1d050497bfa9282829658aa89423113deb39c07d1fa5e2f241b425c56d6d93",
+      "theorem": "p5",
+      "unit": "W"
+    },
+    {
+      "annotation": "#@derive W",
+      "assumptions": [
+        {
+          "annotation": "#@input V 4.8 5.2 Bench supply tolerance S1",
+          "cell": 2
+        },
+        {
+          "annotation": "#@input A 0.18 0.22 Radio current envelope R1",
+          "cell": 3
+        },
+        {
+          "annotation": "#@input W 0.05 0.1 Auxiliary load L1",
+          "cell": 5
+        }
+      ],
+      "bound": null,
+      "cell": 6,
+      "dependencies": [
+        {
+          "cell": 4,
+          "fingerprint": "a3a879a64b5d0825e15d017ccd593addaf82175600f0cb4a362db037f2f95c4c",
+          "name": "power"
+        },
+        {
+          "cell": 5,
+          "fingerprint": "023be5df1d93863c3ed83b55e8c8b737c7cdc1377edfb7b44e284f47aec16ada",
+          "name": "standby"
+        }
+      ],
+      "dimension_and_scale": [
+        2,
+        1,
+        -3,
+        0,
+        0,
+        0
+      ],
+      "fingerprint": "869dacfade0cb587f9ca35fb16af73702aa28db35b93552784a2213da32ffeed",
+      "interval": [
+        "457/500",
+        "311/250"
+      ],
+      "lean_sha256": "804a8787f0bb7a98e2025f8120d4e1eb33eb2ef9a9656b64b2b3d49c7b78c425",
+      "name": "draw",
+      "nominal": "43/40",
+      "observed": 1.075,
+      "source_sha256": "033e82befecd4154c11d2071f44b4b9c5f0c90778f8578a30b1622c4351d6e1d",
+      "theorem": "p6",
+      "unit": "W"
+    },
+    {
+      "annotation": "#@input s 29.5 30.5 Window duration T1",
+      "assumptions": [
+        {
+          "annotation": "#@input s 29.5 30.5 Window duration T1",
+          "cell": 7
+        }
+      ],
+      "bound": null,
+      "cell": 7,
+      "dependencies": [],
+      "dimension_and_scale": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "fingerprint": "dcd2f0f9bd005892622e0bfe4dedaf21ac736316f3c3bef872af2babc06b8660",
+      "interval": [
+        "59/2",
+        "61/2"
+      ],
+      "lean_sha256": "a61a42745504af8bbad085184e4190f1d0296f0bfde739865ad27be3c00226ec",
+      "name": "duration",
+      "nominal": "30",
+      "observed": 30.0,
+      "source_sha256": "87780bb139ba1d673bd021fceebf8721b130dcc7e42f8d6e62bdefa5e0939585",
+      "theorem": "p7",
+      "unit": "s"
+    },
+    {
+      "annotation": "#@bound J 26.0 38.0",
+      "assumptions": [
+        {
+          "annotation": "#@input V 4.8 5.2 Bench supply tolerance S1",
+          "cell": 2
+        },
+        {
+          "annotation": "#@input A 0.18 0.22 Radio current envelope R1",
+          "cell": 3
+        },
+        {
+          "annotation": "#@input W 0.05 0.1 Auxiliary load L1",
+          "cell": 5
+        },
+        {
+          "annotation": "#@input s 29.5 30.5 Window duration T1",
+          "cell": 7
+        }
+      ],
+      "bound": [
+        "26",
+        "38"
+      ],
+      "cell": 8,
+      "dependencies": [
+        {
+          "cell": 6,
+          "fingerprint": "869dacfade0cb587f9ca35fb16af73702aa28db35b93552784a2213da32ffeed",
+          "name": "draw"
+        },
+        {
+          "cell": 7,
+          "fingerprint": "dcd2f0f9bd005892622e0bfe4dedaf21ac736316f3c3bef872af2babc06b8660",
+          "name": "duration"
+        }
+      ],
+      "dimension_and_scale": [
+        2,
+        1,
+        -2,
+        0,
+        0,
+        0
+      ],
+      "fingerprint": "8a3960bab082c2b99ef95c075384e45133acc635e18109a3c19534a8c04040eb",
+      "interval": [
+        "26963/1000",
+        "18971/500"
+      ],
+      "lean_sha256": "dcc269196751465d3483d713ba349686e2cc2564395ef3c890de8f9ae1659f5b",
+      "name": "energy",
+      "nominal": "129/4",
+      "observed": 32.25,
+      "source_sha256": "dc4d58c6d708e65098c0902d2f905064adbec6cc277527b6b66204201e4f4c5d",
+      "theorem": "p8",
+      "unit": "J"
+    },
+    {
+      "annotation": "#@input J 36.0 39.0 Energy budget B1",
+      "assumptions": [
+        {
+          "annotation": "#@input J 36.0 39.0 Energy budget B1",
+          "cell": 9
+        }
+      ],
+      "bound": null,
+      "cell": 9,
+      "dependencies": [],
+      "dimension_and_scale": [
+        2,
+        1,
+        -2,
+        0,
+        0,
+        0
+      ],
+      "fingerprint": "fdf3a3a2f8a083c42f6beb77c88d9c55182d8f0ffa5eb58b6d02bee8ac397726",
+      "interval": [
+        "36",
+        "39"
+      ],
+      "lean_sha256": "fe4e3043a49bd1e85fcec550e7f2f9630113a0462c0f789fe4039f2f451e7695",
+      "name": "budget",
+      "nominal": "75/2",
+      "observed": 37.5,
+      "source_sha256": "379c62ea5ec8eaaf8d24d9ac888a4fc4ce8c2fda0452fb33d6c8afa199dad376",
+      "theorem": "p9",
+      "unit": "J"
+    },
+    {
+      "annotation": "#@derive J",
+      "assumptions": [
+        {
+          "annotation": "#@input V 4.8 5.2 Bench supply tolerance S1",
+          "cell": 2
+        },
+        {
+          "annotation": "#@input A 0.18 0.22 Radio current envelope R1",
+          "cell": 3
+        },
+        {
+          "annotation": "#@input W 0.05 0.1 Auxiliary load L1",
+          "cell": 5
+        },
+        {
+          "annotation": "#@input s 29.5 30.5 Window duration T1",
+          "cell": 7
+        },
+        {
+          "annotation": "#@input J 36.0 39.0 Energy budget B1",
+          "cell": 9
+        }
+      ],
+      "bound": null,
+      "cell": 10,
+      "dependencies": [
+        {
+          "cell": 9,
+          "fingerprint": "fdf3a3a2f8a083c42f6beb77c88d9c55182d8f0ffa5eb58b6d02bee8ac397726",
+          "name": "budget"
+        },
+        {
+          "cell": 8,
+          "fingerprint": "8a3960bab082c2b99ef95c075384e45133acc635e18109a3c19534a8c04040eb",
+          "name": "energy"
+        }
+      ],
+      "dimension_and_scale": [
+        2,
+        1,
+        -2,
+        0,
+        0,
+        0
+      ],
+      "fingerprint": "043ecc1c06a5569bad743e50521626ce59e879dac2d96fc605ec44e9cea12384",
+      "interval": [
+        "-971/500",
+        "12037/1000"
+      ],
+      "lean_sha256": "54d415b891a301651915943777df626fe4a2b4d2748e0a1a2218b5d707e12fc4",
+      "name": "reserve",
+      "nominal": "21/4",
+      "observed": 5.25,
+      "source_sha256": "0d22f7439d7ef327e3150a10d690c7539f49725c6911922d49bc25681f3e922f",
+      "theorem": "p10",
+      "unit": "J"
+    },
+    {
+      "annotation": "#@derive 1",
+      "assumptions": [
+        {
+          "annotation": "#@input V 4.8 5.2 Bench supply tolerance S1",
+          "cell": 2
+        },
+        {
+          "annotation": "#@input A 0.18 0.22 Radio current envelope R1",
+          "cell": 3
+        },
+        {
+          "annotation": "#@input W 0.05 0.1 Auxiliary load L1",
+          "cell": 5
+        },
+        {
+          "annotation": "#@input s 29.5 30.5 Window duration T1",
+          "cell": 7
+        },
+        {
+          "annotation": "#@input J 36.0 39.0 Energy budget B1",
+          "cell": 9
+        }
+      ],
+      "bound": null,
+      "cell": 11,
+      "dependencies": [
+        {
+          "cell": 10,
+          "fingerprint": "043ecc1c06a5569bad743e50521626ce59e879dac2d96fc605ec44e9cea12384",
+          "name": "reserve"
+        },
+        {
+          "cell": 9,
+          "fingerprint": "fdf3a3a2f8a083c42f6beb77c88d9c55182d8f0ffa5eb58b6d02bee8ac397726",
+          "name": "budget"
+        }
+      ],
+      "dimension_and_scale": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fingerprint": "4ee11defa4c806b30fb1a81fc8a811d1d828491572d7d0f1fba5bd3ca3f71236",
+      "interval": [
+        "-971/18000",
+        "12037/36000"
+      ],
+      "lean_sha256": "3a42c9a36fc0e05e34ea210811920d6a225f1e9be6a5a54966c3160b9e538d9a",
+      "name": "fraction",
+      "nominal": "7/50",
+      "observed": 0.14,
+      "source_sha256": "22d0f39f74e0a0068f311d7615c02c4040f376502fd75471a90a0f69768e72c6",
+      "theorem": "p11",
+      "unit": "1"
+    },
+    {
+      "annotation": "#@input K 302.0 306.0 Enclosure temperature S2",
+      "assumptions": [
+        {
+          "annotation": "#@input K 302.0 306.0 Enclosure temperature S2",
+          "cell": 13
+        }
+      ],
+      "bound": null,
+      "cell": 13,
+      "dependencies": [],
+      "dimension_and_scale": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "fingerprint": "f4d3d4c139cfea96a23a8fae163d203a14fee417d489c6a17265829005753279",
+      "interval": [
+        "302",
+        "306"
+      ],
+      "lean_sha256": "340fd4a0b7195428e315fc4b222f4f208d1d4f88b92b183aae38ed004f9c53b1",
+      "name": "casing",
+      "nominal": "304",
+      "observed": 304.0,
+      "source_sha256": "fb6702a907dd61675976d5ec2993ccfe9aef0d286ef0b49d1c899cc3393ad085",
+      "theorem": "p13",
+      "unit": "K"
+    },
+    {
+      "annotation": "#@input K 313.0 313.0 Design threshold H1",
+      "assumptions": [
+        {
+          "annotation": "#@input K 313.0 313.0 Design threshold H1",
+          "cell": 14
+        }
+      ],
+      "bound": null,
+      "cell": 14,
+      "dependencies": [],
+      "dimension_and_scale": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "fingerprint": "3c4cc90c68fe365020a85ab8e3d4b6e5e0ac0233e8960973e34ad3a4d796ce22",
+      "interval": [
+        "313",
+        "313"
+      ],
+      "lean_sha256": "8dc40042d07fef0c22e248802a0b97d9cf2d4480aa515072d3f4a3679dfc3a62",
+      "name": "limitK",
+      "nominal": "313",
+      "observed": 313.0,
+      "source_sha256": "6af32bde91c198d2c3973912160b093103d102fd9eb3e7c255852c04515dae2f",
+      "theorem": "p14",
+      "unit": "K"
+    },
+    {
+      "annotation": "#@bound K 7.0 11.0",
+      "assumptions": [
+        {
+          "annotation": "#@input K 302.0 306.0 Enclosure temperature S2",
+          "cell": 13
+        },
+        {
+          "annotation": "#@input K 313.0 313.0 Design threshold H1",
+          "cell": 14
+        }
+      ],
+      "bound": [
+        "7",
+        "11"
+      ],
+      "cell": 15,
+      "dependencies": [
+        {
+          "cell": 14,
+          "fingerprint": "3c4cc90c68fe365020a85ab8e3d4b6e5e0ac0233e8960973e34ad3a4d796ce22",
+          "name": "limitK"
+        },
+        {
+          "cell": 13,
+          "fingerprint": "f4d3d4c139cfea96a23a8fae163d203a14fee417d489c6a17265829005753279",
+          "name": "casing"
+        }
+      ],
+      "dimension_and_scale": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "fingerprint": "0e10b1f850e119292ae8931fdcb96f97cf79c550f971a50430cade6178376a01",
+      "interval": [
+        "7",
+        "11"
+      ],
+      "lean_sha256": "c1dc26c37d0adae724997251fea504e4bf8565236bd5c74d8422ab7df6522b0d",
+      "name": "margin",
+      "nominal": "9",
+      "observed": 9.0,
+      "source_sha256": "e0ee20f5a8bf8ecd3c5a3c393faebf037d0dd6cafde502c2e9150d06d68d3189",
+      "theorem": "p15",
+      "unit": "K"
+    }
+  ],
+  "engine": {
+    "binary": "592e46f0a17dc949582e31745781bbd6789ac7c7c63ab05dd4189424acb3dd01",
+    "exit": 0,
+    "fresh": true,
+    "version": "jmax 0.1.33"
+  },
+  "lean_sha256": "8ec2cae608bd2a3189fe3b7ac4327276017eaa8075c7fcc2f19143cfc36f44cc",
+  "profile": "0.1.0",
+  "prover": {
+    "binary": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+    "exit": 0,
+    "theorems": [
+      "p2",
+      "p3",
+      "p4",
+      "bound4",
+      "dim4",
+      "p5",
+      "p6",
+      "dim6",
+      "p7",
+      "p8",
+      "bound8",
+      "dim8",
+      "p9",
+      "p10",
+      "dim10",
+      "p11",
+      "dim11",
+      "p13",
+      "p14",
+      "p15",
+      "bound15",
+      "dim15"
+    ],
+    "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+  },
+  "schema": "jmax.notebook.certificate.v1",
+  "source_sha256": "88c2ab5784ab078ce99461813dabcdbecc01d1673000705908ceb078ae87c566"
+}

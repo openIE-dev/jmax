@@ -177,6 +177,14 @@ with sync_playwright() as tool:
    assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
    assert all("/0.1.33/" in link for link in row["evidence"].split())
    check()
+   page.fill("#query","I04")
+   item=page.locator("#I04")
+   assert item.is_visible() and "Lean 4.36.0" in item.locator(".note").inner_text()
+   row=next(r for r in data["rows"] if r["id"]=="I04")
+   assert row["state"]=="verified" and row["credit"]==1
+   assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
+   assert "certificate.json" in row["evidence"] and "Bounds.lean" in row["evidence"]
+   check()
    page.fill("#query","T04")
    item=page.locator("#T04")
    assert item.is_visible() and "128 seeded" in item.locator(".note").inner_text()

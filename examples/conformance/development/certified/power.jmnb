@@ -1,0 +1,65 @@
+{
+  "schema": "jmax.notebook.v1",
+  "cells": [
+    {
+      "type": "md",
+      "source": "# Standby and radio energy\nSynthetic design limits for a 30 second transmission window. Current and voltage are means over the same interval. The result excludes retries."
+    },
+    {
+      "type": "code",
+      "source": "#@input V 4.8 5.2 Bench supply tolerance S1\nlet supply = 5.0\nsupply"
+    },
+    {
+      "type": "code",
+      "source": "#@input A 0.18 0.22 Radio current envelope R1\nlet radio = 0.2\nradio"
+    },
+    {
+      "type": "code",
+      "source": "#@bound W 0.86 1.15\nlet power = supply * radio\npower"
+    },
+    {
+      "type": "code",
+      "source": "#@input W 0.05 0.1 Auxiliary load L1\nlet standby = 0.075\nstandby"
+    },
+    {
+      "type": "code",
+      "source": "#@derive W\nlet draw = power + standby\ndraw"
+    },
+    {
+      "type": "code",
+      "source": "#@input s 29.5 30.5 Window duration T1\nlet duration = 30.0\nduration"
+    },
+    {
+      "type": "code",
+      "source": "#@bound J 26.0 38.0\nlet energy = draw * duration\nenergy"
+    },
+    {
+      "type": "code",
+      "source": "#@input J 36.0 39.0 Energy budget B1\nlet budget = 37.5\nbudget"
+    },
+    {
+      "type": "code",
+      "source": "#@derive J\nlet reserve = budget - energy\nreserve"
+    },
+    {
+      "type": "code",
+      "source": "#@derive 1\nlet fraction = reserve / budget\nfraction"
+    },
+    {
+      "type": "md",
+      "source": "## Independent thermal margin"
+    },
+    {
+      "type": "code",
+      "source": "#@input K 302.0 306.0 Enclosure temperature S2\nlet casing = 304.0\ncasing"
+    },
+    {
+      "type": "code",
+      "source": "#@input K 313.0 313.0 Design threshold H1\nlet limitK = 313.0\nlimitK"
+    },
+    {
+      "type": "code",
+      "source": "#@bound K 7.0 11.0\nlet margin = limitK - casing\nmargin"
+    }
+  ]
+}

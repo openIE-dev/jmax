@@ -1,12 +1,12 @@
 # JMax completion tracker
 
-**79.2% verified** · 95 of 120 criteria · 25 remaining · 2026-12-15
+**80% verified** · 96 of 120 criteria · 24 remaining · 2026-12-15
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
 Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.
 
-1 workflow passed on 0.1.33. 11 additional workflows passed in Studio. 1 workflow passed with the Rust companion. 82 retain earlier evidence and await a new run. Each workflow counts once.
+1 workflow passed on 0.1.33. 11 additional workflows passed in Studio. 2 workflows passed with Rust companions. 82 retain earlier evidence and await a new run. Each workflow counts once.
 
 ## Release history
 
@@ -58,15 +58,16 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [studio-1a1a2e796b27](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-1a1a2e796b27) · Studio only | 93/120 | 77.5% | [J02](#track-j), [J03](#track-j), [J04](#track-j), [J05](#track-j) | — |
 | [studio-8bb7870b10e5](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-8bb7870b10e5) · Studio only | 94/120 | 78.3% | [K05](#track-k) | — |
 | [batch-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/batch-0.1.0) · Rust companion | 95/120 | 79.2% | [T04](#track-t) | — |
+| [certify-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/certify-0.1.0) · Rust companion | 96/120 | 80% | [I04](#track-i) | — |
 
-[Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · [Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · [Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · [Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · [Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
+[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · [Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · [Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · [Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · [Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · [Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
 ## Delivery phases
 
 | Phase | Verified | Progress |
 |---|---:|---:|
 | 1 · Foundations | 19/25 | 76% |
-| 2 · Scientific workflows | 44/50 | 88% |
+| 2 · Scientific workflows | 45/50 | 90% |
 | 3 · Extension and scale | 26/30 | 86.7% |
 | 4 · Customer studies | 6/10 | 60% |
 | 5 · Independent acceptance | 0/5 | 0% |
@@ -83,7 +84,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [F · Inference and statistics](#track-f) | R · Octave | 5/5 | 100% |
 | [G · Time series and learning](#track-g) | R · Julia · Python | 5/5 | 100% |
 | [H · Computer algebra](#track-h) | Mathematica · Octave | 4/5 | 80% |
-| [I · Proof and reasoning](#track-i) | Lean · Aeneas · Charon | 4/5 | 80% |
+| [I · Proof and reasoning](#track-i) | Lean · Aeneas · Charon | 5/5 | 100% |
 | [J · AI scientific assistant](#track-j) | MCP · JMax | 5/5 | 100% |
 | [K · Studio and debugging](#track-k) | MATLAB · Julia · RStudio | 4/5 | 80% |
 | [L · Notebooks and reports](#track-l) | Mathematica · Jupyter · Quarto | 4/5 | 80% |
@@ -201,14 +202,14 @@ Phase 2 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 
 <a id="track-i"></a>
 
-### I · Proof and reasoning — 80%
+### I · Proof and reasoning — 100%
 
 Phase 2 · Inputs from [H](#track-h) · [All workstreams](#workstreams)
 
 - **I01 · Verified · 100%** — Check domain preservation, an exact counterexample and proof generation from the original expression in the reasoner. Verified on 0.1.31. [native.txt](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/native.txt#L837)
 - **I02 · Verified · 100%** — Run Lean on a corpus of valid and invalid claims. Bind results to the exact input, theorem, axioms, tool version and exit status. Verified on 0.1.16. [lean.log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/lean.log#L15) [proof.json](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/proof.json#L2)
 - **I03 · Verified · 100%** — Translate selected Rust arithmetic and bounds kernels through Charon and Aeneas. Check their Lean obligations without admitted claims. Verified on 0.1.16. [runtime-proofs.log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/runtime-proofs.log#L62)
-- **I04 · Open · 0%** — Propagate units, intervals, assumptions and proof dependencies through a notebook and invalidate certificates after edits.
+- **I04 · Verified · 100%** — Propagate units, intervals, assumptions and proof dependencies through a notebook and invalidate certificates after edits. Verified on certify-0.1.0. JMax 0.1.33 with Rust companion and Lean 4.36.0. 22 rational bounds, target and dimension checks across 13 scalar cells. Linux and Apple silicon, 64 corners and selective invalidation. Browser compares sources only. [Proof manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/certify-0.1.0/manifest.json) [Power notebook](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/certify-0.1.0/study.jmnb) [Dependencies and bounds](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/certify-0.1.0/certificate.json) [Lean replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/certify-0.1.0/Bounds.lean) [Axiom report](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/certify-0.1.0/axioms.txt) [First proof host](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/certify-0.1.0/native.json) [Second Linux host](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/certify-0.1.0/second.json) [Apple silicon checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/certify-0.1.0/apple.json) [Apple silicon certificate](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/certify-0.1.0/apple-certificate.json) [Phone results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/certify-0.1.0/proof-390.json) [Desktop results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/certify-0.1.0/proof-1350.json) [Candidate checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/certify-0.1.0/candidate.log) [Production checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/certify-0.1.0/live.log) [Isolated replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/certify-0.1.0/replay.log) [Deployed files](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/certify-0.1.0/notebook-assets.log)
 - **I05 · Verified · 100%** — Reproduce an end-to-end proof bundle on a clean host with counterexamples, timeouts and unavailable-verifier states. Verified on 0.1.16. [offline.log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/offline.log#L1) [native.txt](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/native.txt#L2253) [proof.json](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/proof.json#L3) [payload.log](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/payload.log#L1)
 
 <a id="track-j"></a>

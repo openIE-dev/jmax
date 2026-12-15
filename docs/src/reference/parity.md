@@ -12,6 +12,25 @@
 
 JMax targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
 
+## Verify a notebook calculation
+
+Open the [power budget](https://charlot-lang.dev/notebook/?example=proof) and select **Run fresh**. Expand **reserve** in **Proofs and bounds**. The radio and auxiliary load use 32.25 J at their nominal settings, leaving 5.25 J. At the allowed high load and longest duration they use 37.942 J. The budget may be as low as 36 J, so the design can fall short by 1.942 J.
+
+To reproduce the shortfall, use 5.2 V, 0.22 A, 0.1 W auxiliary load, 30.5 seconds and a budget of 36 J. Change the numbers on the `let` lines. Keep the input annotations. Run fresh again. The proof panel flags changed inputs and affected descendants, including the reserve fraction. A new calculation does not renew the certificate. The unrelated temperature margin retains the same dependencies.
+
+The [Rust proof companion](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) takes a saved JMax notebook and creates a separate proof directory. It handles annotated scalar inputs, named intermediate quantities, addition, subtraction, multiplication and division away from zero. The checker verifies the numeric replay against exact nominal values, generates conditional rational bounds and dimension checks, then invokes Lean. Use the original notebook and trusted toolchain binaries to verify the [reference bundle](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/certify-0.1.0).
+
+With JMax 0.1.33 and Lean 4.36.0, set `JMAX` and `LEAN` to their executable paths. Run these commands from the companion folder.
+
+```sh
+cargo build --release --locked
+checker="$(printenv CARGO_TARGET_DIR || echo target)/release/jmax-certify"
+"$checker" issue "$JMAX" "$LEAN" power.jmnb power-proof
+"$checker" verify "$JMAX" "$LEAN" power.jmnb power-proof
+```
+
+Keep the exact source bytes. Even editing the prose invalidates the file binding. When sharing a study, include the notebook, Lean source, axiom list and certificate. The browser compares saved source with the selected receipt. A local receipt requires independent replay. The arithmetic guarantees are conditional on the assumed input domains and dimension labels. A formal proof of the physical model or binary64 rounding would need additional evidence.
+
 ## Questions about measurements
 
 Open **Study assistant** in the [Studio](https://charlot-lang.dev/studio/) Explorer. Use the Energy example to compute the energy from interval means, then open the script for editing. You can also ask about signal margin, pooled delivery rate, energy per delivery and descriptive statistics. A fresh worker evaluates both script and notebook. A saved receipt contains your data and records the source, cells, units, assumptions and execution identity. Treat interpretations as hypotheses. Replay can check consistency. It cannot authenticate the measurements.

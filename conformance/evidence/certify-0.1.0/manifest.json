@@ -1,0 +1,40 @@
+{
+  "criteria": [
+    "I04"
+  ],
+  "evidence": {
+    "Bounds.lean": "8ec2cae608bd2a3189fe3b7ac4327276017eaa8075c7fcc2f19143cfc36f44cc",
+    "apple-certificate.json": "ef159dfa54f05e08cda6bcc16fa6c4a3c875b318ae898eef2c00de11457a62b3",
+    "apple.json": "26b37058f3830f32380ae99ec53ab737be132b59a770cd4f590d47abe6d194db",
+    "axioms.txt": "42f9fc1a40d503cd2f905cb350713bef1b154fb095e01ce9ff037675ce7f8ce5",
+    "candidate.log": "9680cab39b0ab74338293064d3caf41516cb5ac42d216a67c233b9ffadc01d7b",
+    "certificate.json": "9dded970cd509afad2816589d12c0dd81f63b30b744043a7501f1201da180688",
+    "live.log": "9680cab39b0ab74338293064d3caf41516cb5ac42d216a67c233b9ffadc01d7b",
+    "native.json": "00eb1da556d1f84bbc199eeccb972dc1f931e57c1f352a552a4f561e56577ca1",
+    "notebook-assets.log": "b1da9871906a06da5aee365d1378dab6da9be9d481026f8de53f2a649c36463e",
+    "proof-1350.json": "b8bc99ca638f41d99506643603c1cae81ef1e99777fdbb0532cb1cdbb81aa75e",
+    "proof-390.json": "819c363a649cf7016b1974a65be624e22b738979c12029914d5af8237fb73ca4",
+    "replay.log": "9680cab39b0ab74338293064d3caf41516cb5ac42d216a67c233b9ffadc01d7b",
+    "second.json": "00eb1da556d1f84bbc199eeccb972dc1f931e57c1f352a552a4f561e56577ca1",
+    "study.jmnb": "88c2ab5784ab078ce99461813dabcdbecc01d1673000705908ceb078ae87c566"
+  },
+  "example": {
+    "Cargo.lock": "eb93b71ced33f3c48ad045bb1901cfa74d1957ce0ab0c4b787ad64c476bbce84",
+    "Cargo.toml": "58344d48ecf00561c90dde3f50898ddf467f2266ce94f46c62abe9ca4dc219cf",
+    "README.md": "8a0a9bc3d6f63514921d1aba8a4245aab7f978fa0f9ca3c8fa42d3291c0e9545",
+    "power.jmnb": "88c2ab5784ab078ce99461813dabcdbecc01d1673000705908ceb078ae87c566",
+    "proof.mjs": "4b6d2b07623af6a6ac0d10844c67b4e64e346cf718cc5fb1a3f73d298547cfc5",
+    "run.mjs": "e5a074897e92cca4ba48a5016739c124bedc027281b2c5752e8906c712f9aaae",
+    "src/Bounds.lean": "12004c591794bfe1d04066b2bb25d42df1a5b530df909fe84522cf1acb54fe46",
+    "src/main.rs": "978a718411ac524b7a7d7270070fca3f9e22e8b990816a746fab3e5cfbf728f6",
+    "src/model.rs": "9cf95c0b5ab50c68a9b6f57a00a9b6cdf4cda7748d027090f65b35be45ea5eca",
+    "verify.py": "dce522e339d12c5e237fc7a355ea67c6438358ddf9232855165da31f2154fcf2"
+  },
+  "hosts": [
+    "Linux x86_64 A",
+    "Linux x86_64 B",
+    "macOS arm64"
+  ],
+  "tested": "2026-12-15",
+  "web": "d694e0f6540db2a603e8a9d7c1698146fe1c6ffd"
+}
