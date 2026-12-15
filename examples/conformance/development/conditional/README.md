@@ -1,6 +1,6 @@
 # Conditional integration of a two-sided pulse
 
-H05 remains open. This directory records the independent reference and the behavior of the released CLI. Neither a native Wolfram kernel replay nor a JMax derivation has been recorded yet.
+H05 remains open. This directory records the independent reference and the original 0.1.30 CLI behavior. The [0.1.31 study](../../../integrals/) now replays 38 JMax derivations. The native Wolfram kernel comparison is pending.
 
 ## Question
 

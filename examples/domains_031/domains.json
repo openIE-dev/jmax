@@ -1,0 +1,836 @@
+{
+  "functions": [
+    {
+      "assumption": "real",
+      "domain": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "expression": "Abs(x)",
+      "refined": "Abs(x)"
+    },
+    {
+      "assumption": "positive",
+      "domain": [
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "expression": "Abs(x)",
+      "refined": "x"
+    },
+    {
+      "assumption": "negative",
+      "domain": [
+        [
+          "-oo",
+          "0",
+          false,
+          false
+        ]
+      ],
+      "expression": "Abs(x)",
+      "refined": "-x"
+    },
+    {
+      "assumption": "real",
+      "domain": [
+        [
+          "2",
+          "oo",
+          true,
+          false
+        ]
+      ],
+      "expression": "sqrt(x - 2)",
+      "refined": "sqrt(x - 2)"
+    },
+    {
+      "assumption": "positive",
+      "domain": [
+        [
+          "2",
+          "oo",
+          true,
+          false
+        ]
+      ],
+      "expression": "sqrt(x - 2)",
+      "refined": "sqrt(x - 2)"
+    },
+    {
+      "assumption": "negative",
+      "domain": [],
+      "expression": "sqrt(x - 2)",
+      "refined": "sqrt(x - 2)"
+    },
+    {
+      "assumption": "real",
+      "domain": [
+        [
+          "-1",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "expression": "log(x + 1)",
+      "refined": "log(x + 1)"
+    },
+    {
+      "assumption": "positive",
+      "domain": [
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "expression": "log(x + 1)",
+      "refined": "log(x + 1)"
+    },
+    {
+      "assumption": "negative",
+      "domain": [
+        [
+          "-1",
+          "0",
+          false,
+          false
+        ]
+      ],
+      "expression": "log(x + 1)",
+      "refined": "log(x + 1)"
+    },
+    {
+      "assumption": "real",
+      "domain": [
+        [
+          "1",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "expression": "1/sqrt(x - 1)",
+      "refined": "1/sqrt(x - 1)"
+    },
+    {
+      "assumption": "positive",
+      "domain": [
+        [
+          "1",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "expression": "1/sqrt(x - 1)",
+      "refined": "1/sqrt(x - 1)"
+    },
+    {
+      "assumption": "negative",
+      "domain": [],
+      "expression": "1/sqrt(x - 1)",
+      "refined": "1/sqrt(x - 1)"
+    }
+  ],
+  "rational": [
+    {
+      "assume": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "case": "identity",
+      "denominator": "x",
+      "domain": [
+        [
+          "-oo",
+          "0",
+          false,
+          false
+        ],
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "numerator": "0",
+      "reduced": "0",
+      "relation": "eq",
+      "solution": [
+        [
+          "-oo",
+          "0",
+          false,
+          false
+        ],
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "assume": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "case": "cancelled-root",
+      "denominator": "x - 1",
+      "domain": [
+        [
+          "-oo",
+          "1",
+          false,
+          false
+        ],
+        [
+          "1",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "numerator": "(x - 1)**2",
+      "reduced": "x - 1",
+      "relation": "eq",
+      "solution": []
+    },
+    {
+      "assume": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "case": "simple-hole",
+      "denominator": "x - 1",
+      "domain": [
+        [
+          "-oo",
+          "1",
+          false,
+          false
+        ],
+        [
+          "1",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "numerator": "x**2 - 1",
+      "reduced": "x + 1",
+      "relation": "eq",
+      "solution": [
+        [
+          "-1",
+          "-1",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "assume": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "case": "double-hole",
+      "denominator": "(x - 2)**2",
+      "domain": [
+        [
+          "-oo",
+          "2",
+          false,
+          false
+        ],
+        [
+          "2",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "numerator": "(x - 2)*(x + 1)",
+      "reduced": "(x + 1)/(x - 2)",
+      "relation": "ge",
+      "solution": [
+        [
+          "-oo",
+          "-1",
+          false,
+          true
+        ],
+        [
+          "2",
+          "oo",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "assume": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "case": "strict",
+      "denominator": "x + 2",
+      "domain": [
+        [
+          "-oo",
+          "-2",
+          false,
+          false
+        ],
+        [
+          "-2",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "numerator": "x - 3",
+      "reduced": "(x - 3)/(x + 2)",
+      "relation": "gt",
+      "solution": [
+        [
+          "-oo",
+          "-2",
+          false,
+          false
+        ],
+        [
+          "3",
+          "oo",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "assume": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "case": "closed-zero",
+      "denominator": "x + 2",
+      "domain": [
+        [
+          "-oo",
+          "-2",
+          false,
+          false
+        ],
+        [
+          "-2",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "numerator": "x - 3",
+      "reduced": "(x - 3)/(x + 2)",
+      "relation": "ge",
+      "solution": [
+        [
+          "-oo",
+          "-2",
+          false,
+          false
+        ],
+        [
+          "3",
+          "oo",
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "assume": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "case": "sign-change",
+      "denominator": "x",
+      "domain": [
+        [
+          "-oo",
+          "0",
+          false,
+          false
+        ],
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "numerator": "(x - 3)*(x + 2)",
+      "reduced": "(x**2 - x - 6)/x",
+      "relation": "lt",
+      "solution": [
+        [
+          "-oo",
+          "-2",
+          false,
+          false
+        ],
+        [
+          "0",
+          "3",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "assume": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "case": "isolated",
+      "denominator": "1",
+      "domain": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "numerator": "(x + 1)**2",
+      "reduced": "x**2 + 2*x + 1",
+      "relation": "le",
+      "solution": [
+        [
+          "-1",
+          "-1",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "assume": [
+        [
+          "0",
+          "oo",
+          true,
+          false
+        ]
+      ],
+      "case": "excluded-isolated",
+      "denominator": "1",
+      "domain": [
+        [
+          "0",
+          "oo",
+          true,
+          false
+        ]
+      ],
+      "numerator": "(x + 1)**2",
+      "reduced": "x**2 + 2*x + 1",
+      "relation": "le",
+      "solution": []
+    },
+    {
+      "assume": [
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "case": "positive",
+      "denominator": "x - 2",
+      "domain": [
+        [
+          "0",
+          "2",
+          false,
+          false
+        ],
+        [
+          "2",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "numerator": "x**2 - 4",
+      "reduced": "x + 2",
+      "relation": "gt",
+      "solution": [
+        [
+          "0",
+          "2",
+          false,
+          false
+        ],
+        [
+          "2",
+          "oo",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "assume": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "case": "multiple-exclusions",
+      "denominator": "(x - 1)*(x + 1)",
+      "domain": [
+        [
+          "-oo",
+          "-1",
+          false,
+          false
+        ],
+        [
+          "-1",
+          "1",
+          false,
+          false
+        ],
+        [
+          "1",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "numerator": "1",
+      "reduced": "1/(x**2 - 1)",
+      "relation": "ne",
+      "solution": [
+        [
+          "-oo",
+          "-1",
+          false,
+          false
+        ],
+        [
+          "-1",
+          "1",
+          false,
+          false
+        ],
+        [
+          "1",
+          "oo",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "assume": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "case": "rational-cut",
+      "denominator": "3*x + 4",
+      "domain": [
+        [
+          "-oo",
+          "-4/3",
+          false,
+          false
+        ],
+        [
+          "-4/3",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "numerator": "2*x - 1",
+      "reduced": "(2*x - 1)/(3*x + 4)",
+      "relation": "le",
+      "solution": [
+        [
+          "-4/3",
+          "1/2",
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "assume": [
+        [
+          "-2",
+          "2",
+          true,
+          true
+        ]
+      ],
+      "case": "window",
+      "denominator": "x - 1",
+      "domain": [
+        [
+          "-2",
+          "1",
+          true,
+          false
+        ],
+        [
+          "1",
+          "2",
+          false,
+          true
+        ]
+      ],
+      "numerator": "x**2 - 1",
+      "reduced": "x + 1",
+      "relation": "ge",
+      "solution": [
+        [
+          "-1",
+          "1",
+          true,
+          false
+        ],
+        [
+          "1",
+          "2",
+          false,
+          true
+        ]
+      ]
+    }
+  ],
+  "sympy": "1.14.0",
+  "systems": [
+    {
+      "case": "symmetric",
+      "equations": [
+        "a*x + y - 1",
+        "a*y + x - 1"
+      ],
+      "exceptions": [
+        {
+          "kind": "none",
+          "point": "-1",
+          "solution": "EmptySet"
+        },
+        {
+          "kind": "infinite",
+          "point": "1",
+          "solution": "{(1 - y, y)}"
+        }
+      ],
+      "unique": [
+        [
+          "-oo",
+          "-1",
+          false,
+          false
+        ],
+        [
+          "-1",
+          "1",
+          false,
+          false
+        ],
+        [
+          "1",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "values": [
+        "1/(a + 1)",
+        "1/(a + 1)"
+      ]
+    },
+    {
+      "case": "inconsistent",
+      "equations": [
+        "a*x + y - 1",
+        "a*y + x - 2"
+      ],
+      "exceptions": [
+        {
+          "kind": "none",
+          "point": "-1",
+          "solution": "EmptySet"
+        },
+        {
+          "kind": "none",
+          "point": "1",
+          "solution": "EmptySet"
+        }
+      ],
+      "unique": [
+        [
+          "-oo",
+          "-1",
+          false,
+          false
+        ],
+        [
+          "-1",
+          "1",
+          false,
+          false
+        ],
+        [
+          "1",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "values": [
+        "(a - 2)/(a**2 - 1)",
+        "(2*a - 1)/(a**2 - 1)"
+      ]
+    },
+    {
+      "case": "zero-pivot",
+      "equations": [
+        "a*x - 1",
+        "-x + y"
+      ],
+      "exceptions": [
+        {
+          "kind": "none",
+          "point": "0",
+          "solution": "EmptySet"
+        }
+      ],
+      "unique": [
+        [
+          "-oo",
+          "0",
+          false,
+          false
+        ],
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "values": [
+        "1/a",
+        "1/a"
+      ]
+    },
+    {
+      "case": "zero-matrix",
+      "equations": [
+        "a*x",
+        "a*y"
+      ],
+      "exceptions": [
+        {
+          "kind": "infinite",
+          "point": "0",
+          "solution": "{(x, y)}"
+        }
+      ],
+      "unique": [
+        [
+          "-oo",
+          "0",
+          false,
+          false
+        ],
+        [
+          "0",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "values": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "case": "unique",
+      "equations": [
+        "-a + x + y",
+        "x - y - 1"
+      ],
+      "exceptions": [],
+      "unique": [
+        [
+          "-oo",
+          "oo",
+          false,
+          false
+        ]
+      ],
+      "values": [
+        "a/2 + 1/2",
+        "a/2 - 1/2"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Introduction
 
+Find when an exponential pulse has a finite integral. Inspect each tail and replay the derivation from a JSON file. [Try conditional integration](./reference/cli.md#conditional-integration).
+
 Solve real inequalities, preserve excluded points and inspect parameter values where a two-equation system changes rank. [Try real algebra](./reference/cli.md#real-algebra).
 
 Keep fractions exact, request up to 200 significant digits and check polynomial roots, series, transforms and limits. [Try precision mode](./reference/cli.md#precision-mode).
@@ -20,7 +22,7 @@ Move a typed table between CSV, JSON, Arrow IPC and Parquet with `jmax transcode
 
 [Analyze station telemetry in Studio](https://charlot-lang.dev/studio/?example=telemetry). Compare eight simulated readings across a leap day, including missing values and repeated dates. [Read the walkthrough](./reference/parity.md#station-telemetry).
 
-> **Recompute results that used indexed writes inside functions.** JMax 0.1.18 could ignore an assignment such as `x[0] = 9` and return the old value. Version 0.1.19 rejects this operation. Upgrade to 0.1.30 and rerun the original script. [Reproduce the issue and verify the fix](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
+> **Recompute results that used indexed writes inside functions.** JMax 0.1.18 could ignore an assignment such as `x[0] = 9` and return the old value. Version 0.1.19 rejects this operation. Upgrade to 0.1.31 and rerun the original script. [Reproduce the issue and verify the fix](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
 
 [Interactive dashboard](./reference/dashboard.html) · [Completion blueprint](./reference/blueprint.md) · [Percentage tracker](./reference/completion.md)
 

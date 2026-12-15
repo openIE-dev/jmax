@@ -1,22 +1,24 @@
 # jmax examples
 
-[Real algebra](domains/) keeps excluded points and tests conditional solutions against SymPy.
+[Conditional integration](integrals/) checks both tails of a pulse and replays the exported steps.
 
-[High precision](precision_030/) compares rational and real arithmetic, complex roots, series, transforms and limits with SymPy and mpmath.
+[Real algebra](domains_031/) keeps excluded points and tests conditional solutions against SymPy.
 
-[Neural calibration](neural_030/) predicts packet delivery and compares gradients against Autograd.
+[High precision](precision_031/) compares rational and real arithmetic, complex roots, series, transforms and limits with SymPy and mpmath.
 
-[Seasonal forecasting](seasonal_030/) uses irregular receiver measurements and three held-out windows.
+[Neural calibration](neural_031/) predicts packet delivery and compares gradients against Autograd.
 
-[Receiver models](models_030/) compares time to first outage, power by site and Bayesian transmission forecasts with R.
+[Seasonal forecasting](seasonal_031/) uses irregular receiver measurements and three held-out windows.
 
-[Statistical inference](inference_030/) compares two receiver designs and checks the results against base R.
+[Receiver models](models_031/) compares time to first outage, power by site and Bayesian transmission forecasts with R.
 
-[Streaming queries](streaming_030/) filters a receiver log and compares bounded scans against SQLite.
+[Statistical inference](inference_031/) compares two receiver designs and checks the results against base R.
 
-[Scientific datasets](datasets_030/) shows how to preserve array dimensions in five binary formats.
+[Streaming queries](streaming_031/) filters a receiver log and compares bounded scans against SQLite.
 
-[Typed file exchange](exchange_030/) covers nested JSON values, CSV with a companion schema, Arrow IPC and Parquet.
+[Scientific datasets](datasets_031/) shows how to preserve array dimensions in five binary formats.
+
+[Typed file exchange](exchange_031/) covers nested JSON values, CSV with a companion schema, Arrow IPC and Parquet.
 
 [Station telemetry](stations/) includes the CSV inputs, R reference, JMax script and a verifier.
 
