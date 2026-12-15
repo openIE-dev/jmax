@@ -296,6 +296,45 @@ The [link comparison](https://github.com/openIE-dev/jmax/tree/main/examples/link
 
 A separate experiment compares radio, free-space optical, acoustic, JANUS baseline timing and guided fiber over 100 metres. Each carries 16 useful bits. Persistent blockage can defeat all three attempts. The [calculation record](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/links.log) includes active energy, delivery probability, airtime and expected delivered bits. These results use assumed probabilities. They do not demonstrate JANUS conformance or measured availability.
 
+## Interactive performance
+
+**JMax returned the first answer fastest on all four tasks. Julia, R and GNU Octave answered repeated edits faster.** In the variance study, an edit that took 6.568 ms in JMax took 0.076 ms in Octave. This is a substantial difference for a parameter sweep.
+
+The [fixed protocol](https://github.com/openIE-dev/jmax/tree/5affd747f2515c8d05f41d96445575f8dc6ed32f/examples/conformance/performance) uses CPU 8 of one AMD Ryzen AI Max+ 395 on Linux x86-64 with the performance governor. Each task uses eleven fresh processes per engine. Each process answers a first request, three warmup edits and 21 measured edits. The test checks all 5,500 replies against analytic results. The numbers include parsing, evaluation and exchange of a line of text. The JMax expressions sum generators. The reference scripts use vector expressions. These results apply to the listed interactive programs on this host.
+
+Each entry gives **first answer / warm edit**, in milliseconds. The first includes process startup. Warm time is the median of eleven within-process medians.
+
+| Task | JMax 0.1.32 | JMax 0.1.33 | Julia 1.11.9 | R 4.5.2 | Octave 11.1 |
+|---|---:|---:|---:|---:|---:|
+| Solar yield, 1,440 minutes | 2.471 / 0.510 | 2.728 / 0.531 | 411.441 / 0.153 | 125.940 / 0.043 | 61.577 / 0.056 |
+| Tone projection, 4,096 samples | 4.378 / 2.141 | 4.644 / 2.497 | 404.026 / 0.350 | 132.596 / 0.133 | 58.975 / 0.118 |
+| Delivery, 8,192 sites | 4.880 / 3.063 | 4.381 / 2.307 | 327.641 / 0.184 | 121.793 / 0.177 | 49.373 / 0.040 |
+| Variance, 16,384 samples | 8.122 / 6.220 | 8.875 / 6.568 | 359.366 / 0.249 | 120.723 / 0.116 | 56.225 / 0.076 |
+
+### Release decision
+
+The release test pairs neighboring JMax processes and takes the median of their ratios. Dividing the two column medians above can give a different answer. For delivery the paired warm ratio is 1.052, even though the separate medians favor 0.1.33. Treat that case as variable. A value above one means more time or memory in the candidate.
+
+| Candidate / baseline | First | Warm | Warm p95 | Peak RSS |
+|---|---:|---:|---:|---:|
+| Maximum allowed | 1.250 | 1.150 | 1.300 | 1.100 |
+| Solar yield | 1.071 | 1.043 | 1.051 | 0.984 |
+| Tone projection | 1.060 | 1.068 | 1.059 | 0.991 |
+| Delivery | 1.051 | 1.052 | 1.062 | 0.992 |
+| Variance | 1.045 | 1.066 | 1.062 | 0.999 |
+
+All 16 checks passed. The warm ratios indicate slowdowns of about 4–7% against 0.1.32. The limits measure release stability. They grant no claim of speed parity. Peak RSS is the worker's high-water mark before exit. The [full results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/performance-0.1.33/report.json) include warm p95 and memory for every engine.
+
+To reproduce the decision, run the following from the [public checkout](https://github.com/openIE-dev/jmax) with Python 3.11 or newer. The last command challenges the check with a doubled delivery latency, a missing Octave run and an incorrect answer. Each changed copy must fail.
+
+```sh
+study=examples/conformance/performance
+raw=conformance/evidence/performance-0.1.33/raw.json
+python3 "$study/test_gate.py"
+python3 "$study/gate.py" "$raw"
+python3 "$study/challenge.py" "$raw"
+```
+
 ## Native session performance on two Linux hosts
 
 The [measurement script](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/baseline.py) pins the client and JMax to CPU 8. It uses the same Linux x86-64 release executable on two AMD Ryzen AI Max+ 395 hosts. A cold sample starts a new process and waits for the first validated answer. It does not flush the operating system's file cache. The warm session sends five untimed requests, then five batches of 64 requests each. Each timed request replaces the source with a different triangular sum and checks its exact answer. Startup and warm latency are medians. Throughput includes request construction and JSON exchange. Memory is the largest process high-water mark across the ten JMax processes.

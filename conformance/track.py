@@ -1157,6 +1157,9 @@ def history(base, current, partial=()):
         if version.startswith(("batch-", "certify-", "migrate-")):
             timeline.append((version, rows, " · Rust companion"))
             continue
+        if version.startswith("performance-"):
+            timeline.append((version, rows, " · Native performance"))
+            continue
         if version.startswith("notebook-history-"):
             timeline.append((version, rows, " · Notebook and offline replay"))
             continue
@@ -1178,7 +1181,7 @@ def history(base, current, partial=()):
                     suffix = f" · [{tag}]({REPO}/releases/tag/{tag})"
         gains = "Baseline" if prior is None else links(ids - prior)
         losses = "—" if prior is None else links(prior - ids)
-        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith(("studio-", "batch-", "certify-", "migrate-", "notebook-history-"))
+        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith(("studio-", "batch-", "certify-", "migrate-", "performance-", "notebook-history-"))
                 else f"{REPO}/releases/tag/v{version}")
         output.append(f"| [{version}]({link}){suffix} | {a}/{b} | {percent} | {gains} | {losses} |")
         prior = ids
@@ -1188,6 +1191,7 @@ def history(base, current, partial=()):
 def render(base=BASE):
     plan, meta, baseline = score(base)
     rows = [r.copy() for r in baseline]
+    import performance_evidence as perf
     import migration_evidence as migration
     import history_evidence as notebook_log
     import debugger_evidence as debugger
@@ -1402,16 +1406,26 @@ def render(base=BASE):
                    evidence=" ".join(f"{root}/{name}" for name in migration.LABELS))
         origins["S05"] = migration.ID
         partial.append((migration.ID, [r.copy() for r in rows], 1))
+        record = perf.check(base, load, digest)
+        date = max(date, record["tested"])
+        root = f"{REPO}/blob/main/conformance/evidence/{perf.ID}"
+        row = next(r for r in rows if r["id"] == "T05")
+        require(row["state"] == "open", "Conflicting performance study")
+        row.update(credit=1, completion="100%", state="verified",
+                   note="JMax 0.1.33 and 0.1.32, Julia, R and GNU Octave on one Linux CPU. All four workload budgets passed. JMax started faster and took longer on warm edits than all three references. Rejection tests cover a slowdown, missing data and a wrong answer.",
+                   evidence=" ".join(f"{root}/{name}" for name in perf.LABELS))
+        origins["T05"] = perf.ID
+        partial.append((perf.ID, [r.copy() for r in rows], 1))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
         latest = formatting.VERSION
-        fresh = sum(v == latest for v in origins.values())
+        fresh = sum(v in (latest, f"performance-{latest}") for v in origins.values())
         studio = sum(v.startswith("studio-") for v in origins.values())
         companions = sum(v.startswith(("batch-", "certify-", "migrate-")) for v in origins.values())
         notebooks = sum(v.startswith("notebook-history-") for v in origins.values())
         older = tally(rows)[0] - fresh - studio - companions - notebooks
-        coverage = (f'{fresh} workflow passed on {latest}. '
+        coverage = (f"{fresh} workflow{'' if fresh == 1 else 's'} passed on {latest}. "
                     f'{studio} additional workflows passed in Studio. '
                     f'{notebooks} workflow passed in Notebook with offline replay. '
                     f'{companions} workflows passed with Rust companions. '
@@ -1434,6 +1448,7 @@ def render(base=BASE):
         *history(base, (meta["version"], baseline), partial), "",
         "[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · "
         "[Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · "
+        "[Compare interactive performance](./parity.md#interactive-performance) · "
         "[Migrate a study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) · "
         "[Restore a shared notebook](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history) · "
         "[Debug a radio budget](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger) · "
@@ -1468,6 +1483,8 @@ def render(base=BASE):
 
     def proof_link(url):
         file = url.rsplit("/", 1)[-1].split("#", 1)[0]
+        if f"/{perf.ID}/" in url:
+            return f"[{perf.LABELS[file]}]({url})"
         if f"/{migration.ID}/" in url:
             return f"[{migration.LABELS[file]}]({url})"
         if f"/{notebook_log.ID}/" in url:

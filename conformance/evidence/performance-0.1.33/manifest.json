@@ -1,0 +1,25 @@
+{
+  "criteria": [
+    "T05"
+  ],
+  "evidence": {
+    "challenge.json": "d46440a0b99d2bb0ed0976b82c8a2aa696ec154b379cc019ba8c5f6e92338936",
+    "raw.json": "2f6486c34bb0b3a4359e50133fb8e4c141c2a037502472878e691293bb4ebbe9",
+    "report.json": "3b9e114758a2a4e4b84c2e48583684fdb6e88f53ef13e2d28c5c49f2b04e8a6f"
+  },
+  "protocol": "5affd747f2515c8d05f41d96445575f8dc6ed32f",
+  "source": {
+    "README.md": "878b27e71e0d913ae0dec51b61aa9c2a49fc755ccf3ffdf21d6835d5542da77a",
+    "budget.json": "5d4cebc2e2c8fe04abf88967888f1b16425b550852510a33b562711bcd9aa93b",
+    "challenge.py": "d698c60ad30da158cd8df0f2099ddcba685a7228608dc262a8b85505ab61b178",
+    "gate.py": "6a5c001716138ed3e7fc3b7a9f2e0e9ad1f3de618e75338d5c27de4e8584e5ad",
+    "measure.py": "9cdab9de917203da69fc7fb7cfe44c28e0fe6c53579064ea749e13b94c06a7d5",
+    "run.sh": "7025901c63b39f4a35b505c0e28ce3077f0ded0e5ba71ff1578fa1be86a968c7",
+    "session.R": "b3427bac3b49dc85fcfeb34215e85f10a3b9ffb5b376658fb03b47cfdadec9e3",
+    "session.jl": "dccdcb8e84c3472c0ba85011014ee9c746334103c08d37bae8760084ad4446e4",
+    "session.m": "fa915d93345fb0265e497e3763b724deb53a94e2d54dbad05c6b99ad606decbf",
+    "test_gate.py": "e0eabfb5bba2715c08c55d142fde85000ce7f70c919f5542afcfd1b57326121f",
+    "workloads.py": "f36bf434ac6d5baf6c1500911aba689e0b6d76988b945dd0ef86b2bcab766918"
+  },
+  "tested": "2026-12-15"
+}
