@@ -12,7 +12,8 @@ Choose a [native release](https://github.com/openIE-dev/jmax/releases) or open a
 | Example | Shows | Run |
 |---|---|---|
 | [`interop/`](./interop/) | pass solar measurements through C, Rust and Python | [install the SDK](https://github.com/openIE-dev/jmax/releases/tag/sdk-v0.1.0) |
-| [`packages/`](./packages/) | sign, resolve, restore and roll back a solar study | [install the companion](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.1.0) |
+| [`composition/`](./composition/) | compare user-defined types and execution costs with Julia | [install jmax-pkg 0.2.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0) |
+| [`packages/`](./packages/) | sign, resolve, restore and roll back a solar study | [install the companion](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0) |
 | [`learning/`](./learning/) | train and reuse a model on synthetic solar data | `python3 examples/learning/check.py` |
 | [`hello/`](./hello/) | solve, eigenvalues, determinant | `jmax run examples/hello/hello.jm` |
 | [`linear-algebra/`](./linear-algebra/) | `\` solve, Cholesky, determinant | `jmax run examples/linear-algebra/solve.jm` |

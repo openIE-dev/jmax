@@ -1,0 +1,7 @@
+__pycache__/
+plant/.jmax/
+plant/JMax.lock
+plant/JMax.previous.lock
+combined.jm
+export/
+measurements/

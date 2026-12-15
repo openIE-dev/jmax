@@ -1,6 +1,6 @@
 # Restore a solar study offline
 
-[Get jmax-pkg 0.1.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.1.0) for your operating system and architecture. Verify the published SHA-256, extract the archive, and install the companion on your PATH alongside [JMax 0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16). You can also use their absolute paths. Run these commands from this directory.
+[Get jmax-pkg 0.2.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0) for your operating system and architecture. Verify the published SHA-256, extract the archive, and install the companion on your PATH alongside [JMax 0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16). You can also use their absolute paths. Run these commands from this directory.
 
 ## Resolve and run
 
@@ -34,7 +34,7 @@ On PowerShell, assign `$digest = jmax-pkg bundle canopy catalog/trust.json "$eng
 
 ## Publish and update
 
-Each directory under [sources](sources/) has a `JMax.json` manifest and a UTF-8 `lib.jm`. Export functions named `package__function`, using lowercase letters, digits and underscores. Projects use a single `main` function in `main.jm`. The resolver assembles functions in dependency order into a temporary JMax program. This release supports JMax source extensions with one version per name. Native libraries, install scripts, network registries, general module imports and arbitrary project assets are outside the format.
+Each directory under [sources](sources/) has a `JMax.json` manifest and a UTF-8 `lib.jm`. Export functions or structs named `package__name`. The exported name begins with a letter and allows ASCII letters, digits and single underscores. Distinct typed methods may share a function name. Projects use a single `main` function in `main.jm`. The resolver assembles functions in dependency order into a temporary JMax program. This release supports JMax source extensions with one version per name. Native libraries, install scripts, network registries, general module imports and arbitrary project assets are outside the format.
 
 ```sh
 jmax-pkg keygen /private/path/seed publisher.hex

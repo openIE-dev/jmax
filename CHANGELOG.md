@@ -2,6 +2,10 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## jmax-pkg 0.2.0, 2026-12-15
+
+Use namespaced structs and overloads in signed packages. Export verified source and [measure compilation and interpretation](examples/composition/) with the new source and profile commands. Each project must supply a single zero-argument main. The separate runtime remains 0.1.16.
+
 ## JMax native SDK 0.1.0, 2026-12-15
 
 The [SDK](examples/interop/) includes C, Rust and Python interfaces to JMax tensors, nullable tables and portable learning models. Its tensor library preserves zero-length axes when broadcasting with a singleton. The standalone runtime remains at 0.1.16.

@@ -1,20 +1,22 @@
 # Signed packages and offline projects
 
-[Download jmax-pkg 0.1.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.1.0) alongside the [JMax 0.1.16 runtime](../install.md). Choose the package archive matching your CPU and operating system. Check its SHA-256 against the release checksums, extract it and put the executable on your PATH. The current installers ship the runtime separately.
+[Download jmax-pkg 0.2.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0) alongside the [JMax 0.1.16 runtime](../install.md). Choose the package archive matching your CPU and operating system. Check its SHA-256 against the release checksums, extract it and put the executable on your PATH. The current installers ship the runtime separately.
 
 | System | Companion archive | Tested runtime |
 |---|---|---|
-| Apple silicon | [macOS ARM64](https://github.com/openIE-dev/jmax/releases/download/pkg-v0.1.0/jmax-pkg-0.1.0-macos-aarch64.tar.gz) | Native ARM64 |
-| Intel macOS | [macOS x86-64](https://github.com/openIE-dev/jmax/releases/download/pkg-v0.1.0/jmax-pkg-0.1.0-macos-x86_64.tar.gz) | x86-64 under Rosetta |
-| Linux x86-64 | [Linux x86-64](https://github.com/openIE-dev/jmax/releases/download/pkg-v0.1.0/jmax-pkg-0.1.0-linux-x86_64.tar.gz) | Debian 12 and 13 |
-| Linux ARM64 | [Linux ARM64](https://github.com/openIE-dev/jmax/releases/download/pkg-v0.1.0/jmax-pkg-0.1.0-linux-aarch64.tar.gz) | Debian 13 and Ubuntu 24.04 |
-| Windows | [Windows x86-64](https://github.com/openIE-dev/jmax/releases/download/pkg-v0.1.0/jmax-pkg-0.1.0-windows-x86_64.zip) | Windows x86-64 |
+| Apple silicon | [macOS ARM64](https://github.com/openIE-dev/jmax/releases/download/pkg-v0.2.0/jmax-pkg-0.2.0-macos-aarch64.tar.gz) | Native ARM64 |
+| Intel macOS | [macOS x86-64](https://github.com/openIE-dev/jmax/releases/download/pkg-v0.2.0/jmax-pkg-0.2.0-macos-x86_64.tar.gz) | x86-64 under Rosetta |
+| Linux x86-64 | [Linux x86-64](https://github.com/openIE-dev/jmax/releases/download/pkg-v0.2.0/jmax-pkg-0.2.0-linux-x86_64.tar.gz) | Debian 12 and 13 |
+| Linux ARM64 | [Linux ARM64](https://github.com/openIE-dev/jmax/releases/download/pkg-v0.2.0/jmax-pkg-0.2.0-linux-aarch64.tar.gz) | Debian 13 and Ubuntu 24.04 |
+| Windows | [Windows x86-64](https://github.com/openIE-dev/jmax/releases/download/pkg-v0.2.0/jmax-pkg-0.2.0-windows-x86_64.zip) | Windows x86-64 |
 
 Both macOS companion executables have Developer ID signatures. Notarization is unverified. The Windows companion is unsigned. On ARM64 Linux, JMax 0.1.16 requires glibc 2.39. A restore on Debian 12 ARM64 stops before creating the project.
 
+The companion supports [custom types, method dispatch and execution profiling](./composition.md).
+
 ## Reproduce the 304 W example
 
-Open the archive's example directory, or use [the example in the repository](https://github.com/openIE-dev/jmax/tree/main/examples/packages). Select only a trusted local JMax executable. PowerShell users can set `$engine = (Get-Command jmax.exe).Source`.
+Open the archive's packages directory, or use [the example in the repository](https://github.com/openIE-dev/jmax/tree/main/examples/packages). Select only a trusted local JMax executable. PowerShell users can set `$engine = (Get-Command jmax.exe).Source`.
 
 ```sh
 engine="$(command -v jmax)"

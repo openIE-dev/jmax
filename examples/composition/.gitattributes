@@ -1,0 +1,5 @@
+*.jm text eol=lf
+*.json text eol=lf
+*.jmx -text
+*.hex -text
+*.sh text eol=lf

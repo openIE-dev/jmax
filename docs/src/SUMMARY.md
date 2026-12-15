@@ -17,6 +17,7 @@
   - [The jmax command line](./reference/cli.md)
   - [C, Rust and Python SDK](./reference/interop.md)
   - [Packages and offline projects](./reference/packages.md)
+  - [Typed packages and profiling](./reference/composition.md)
   - [Completion blueprint](./reference/blueprint.md)
   - [Percentage tracker](./reference/completion.md)
   - [Scientific computing coverage](./reference/parity.md)

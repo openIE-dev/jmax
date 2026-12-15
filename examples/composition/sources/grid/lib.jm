@@ -1,0 +1,14 @@
+fn grid__net(x: dual__Dual, y: dual__Dual) -> dual__Dual:
+  dual__add(dual__mul(x, y), dual__Dual(-5.0, -0.25))
+
+fn grid__net(x: dual__Dual, y: float) -> dual__Dual:
+  grid__net(x, dual__Dual(y, 0.0))
+
+fn grid__net(x: float, y: dual__Dual) -> dual__Dual:
+  grid__net(dual__Dual(x, 0.0), y)
+
+fn grid__choice(a: dual__Dual, b: Any) -> float:
+  a.value
+
+fn grid__choice(a: Any, b: dual__Dual) -> float:
+  b.value

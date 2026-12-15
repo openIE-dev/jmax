@@ -1,0 +1,9 @@
+struct dual__Dual:
+  value: float
+  slope: float
+
+fn dual__mul(x: dual__Dual, y: dual__Dual) -> dual__Dual:
+  dual__Dual(x.value * y.value, x.slope * y.value + x.value * y.slope)
+
+fn dual__add(x: dual__Dual, y: dual__Dual) -> dual__Dual:
+  dual__Dual(x.value + y.value, x.slope + y.slope)

@@ -1,0 +1,3 @@
+fn main() -> float:
+  let delivered = grid__net(dual__Dual(320.0, 2.0), dual__Dual(0.9375, -0.001953125))
+  delivered.slope

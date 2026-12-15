@@ -1,0 +1,6 @@
+name = "GridBalance"
+uuid = "098c63fe-d219-4263-b383-6c9c172e0148"
+version = "1.0.0"
+
+[deps]
+PowerDual = "36b99a35-ca9c-4177-be46-6aa6b7d356a3"
