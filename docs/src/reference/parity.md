@@ -16,6 +16,46 @@ The points and the histogram share row numbers. The green line is the empirical 
 
 For this example 11 rows have both coordinates. The four bin counts are 3, 4, 1 and 3. The full median is 11. The first bin selects rows 10, 11 and 12. The band uses the supplied absolute margins, in the measure's units. JMax makes no assumption about their confidence level. A missing, negative or overflowing margin breaks the band while leaving the point visible. A row without both coordinates is excluded. A gap in the measure at a known horizontal coordinate also breaks the band.
 
+## Jupyter notebook exchange
+
+Use **Open** in [Notebook](https://charlot-lang.dev/notebook/) to load [the energy example](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/energy.ipynb). Review the cells and select **Run fresh**. Six watts over seven seconds gives 42 joules. **Export .ipynb** saves JMax code and Markdown in [Jupyter notebook format](https://nbformat.readthedocs.io/en/latest/format_description.html) 4.5. The exported code cells start with empty outputs and null execution counts.
+
+- JMax accepts notebook versions 4.0 through 4.5 and joins source fragments as supplied. A Markdown-only notebook can omit the kernel. For code, the notebook has to name the JMax kernel and the declared languages must agree. A Jupyter installation needs a compatible kernel to run that code. This export does not install one.
+- The importer reads source only. It discards saved outputs, execution counts, cell IDs and metadata when it creates the local notebook. It refuses raw cells, attachments, foreign kernels and unsupported magic commands before replacing your work. Use **Switch back** to restore the previous sources.
+- The example is validated with `nbformat` 5.10.4 after separate desktop and mobile downloads from the candidate and public sites. Validation checks the file format. Execution and result checks use JMax's browser kernel.
+
+## Reopen a notebook report
+
+Open the [solar example](https://charlot-lang.dev/notebook/?example=solar), select **Run fresh**, then use **Report**. JMax refuses to publish a report with missing or failed code results. Each format contains the editable sources. **Open** restores those sources without executing them. **Run fresh** recomputes the outputs.
+
+| Format | Contents |
+|---|---|
+| Source (.jm) | Code with comments for notes, results and figure references |
+| Markdown | Code and results in fenced blocks, figures included as embedded SVG images |
+| Offline HTML | Static text and inline images with no runtime or network requirement |
+| PDF | Paginated results, chart images, figure numbers and a notebook attachment |
+
+The example produces a 9.18 Wh daily surplus before storage losses. The station means are 22 W and 12 W. The checks restore and rerun all four files, compare their data and confirm that corrupt source copies are rejected. An independent PDF reader also extracts the image, text and notebook attachment.
+
+Recovery works on JMax exports up to 10 MB. Use the original text exports for recovery. Changes to their visible content invalidate the recovery checksum. PDF recovery checks only the attached notebook. These checks detect changes but do not authenticate a sender. Review imported code before running it. Reports include the notebook source and any inline data. Tables preview up to 50 rows. Use CSV for the full data.
+
+## ThermoEdge marker and spare
+
+[Open the study](https://github.com/openIE-dev/jmax/tree/main/examples/marker) and download `marker.jmnb`. In [Notebook](https://charlot-lang.dev/notebook/), choose **Open** then **Run fresh**. The output includes a six-row inspection sheet for two units, a planning bill of materials with eight assemblies per unit and an eleven-step installation and replacement checklist. The study checks the public reference archive and the default CAD model separately. Its online and offline replays produce identical results. Both browser widths reproduce the native CSV data.
+
+The geometry identifies the released sign-back housing. The power estimate covers one active marker with a cold spare. The default model consumes 6.175 W or 148.2 Wh over 24 hours. **Physical qualification is pending.** All twelve inspection readings are blank and every field step remains pending. The study makes no claim about measured service, swap time, autonomy or field readiness.
+
+## Simulated marker rollout
+
+The [fleet example](https://github.com/openIE-dev/jmax/tree/main/examples/fleet) includes three JMax notebooks and eleven executable [Liquid Mission Lab](https://wiki.thermoedge.ai/liquid/) configurations for simulated markers. Choose **Open mission** in Liquid to evaluate a configuration. Open the corresponding notebook in JMax to recompute its energy margins. Each report is a fresh estimate over the next 12 hours. The readings are synthetic. The study has no connection to physical devices.
+
+| Scenario | Final versions of A, B and C | Evidence |
+|---|---|---|
+| Reported | 13, 13, 13 | The middle node exactly meets the 24 Wh reserve |
+| Paused | 12, 12, 12 | B misses the reserve by 8.1 Wh. B then A recover. C never stages the update |
+| Recovery required | 12, 13, 12 | B has energy available but loses its receiver. The rollback cannot confirm B's recovery |
+
+The Rust simulator rejects inconsistent versions, units, ordering and incomplete recovery reports. The notebooks recompute headroom from milliwatts, minutes and remaining milliwatt-hours. They preserve the original event log even after edits. The study verifies the simulation path only. A field rollout requires independent observations and authorization.
 ## Numerical checks
 
 | Acceptance set | Passed | Coverage |

@@ -1,0 +1,53 @@
+{
+  "schema": "liquid.fleet-replay.v1",
+  "scenario": "simulated",
+  "energy_unit": "mWh",
+  "power_unit": "mW",
+  "time_unit": "min",
+  "baseline": 12,
+  "candidate": 13,
+  "duration": 720,
+  "interval": 5,
+  "reserve": 24000,
+  "baseline_load": 5000,
+  "candidate_load": 6175,
+  "nodes": [
+    "marker-a",
+    "marker-b",
+    "marker-c"
+  ],
+  "reports": [
+    {
+      "sequence": 1,
+      "minute": 0,
+      "node": "marker-a",
+      "version": 13,
+      "remaining": 100000,
+      "receiver": true
+    },
+    {
+      "sequence": 2,
+      "minute": 5,
+      "node": "marker-b",
+      "version": 13,
+      "remaining": 100000,
+      "receiver": false
+    },
+    {
+      "sequence": 3,
+      "minute": 10,
+      "node": "marker-b",
+      "version": 12,
+      "remaining": 89500,
+      "receiver": false
+    },
+    {
+      "sequence": 4,
+      "minute": 15,
+      "node": "marker-a",
+      "version": 12,
+      "remaining": 98200,
+      "receiver": true
+    }
+  ]
+}

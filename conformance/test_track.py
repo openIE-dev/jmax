@@ -185,7 +185,7 @@ class Coverage(unittest.TestCase):
         evidence = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
                     for f in meta['files']}
         tag = meta['web'][:12]
-        for key in ("M02", "L04"):
+        for key in ("M02", "L04", "L03"):
             if key not in json.loads(self.results.read_text()):
                 continue
             with self.subTest(key=key):
@@ -203,6 +203,39 @@ class Coverage(unittest.TestCase):
         (path/'results.json').write_text('{"A01":{"version":"unreviewed","evidence":{}}}')
         with self.assertRaisesRegex(ValueError, "Stale result"):
             render(self.base)
+
+    def test_pending_marker_records(self):
+        from track import validate_replay
+        _, meta, _ = score(self.base)
+        evidence = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
+                    for f in meta['files']}
+        for file in ("marker-installation.csv", "marker-inspection.csv"):
+            changed = evidence[file].copy()
+            changed[1] += "observed"
+            with self.assertRaisesRegex(ValueError, "Pending"):
+                validate_replay({**evidence, file:changed}, meta, "Q03")
+
+    def test_notebook_download_integrity(self):
+        from track import validate_web
+        _, meta, _ = score(self.base)
+        evidence = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
+                    for f in meta['files']}
+        for key, prefix in (("L03","pdf"), ("L04","nbformat")):
+            name = f"{prefix}-{meta['web'][:12]}.log"
+            altered = evidence[name][:-1] + [evidence[name][-1] + "a"]
+            with self.assertRaisesRegex(ValueError, "differ"):
+                validate_web({**evidence, name:altered}, meta, key)
+
+    def test_fleet_checks_the_downloaded_configuration(self):
+        from track import validate_replay
+        _, meta, _ = score(self.base)
+        files = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
+                 for f in meta['files']}
+        data = json.loads("\n".join(files["fleet.json"]))
+        data["paused-2.mission.json"] += " "
+        files["fleet.json"] = [json.dumps(data)]
+        with self.assertRaisesRegex(ValueError, "Fleet digest mismatch"):
+            validate_replay(files, meta, "Q04")
 
     def test_scope_change(self):
         (self.base/'scope-v1.json').write_text("[]")

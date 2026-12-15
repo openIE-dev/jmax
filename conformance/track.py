@@ -147,6 +147,59 @@ def validate_replay(evidence, meta, key):
     require(len(binary) == 64 and rows[0] == binary + "  jmax"
             and rows[1].endswith("  " + archive)
             and rows[1] in evidence["download-revision.log"], "Wrong release payload")
+    if key == "Q04":
+        receipts = evidence["fleet.log"]
+        require(receipts[0] == "JMax SHA256 " + binary and "Web revision " + meta["web"] in receipts,
+                "Fleet revision mismatch")
+        files = json.loads("\n".join(evidence["fleet.json"]))
+        require(len(files) == 17, "Incomplete fleet bundle")
+        for name, source in files.items():
+            signature = hashlib.sha256(source.encode()).hexdigest()
+            require(receipts.count(signature+" "+name) == 1, "Fleet digest mismatch")
+        for phase, margins in (("paused",[1900,-8100,5500,14200]), ("reported",[1900,0,900]),
+                               ("recovery-required",[1900,1900,5500,14200])):
+            telemetry = json.loads(files[phase+".json"])
+            require(telemetry["schema"] == "liquid.fleet-replay.v1" and telemetry["scenario"] == "simulated"
+                    and [telemetry[k+"_unit"] for k in ("energy","power","time")] == ["mWh","mW","min"],
+                    "Wrong fleet schema or units")
+            events = telemetry["reports"]
+            require(len(events) == len(margins), "Incomplete fleet replay")
+            for i, (event, expected) in enumerate(zip(events,margins), 1):
+                config = json.loads(files[f"{phase}-{i}.mission.json"])
+                power = config["modes"][0]["load_mw"]
+                require(config["schema"] == "liquid.mission.v1" and event["sequence"] == i
+                        and config["name"] == f'{event["node"]}-v{event["version"]}'
+                        and config["state"]["local_receiver"] == event["receiver"]
+                        and config["state"]["reading"]["remaining_mwh"] == event["remaining"]
+                        and event["remaining"]-config["reserve_mwh"]
+                        -(power*config["duration_minutes"]+59)//60 == expected, "Fleet telemetry mismatch")
+            notebook = json.loads(files[phase+".jmnb"])
+            require(notebook["schema"] == "jmax.notebook.v1"
+                    and phase in notebook["cells"][-1]["source"], "Wrong fleet notebook")
+        return
+    if key == "Q03":
+        log = evidence["marker.log"]
+        require(log[0] == "JMax SHA256 " + binary and "Web revision " + meta["web"] in log,
+                "Wrong marker replay revision")
+        for name, size in (("bom", 8), ("inspection", 6), ("installation", 11)):
+            table = list(csv.DictReader(evidence[f"marker-{name}.csv"]))
+            require(len(table) == size, "Missing marker rows")
+            if name == "bom":
+                require(len({r["id"] for r in table}) == size and
+                        all(float(r["primary"]) == float(r["spare"]) == 1 and float(r["total"]) == 2
+                            for r in table), "Incomplete primary or spare")
+            if name == "inspection":
+                require(all(r["primary_mm"] == r["spare_mm"] == "" for r in table),
+                        "Pending inspection cannot contain field readings")
+            if name == "installation":
+                require(all(r["status"] == "pending" and r["evidence"] == "" for r in table),
+                        "Pending installation cannot claim observations")
+            for width in (390, 1350):
+                require(log.count(f"PASS matching browser and native {name} {width} {size} rows") == 1,
+                        "Missing marker CSV comparison")
+        for file in ("bom.csv","inspection.csv","installation.csv","marker.jmnb","reference.json","study.py","test_study.py"):
+            require(meta["files"]["marker-"+file]+"  "+file in log, "Marker replay inputs or exports changed")
+        return
     if key in ("F02", "F03"):
         return validate_regression(evidence, binary, key)
     if key in ("D02", "D04"):
@@ -171,6 +224,7 @@ def validate_replay(evidence, meta, key):
 
 
 WEB_TESTS = {
+    "L03": "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS",
     "M02": "Linked scatter, histogram, cumulative distribution, band and row export PASS",
     "L04": "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS",
 }
@@ -196,6 +250,16 @@ def validate_web(evidence, meta, key):
         urls.add(url)
     require({"https://charlot-lang.dev/studio/", "https://charlot-lang.dev/notebook/"} <= urls
             and files[-1] == f"{len(urls)} of {len(urls)} matched", "Deployment incomplete")
+    if key == "L03":
+        log = evidence.get(f"pdf-{tag}.log", [])
+        require(len(log) == 5 and log[0] == "pypdf 6.4.0", "Missing independent PDF validation")
+        sources = set()
+        for i, width in enumerate(("390", "1350")):
+            marker = "Verified PDF text, figure, units, table and source " + width + " "
+            require(log[1+i].startswith(marker) and log[1+i] == log[3+i],
+                    "PDF candidate and live source differ")
+            sources.add(log[1+i][len(marker):])
+        require(len(sources) == 1 and len(sources.pop()) == 64, "Inconsistent report sources")
     if key == "L04":
         log = evidence.get(f"nbformat-{tag}.log", [])
         require(len(log) == 5 and log[0] == "nbformat 5.10.4", "Missing independent notebook validation")
@@ -244,7 +308,7 @@ def score(base=BASE, snapshot=None):
                         require(n is not None, f"{key} missing {line}")
                         positions.append(n)
                     links.append(f'{REPO}/blob/main/conformance/evidence/{meta["version"]}/{file}#L{min(positions)}')
-                if key in ("C03", "I05", "D02", "D04", "F02", "F03"):
+                if key in ("C03", "I05", "D02", "D04", "F02", "F03", "Q03", "Q04"):
                     validate_replay(evidence, meta, key)
                 if key == "I02":
                     require("proof.json" in required, "Missing Lean receipts")

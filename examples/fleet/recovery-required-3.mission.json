@@ -1,0 +1,42 @@
+{
+  "accepted_revisions": [
+    "demo-marker-a"
+  ],
+  "design": null,
+  "duration_minutes": 720,
+  "interval_minutes": 5,
+  "max_age_minutes": 5,
+  "modes": [
+    {
+      "application": "weather",
+      "compute": "node",
+      "id": "weather-local",
+      "load_mw": 5000,
+      "services": [
+        "weather",
+        "local-delivery"
+      ],
+      "transition_mwh": 0
+    }
+  ],
+  "name": "marker-b-v12",
+  "required": [
+    "weather",
+    "local-delivery"
+  ],
+  "reserve_mwh": 24000,
+  "schema": "liquid.mission.v1",
+  "state": {
+    "applications": [
+      "weather"
+    ],
+    "backhaul": false,
+    "gateway": false,
+    "local_receiver": false,
+    "reading": {
+      "age_minutes": 0,
+      "remaining_mwh": 89500
+    },
+    "revision": "demo-marker-a"
+  }
+}

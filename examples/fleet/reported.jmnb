@@ -1,0 +1,21 @@
+{
+  "cells": [
+    {
+      "source": "# Marker rollout replay\n\nSimulated telemetry only. Each row is one configuration check. Energy in mWh, power in mW and time in minutes. A negative margin or missing receiver pauses the rollout. Recovery never resumes it automatically.",
+      "type": "md"
+    },
+    {
+      "source": "let available = [100000, 98100, 99000]\nlet load_mw = [6175, 6175, 6175]\nlet duration_min = 720\nlet reserve_mwh = 24000\nlet draw_mwh = [ceil(p * 1.0 * duration_min / 60.0) for p in load_mw]\nlet headroom = available - draw_mwh - reserve_mwh\nheadroom",
+      "type": "code"
+    },
+    {
+      "source": "let rollout = read_csv(\"sequence,minute,node,version,status,receiver,margin_mwh\\n1,0,marker-a,13,installed,true,1900\\n2,5,marker-b,13,installed,true,0\\n3,10,marker-c,13,installed,true,900\")\nrollout",
+      "type": "code"
+    },
+    {
+      "source": "## Disposition\n\nreported. Physical service verification pending.",
+      "type": "md"
+    }
+  ],
+  "schema": "jmax.notebook.v1"
+}

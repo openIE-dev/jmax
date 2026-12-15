@@ -1,0 +1,7 @@
+Two complete candidate runs passed 115 browser assertions per run at 390 and 1350 px.
+First production run stopped at 62 PASS markers waiting 8 seconds for the first result of the 169-point sweep.
+Second production run stopped at 20 PASS markers after 18 seconds waiting for the notebook run control to become available.
+All 52 public files matched. The solar example query served the same HTML as the canonical notebook page.
+The third production run kept all tests, timeouts and assertions. Additional request and error listeners recorded three aborted worker or WebAssembly requests during navigation. No page error failed a test.
+All 115 PASS markers were present. Jupyter and PDF validation repeated successfully.
+These observations do not establish a latency guarantee or rule out intermittent startup failures.
