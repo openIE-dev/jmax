@@ -1,0 +1,3908 @@
+{
+  "commands": {
+    "advect": {
+      "options": [
+        "--help",
+        "--measure-energy",
+        "--nx",
+        "--ny",
+        "--out",
+        "--peclet"
+      ],
+      "summary": "Scalar advection–diffusion boundary layer: solved with SUPG vs plain Galerkin to show SUPG removes the high-Péclet oscillations. Writes the SUPG field SVG plus a `-galerkin` companion",
+      "usage": "jmax advect [OPTIONS]"
+    },
+    "animate": {
+      "options": [
+        "--fps",
+        "--frames",
+        "--gif",
+        "--help",
+        "--interactive",
+        "--kind",
+        "--measure-energy",
+        "--out-dir",
+        "--pkg",
+        "--title"
+      ],
+      "summary": "Animate a transition between two datasets (state-transition tween). Writes `frame_NNN.svg` you can encode to GIF/MP4, or `--interactive` for an auto-playing WebGPU bundle",
+      "usage": "jmax animate [OPTIONS] <FROM> <TO>"
+    },
+    "anova": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "One-way ANOVA across groups — one data file per group",
+      "usage": "jmax anova [OPTIONS] [FILES]..."
+    },
+    "bench": {
+      "options": [
+        "--help",
+        "--max-n",
+        "--measure-energy"
+      ],
+      "summary": "Benchmark the sparse FEM solver: a 3-D Poisson scaling study reporting DOFs, CG iterations, wall time, and throughput (rayon-parallel SpMV)",
+      "usage": "jmax bench [OPTIONS]"
+    },
+    "biquad": {
+      "options": [
+        "--fc",
+        "--help",
+        "--kind",
+        "--measure-energy"
+      ],
+      "summary": "Apply a biquad IIR filter to a signal",
+      "usage": "jmax biquad [OPTIONS] <FILE>"
+    },
+    "bvp": {
+      "options": [
+        "--help",
+        "--measure-energy",
+        "--method",
+        "--nodes",
+        "--plot",
+        "--samples",
+        "--slope",
+        "--ya",
+        "--yb"
+      ],
+      "summary": "Solve a two-point boundary value problem y''=f(x,y,yp) with y(a),y(b) fixed, by shooting (RK45+Newton) — MATLAB bvp4c / SciPy solve_bvp",
+      "usage": "jmax bvp [OPTIONS] <EXPR>"
+    },
+    "chart": {
+      "options": [
+        "--bins",
+        "--brush",
+        "--help",
+        "--interactive",
+        "--measure-energy",
+        "--out",
+        "--out-dir",
+        "--pkg",
+        "--title",
+        "--xlabel",
+        "--ylabel"
+      ],
+      "summary": "Render a publication-quality chart (SVG) from data. kind: line | scatter | stem | area | bar | histogram | density | heatmap | box | violin | contour | polar | image | parallel | scatter3d | surface",
+      "usage": "jmax chart [OPTIONS] <KIND> [FILES]..."
+    },
+    "cheb": {
+      "options": [
+        "--at",
+        "--exact",
+        "--from",
+        "--help",
+        "--measure-energy",
+        "--to"
+      ],
+      "summary": "Chebyshev spectral methods: approximate | diff | integrate an expression to spectral accuracy (chebfun-style)",
+      "usage": "jmax cheb [OPTIONS] <MODE> <EXPR>"
+    },
+    "convert": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Convert a value between units, e.g. `convert 60 km/hour m/s`",
+      "usage": "jmax convert [OPTIONS] <VALUE> <FROM> <TO>"
+    },
+    "dataset": {
+      "options": [
+        "--array",
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Inspect or convert named binary64 arrays between scientific file formats",
+      "usage": "jmax dataset [OPTIONS] <INPUT> [OUTPUT]"
+    },
+    "det": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Determinant of a square matrix (file: rows of numbers)",
+      "usage": "jmax det [OPTIONS] <FILE>"
+    },
+    "df": {
+      "options": [
+        "--agg",
+        "--desc",
+        "--groupby",
+        "--head",
+        "--help",
+        "--html",
+        "--measure-energy",
+        "--pivot",
+        "--plot",
+        "--select",
+        "--sort",
+        "--to-parquet",
+        "--value"
+      ],
+      "summary": "Inspect a CSV dataframe (shape, head, describe), or group-by aggregate",
+      "usage": "jmax df [OPTIONS] <FILE>"
+    },
+    "dsolve": {
+      "options": [
+        "--help",
+        "--linear2",
+        "--measure-energy"
+      ],
+      "summary": "Solve an ODE symbolically: y' = <expr> (first order), or a y''+b y'+c y=0",
+      "usage": "jmax dsolve [OPTIONS] [EXPR]"
+    },
+    "eig": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Eigenvalues of a symmetric matrix (file: rows of numbers)",
+      "usage": "jmax eig [OPTIONS] <FILE>"
+    },
+    "eigs": {
+      "options": [
+        "--help",
+        "--maxiter",
+        "--measure-energy",
+        "--sigma",
+        "--triplets",
+        "--which"
+      ],
+      "summary": "Extreme eigenvalues of a large SYMMETRIC SPARSE matrix by Lanczos (matvec-only, no factorization) — SciPy eigsh / ARPACK",
+      "usage": "jmax eigs [OPTIONS] <FILE>"
+    },
+    "eigvals": {
+      "options": [
+        "--help",
+        "--measure-energy",
+        "--vectors"
+      ],
+      "summary": "All eigenvalues (real + complex) of a GENERAL square matrix, by Hessenberg + Francis QR — LAPACK dgeev-class",
+      "usage": "jmax eigvals [OPTIONS] <FILE>"
+    },
+    "einsum": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Einstein summation over matrix operands (NumPy einsum): matmul \"ij,jk->ik\", trace \"ii->\", transpose \"ij->ji\", etc",
+      "usage": "jmax einsum [OPTIONS] <SPEC> [FILES]..."
+    },
+    "emit": {
+      "options": [
+        "--function",
+        "--help",
+        "--measure-energy",
+        "--output"
+      ],
+      "summary": "Emit the compiled flowG graph to a target IR (onnx|stablehlo|wgsl|triton|mlir-linalg)",
+      "usage": "jmax emit [OPTIONS] <TARGET> <FILE>"
+    },
+    "energy": {
+      "options": [
+        "--help",
+        "--max-n",
+        "--measure-energy"
+      ],
+      "summary": "Energy receipts for sparse-Poisson solves: a 3-D Laplacian scaling study printing exact FLOPs and estimated joules for each ILU(0)-CG solve",
+      "usage": "jmax energy [OPTIONS]"
+    },
+    "eval": {
+      "options": [
+        "--digits",
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Evaluate a single expression",
+      "usage": "jmax eval [OPTIONS] <EXPR>"
+    },
+    "expm": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Matrix exponential e^(A·t) — the state-transition matrix of ẋ=Ax (scaling-and-squaring + Padé). NOT the entrywise exp",
+      "usage": "jmax expm [OPTIONS] <FILE>"
+    },
+    "export": {
+      "options": [
+        "--format",
+        "--help",
+        "--measure-energy",
+        "--output"
+      ],
+      "summary": "Export data/plots to various formats",
+      "usage": "jmax export [OPTIONS] <FILE>"
+    },
+    "fft": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Magnitude spectrum (FFT) of a real signal read from a file",
+      "usage": "jmax fft [OPTIONS] <FILE>"
+    },
+    "fit": {
+      "options": [
+        "--help",
+        "--html",
+        "--measure-energy",
+        "--p0",
+        "--plot",
+        "--var"
+      ],
+      "summary": "Fit a model to (x, y) data by Levenberg-Marquardt (Jacobian via AD)",
+      "usage": "jmax fit [OPTIONS] <MODEL> <DATA>"
+    },
+    "fmt": {
+      "options": [
+        "--check",
+        "--help",
+        "--json",
+        "--measure-energy"
+      ],
+      "summary": "Format a JMax module without evaluating it or replacing the input file",
+      "usage": "jmax fmt [OPTIONS] [FILE]"
+    },
+    "fno": {
+      "options": [
+        "--help",
+        "--measure-energy",
+        "--modes",
+        "--operator",
+        "--plot"
+      ],
+      "summary": "Fourier Neural Operator demo: learn an operator (deriv/integrate/smooth)",
+      "usage": "jmax fno [OPTIONS]"
+    },
+    "forecast": {
+      "options": [
+        "--alpha",
+        "--beta",
+        "--gamma",
+        "--help",
+        "--measure-energy",
+        "--model",
+        "--out",
+        "--plot",
+        "--season",
+        "--steps"
+      ],
+      "summary": "Time-series forecasting: regular series or seasonal forecasts at explicit timestamps",
+      "usage": "jmax forecast [OPTIONS] <FILE>"
+    },
+    "friedman": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Friedman test from a matrix file (rows = blocks, columns = treatments)",
+      "usage": "jmax friedman [OPTIONS] <FILE>"
+    },
+    "fsolve": {
+      "options": [
+        "--help",
+        "--measure-energy",
+        "--start",
+        "--vars"
+      ],
+      "summary": "Solve a general nonlinear system (each eqn = 0, ';'-separated) by damped Newton — SciPy's fsolve. Handles sin/exp/etc; needs a square system",
+      "usage": "jmax fsolve [OPTIONS] --vars <VARS> <EQUATIONS>"
+    },
+    "geneig": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Symmetric-definite generalized eigenvalues K x = λ M x (modal analysis; K symmetric, M SPD)",
+      "usage": "jmax geneig [OPTIONS] <K> <M>"
+    },
+    "glm": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Fit a binary logistic or Poisson log-link model with an optional offset",
+      "usage": "jmax glm [OPTIONS] <FILE>"
+    },
+    "grad": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Gradient of an expression at a point, by reverse-mode autodiff. Point values bind to the variables in alphabetical order",
+      "usage": "jmax grad [OPTIONS] <EXPR> [POINT]..."
+    },
+    "heat": {
+      "options": [
+        "--bottom",
+        "--height",
+        "--help",
+        "--left",
+        "--measure-energy",
+        "--nx",
+        "--ny",
+        "--out",
+        "--right",
+        "--source",
+        "--top",
+        "--width"
+      ],
+      "summary": "Steady-state heat conduction (FEM) on a rectangle; writes a field SVG. Fix edge temperatures with --left/--right/--top/--bottom (omit = insulated)",
+      "usage": "jmax heat [OPTIONS]"
+    },
+    "heat3d": {
+      "options": [
+        "--cold",
+        "--help",
+        "--hot",
+        "--length",
+        "--measure-energy",
+        "--nx",
+        "--ny",
+        "--nz",
+        "--out"
+      ],
+      "summary": "3-D steady heat in a solid box (tetrahedral FEM): hot x=0 face, cold x=length face. Plots the boundary surface temperature (isometric)",
+      "usage": "jmax heat3d [OPTIONS]"
+    },
+    "hessian": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Hessian of an expression at a point, via second-order AD",
+      "usage": "jmax hessian [OPTIONS] <EXPR> [POINT]..."
+    },
+    "infer": {
+      "options": [
+        "--help",
+        "--html",
+        "--measure-energy"
+      ],
+      "summary": "Run a batch of statistical tests, power calculations and bootstrap intervals",
+      "usage": "jmax infer [OPTIONS] <FILE>"
+    },
+    "ingest": {
+      "options": [
+        "--help",
+        "--measure-energy",
+        "--output"
+      ],
+      "summary": "Ingest a foreign model format into a flowG ProgramGraph JSON (gguf|fx|onnx)",
+      "usage": "jmax ingest [OPTIONS] <FORMAT> <FILE>"
+    },
+    "interp": {
+      "options": [
+        "--at",
+        "--help",
+        "--html",
+        "--json",
+        "--measure-energy",
+        "--method",
+        "--outside",
+        "--plot",
+        "--samples"
+      ],
+      "summary": "Interpolate (x, y) samples (spline/linear/pchip/nearest) and plot the curve",
+      "usage": "jmax interp [OPTIONS] <DATA>"
+    },
+    "inverse": {
+      "options": [
+        "--help",
+        "--inclusion",
+        "--iters",
+        "--lr",
+        "--measure-energy",
+        "--out",
+        "--smooth"
+      ],
+      "summary": "Inverse design (differentiable FEM): recover a hidden conductivity inclusion from observed field data via adjoint-gradient descent",
+      "usage": "jmax inverse [OPTIONS]"
+    },
+    "inverse-design": {
+      "options": [
+        "--excitations",
+        "--help",
+        "--inclusion",
+        "--iters",
+        "--lr",
+        "--measure-energy",
+        "--out"
+      ],
+      "summary": "Multiple-excitation inverse design (differentiable FEM): recover a hidden conductivity inclusion using several boundary excitation patterns at once. Plots true vs recovered conductivity",
+      "usage": "jmax inverse-design [OPTIONS]"
+    },
+    "kalman": {
+      "options": [
+        "--dt",
+        "--help",
+        "--meas-noise",
+        "--measure-energy",
+        "--plot",
+        "--proc-noise",
+        "--smooth"
+      ],
+      "summary": "Kalman filter + RTS smoother: 1-D constant-velocity position tracking from noisy measurements",
+      "usage": "jmax kalman [OPTIONS] <FILE>"
+    },
+    "lbm": {
+      "options": [
+        "--case",
+        "--help",
+        "--html",
+        "--measure-energy",
+        "--nx",
+        "--ny",
+        "--plot",
+        "--re",
+        "--steps"
+      ],
+      "summary": "Lattice-Boltzmann CFD (D2Q9 BGK): lid-driven cavity or Poiseuille channel",
+      "usage": "jmax lbm [OPTIONS]"
+    },
+    "learn": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Fit and cross-validate a learning pipeline, or predict from a saved model",
+      "usage": "jmax learn [OPTIONS] <FILE>"
+    },
+    "levene": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Levene's test for equality of variances — one data file per group",
+      "usage": "jmax levene [OPTIONS] [FILES]..."
+    },
+    "linalg": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Solve complex Hermitian eigenproblems, pivoted QR or minimum-norm least squares from JSON",
+      "usage": "jmax linalg [OPTIONS] <FILE>"
+    },
+    "linsolve": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Solve A·x = b. A from matrix file, b from vector file",
+      "usage": "jmax linsolve [OPTIONS] <A> <B>"
+    },
+    "lm": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Fit a formula-based linear model from JSON, including prediction intervals",
+      "usage": "jmax lm [OPTIONS] <FILE>"
+    },
+    "logm": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Principal matrix logarithm log A (the inverse of expm), by inverse scaling-and-squaring",
+      "usage": "jmax logm [OPTIONS] <FILE>"
+    },
+    "lowrank": {
+      "options": [
+        "--help",
+        "--measure-energy",
+        "--out",
+        "--rank",
+        "--report"
+      ],
+      "summary": "Best rank-k approximation of a matrix by truncated SVD (Eckart–Young); --report shows energy + compression",
+      "usage": "jmax lowrank [OPTIONS] <FILE>"
+    },
+    "lp": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Solve a linear program: maximize cᵀx s.t. Ax ≤ b, x ≥ 0. File: first row = objective c; each later row = \"a₁ … aₙ b\"",
+      "usage": "jmax lp [OPTIONS] <FILE>"
+    },
+    "lsq": {
+      "options": [
+        "--help",
+        "--measure-energy",
+        "--start",
+        "--vars"
+      ],
+      "summary": "Nonlinear least squares: minimize ½Σrᵢ² over arbitrary residual expressions (';'-separated) — SciPy least_squares / MATLAB lsqnonlin. Handles overdetermined systems",
+      "usage": "jmax lsq [OPTIONS] --vars <VARS> <RESIDUALS>"
+    },
+    "lusolve": {
+      "options": [
+        "--help",
+        "--measure-energy",
+        "--spd",
+        "--triplets"
+      ],
+      "summary": "Solve A·x = b by SPARSE DIRECT factorization: LU, or LDLᵀ/Cholesky with --spd. Exact, unlike the iterative solvers",
+      "usage": "jmax lusolve [OPTIONS] <MATRIX> <RHS>"
+    },
+    "mcp": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Serve every jmax command to an AI agent over the Model Context Protocol (JSON-RPC over stdio). Each subcommand becomes a callable tool",
+      "usage": "jmax mcp [OPTIONS]"
+    },
+    "minimize": {
+      "options": [
+        "--bounds",
+        "--constraints",
+        "--contour",
+        "--global",
+        "--help",
+        "--html",
+        "--json",
+        "--measure-energy",
+        "--method",
+        "--newton"
+      ],
+      "summary": "Minimize an expression from a starting point (gradient descent + AD). Start values bind to the variables in alphabetical order",
+      "usage": "jmax minimize [OPTIONS] <EXPR> [START]..."
+    },
+    "modal": {
+      "options": [
+        "--density",
+        "--height",
+        "--help",
+        "--length",
+        "--measure-energy",
+        "--modes",
+        "--nx",
+        "--ny",
+        "--out",
+        "--poisson",
+        "--show",
+        "--youngs"
+      ],
+      "summary": "Modal analysis (FEM): natural frequencies + mode shape of a left-clamped plate. Prints the lowest frequencies; plots the chosen mode",
+      "usage": "jmax modal [OPTIONS]"
+    },
+    "modal3d": {
+      "options": [
+        "--density",
+        "--help",
+        "--length",
+        "--measure-energy",
+        "--modes",
+        "--nx",
+        "--ny",
+        "--nz",
+        "--out",
+        "--poisson",
+        "--show",
+        "--youngs"
+      ],
+      "summary": "3-D modal analysis (tetrahedral FEM): natural frequencies + mode shape of a left-clamped solid. Prints frequencies; plots the deformed mode",
+      "usage": "jmax modal3d [OPTIONS]"
+    },
+    "network": {
+      "options": [
+        "--backend",
+        "--help",
+        "--measure-energy",
+        "--out"
+      ],
+      "summary": "Train, calibrate and score a binary network with reverse-mode autodiff",
+      "usage": "jmax network [OPTIONS] <FILE>"
+    },
+    "nmf": {
+      "options": [
+        "--help",
+        "--measure-energy",
+        "--rank"
+      ],
+      "summary": "Non-negative matrix factorization A ≈ W H, W,H ≥ 0 (interpretable parts; topic models / unmixing). scikit-learn NMF",
+      "usage": "jmax nmf [OPTIONS] <FILE>"
+    },
+    "notebook": {
+      "options": [
+        "--fresh",
+        "--help",
+        "--json",
+        "--measure-energy"
+      ],
+      "summary": "Run an ordered JMax notebook exported by the browser",
+      "usage": "jmax notebook [OPTIONS] <FILE>"
+    },
+    "ode": {
+      "options": [
+        "--atol",
+        "--events",
+        "--h0",
+        "--help",
+        "--html",
+        "--json",
+        "--max-steps",
+        "--measure-energy",
+        "--method",
+        "--plot",
+        "--rtol",
+        "--sample",
+        "--stiff",
+        "--t0",
+        "--terminal",
+        "--tf",
+        "--time",
+        "--var"
+      ],
+      "summary": "Integrate a scalar initial value problem, optionally with events and dense sampling",
+      "usage": "jmax ode [OPTIONS] <EXPR> <Y0>"
+    },
+    "pinv": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Moore-Penrose pseudoinverse of a matrix file",
+      "usage": "jmax pinv [OPTIONS] <FILE>"
+    },
+    "plot": {
+      "options": [
+        "--from",
+        "--help",
+        "--html",
+        "--measure-energy",
+        "--out",
+        "--output",
+        "--samples",
+        "--to",
+        "--var"
+      ],
+      "summary": "Run a file and export plots to SVG Plot expression(s) over [from, to] (with --from/--to), or render the plot statements in a source file",
+      "usage": "jmax plot [OPTIONS] [INPUTS]..."
+    },
+    "project": {
+      "options": [
+        "--dims",
+        "--help",
+        "--iters",
+        "--measure-energy",
+        "--method",
+        "--min-dist",
+        "--neighbors",
+        "--out",
+        "--perplexity",
+        "--seed"
+      ],
+      "summary": "Project an n-D data matrix down to 2-D (PCA or random) for plotting. Emits `x y` rows — pipe into `jmax chart scatter`",
+      "usage": "jmax project [OPTIONS] <FILE>"
+    },
+    "qp": {
+      "options": [
+        "--help",
+        "--ineq",
+        "--measure-energy"
+      ],
+      "summary": "Solve a QP: min ½xᵀGx + aᵀx s.t. Cx = d (or Cx ≤ d with --ineq). File has `G`/`a`/`C`/`d` section headers, each followed by number rows",
+      "usage": "jmax qp [OPTIONS] <FILE>"
+    },
+    "quad": {
+      "options": [
+        "--breaks",
+        "--from",
+        "--help",
+        "--html",
+        "--json",
+        "--measure-energy",
+        "--method",
+        "--plot",
+        "--points",
+        "--to",
+        "--tol",
+        "--var"
+      ],
+      "summary": "Numerically integrate <expr>(var) over [from, to] (adaptive Gauss-Kronrod)",
+      "usage": "jmax quad [OPTIONS] <EXPR>"
+    },
+    "quad2": {
+      "options": [
+        "--help",
+        "--measure-energy",
+        "--tol",
+        "--xfrom",
+        "--xto",
+        "--yfrom",
+        "--yto"
+      ],
+      "summary": "Double integral ∫∫ f(x,y) over a rectangle, by tensored adaptive Gauss-Kronrod (SciPy dblquad)",
+      "usage": "jmax quad2 [OPTIONS] <EXPR>"
+    },
+    "quad3": {
+      "options": [
+        "--help",
+        "--measure-energy",
+        "--tol",
+        "--xfrom",
+        "--xto",
+        "--yfrom",
+        "--yto",
+        "--zfrom",
+        "--zto"
+      ],
+      "summary": "Triple integral ∫∫∫ f(x,y,z) over a box, by tensored adaptive Gauss-Kronrod (SciPy tplquad)",
+      "usage": "jmax quad3 [OPTIONS] <EXPR>"
+    },
+    "query": {
+      "options": [
+        "--help",
+        "--measure-energy",
+        "--sql"
+      ],
+      "summary": "Stream a SQL projection and filter from a typed CSV to a new typed CSV",
+      "usage": "jmax query [OPTIONS] --sql <SQL> <INPUT> <OUTPUT>"
+    },
+    "rank": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Numerical rank of a matrix file (via SVD)",
+      "usage": "jmax rank [OPTIONS] <FILE>"
+    },
+    "reason": {
+      "options": [
+        "--help",
+        "--lean",
+        "--measure-energy"
+      ],
+      "summary": "Describe a polynomial or equality as a machine-readable reasoning packet",
+      "usage": "jmax reason [OPTIONS] <EXPRESSION>"
+    },
+    "replay-integral": {
+      "options": [
+        "--expect",
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Recompute a canonical JSON integral record against its original expression",
+      "usage": "jmax replay-integral [OPTIONS] --expect <EXPECT> <FILE>"
+    },
+    "root": {
+      "options": [
+        "--bracket",
+        "--help",
+        "--json",
+        "--measure-energy"
+      ],
+      "summary": "Newton with AD from x0, or bisection of f(x) on a sign-changing interval",
+      "usage": "jmax root [OPTIONS] <EXPR> [X0]"
+    },
+    "rrqr": {
+      "options": [
+        "--help",
+        "--measure-energy",
+        "--tol"
+      ],
+      "summary": "Rank-revealing column-pivoted QR (Businger–Golub): numerical rank + the R diagonal + column permutation",
+      "usage": "jmax rrqr [OPTIONS] <FILE>"
+    },
+    "run": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Run a JMax source file",
+      "usage": "jmax run [OPTIONS] <FILE>"
+    },
+    "sample": {
+      "options": [
+        "--help",
+        "--measure-energy",
+        "--seed"
+      ],
+      "summary": "Sample from a distribution, e.g. `sample normal 0 1 -n 5 --seed 42`",
+      "usage": "jmax sample [OPTIONS] <DIST> [PARAMS]..."
+    },
+    "scalar": {
+      "options": [
+        "--at",
+        "--help",
+        "--json",
+        "--measure-energy"
+      ],
+      "summary": "Evaluate a real scalar expression including special functions",
+      "usage": "jmax scalar [OPTIONS] <EXPR>"
+    },
+    "sde": {
+      "options": [
+        "--dt",
+        "--help",
+        "--measure-energy",
+        "--method",
+        "--paths",
+        "--plot",
+        "--seed",
+        "--t0",
+        "--t1",
+        "--time",
+        "--var",
+        "--y0"
+      ],
+      "summary": "Integrate a stochastic ODE dX = drift dt + diffusion dW over many paths",
+      "usage": "jmax sde [OPTIONS] <DRIFT> <DIFFUSION>"
+    },
+    "session": {
+      "options": [
+        "--help",
+        "--json",
+        "--measure-energy"
+      ],
+      "summary": "Start a persistent scientific session. Type :help for commands",
+      "usage": "jmax session [OPTIONS]"
+    },
+    "solve-system": {
+      "options": [
+        "--help",
+        "--measure-energy",
+        "--vars"
+      ],
+      "summary": "Solve a polynomial system (each eqn = 0, ';'-separated) via Gröbner bases",
+      "usage": "jmax solve-system [OPTIONS] --vars <VARS> <EQUATIONS>"
+    },
+    "spectrogram": {
+      "options": [
+        "--frame",
+        "--help",
+        "--hop",
+        "--html",
+        "--measure-energy",
+        "--plot"
+      ],
+      "summary": "STFT spectrogram of a real signal: per-frame magnitude spectra",
+      "usage": "jmax spectrogram [OPTIONS] <FILE>"
+    },
+    "splom": {
+      "options": [
+        "--help",
+        "--measure-energy",
+        "--methods",
+        "--out-dir",
+        "--pkg",
+        "--seed"
+      ],
+      "summary": "SPLOM-of-projections: emit an interactive bundle with one linked, brushable scatter panel per projection of the same n-D rows",
+      "usage": "jmax splom [OPTIONS] <FILE>"
+    },
+    "sqrtm": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Principal matrix square root √A (X·X = A), by the Denman–Beavers iteration",
+      "usage": "jmax sqrtm [OPTIONS] <FILE>"
+    },
+    "stats": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Summary statistics of a data sample read from a file",
+      "usage": "jmax stats [OPTIONS] <FILE>"
+    },
+    "stokes": {
+      "options": [
+        "--help",
+        "--lid",
+        "--measure-energy",
+        "--out",
+        "--reynolds",
+        "--viscosity"
+      ],
+      "summary": "Incompressible Stokes flow: a lid-driven cavity (top wall slides). Plots the speed field with velocity arrows showing the recirculating vortex",
+      "usage": "jmax stokes [OPTIONS]"
+    },
+    "stokes3d": {
+      "options": [
+        "--help",
+        "--length",
+        "--lid",
+        "--measure-energy",
+        "--nx",
+        "--ny",
+        "--nz",
+        "--out"
+      ],
+      "summary": "3-D incompressible Stokes flow in a box \"pipe\": top face slides in +x, other walls no-slip. Plots the boundary-surface speed field (isometric)",
+      "usage": "jmax stokes3d [OPTIONS]"
+    },
+    "stress": {
+      "options": [
+        "--height",
+        "--help",
+        "--length",
+        "--load",
+        "--measure-energy",
+        "--nx",
+        "--ny",
+        "--out",
+        "--poisson",
+        "--youngs"
+      ],
+      "summary": "2-D cantilever (linear elasticity, FEM): clamped left edge, load on the right edge. Reports tip deflection + peak von Mises; writes a stress SVG",
+      "usage": "jmax stress [OPTIONS]"
+    },
+    "stress3d": {
+      "options": [
+        "--help",
+        "--length",
+        "--load",
+        "--measure-energy",
+        "--nx",
+        "--ny",
+        "--nz",
+        "--out",
+        "--poisson",
+        "--youngs"
+      ],
+      "summary": "3-D cantilever (solid tetrahedral FEM): clamped x=0 face, downward load on the end face. Reports tip deflection + peak von Mises; plots surface",
+      "usage": "jmax stress3d [OPTIONS]"
+    },
+    "svd": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Singular values of a matrix (file: rows of numbers)",
+      "usage": "jmax svd [OPTIONS] <FILE>"
+    },
+    "thermo": {
+      "options": [
+        "--alpha",
+        "--cold",
+        "--height",
+        "--help",
+        "--hot",
+        "--length",
+        "--measure-energy",
+        "--nx",
+        "--ny",
+        "--out",
+        "--youngs"
+      ],
+      "summary": "Thermo-mechanical coupling (multiphysics): steady heat across a clamped plate, then the thermal stress from constrained expansion. von Mises plot",
+      "usage": "jmax thermo [OPTIONS]"
+    },
+    "topopt": {
+      "options": [
+        "--height",
+        "--help",
+        "--iters",
+        "--length",
+        "--measure-energy",
+        "--nx",
+        "--ny",
+        "--out",
+        "--penal",
+        "--volfrac"
+      ],
+      "summary": "Topology optimization (SIMP + Optimality Criteria): find the stiffest material layout of a cantilever for a given volume budget. Renders the optimized density field",
+      "usage": "jmax topopt [OPTIONS]"
+    },
+    "topopt3d": {
+      "options": [
+        "--help",
+        "--iters",
+        "--length",
+        "--measure-energy",
+        "--nx",
+        "--ny",
+        "--nz",
+        "--out",
+        "--penal",
+        "--volfrac"
+      ],
+      "summary": "3-D topology optimization (SIMP + OC on tetrahedra): the stiffest solid layout of a cantilever for a volume budget. Renders the optimized solid",
+      "usage": "jmax topopt3d [OPTIONS]"
+    },
+    "touchstone": {
+      "options": [
+        "--help",
+        "--json",
+        "--measure-energy",
+        "--notebook"
+      ],
+      "summary": "Analyze Touchstone S-parameters or export a self-contained notebook",
+      "usage": "jmax touchstone [OPTIONS] <FILE>"
+    },
+    "transcode": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Transcode a typed table between JSON, CSV with schema, Arrow IPC and Parquet",
+      "usage": "jmax transcode [OPTIONS] <INPUT> <OUTPUT>"
+    },
+    "transient": {
+      "options": [
+        "--capacity",
+        "--dt",
+        "--help",
+        "--hot",
+        "--measure-energy",
+        "--nx",
+        "--ny",
+        "--out",
+        "--steps"
+      ],
+      "summary": "Transient heat (FEM): a hot square cooling with cold edges, integrated implicitly (Crank–Nicolson). Prints the cooling curve; plots the final field",
+      "usage": "jmax transient [OPTIONS]"
+    },
+    "ttest": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Welch two-sample t-test on two data files",
+      "usage": "jmax ttest [OPTIONS] <A> <B>"
+    },
+    "unsteady": {
+      "options": [
+        "--dt",
+        "--help",
+        "--measure-energy",
+        "--out",
+        "--reynolds",
+        "--steps"
+      ],
+      "summary": "Transient (time-stepped) incompressible Navier–Stokes: a lid-driven cavity spinning up from rest. Prints a kinetic-energy history and plots the final velocity field",
+      "usage": "jmax unsteady [OPTIONS]"
+    },
+    "verify": {
+      "options": [
+        "--help",
+        "--json",
+        "--measure-energy"
+      ],
+      "summary": "Verify a symbolic identity `lhs == rhs` (CAS self-check + Lean proof)",
+      "usage": "jmax verify [OPTIONS] <CLAIM>"
+    },
+    "wavelet": {
+      "options": [
+        "--denoise",
+        "--help",
+        "--level",
+        "--measure-energy",
+        "--out",
+        "--plot",
+        "--wavelet"
+      ],
+      "summary": "Discrete wavelet transform: multiresolution energy decomposition or wavelet denoising (SciPy pywt / MATLAB Wavelet Toolbox)",
+      "usage": "jmax wavelet [OPTIONS] <FILE>"
+    },
+    "wilcoxon": {
+      "options": [
+        "--help",
+        "--measure-energy"
+      ],
+      "summary": "Wilcoxon signed-rank test on two paired data files",
+      "usage": "jmax wilcoxon [OPTIONS] <A> <B>"
+    }
+  },
+  "sha256": "ada240ef90d914d466034fdb2f30aa14dbb2f95dcc9ae4b454170566dcd709b6",
+  "tools": [
+    {
+      "description": "Analyze Touchstone S-parameters or export a self-contained notebook",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "json": {
+            "description": "Write the full analysis report as JSON",
+            "type": "boolean"
+          },
+          "notebook": {
+            "description": "Write a portable JMax notebook to standard output",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "touchstone"
+    },
+    {
+      "description": "Run an ordered JMax notebook exported by the browser",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "fresh": {
+            "description": "Evaluate each cell without reusing values",
+            "type": "boolean"
+          },
+          "json": {
+            "description": "Emit one JSON report per executed cell",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "notebook"
+    },
+    {
+      "description": "Format a JMax module without evaluating it or replacing the input file",
+      "inputSchema": {
+        "properties": {
+          "check": {
+            "description": "Exit 1 if formatting would change the file. Errors exit 2",
+            "type": "boolean"
+          },
+          "file": {
+            "description": "Source path or - for standard input",
+            "type": "string"
+          },
+          "json": {
+            "description": "Include UTF-16 edits and before/after token locations",
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "fmt"
+    },
+    {
+      "description": "Run a JMax source file",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Source file path (.ch or .jmax)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "run"
+    },
+    {
+      "description": "Evaluate a single expression",
+      "inputSchema": {
+        "properties": {
+          "digits": {
+            "description": "Exact rational and high-precision evaluation. Emit JSON with 2–200 significant digits",
+            "type": "string"
+          },
+          "expr": {
+            "description": "Expression to evaluate",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expr"
+        ],
+        "type": "object"
+      },
+      "name": "eval"
+    },
+    {
+      "description": "Recompute a canonical JSON integral record against its original expression",
+      "inputSchema": {
+        "properties": {
+          "expect": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "file",
+          "expect"
+        ],
+        "type": "object"
+      },
+      "name": "replay-integral"
+    },
+    {
+      "description": "Describe a polynomial or equality as a machine-readable reasoning packet",
+      "inputSchema": {
+        "properties": {
+          "expression": {
+            "type": "string"
+          },
+          "lean": {
+            "description": "Check the original equality with an installed Lean 4 kernel",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "expression"
+        ],
+        "type": "object"
+      },
+      "name": "reason"
+    },
+    {
+      "description": "Verify a symbolic identity `lhs == rhs` (CAS self-check + Lean proof)",
+      "inputSchema": {
+        "properties": {
+          "claim": {
+            "description": "The claim, e.g. \"(x+1)^2 == x^2 + 2*x + 1\"",
+            "type": "string"
+          },
+          "json": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "claim"
+        ],
+        "type": "object"
+      },
+      "name": "verify"
+    },
+    {
+      "description": "Gradient of an expression at a point, by reverse-mode autodiff. Point values bind to the variables in alphabetical order",
+      "inputSchema": {
+        "properties": {
+          "expr": {
+            "description": "The expression, e.g. \"x^2*y + sin(x)\"",
+            "type": "string"
+          },
+          "point": {
+            "description": "The point: one value per variable, alphabetical (e.g. 1.3 0.7)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "expr"
+        ],
+        "type": "object"
+      },
+      "name": "grad"
+    },
+    {
+      "description": "Minimize an expression from a starting point (gradient descent + AD). Start values bind to the variables in alphabetical order",
+      "inputSchema": {
+        "properties": {
+          "bounds": {
+            "description": "Box for --global: one \"lo,hi\" per variable (alphabetical), ';'-separated. E.g. \"-5,5; -5,5\"",
+            "type": "string"
+          },
+          "constraints": {
+            "description": "Constrained minimization: ';'-separated relations (<=, >=, =) in the objective's variables, solved by augmented Lagrangian (fmincon-style). E.g. \"x + y = 1; x^2 + y^2 <= 2\"",
+            "type": "string"
+          },
+          "contour": {
+            "description": "For a 2-variable objective, write an SVG contour plot of f with the optimizer's descent path overlaid (uses jmax-optim; forces lbfgs if a path-tracking method is not selected)",
+            "type": "string"
+          },
+          "expr": {
+            "description": "The objective, e.g. \"(x-3)^2 + (y+1)^2\"",
+            "type": "string"
+          },
+          "global": {
+            "description": "Global minimization by Differential Evolution over a box (needs --bounds)",
+            "type": "boolean"
+          },
+          "html": {
+            "description": "For a 2-variable objective, emit an interactive WebGPU bundle (dir) of the descent path (the contour background stays in --contour's SVG)",
+            "type": "string"
+          },
+          "json": {
+            "description": "Return constrained solver diagnostics and objective gradient as JSON",
+            "type": "boolean"
+          },
+          "method": {
+            "description": "Method: gd (default) | newton | lbfgs | nelder-mead. The last two are the derivative-free / quasi-Newton solvers from jmax-optim",
+            "type": "string"
+          },
+          "newton": {
+            "description": "Use Newton's method (AD Hessian) instead of gradient descent",
+            "type": "boolean"
+          },
+          "start": {
+            "description": "Starting point: one value per variable, alphabetical",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "expr"
+        ],
+        "type": "object"
+      },
+      "name": "minimize"
+    },
+    {
+      "description": "Hessian of an expression at a point, via second-order AD",
+      "inputSchema": {
+        "properties": {
+          "expr": {
+            "description": "The expression, e.g. \"x^2*y + sin(x)\"",
+            "type": "string"
+          },
+          "point": {
+            "description": "The point: one value per variable, alphabetical",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "expr"
+        ],
+        "type": "object"
+      },
+      "name": "hessian"
+    },
+    {
+      "description": "Integrate a scalar initial value problem, optionally with events and dense sampling",
+      "inputSchema": {
+        "properties": {
+          "atol": {
+            "description": "Absolute error weight, default 1e-9",
+            "type": "string"
+          },
+          "events": {
+            "description": "Locate sign changes of g(t,y) between accepted endpoints",
+            "type": "string"
+          },
+          "expr": {
+            "description": "RHS expression, e.g. \"-y + cos(t)\"",
+            "type": "string"
+          },
+          "h0": {
+            "description": "Initial step magnitude",
+            "type": "string"
+          },
+          "html": {
+            "description": "Write an interactive WebGPU bundle",
+            "type": "string"
+          },
+          "json": {
+            "description": "Emit one jmax.ode.v1 object with samples, crossings and solver settings",
+            "type": "boolean"
+          },
+          "max_steps": {
+            "description": "Limit attempted adaptive steps",
+            "type": "string"
+          },
+          "method": {
+            "description": "Integration method: auto (default) | rk45 | rosenbrock (L-stable ROS3P stiff solver from jmax-ode, evaluated on the scalar interpreter)",
+            "type": "string"
+          },
+          "plot": {
+            "description": "Write an SVG trajectory",
+            "type": "string"
+          },
+          "rtol": {
+            "description": "Relative error weight, default 1e-6",
+            "type": "string"
+          },
+          "sample": {
+            "description": "Interpolate at these comma-separated times inside the solved span",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "stiff": {
+            "description": "Use the implicit stiff solver (backward Euler + AD Jacobian)",
+            "type": "boolean"
+          },
+          "t0": {
+            "type": "string"
+          },
+          "terminal": {
+            "description": "Stop at the first located crossing",
+            "type": "boolean"
+          },
+          "tf": {
+            "type": "string"
+          },
+          "time": {
+            "description": "Name of the time variable in the expression",
+            "type": "string"
+          },
+          "var": {
+            "description": "Name of the state variable in the expression",
+            "type": "string"
+          },
+          "y0": {
+            "description": "Initial value y(t0)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expr",
+          "y0"
+        ],
+        "type": "object"
+      },
+      "name": "ode"
+    },
+    {
+      "description": "Solve an ODE symbolically: y' = <expr> (first order), or a y''+b y'+c y=0",
+      "inputSchema": {
+        "properties": {
+          "expr": {
+            "description": "First-order right-hand side, i.e. y' = <expr> in x and y (e.g. \"-y + x\")",
+            "type": "string"
+          },
+          "linear2": {
+            "description": "Second-order homogeneous a y'' + b y' + c y = 0, as \"a,b,c\"",
+            "type": "string"
+          },
+          "x": {
+            "description": "Independent variable name",
+            "type": "string"
+          },
+          "y": {
+            "description": "Dependent variable name",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "dsolve"
+    },
+    {
+      "description": "Fourier Neural Operator demo: learn an operator (deriv/integrate/smooth)",
+      "inputSchema": {
+        "properties": {
+          "modes": {
+            "description": "Number of Fourier modes the operator keeps",
+            "type": "string"
+          },
+          "n": {
+            "description": "Grid size (rounded up to a power of two)",
+            "type": "string"
+          },
+          "operator": {
+            "description": "Target operator to learn: deriv | integrate | smooth",
+            "type": "string"
+          },
+          "plot": {
+            "description": "Plot test input, true output, and the FNO prediction",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "fno"
+    },
+    {
+      "description": "Integrate a stochastic ODE dX = drift dt + diffusion dW over many paths",
+      "inputSchema": {
+        "properties": {
+          "diffusion": {
+            "description": "Diffusion b(t, y), e.g. \"0.2*y\"",
+            "type": "string"
+          },
+          "drift": {
+            "description": "Drift a(t, y), e.g. \"0.05*y\"",
+            "type": "string"
+          },
+          "dt": {
+            "description": "Time step",
+            "type": "string"
+          },
+          "method": {
+            "description": "Method: euler (Euler-Maruyama) | milstein",
+            "type": "string"
+          },
+          "paths": {
+            "description": "Number of sample paths to average",
+            "type": "string"
+          },
+          "plot": {
+            "description": "Write one sample path as an SVG",
+            "type": "string"
+          },
+          "seed": {
+            "description": "Base RNG seed (path i uses seed+i)",
+            "type": "string"
+          },
+          "t0": {
+            "type": "string"
+          },
+          "t1": {
+            "type": "string"
+          },
+          "time": {
+            "description": "Time variable name",
+            "type": "string"
+          },
+          "var": {
+            "description": "State variable name",
+            "type": "string"
+          },
+          "y0": {
+            "description": "Initial value X(t0)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "drift",
+          "diffusion"
+        ],
+        "type": "object"
+      },
+      "name": "sde"
+    },
+    {
+      "description": "Solve a polynomial system (each eqn = 0, ';'-separated) via Gröbner bases",
+      "inputSchema": {
+        "properties": {
+          "equations": {
+            "description": "Equations, each understood as = 0, separated by ';' (e.g. \"x^2+y^2-1; x-y\")",
+            "type": "string"
+          },
+          "vars": {
+            "description": "Comma-separated variable names (e.g. \"x,y\")",
+            "type": "string"
+          }
+        },
+        "required": [
+          "equations",
+          "vars"
+        ],
+        "type": "object"
+      },
+      "name": "solve-system"
+    },
+    {
+      "description": "Solve a general nonlinear system (each eqn = 0, ';'-separated) by damped Newton — SciPy's fsolve. Handles sin/exp/etc; needs a square system",
+      "inputSchema": {
+        "properties": {
+          "equations": {
+            "description": "Equations, each understood as = 0, separated by ';' (e.g. \"x*cos(y)-1; x*sin(y)-1\")",
+            "type": "string"
+          },
+          "start": {
+            "description": "Starting guess, comma-separated (default: all ones). Newton finds the root nearest this point",
+            "type": "string"
+          },
+          "vars": {
+            "description": "Comma-separated variable names (e.g. \"x,y\")",
+            "type": "string"
+          }
+        },
+        "required": [
+          "equations",
+          "vars"
+        ],
+        "type": "object"
+      },
+      "name": "fsolve"
+    },
+    {
+      "description": "Nonlinear least squares: minimize ½Σrᵢ² over arbitrary residual expressions (';'-separated) — SciPy least_squares / MATLAB lsqnonlin. Handles overdetermined systems",
+      "inputSchema": {
+        "properties": {
+          "residuals": {
+            "description": "Residual expressions, each driven toward 0, separated by ';' (e.g. \"a+b*0-1; a+b*1-3; a+b*2-2\")",
+            "type": "string"
+          },
+          "start": {
+            "description": "Starting guess, comma-separated (default: all ones)",
+            "type": "string"
+          },
+          "vars": {
+            "description": "Comma-separated unknown/parameter names (e.g. \"a,b\")",
+            "type": "string"
+          }
+        },
+        "required": [
+          "residuals",
+          "vars"
+        ],
+        "type": "object"
+      },
+      "name": "lsq"
+    },
+    {
+      "description": "Solve a two-point boundary value problem y''=f(x,y,yp) with y(a),y(b) fixed, by shooting (RK45+Newton) — MATLAB bvp4c / SciPy solve_bvp",
+      "inputSchema": {
+        "properties": {
+          "a": {
+            "description": "Left endpoint a",
+            "type": "string"
+          },
+          "b": {
+            "description": "Right endpoint b",
+            "type": "string"
+          },
+          "expr": {
+            "description": "RHS of y'' = f(x, y, yp), where yp is y'. E.g. \"-y\" (y''=-y) or \"6*x\"",
+            "type": "string"
+          },
+          "method": {
+            "description": "Method: shooting (default) | collocation (Hermite–Simpson) | adaptive (+ mesh refinement + continuation) | spectral (Chebyshev, LINEAR u''+p·u'+q·u=f)",
+            "type": "string"
+          },
+          "nodes": {
+            "description": "Number of mesh intervals (initial mesh for adaptive; fixed mesh for collocation/spectral)",
+            "type": "string"
+          },
+          "p": {
+            "description": "(spectral only) coefficient p(x) in u''+p·u'+q·u=f; the main expr is f(x)",
+            "type": "string"
+          },
+          "plot": {
+            "description": "Also write an SVG plot of the solution y(x)",
+            "type": "string"
+          },
+          "q": {
+            "description": "(spectral only) coefficient q(x)",
+            "type": "string"
+          },
+          "samples": {
+            "description": "Number of uniform samples in the reported/plotted solution",
+            "type": "string"
+          },
+          "slope": {
+            "description": "Initial guess for the unknown slope y'(a) (shooting method only)",
+            "type": "string"
+          },
+          "ya": {
+            "description": "Left boundary value y(a)",
+            "type": "string"
+          },
+          "yb": {
+            "description": "Right boundary value y(b)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expr"
+        ],
+        "type": "object"
+      },
+      "name": "bvp"
+    },
+    {
+      "description": "Lattice-Boltzmann CFD (D2Q9 BGK): lid-driven cavity or Poiseuille channel",
+      "inputSchema": {
+        "properties": {
+          "case": {
+            "description": "Case: cavity (lid-driven) | channel (force-driven Poiseuille)",
+            "type": "string"
+          },
+          "html": {
+            "description": "Emit an interactive WebGPU heatmap bundle (dir)",
+            "type": "string"
+          },
+          "nx": {
+            "description": "Grid width (cells)",
+            "type": "string"
+          },
+          "ny": {
+            "description": "Grid height (cells)",
+            "type": "string"
+          },
+          "plot": {
+            "description": "Write the speed-field heatmap as an SVG",
+            "type": "string"
+          },
+          "re": {
+            "description": "Reynolds number (cavity)",
+            "type": "string"
+          },
+          "steps": {
+            "description": "Number of time steps",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "lbm"
+    },
+    {
+      "description": "Interpolate (x, y) samples (spline/linear/pchip/nearest) and plot the curve",
+      "inputSchema": {
+        "properties": {
+          "at": {
+            "description": "Evaluate the interpolant at this x",
+            "type": "string"
+          },
+          "data": {
+            "description": "Data file: rows of \"x y\"",
+            "type": "string"
+          },
+          "html": {
+            "description": "Emit an interactive WebGPU bundle (dir) of the interpolant",
+            "type": "string"
+          },
+          "json": {
+            "description": "Emit machine-readable output",
+            "type": "boolean"
+          },
+          "method": {
+            "description": "Method: spline (default) | linear | pchip | nearest",
+            "type": "string"
+          },
+          "outside": {
+            "description": "Action outside the sample interval",
+            "type": "string"
+          },
+          "plot": {
+            "description": "Write an SVG plot (sample markers + interpolant curve)",
+            "type": "string"
+          },
+          "samples": {
+            "description": "Number of samples for the plotted curve",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
+      "name": "interp"
+    },
+    {
+      "description": "Numerically integrate <expr>(var) over [from, to] (adaptive Gauss-Kronrod)",
+      "inputSchema": {
+        "properties": {
+          "breaks": {
+            "description": "Split at known interior discontinuities (comma-separated)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "expr": {
+            "description": "The integrand, e.g. \"exp(-x^2)\" or \"sin(x)/x\"",
+            "type": "string"
+          },
+          "from": {
+            "description": "Lower limit of integration",
+            "type": "string"
+          },
+          "html": {
+            "description": "Emit an interactive WebGPU bundle (dir) of the integrand",
+            "type": "string"
+          },
+          "json": {
+            "description": "Emit machine-readable output",
+            "type": "boolean"
+          },
+          "method": {
+            "description": "Method: gk (Gauss-Kronrod, default), gl (Gauss-Legendre), simpson",
+            "type": "string"
+          },
+          "plot": {
+            "description": "Also write an SVG plot of the integrand with the area shaded",
+            "type": "string"
+          },
+          "points": {
+            "description": "Number of points for the fixed Gauss-Legendre rule",
+            "type": "string"
+          },
+          "to": {
+            "description": "Upper limit of integration",
+            "type": "string"
+          },
+          "tol": {
+            "description": "Absolute adaptive tolerance for the entire interval",
+            "type": "string"
+          },
+          "var": {
+            "description": "Name of the integration variable in the expression",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expr"
+        ],
+        "type": "object"
+      },
+      "name": "quad"
+    },
+    {
+      "description": "Double integral ∫∫ f(x,y) over a rectangle, by tensored adaptive Gauss-Kronrod (SciPy dblquad)",
+      "inputSchema": {
+        "properties": {
+          "expr": {
+            "description": "Integrand in x and y, e.g. \"x*y\" or \"exp(-(x^2+y^2))\"",
+            "type": "string"
+          },
+          "tol": {
+            "description": "Adaptive tolerance (shared across passes)",
+            "type": "string"
+          },
+          "xfrom": {
+            "type": "string"
+          },
+          "xto": {
+            "type": "string"
+          },
+          "yfrom": {
+            "type": "string"
+          },
+          "yto": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "expr"
+        ],
+        "type": "object"
+      },
+      "name": "quad2"
+    },
+    {
+      "description": "Triple integral ∫∫∫ f(x,y,z) over a box, by tensored adaptive Gauss-Kronrod (SciPy tplquad)",
+      "inputSchema": {
+        "properties": {
+          "expr": {
+            "description": "Integrand in x, y, z",
+            "type": "string"
+          },
+          "tol": {
+            "description": "Adaptive tolerance (shared across passes)",
+            "type": "string"
+          },
+          "xfrom": {
+            "type": "string"
+          },
+          "xto": {
+            "type": "string"
+          },
+          "yfrom": {
+            "type": "string"
+          },
+          "yto": {
+            "type": "string"
+          },
+          "zfrom": {
+            "type": "string"
+          },
+          "zto": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "expr"
+        ],
+        "type": "object"
+      },
+      "name": "quad3"
+    },
+    {
+      "description": "Fit a model to (x, y) data by Levenberg-Marquardt (Jacobian via AD)",
+      "inputSchema": {
+        "properties": {
+          "data": {
+            "description": "Data file: whitespace/comma-separated rows of \"x y\"",
+            "type": "string"
+          },
+          "html": {
+            "description": "Emit an interactive WebGPU bundle (dir) of the data + fitted curve",
+            "type": "string"
+          },
+          "model": {
+            "description": "The model expression, e.g. \"a*exp(b*x)\"",
+            "type": "string"
+          },
+          "p0": {
+            "description": "Initial parameter guesses (comma-separated), alphabetical by name",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "plot": {
+            "description": "Also write an SVG plot of the data points with the fitted curve",
+            "type": "string"
+          },
+          "var": {
+            "description": "Name of the independent variable in the model",
+            "type": "string"
+          }
+        },
+        "required": [
+          "model",
+          "data"
+        ],
+        "type": "object"
+      },
+      "name": "fit"
+    },
+    {
+      "description": "Eigenvalues of a symmetric matrix (file: rows of numbers)",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Matrix file: whitespace/comma-separated rows",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "eig"
+    },
+    {
+      "description": "All eigenvalues (real + complex) of a GENERAL square matrix, by Hessenberg + Francis QR — LAPACK dgeev-class",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Matrix file: whitespace/comma-separated rows (any real square matrix)",
+            "type": "string"
+          },
+          "vectors": {
+            "description": "Also compute eigenVECTORS (by inverse iteration)",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "eigvals"
+    },
+    {
+      "description": "Fit and cross-validate a learning pipeline, or predict from a saved model",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "learn"
+    },
+    {
+      "description": "Fit a formula-based linear model from JSON, including prediction intervals",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "lm"
+    },
+    {
+      "description": "Fit a binary logistic or Poisson log-link model with an optional offset",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "glm"
+    },
+    {
+      "description": "Solve complex Hermitian eigenproblems, pivoted QR or minimum-norm least squares from JSON",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "JSON request with op (eigh, qr, lstsq) and matrix a. Each cell is real or [real, imaginary]",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "linalg"
+    },
+    {
+      "description": "Rank-revealing column-pivoted QR (Businger–Golub): numerical rank + the R diagonal + column permutation",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Matrix file (rows of numbers)",
+            "type": "string"
+          },
+          "tol": {
+            "description": "Relative tolerance for the numerical rank",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "rrqr"
+    },
+    {
+      "description": "Matrix exponential e^(A·t) — the state-transition matrix of ẋ=Ax (scaling-and-squaring + Padé). NOT the entrywise exp",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Matrix file: whitespace/comma-separated rows (square)",
+            "type": "string"
+          },
+          "t": {
+            "description": "Scale factor t in e^(A·t)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "expm"
+    },
+    {
+      "description": "Principal matrix square root √A (X·X = A), by the Denman–Beavers iteration",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Matrix file: whitespace/comma-separated rows (square)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "sqrtm"
+    },
+    {
+      "description": "Principal matrix logarithm log A (the inverse of expm), by inverse scaling-and-squaring",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Matrix file: whitespace/comma-separated rows (square)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "logm"
+    },
+    {
+      "description": "Einstein summation over matrix operands (NumPy einsum): matmul \"ij,jk->ik\", trace \"ii->\", transpose \"ij->ji\", etc",
+      "inputSchema": {
+        "properties": {
+          "files": {
+            "description": "Matrix operand files (rows of numbers), one per input subscript",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "spec": {
+            "description": "The einsum spec, e.g. \"ij,jk->ik\"",
+            "type": "string"
+          }
+        },
+        "required": [
+          "spec"
+        ],
+        "type": "object"
+      },
+      "name": "einsum"
+    },
+    {
+      "description": "Symmetric-definite generalized eigenvalues K x = λ M x (modal analysis; K symmetric, M SPD)",
+      "inputSchema": {
+        "properties": {
+          "k": {
+            "description": "Stiffness matrix K (rows of numbers)",
+            "type": "string"
+          },
+          "m": {
+            "description": "Mass matrix M (symmetric positive-definite)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "k",
+          "m"
+        ],
+        "type": "object"
+      },
+      "name": "geneig"
+    },
+    {
+      "description": "Best rank-k approximation of a matrix by truncated SVD (Eckart–Young); --report shows energy + compression",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Matrix file (rows of numbers)",
+            "type": "string"
+          },
+          "out": {
+            "description": "Write the rank-k matrix to this file (else print the top rows)",
+            "type": "string"
+          },
+          "rank": {
+            "description": "Target rank k",
+            "type": "string"
+          },
+          "report": {
+            "description": "Report singular values, retained energy, error, and storage ratio",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "lowrank"
+    },
+    {
+      "description": "Non-negative matrix factorization A ≈ W H, W,H ≥ 0 (interpretable parts; topic models / unmixing). scikit-learn NMF",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Non-negative matrix file (rows of numbers)",
+            "type": "string"
+          },
+          "rank": {
+            "description": "Target rank k (number of parts)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "nmf"
+    },
+    {
+      "description": "Extreme eigenvalues of a large SYMMETRIC SPARSE matrix by Lanczos (matvec-only, no factorization) — SciPy eigsh / ARPACK",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Matrix file: dense rows of numbers, or coordinate triplets with --triplets",
+            "type": "string"
+          },
+          "k": {
+            "description": "Number of eigenvalues to return",
+            "type": "string"
+          },
+          "maxiter": {
+            "description": "Maximum Lanczos steps (Krylov dimension); raise it for clustered spectra",
+            "type": "string"
+          },
+          "sigma": {
+            "description": "Shift-invert: return the eigenvalues nearest this value (interior eigenvalues; overrides --which)",
+            "type": "string"
+          },
+          "triplets": {
+            "description": "Read the file as coordinate triplets \"row col value\" (0-indexed) instead of a dense matrix",
+            "type": "boolean"
+          },
+          "which": {
+            "description": "Which end of the spectrum: LA (largest algebraic) | SA (smallest algebraic) | LM (largest magnitude)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "eigs"
+    },
+    {
+      "description": "Determinant of a square matrix (file: rows of numbers)",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Matrix file: whitespace/comma-separated rows",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "det"
+    },
+    {
+      "description": "Solve A·x = b. A from matrix file, b from vector file",
+      "inputSchema": {
+        "properties": {
+          "a": {
+            "description": "Matrix file for A",
+            "type": "string"
+          },
+          "b": {
+            "description": "Vector file for b",
+            "type": "string"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "name": "linsolve"
+    },
+    {
+      "description": "Singular values of a matrix (file: rows of numbers)",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Matrix file: whitespace/comma-separated rows",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "svd"
+    },
+    {
+      "description": "Steady-state heat conduction (FEM) on a rectangle; writes a field SVG. Fix edge temperatures with --left/--right/--top/--bottom (omit = insulated)",
+      "inputSchema": {
+        "properties": {
+          "bottom": {
+            "description": "Bottom-edge temperature (y = 0)",
+            "type": "string"
+          },
+          "height": {
+            "description": "Domain height",
+            "type": "string"
+          },
+          "k": {
+            "description": "Thermal conductivity k",
+            "type": "string"
+          },
+          "left": {
+            "description": "Left-edge temperature (x = 0)",
+            "type": "string"
+          },
+          "nx": {
+            "description": "Cells along x",
+            "type": "string"
+          },
+          "ny": {
+            "description": "Cells along y",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output SVG path",
+            "type": "string"
+          },
+          "right": {
+            "description": "Right-edge temperature (x = width)",
+            "type": "string"
+          },
+          "source": {
+            "description": "Volumetric source f",
+            "type": "string"
+          },
+          "top": {
+            "description": "Top-edge temperature (y = height)",
+            "type": "string"
+          },
+          "width": {
+            "description": "Domain width",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "heat"
+    },
+    {
+      "description": "2-D cantilever (linear elasticity, FEM): clamped left edge, load on the right edge. Reports tip deflection + peak von Mises; writes a stress SVG",
+      "inputSchema": {
+        "properties": {
+          "height": {
+            "description": "Beam height",
+            "type": "string"
+          },
+          "length": {
+            "description": "Beam length",
+            "type": "string"
+          },
+          "load": {
+            "description": "Total downward load on the right edge",
+            "type": "string"
+          },
+          "nx": {
+            "description": "Cells along the length",
+            "type": "string"
+          },
+          "ny": {
+            "description": "Cells along the height",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output SVG path",
+            "type": "string"
+          },
+          "poisson": {
+            "description": "Poisson's ratio ν",
+            "type": "string"
+          },
+          "youngs": {
+            "description": "Young's modulus E",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "stress"
+    },
+    {
+      "description": "Modal analysis (FEM): natural frequencies + mode shape of a left-clamped plate. Prints the lowest frequencies; plots the chosen mode",
+      "inputSchema": {
+        "properties": {
+          "density": {
+            "description": "Mass density ρ",
+            "type": "string"
+          },
+          "height": {
+            "description": "Plate height",
+            "type": "string"
+          },
+          "length": {
+            "description": "Plate length",
+            "type": "string"
+          },
+          "modes": {
+            "description": "Number of modes to compute",
+            "type": "string"
+          },
+          "nx": {
+            "description": "Cells along the length",
+            "type": "string"
+          },
+          "ny": {
+            "description": "Cells along the height",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output SVG path",
+            "type": "string"
+          },
+          "poisson": {
+            "description": "Poisson's ratio ν",
+            "type": "string"
+          },
+          "show": {
+            "description": "Which mode to plot (1-based)",
+            "type": "string"
+          },
+          "youngs": {
+            "description": "Young's modulus E",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "modal"
+    },
+    {
+      "description": "Transient heat (FEM): a hot square cooling with cold edges, integrated implicitly (Crank–Nicolson). Prints the cooling curve; plots the final field",
+      "inputSchema": {
+        "properties": {
+          "capacity": {
+            "description": "Volumetric heat capacity C = ρ·cₚ",
+            "type": "string"
+          },
+          "dt": {
+            "description": "Time step",
+            "type": "string"
+          },
+          "hot": {
+            "description": "Initial interior temperature",
+            "type": "string"
+          },
+          "k": {
+            "description": "Thermal conductivity k",
+            "type": "string"
+          },
+          "nx": {
+            "description": "Grid resolution (cells per side)",
+            "type": "string"
+          },
+          "ny": {
+            "description": "Grid resolution (cells per side)",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output SVG path",
+            "type": "string"
+          },
+          "steps": {
+            "description": "Number of steps",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "transient"
+    },
+    {
+      "description": "Inverse design (differentiable FEM): recover a hidden conductivity inclusion from observed field data via adjoint-gradient descent",
+      "inputSchema": {
+        "properties": {
+          "inclusion": {
+            "description": "Conductivity of the hidden inclusion (background is 1.0)",
+            "type": "string"
+          },
+          "iters": {
+            "description": "Gradient-descent iterations",
+            "type": "string"
+          },
+          "lr": {
+            "description": "Learning rate",
+            "type": "string"
+          },
+          "n": {
+            "description": "Grid resolution (cells per side)",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output SVG path (a `-true` companion is also written)",
+            "type": "string"
+          },
+          "smooth": {
+            "description": "Smoothness regularization weight α (0 = off); tames EIT speckle",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "inverse"
+    },
+    {
+      "description": "3-D steady heat in a solid box (tetrahedral FEM): hot x=0 face, cold x=length face. Plots the boundary surface temperature (isometric)",
+      "inputSchema": {
+        "properties": {
+          "cold": {
+            "description": "Cold-face temperature (x=length)",
+            "type": "string"
+          },
+          "hot": {
+            "description": "Hot-face temperature (x=0)",
+            "type": "string"
+          },
+          "length": {
+            "description": "Box length (x)",
+            "type": "string"
+          },
+          "nx": {
+            "description": "Cells along x",
+            "type": "string"
+          },
+          "ny": {
+            "description": "Cells along y",
+            "type": "string"
+          },
+          "nz": {
+            "description": "Cells along z",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output SVG path",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "heat3d"
+    },
+    {
+      "description": "3-D cantilever (solid tetrahedral FEM): clamped x=0 face, downward load on the end face. Reports tip deflection + peak von Mises; plots surface",
+      "inputSchema": {
+        "properties": {
+          "length": {
+            "description": "Beam length",
+            "type": "string"
+          },
+          "load": {
+            "description": "Traction (force per unit area) on the end face",
+            "type": "string"
+          },
+          "nx": {
+            "description": "Cells along the length",
+            "type": "string"
+          },
+          "ny": {
+            "description": "Cells along y",
+            "type": "string"
+          },
+          "nz": {
+            "description": "Cells along z",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output SVG path",
+            "type": "string"
+          },
+          "poisson": {
+            "description": "Poisson's ratio ν",
+            "type": "string"
+          },
+          "youngs": {
+            "description": "Young's modulus E",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "stress3d"
+    },
+    {
+      "description": "3-D modal analysis (tetrahedral FEM): natural frequencies + mode shape of a left-clamped solid. Prints frequencies; plots the deformed mode",
+      "inputSchema": {
+        "properties": {
+          "density": {
+            "description": "Mass density ρ",
+            "type": "string"
+          },
+          "length": {
+            "description": "Solid length",
+            "type": "string"
+          },
+          "modes": {
+            "description": "Number of modes to compute",
+            "type": "string"
+          },
+          "nx": {
+            "description": "Cells along the length",
+            "type": "string"
+          },
+          "ny": {
+            "description": "Cells along y",
+            "type": "string"
+          },
+          "nz": {
+            "description": "Cells along z",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output SVG path",
+            "type": "string"
+          },
+          "poisson": {
+            "description": "Poisson's ratio ν",
+            "type": "string"
+          },
+          "show": {
+            "description": "Which mode to plot (1-based)",
+            "type": "string"
+          },
+          "youngs": {
+            "description": "Young's modulus E",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "modal3d"
+    },
+    {
+      "description": "Incompressible Stokes flow: a lid-driven cavity (top wall slides). Plots the speed field with velocity arrows showing the recirculating vortex",
+      "inputSchema": {
+        "properties": {
+          "lid": {
+            "description": "Lid (top wall) speed",
+            "type": "string"
+          },
+          "n": {
+            "description": "Grid resolution (cells per side)",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output SVG path",
+            "type": "string"
+          },
+          "reynolds": {
+            "description": "Reynolds number (0 = Stokes/creeping; >0 = full Navier–Stokes)",
+            "type": "string"
+          },
+          "viscosity": {
+            "description": "Dynamic viscosity",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "stokes"
+    },
+    {
+      "description": "Transient (time-stepped) incompressible Navier–Stokes: a lid-driven cavity spinning up from rest. Prints a kinetic-energy history and plots the final velocity field",
+      "inputSchema": {
+        "properties": {
+          "dt": {
+            "description": "Time step Δt (backward-Euler)",
+            "type": "string"
+          },
+          "n": {
+            "description": "Grid resolution (cells per side)",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output SVG path",
+            "type": "string"
+          },
+          "reynolds": {
+            "description": "Reynolds number (sets density ρ; ≤0 falls back to ρ=1)",
+            "type": "string"
+          },
+          "steps": {
+            "description": "Number of time steps to march",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "unsteady"
+    },
+    {
+      "description": "3-D incompressible Stokes flow in a box \"pipe\": top face slides in +x, other walls no-slip. Plots the boundary-surface speed field (isometric)",
+      "inputSchema": {
+        "properties": {
+          "length": {
+            "description": "Box length",
+            "type": "string"
+          },
+          "lid": {
+            "description": "Lid (top face) speed in +x",
+            "type": "string"
+          },
+          "nx": {
+            "description": "Cells along the length",
+            "type": "string"
+          },
+          "ny": {
+            "description": "Cells along y",
+            "type": "string"
+          },
+          "nz": {
+            "description": "Cells along z",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output SVG path",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "stokes3d"
+    },
+    {
+      "description": "Multiple-excitation inverse design (differentiable FEM): recover a hidden conductivity inclusion using several boundary excitation patterns at once. Plots true vs recovered conductivity",
+      "inputSchema": {
+        "properties": {
+          "excitations": {
+            "description": "Number of excitation patterns (capped at 4)",
+            "type": "string"
+          },
+          "inclusion": {
+            "description": "Conductivity of the hidden inclusion (background is 1.0)",
+            "type": "string"
+          },
+          "iters": {
+            "description": "Gradient-descent iterations",
+            "type": "string"
+          },
+          "lr": {
+            "description": "Learning rate",
+            "type": "string"
+          },
+          "n": {
+            "description": "Grid resolution (cells per side)",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output SVG path (a `-true` companion is also written)",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "inverse-design"
+    },
+    {
+      "description": "Scalar advection–diffusion boundary layer: solved with SUPG vs plain Galerkin to show SUPG removes the high-Péclet oscillations. Writes the SUPG field SVG plus a `-galerkin` companion",
+      "inputSchema": {
+        "properties": {
+          "nx": {
+            "description": "Cells along x (kept coarse so the element Péclet > 1 reveals the Galerkin oscillation that SUPG cures)",
+            "type": "string"
+          },
+          "ny": {
+            "description": "Cells along y",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output SVG path (SUPG; a `-galerkin` companion is also written)",
+            "type": "string"
+          },
+          "peclet": {
+            "description": "Péclet number (advection strength; k = 1)",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "advect"
+    },
+    {
+      "description": "Energy receipts for sparse-Poisson solves: a 3-D Laplacian scaling study printing exact FLOPs and estimated joules for each ILU(0)-CG solve",
+      "inputSchema": {
+        "properties": {
+          "max_n": {
+            "description": "Largest grid resolution to run (cells per side)",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "energy"
+    },
+    {
+      "description": "Thermo-mechanical coupling (multiphysics): steady heat across a clamped plate, then the thermal stress from constrained expansion. von Mises plot",
+      "inputSchema": {
+        "properties": {
+          "alpha": {
+            "description": "Coefficient of thermal expansion α",
+            "type": "string"
+          },
+          "cold": {
+            "description": "Cold-edge temperature (x=length, also the stress-free reference)",
+            "type": "string"
+          },
+          "height": {
+            "description": "Plate height",
+            "type": "string"
+          },
+          "hot": {
+            "description": "Hot-edge temperature (x=0)",
+            "type": "string"
+          },
+          "length": {
+            "description": "Plate length",
+            "type": "string"
+          },
+          "nx": {
+            "description": "Cells along the length",
+            "type": "string"
+          },
+          "ny": {
+            "description": "Cells along the height",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output SVG path",
+            "type": "string"
+          },
+          "youngs": {
+            "description": "Young's modulus E",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "thermo"
+    },
+    {
+      "description": "Topology optimization (SIMP + Optimality Criteria): find the stiffest material layout of a cantilever for a given volume budget. Renders the optimized density field",
+      "inputSchema": {
+        "properties": {
+          "height": {
+            "description": "Domain height",
+            "type": "string"
+          },
+          "iters": {
+            "description": "Optimization iterations",
+            "type": "string"
+          },
+          "length": {
+            "description": "Domain length",
+            "type": "string"
+          },
+          "nx": {
+            "description": "Cells along the length",
+            "type": "string"
+          },
+          "ny": {
+            "description": "Cells along the height",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output SVG path",
+            "type": "string"
+          },
+          "penal": {
+            "description": "SIMP penalization exponent",
+            "type": "string"
+          },
+          "volfrac": {
+            "description": "Target volume fraction (0–1)",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "topopt"
+    },
+    {
+      "description": "3-D topology optimization (SIMP + OC on tetrahedra): the stiffest solid layout of a cantilever for a volume budget. Renders the optimized solid",
+      "inputSchema": {
+        "properties": {
+          "iters": {
+            "description": "Optimization iterations",
+            "type": "string"
+          },
+          "length": {
+            "description": "Domain length",
+            "type": "string"
+          },
+          "nx": {
+            "description": "Cells along the length",
+            "type": "string"
+          },
+          "ny": {
+            "description": "Cells along y",
+            "type": "string"
+          },
+          "nz": {
+            "description": "Cells along z",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output SVG path",
+            "type": "string"
+          },
+          "penal": {
+            "description": "SIMP penalization exponent",
+            "type": "string"
+          },
+          "volfrac": {
+            "description": "Target volume fraction (0–1)",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "topopt3d"
+    },
+    {
+      "description": "Benchmark the sparse FEM solver: a 3-D Poisson scaling study reporting DOFs, CG iterations, wall time, and throughput (rayon-parallel SpMV)",
+      "inputSchema": {
+        "properties": {
+          "max_n": {
+            "description": "Largest grid resolution to run (cells per side)",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "bench"
+    },
+    {
+      "description": "Render a publication-quality chart (SVG) from data. kind: line | scatter | stem | area | bar | histogram | density | heatmap | box | violin | contour | polar | image | parallel | scatter3d | surface",
+      "inputSchema": {
+        "properties": {
+          "bins": {
+            "description": "Histogram bins (0 = auto / Sturges)",
+            "type": "string"
+          },
+          "brush": {
+            "description": "Parallel-coords per-axis brush(es): `idx:lo:hi` (repeatable)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "files": {
+            "description": "Data file(s) — one per group for `box`, else a single file",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "interactive": {
+            "description": "Emit an interactive WebGPU bundle (pan/zoom/brush) instead of an SVG",
+            "type": "boolean"
+          },
+          "kind": {
+            "description": "Chart kind",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output SVG path",
+            "type": "string"
+          },
+          "out_dir": {
+            "description": "Output directory for the interactive bundle",
+            "type": "string"
+          },
+          "pkg": {
+            "description": "Source of the prebuilt wasm pkg/ (else $JMAX_VIZ_PKG, else crates/jmax-viz-web/www/pkg)",
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "xlabel": {
+            "type": "string"
+          },
+          "ylabel": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      },
+      "name": "chart"
+    },
+    {
+      "description": "Project an n-D data matrix down to 2-D (PCA or random) for plotting. Emits `x y` rows — pipe into `jmax chart scatter`",
+      "inputSchema": {
+        "properties": {
+          "dims": {
+            "description": "Output dimensions",
+            "type": "string"
+          },
+          "file": {
+            "description": "Whitespace matrix file: one row per sample, one column per feature",
+            "type": "string"
+          },
+          "iters": {
+            "description": "Iterations (t-SNE) / epochs (UMAP); 0 = method default",
+            "type": "string"
+          },
+          "method": {
+            "description": "Method: `pca` | `random` | `tsne` | `umap`",
+            "type": "string"
+          },
+          "min_dist": {
+            "description": "UMAP min-dist (embedding tightness)",
+            "type": "string"
+          },
+          "neighbors": {
+            "description": "UMAP neighbor count",
+            "type": "string"
+          },
+          "out": {
+            "description": "Output file of `x y` rows",
+            "type": "string"
+          },
+          "perplexity": {
+            "description": "t-SNE perplexity (effective neighbor count)",
+            "type": "string"
+          },
+          "seed": {
+            "description": "Seed (random/tsne/umap)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "project"
+    },
+    {
+      "description": "SPLOM-of-projections: emit an interactive bundle with one linked, brushable scatter panel per projection of the same n-D rows",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Whitespace matrix file: one row per sample, one column per feature",
+            "type": "string"
+          },
+          "methods": {
+            "description": "Comma-separated projections to panel: `pca,tsne,umap` (also `random`)",
+            "type": "string"
+          },
+          "out_dir": {
+            "description": "Output directory for the bundle",
+            "type": "string"
+          },
+          "pkg": {
+            "description": "Source of the prebuilt wasm pkg/",
+            "type": "string"
+          },
+          "seed": {
+            "description": "Seed (tsne/umap/random)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "splom"
+    },
+    {
+      "description": "Animate a transition between two datasets (state-transition tween). Writes `frame_NNN.svg` you can encode to GIF/MP4, or `--interactive` for an auto-playing WebGPU bundle",
+      "inputSchema": {
+        "properties": {
+          "fps": {
+            "description": "GIF frame rate",
+            "type": "string"
+          },
+          "frames": {
+            "description": "Number of frames",
+            "type": "string"
+          },
+          "from": {
+            "description": "Start data file (`x y` rows)",
+            "type": "string"
+          },
+          "gif": {
+            "description": "Encode an animated GIF to this path (GPU-rasterized frames)",
+            "type": "string"
+          },
+          "interactive": {
+            "description": "Emit an auto-playing interactive bundle instead of frame SVGs",
+            "type": "boolean"
+          },
+          "kind": {
+            "description": "`line` or `scatter`",
+            "type": "string"
+          },
+          "out_dir": {
+            "description": "Output directory",
+            "type": "string"
+          },
+          "pkg": {
+            "description": "Source of the prebuilt wasm pkg/ (interactive only)",
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "to": {
+            "description": "End data file (`x y` rows)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "name": "animate"
+    },
+    {
+      "description": "Inspect a CSV dataframe (shape, head, describe), or group-by aggregate",
+      "inputSchema": {
+        "properties": {
+          "agg": {
+            "description": "Aggregate: mean | sum | count | min | max | std | var | median",
+            "type": "string"
+          },
+          "desc": {
+            "description": "Sort descending (with --sort)",
+            "type": "boolean"
+          },
+          "file": {
+            "description": "CSV file (first row is the header)",
+            "type": "string"
+          },
+          "groupby": {
+            "description": "Group by this column (or comma-separated columns) instead of the overview",
+            "type": "string"
+          },
+          "head": {
+            "description": "Show this many head rows (overview mode)",
+            "type": "string"
+          },
+          "html": {
+            "description": "Emit an interactive WebGPU bundle (dir): a grouped bar chart, or a multi-canvas facet of per-column histograms",
+            "type": "string"
+          },
+          "pivot": {
+            "description": "Pivot: spread this column's categories into columns (uses --groupby as the row index and --value as the cell value)",
+            "type": "string"
+          },
+          "plot": {
+            "description": "Write an SVG plot: a bar chart of a --groupby result, otherwise a facet grid of per-column histograms",
+            "type": "string"
+          },
+          "select": {
+            "description": "Project only these comma-separated columns",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort rows by this column",
+            "type": "string"
+          },
+          "to_parquet": {
+            "description": "Write the frame to this Parquet file instead of printing",
+            "type": "string"
+          },
+          "value": {
+            "description": "Numeric column to aggregate (with --groupby or --pivot)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "df"
+    },
+    {
+      "description": "Magnitude spectrum (FFT) of a real signal read from a file",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Signal file: one sample per line (or comma/space separated)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "fft"
+    },
+    {
+      "description": "Discrete wavelet transform: multiresolution energy decomposition or wavelet denoising (SciPy pywt / MATLAB Wavelet Toolbox)",
+      "inputSchema": {
+        "properties": {
+          "denoise": {
+            "description": "Denoise the signal (soft-threshold, VisuShrink) instead of just decomposing",
+            "type": "boolean"
+          },
+          "file": {
+            "description": "Signal file: one sample per line (or comma/space separated)",
+            "type": "string"
+          },
+          "level": {
+            "description": "Decomposition levels (capped at what the length allows)",
+            "type": "string"
+          },
+          "out": {
+            "description": "Write the coefficients (decompose) or the denoised signal to this file",
+            "type": "string"
+          },
+          "plot": {
+            "description": "Plot: signal vs approximation trend (decompose) or vs denoised (denoise)",
+            "type": "string"
+          },
+          "wavelet": {
+            "description": "Wavelet family: haar | db1 | db2 | db4",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "wavelet"
+    },
+    {
+      "description": "Solve A·x = b by SPARSE DIRECT factorization: LU, or LDLᵀ/Cholesky with --spd. Exact, unlike the iterative solvers",
+      "inputSchema": {
+        "properties": {
+          "matrix": {
+            "description": "Matrix file: dense rows of numbers, or coordinate triplets with --triplets",
+            "type": "string"
+          },
+          "rhs": {
+            "description": "Right-hand side file: one number per line",
+            "type": "string"
+          },
+          "spd": {
+            "description": "Use LDLᵀ (sparse Cholesky) for a symmetric positive-definite matrix",
+            "type": "boolean"
+          },
+          "triplets": {
+            "description": "Read the matrix as coordinate triplets \"row col value\" (0-indexed)",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "matrix",
+          "rhs"
+        ],
+        "type": "object"
+      },
+      "name": "lusolve"
+    },
+    {
+      "description": "Kalman filter + RTS smoother: 1-D constant-velocity position tracking from noisy measurements",
+      "inputSchema": {
+        "properties": {
+          "dt": {
+            "description": "Time step between measurements",
+            "type": "string"
+          },
+          "file": {
+            "description": "Measurements file: one noisy position per line",
+            "type": "string"
+          },
+          "meas_noise": {
+            "description": "Measurement noise standard deviation (sensor)",
+            "type": "string"
+          },
+          "plot": {
+            "description": "Plot measured vs filtered (and smoothed) tracks",
+            "type": "string"
+          },
+          "proc_noise": {
+            "description": "Process-noise scale (how much the constant-velocity model is trusted)",
+            "type": "string"
+          },
+          "smooth": {
+            "description": "Also run the RTS smoother (backward pass)",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "kalman"
+    },
+    {
+      "description": "Chebyshev spectral methods: approximate | diff | integrate an expression to spectral accuracy (chebfun-style)",
+      "inputSchema": {
+        "properties": {
+          "at": {
+            "description": "Evaluate at this point (approx: value+error; diff: f'(x))",
+            "type": "string"
+          },
+          "exact": {
+            "description": "Known exact value, to also report the error (diff/integrate)",
+            "type": "string"
+          },
+          "expr": {
+            "description": "Single-variable expression, e.g. \"exp(x)\"",
+            "type": "string"
+          },
+          "from": {
+            "description": "Interval start",
+            "type": "string"
+          },
+          "mode": {
+            "description": "Mode: approx | diff | integrate",
+            "type": "string"
+          },
+          "n": {
+            "description": "Number of Chebyshev nodes (degree)",
+            "type": "string"
+          },
+          "to": {
+            "description": "Interval end",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode",
+          "expr"
+        ],
+        "type": "object"
+      },
+      "name": "cheb"
+    },
+    {
+      "description": "Time-series forecasting: regular series or seasonal forecasts at explicit timestamps",
+      "inputSchema": {
+        "properties": {
+          "alpha": {
+            "description": "Holt-Winters level smoothing α (omit α/β/γ to auto-tune)",
+            "type": "string"
+          },
+          "beta": {
+            "description": "Holt-Winters trend smoothing β",
+            "type": "string"
+          },
+          "d": {
+            "description": "Differencing order d (ARIMA) (default 1)",
+            "type": "string"
+          },
+          "file": {
+            "description": "One value per line, or a jmax.seasonal.v1 JSON request for seasonal",
+            "type": "string"
+          },
+          "gamma": {
+            "description": "Holt-Winters seasonal smoothing γ",
+            "type": "string"
+          },
+          "model": {
+            "description": "Model: ar | arima | hw | seasonal",
+            "type": "string"
+          },
+          "out": {
+            "description": "Write the forecast values to this file",
+            "type": "string"
+          },
+          "p": {
+            "description": "AR order p (default 1)",
+            "type": "string"
+          },
+          "plot": {
+            "description": "Plot observed series + forecast",
+            "type": "string"
+          },
+          "q": {
+            "description": "MA order q (ARIMA) (default 0)",
+            "type": "string"
+          },
+          "season": {
+            "description": "Season length (Holt-Winters) (default 12)",
+            "type": "string"
+          },
+          "steps": {
+            "description": "Number of steps to forecast (default 10)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "forecast"
+    },
+    {
+      "description": "Summary statistics of a data sample read from a file",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Data file: numbers in any whitespace/comma layout",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "stats"
+    },
+    {
+      "description": "Convert a value between units, e.g. `convert 60 km/hour m/s`",
+      "inputSchema": {
+        "properties": {
+          "from": {
+            "description": "Source unit (e.g. km/hour)",
+            "type": "string"
+          },
+          "to": {
+            "description": "Target unit (e.g. m/s)",
+            "type": "string"
+          },
+          "value": {
+            "description": "The numeric value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "name": "convert"
+    },
+    {
+      "description": "Welch two-sample t-test on two data files",
+      "inputSchema": {
+        "properties": {
+          "a": {
+            "description": "First sample file",
+            "type": "string"
+          },
+          "b": {
+            "description": "Second sample file",
+            "type": "string"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "name": "ttest"
+    },
+    {
+      "description": "Solve a linear program: maximize cᵀx s.t. Ax ≤ b, x ≥ 0. File: first row = objective c; each later row = \"a₁ … aₙ b\"",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "LP definition file",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "lp"
+    },
+    {
+      "description": "One-way ANOVA across groups — one data file per group",
+      "inputSchema": {
+        "properties": {
+          "files": {
+            "description": "Group data files (≥ 2)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "anova"
+    },
+    {
+      "description": "Wilcoxon signed-rank test on two paired data files",
+      "inputSchema": {
+        "properties": {
+          "a": {
+            "description": "First paired sample",
+            "type": "string"
+          },
+          "b": {
+            "description": "Second paired sample",
+            "type": "string"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "name": "wilcoxon"
+    },
+    {
+      "description": "Levene's test for equality of variances — one data file per group",
+      "inputSchema": {
+        "properties": {
+          "files": {
+            "description": "Group data files (≥ 2)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "levene"
+    },
+    {
+      "description": "Friedman test from a matrix file (rows = blocks, columns = treatments)",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Matrix file: each row is one block's measurements",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "friedman"
+    },
+    {
+      "description": "STFT spectrogram of a real signal: per-frame magnitude spectra",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Signal file",
+            "type": "string"
+          },
+          "frame": {
+            "description": "Frame size (samples)",
+            "type": "string"
+          },
+          "hop": {
+            "description": "Hop size (samples)",
+            "type": "string"
+          },
+          "html": {
+            "description": "Emit an interactive WebGPU heatmap bundle (dir)",
+            "type": "string"
+          },
+          "plot": {
+            "description": "Also write an SVG heatmap of the spectrogram (time x frequency)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "spectrogram"
+    },
+    {
+      "description": "Apply a biquad IIR filter to a signal",
+      "inputSchema": {
+        "properties": {
+          "fc": {
+            "description": "Normalized cutoff (cycles/sample, 0–0.5)",
+            "type": "string"
+          },
+          "file": {
+            "description": "Signal file",
+            "type": "string"
+          },
+          "kind": {
+            "description": "Filter kind: lowpass | highpass",
+            "type": "string"
+          },
+          "q": {
+            "description": "Quality factor",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "biquad"
+    },
+    {
+      "description": "Moore-Penrose pseudoinverse of a matrix file",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Matrix file",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "pinv"
+    },
+    {
+      "description": "Numerical rank of a matrix file (via SVD)",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Matrix file",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "rank"
+    },
+    {
+      "description": "Solve a QP: min ½xᵀGx + aᵀx s.t. Cx = d (or Cx ≤ d with --ineq). File has `G`/`a`/`C`/`d` section headers, each followed by number rows",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "QP definition file",
+            "type": "string"
+          },
+          "ineq": {
+            "description": "Treat C·x ≤ d as inequalities (active-set), else equalities",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "qp"
+    },
+    {
+      "description": "Sample from a distribution, e.g. `sample normal 0 1 -n 5 --seed 42`",
+      "inputSchema": {
+        "properties": {
+          "dist": {
+            "description": "Distribution: normal | uniform | exponential",
+            "type": "string"
+          },
+          "n": {
+            "description": "How many samples",
+            "type": "string"
+          },
+          "params": {
+            "description": "Parameters (normal: mean std; uniform: a b; exponential: lambda)",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "seed": {
+            "description": "RNG seed (deterministic)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dist"
+        ],
+        "type": "object"
+      },
+      "name": "sample"
+    },
+    {
+      "description": "Evaluate a real scalar expression including special functions",
+      "inputSchema": {
+        "properties": {
+          "at": {
+            "description": "Bind x to this value",
+            "type": "string"
+          },
+          "expr": {
+            "type": "string"
+          },
+          "json": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "expr"
+        ],
+        "type": "object"
+      },
+      "name": "scalar"
+    },
+    {
+      "description": "Newton with AD from x0, or bisection of f(x) on a sign-changing interval",
+      "inputSchema": {
+        "properties": {
+          "bracket": {
+            "description": "Lower and upper bounds, with x as the variable",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "expr": {
+            "type": "string"
+          },
+          "json": {
+            "type": "boolean"
+          },
+          "x0": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "expr"
+        ],
+        "type": "object"
+      },
+      "name": "root"
+    },
+    {
+      "description": "Run a file and export plots to SVG Plot expression(s) over [from, to] (with --from/--to), or render the plot statements in a source file",
+      "inputSchema": {
+        "properties": {
+          "from": {
+            "description": "Lower bound of the plot domain (switches to expression mode)",
+            "type": "string"
+          },
+          "html": {
+            "description": "Emit an interactive WebGPU bundle (index.html + viz.json + wasm pkg) to this directory instead of a static SVG: pan / zoom / hover / reset",
+            "type": "string"
+          },
+          "inputs": {
+            "description": "Expression(s) to overlay, e.g. \"sin(x)\" \"cos(x)\" — or a source file path when --from/--to are omitted",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "out": {
+            "description": "SVG output path for expression mode (default: plot.svg)",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output directory for file mode (default: current dir)",
+            "type": "string"
+          },
+          "samples": {
+            "description": "Number of sample points along the domain",
+            "type": "string"
+          },
+          "to": {
+            "description": "Upper bound of the plot domain (switches to expression mode)",
+            "type": "string"
+          },
+          "var": {
+            "description": "Independent variable in the expressions",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "plot"
+    },
+    {
+      "description": "Export data/plots to various formats",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Source file path",
+            "type": "string"
+          },
+          "format": {
+            "description": "Output format: svg, png, pdf, csv, json",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output file path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "export"
+    },
+    {
+      "description": "Emit the compiled flowG graph to a target IR (onnx|stablehlo|wgsl|triton|mlir-linalg)",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Source file path",
+            "type": "string"
+          },
+          "function": {
+            "description": "Function name within the module (default: entry point)",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output file path (default: <file>.<ext>)",
+            "type": "string"
+          },
+          "target": {
+            "description": "Target IR: onnx, stablehlo, wgsl, triton, mlir-linalg",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "emit"
+    },
+    {
+      "description": "Ingest a foreign model format into a flowG ProgramGraph JSON (gguf|fx|onnx)",
+      "inputSchema": {
+        "properties": {
+          "file": {
+            "description": "Input file path",
+            "type": "string"
+          },
+          "format": {
+            "description": "Source format: gguf, fx, onnx",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output JSON path (default: stdout)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "format",
+          "file"
+        ],
+        "type": "object"
+      },
+      "name": "ingest"
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 # JMax completion tracker
 
-**84.2% verified** · 101 of 120 criteria · 19 remaining · 2026-12-15
+**85% verified** · 102 of 120 criteria · 18 remaining · 2026-12-15
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
 Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.
 
-2 workflows passed on 0.1.33. 12 additional workflows passed in Studio. 1 workflow passed in Notebook with offline replay. 3 workflows passed with Rust companions. 1 workflow passed across CPU, Metal, WebGPU and CUDA. 82 retain earlier evidence and await a new run. Each workflow counts once.
+2 workflows passed on 0.1.33. 12 additional workflows passed in Studio. 1 workflow passed in Notebook with offline replay. 3 workflows passed with Rust companions. 1 workflow passed across CPU, Metal, WebGPU and CUDA. 1 criterion covers the versioned inventory. 82 retain earlier evidence and await a new run. Each workflow counts once.
 
 ## Release history
 
@@ -64,8 +64,9 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [migrate-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/migrate-0.1.0) · Rust companion | 99/120 | 82.5% | [S05](#track-s) | — |
 | [performance-0.1.33](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/performance-0.1.33) · Native performance | 100/120 | 83.3% | [T05](#track-t) | — |
 | [accelerators-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/accelerators-0.1.0) · Hardware replay | 101/120 | 84.2% | [T03](#track-t) | — |
+| [inventory-v1](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/inventory-v1) · Compatibility inventory | 102/120 | 85% | [X01](#track-x) | — |
 
-[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · [Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · [Train a delivery model](./accelerators.html) · [Compare interactive performance](./parity.md#interactive-performance) · [Migrate a study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) · [Restore a shared notebook](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history) · [Debug a radio budget](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger) · [Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · [Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · [Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · [Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
+[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · [Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · [Compatibility inventory](./inventory.html) · [Train a delivery model](./accelerators.html) · [Compare interactive performance](./parity.md#interactive-performance) · [Migrate a study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) · [Restore a shared notebook](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history) · [Debug a radio budget](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger) · [Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · [Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · [Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · [Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
 ## Delivery phases
 
@@ -75,7 +76,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | 2 · Scientific workflows | 47/50 | 94% |
 | 3 · Extension and scale | 29/30 | 96.7% |
 | 4 · Customer studies | 6/10 | 60% |
-| 5 · Independent acceptance | 0/5 | 0% |
+| 5 · Independent acceptance | 1/5 | 20% |
 
 ## Workstreams
 
@@ -104,7 +105,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [U · Reliability and security](#track-u) | All targets | 2/5 | 40% |
 | [V · Distribution and releases](#track-v) | All targets | 2/5 | 40% |
 | [W · Human workflows](#track-w) | All targets | 1/5 | 20% |
-| [X · Independent acceptance](#track-x) | All targets | 0/5 | 0% |
+| [X · Independent acceptance](#track-x) | All targets | 1/5 | 20% |
 
 ## Acceptance criteria
 
@@ -387,11 +388,11 @@ Phase 4 · Inputs from [G](#track-g), [J](#track-j), [L](#track-l), [Q](#track-q
 
 <a id="track-x"></a>
 
-### X · Independent acceptance — 0%
+### X · Independent acceptance — 20%
 
 Phase 5 · Inputs from [W](#track-w), [T](#track-t), [V](#track-v) · [All workstreams](#workstreams)
 
-- **X01 · Open · 0%** — Version the supported syntax, functions, toolboxes and workflows for each ecosystem. Record every exclusion and its reason.
+- **X01 · Verified · 100%** — Version the supported syntax, functions, toolboxes and workflows for each ecosystem. Record every exclusion and its reason. Verified on inventory-v1. Versioned scope covering 11 ecosystem profiles, 120 workflows, 99 commands, 92 MCP schemas, 17 WebAssembly declarations, syntax and 576 function names. The inventory distinguishes declared names, rejected calls and numerical evidence. X02 through X05 remain separate. [Inventory manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/manifest.json) [Scope and exclusions](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/catalog.json) [Inputs](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/controls.json) [Native results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/native.json) [Browser results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/browser.json) [CLI and MCP](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/interfaces.json)
 - **X02 · Open · 0%** — Run the declared common workload set against each reference product with versions, inputs, expected outputs, tolerances and raw results.
 - **X03 · Open · 0%** — Reproduce the entire release on a second host and verify reference parity, accessibility, performance and all previously passing regressions.
 - **X04 · Open · 0%** — Resolve every documented critical defect and demonstrate production recovery and rollback on a clean installation.

@@ -1,0 +1,26 @@
+{
+  "accepted": {
+    "clamp(5,1,3)": 3,
+    "clamp(-2,1,3)": 1,
+    "clamp(2,1,3)": 2,
+    "clamp(9,2,2)": 2,
+    "clamp(1.25,0.5,2.0)": 1.25,
+    "trace(eye(3))": 3,
+    "dot([1,2],[2,3])": 8,
+    "trace(matmul(ones(2,3),ones(3,2)))": 6
+  },
+  "rejected": [
+    "clamp(3,4,1)",
+    "clamp(1,2)",
+    "clamp(1,2,3,4)",
+    "clamp([1],0,5)",
+    "zeros(3)",
+    "ones(-1,1)",
+    "identity(2.5)",
+    "eye(1001)",
+    "zeros(1,1000001)",
+    "dot([1],[1,2])",
+    "trace([[2,3]])",
+    "matmul(eye(2),eye(3))"
+  ]
+}

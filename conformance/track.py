@@ -1157,6 +1157,9 @@ def history(base, current, partial=()):
         if version.startswith(("batch-", "certify-", "migrate-")):
             timeline.append((version, rows, " · Rust companion"))
             continue
+        if version.startswith("inventory-"):
+            timeline.append((version, rows, " · Compatibility inventory"))
+            continue
         if version.startswith("accelerators-"):
             timeline.append((version, rows, " · Hardware replay"))
             continue
@@ -1184,7 +1187,7 @@ def history(base, current, partial=()):
                     suffix = f" · [{tag}]({REPO}/releases/tag/{tag})"
         gains = "Baseline" if prior is None else links(ids - prior)
         losses = "—" if prior is None else links(prior - ids)
-        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith(("studio-", "batch-", "certify-", "migrate-", "performance-", "accelerators-", "notebook-history-"))
+        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith(("studio-", "batch-", "certify-", "migrate-", "performance-", "accelerators-", "inventory-", "notebook-history-"))
                 else f"{REPO}/releases/tag/v{version}")
         output.append(f"| [{version}]({link}){suffix} | {a}/{b} | {percent} | {gains} | {losses} |")
         prior = ids
@@ -1194,6 +1197,7 @@ def history(base, current, partial=()):
 def render(base=BASE):
     plan, meta, baseline = score(base)
     rows = [r.copy() for r in baseline]
+    import inventory_evidence as inventory
     import accelerator_evidence as devices
     import performance_evidence as perf
     import migration_evidence as migration
@@ -1430,6 +1434,16 @@ def render(base=BASE):
                    evidence=" ".join(f"{root}/{name}" for name in devices.LABELS))
         origins["T03"] = devices.ID
         partial.append((devices.ID, [r.copy() for r in rows], 1))
+        record = inventory.check(base, load, digest)
+        date = max(date, record["tested"])
+        root = f"{REPO}/blob/main/conformance/evidence/{inventory.ID}"
+        row = next(r for r in rows if r["id"] == "X01")
+        require(row["state"] == "open", "Conflicting compatibility inventory")
+        row.update(credit=1, completion="100%", state="verified",
+                   note="Versioned scope covering 11 ecosystem profiles, 120 workflows, 99 commands, 92 MCP schemas, 17 WebAssembly declarations, syntax and 576 function names. The inventory distinguishes declared names, rejected calls and numerical evidence. X02 through X05 remain separate.",
+                   evidence=" ".join(f"{root}/{name}" for name in inventory.LABELS))
+        origins["X01"] = inventory.ID
+        partial.append((inventory.ID, [r.copy() for r in rows], 1))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
@@ -1439,12 +1453,14 @@ def render(base=BASE):
         companions = sum(v.startswith(("batch-", "certify-", "migrate-")) for v in origins.values())
         notebooks = sum(v.startswith("notebook-history-") for v in origins.values())
         hardware = sum(v == devices.ID for v in origins.values())
-        older = tally(rows)[0] - fresh - studio - companions - notebooks - hardware
+        inventories = sum(v == inventory.ID for v in origins.values())
+        older = tally(rows)[0] - fresh - studio - companions - notebooks - hardware - inventories
         coverage = (f"{fresh} workflow{'' if fresh == 1 else 's'} passed on {latest}. "
                     f'{studio} additional workflows passed in Studio. '
                     f'{notebooks} workflow passed in Notebook with offline replay. '
                     f'{companions} workflows passed with Rust companions. '
                     f'{hardware} workflow passed across CPU, Metal, WebGPU and CUDA. '
+                    f'{inventories} criterion covers the versioned inventory. '
                     f'{older} retain earlier evidence and await a new run. Each workflow counts once.')
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(rows[0]), lineterminator="\n")
@@ -1464,6 +1480,7 @@ def render(base=BASE):
         *history(base, (meta["version"], baseline), partial), "",
         "[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · "
         "[Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · "
+        "[Compatibility inventory](./inventory.html) · "
         "[Train a delivery model](./accelerators.html) · "
         "[Compare interactive performance](./parity.md#interactive-performance) · "
         "[Migrate a study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) · "
@@ -1500,6 +1517,8 @@ def render(base=BASE):
 
     def proof_link(url):
         file = url.rsplit("/", 1)[-1].split("#", 1)[0]
+        if f"/{inventory.ID}/" in url:
+            return f"[{inventory.LABELS[file]}]({url})"
         if f"/{devices.ID}/" in url:
             return f"[{devices.LABELS[file]}]({url})"
         if f"/{perf.ID}/" in url:

@@ -1,0 +1,683 @@
+{
+  "abs": {
+    "numeric": 0.4,
+    "type": "f64",
+    "value": "0.4"
+  },
+  "accuracy": {
+    "numeric": 1.0,
+    "type": "f64",
+    "value": "1.0"
+  },
+  "acos": {
+    "numeric": 1.1592794807274085,
+    "type": "f64",
+    "value": "1.1592794807274085"
+  },
+  "asin": {
+    "numeric": 0.41151684606748806,
+    "type": "f64",
+    "value": "0.41151684606748806"
+  },
+  "atan2": {
+    "numeric": 1.5707963267948966,
+    "type": "f64",
+    "value": "1.5707963267948966"
+  },
+  "blackman": {
+    "numeric": [
+      -1.3877787807814457e-17,
+      0.9999999999999999,
+      -1.3877787807814457e-17
+    ],
+    "type": "vec",
+    "value": "[-0.000000000000000013877787807814457, 0.9999999999999999, -0.000000000000000013877787807814457]"
+  },
+  "ceil": {
+    "numeric": 1.0,
+    "type": "f64",
+    "value": "1.0"
+  },
+  "chol": {
+    "numeric": [
+      [
+        2.0,
+        0.0
+      ],
+      [
+        0.0,
+        3.0
+      ]
+    ],
+    "type": "vec",
+    "value": "[[2.0, 0.0], [0.0, 3.0]]"
+  },
+  "cholesky": {
+    "numeric": [
+      [
+        2.0,
+        0.0
+      ],
+      [
+        0.0,
+        3.0
+      ]
+    ],
+    "type": "vec",
+    "value": "[[2.0, 0.0], [0.0, 3.0]]"
+  },
+  "clamp": {
+    "numeric": 1.0,
+    "type": "f64",
+    "value": "1.0"
+  },
+  "cond": {
+    "numeric": 2.25,
+    "type": "f64",
+    "value": "2.25"
+  },
+  "convolve": {
+    "numeric": [
+      1.0,
+      1.0,
+      1.0,
+      -3.0
+    ],
+    "type": "vec",
+    "value": "[1.0, 1.0, 1.0, -3.0]"
+  },
+  "copy": {
+    "numeric": [
+      3.0,
+      1.0,
+      2.0
+    ],
+    "type": "vec",
+    "value": "[3.0, 1.0, 2.0]"
+  },
+  "corr": {
+    "error": "unsupported operation: unknown function `corr`"
+  },
+  "correlation": {
+    "numeric": 1.0,
+    "type": "f64",
+    "value": "1.0"
+  },
+  "cos": {
+    "numeric": 0.9210609940028851,
+    "type": "f64",
+    "value": "0.9210609940028851"
+  },
+  "cov": {
+    "error": "unsupported operation: unknown function `cov`"
+  },
+  "covariance": {
+    "numeric": 1.0,
+    "type": "f64",
+    "value": "1.0"
+  },
+  "cross": {
+    "error": "unsupported operation: unknown function `cross`"
+  },
+  "cumsum": {
+    "numeric": [
+      3.0,
+      4.0,
+      6.0
+    ],
+    "type": "vec",
+    "value": "[3.0, 4.0, 6.0]"
+  },
+  "det": {
+    "numeric": 36.0,
+    "type": "f64",
+    "value": "36.0"
+  },
+  "diff": {
+    "numeric": [
+      -2.0,
+      1.0
+    ],
+    "type": "vec",
+    "value": "[-2.0, 1.0]"
+  },
+  "dot": {
+    "error": "unsupported operation: unknown function `dot`"
+  },
+  "erf": {
+    "error": "unsupported operation: unknown function `erf`"
+  },
+  "erfc": {
+    "error": "unsupported operation: unknown function `erfc`"
+  },
+  "exp": {
+    "numeric": 1.4918246976412703,
+    "type": "f64",
+    "value": "1.4918246976412703"
+  },
+  "eye": {
+    "error": "unsupported operation: unknown function `eye`"
+  },
+  "factorial": {
+    "error": "unsupported operation: unknown function `factorial`"
+  },
+  "fft": {
+    "numeric": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "type": "vec",
+    "value": "[1.0, 1.0, 1.0, 1.0]"
+  },
+  "fir_filter": {
+    "error": "unsupported operation: Custom(\"fir_filter\") on lists"
+  },
+  "flatten": {
+    "numeric": [
+      1.0,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "type": "vec",
+    "value": "[1.0, 2.0, 3.0, 4.0]"
+  },
+  "floor": {
+    "numeric": 0.0,
+    "type": "f64",
+    "value": "0.0"
+  },
+  "gamma": {
+    "error": "unsupported operation: unknown function `gamma`"
+  },
+  "gelu": {
+    "numeric": 0.0,
+    "type": "f64",
+    "value": "0.0"
+  },
+  "hamming": {
+    "numeric": [
+      0.08000000000000002,
+      1.0,
+      0.08000000000000002
+    ],
+    "type": "vec",
+    "value": "[0.08000000000000002, 1.0, 0.08000000000000002]"
+  },
+  "hann": {
+    "numeric": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "type": "vec",
+    "value": "[0.0, 1.0, 0.0]"
+  },
+  "identity": {
+    "error": "unsupported operation: unknown function `identity`"
+  },
+  "imag": {
+    "numeric": 4.0,
+    "type": "f64",
+    "value": "4.0"
+  },
+  "inv": {
+    "numeric": [
+      [
+        0.25,
+        0.0
+      ],
+      [
+        0.0,
+        0.1111111111111111
+      ]
+    ],
+    "type": "vec",
+    "value": "[[0.25, 0.0], [0.0, 0.1111111111111111]]"
+  },
+  "inverse": {
+    "numeric": [
+      [
+        0.25,
+        0.0
+      ],
+      [
+        0.0,
+        0.1111111111111111
+      ]
+    ],
+    "type": "vec",
+    "value": "[[0.25, 0.0], [0.0, 0.1111111111111111]]"
+  },
+  "len": {
+    "numeric": 3,
+    "type": "i64",
+    "value": "3"
+  },
+  "lgamma": {
+    "error": "unsupported operation: unknown function `lgamma`"
+  },
+  "linspace": {
+    "numeric": [
+      0.0,
+      1.0,
+      2.0
+    ],
+    "type": "vec",
+    "value": "[0.0, 1.0, 2.0]"
+  },
+  "ln": {
+    "error": "unsupported operation: unknown function `ln`"
+  },
+  "ln_gamma": {
+    "error": "unsupported operation: unknown function `ln_gamma`"
+  },
+  "log": {
+    "numeric": -0.916290731874155,
+    "type": "f64",
+    "value": "-0.916290731874155"
+  },
+  "log10": {
+    "numeric": -0.3979400086720376,
+    "type": "f64",
+    "value": "-0.3979400086720376"
+  },
+  "log2": {
+    "numeric": -1.3219280948873622,
+    "type": "f64",
+    "value": "-1.3219280948873622"
+  },
+  "mask": {
+    "numeric": [
+      1.0,
+      3.0
+    ],
+    "type": "vec",
+    "value": "[1.0, 3.0]"
+  },
+  "matmul": {
+    "error": "unsupported operation: Custom(\"matmul\") on lists"
+  },
+  "max": {
+    "numeric": 3.0,
+    "type": "f64",
+    "value": "3.0"
+  },
+  "max_drawdown": {
+    "numeric": 0.5,
+    "type": "f64",
+    "value": "0.5"
+  },
+  "mean": {
+    "numeric": 2.0,
+    "type": "f64",
+    "value": "2.0"
+  },
+  "median": {
+    "numeric": 2.0,
+    "type": "f64",
+    "value": "2.0"
+  },
+  "min": {
+    "numeric": 1.0,
+    "type": "f64",
+    "value": "1.0"
+  },
+  "mse_loss": {
+    "numeric": 1.0,
+    "type": "f64",
+    "value": "1.0"
+  },
+  "ndims": {
+    "numeric": 2,
+    "type": "i64",
+    "value": "2"
+  },
+  "norm": {
+    "error": "unsupported operation: unknown function `norm`"
+  },
+  "normal_cdf": {
+    "numeric": 0.5000000005248086,
+    "type": "f64",
+    "value": "0.5000000005248086"
+  },
+  "normal_pdf": {
+    "numeric": 0.3989422804014327,
+    "type": "f64",
+    "value": "0.3989422804014327"
+  },
+  "npv": {
+    "numeric": 6.0,
+    "type": "f64",
+    "value": "6.0"
+  },
+  "ones": {
+    "error": "unsupported operation: unknown function `ones`"
+  },
+  "pearson": {
+    "numeric": 1.0,
+    "type": "f64",
+    "value": "1.0"
+  },
+  "percentile": {
+    "error": "unsupported operation: unknown function `percentile`"
+  },
+  "phase": {
+    "numeric": 0.9272952180016122,
+    "type": "f64",
+    "value": "0.9272952180016122"
+  },
+  "pinv": {
+    "numeric": [
+      [
+        0.25,
+        0.0
+      ],
+      [
+        0.0,
+        0.1111111111111111
+      ]
+    ],
+    "type": "vec",
+    "value": "[[0.25, 0.0], [0.0, 0.1111111111111111]]"
+  },
+  "polyval": {
+    "error": "unsupported operation: unknown function `polyval`"
+  },
+  "pow": {
+    "numeric": 8,
+    "type": "i64",
+    "value": "8"
+  },
+  "prod": {
+    "numeric": 6.0,
+    "type": "f64",
+    "value": "6.0"
+  },
+  "rank": {
+    "numeric": 2,
+    "type": "i64",
+    "value": "2"
+  },
+  "real": {
+    "numeric": 3.0,
+    "type": "f64",
+    "value": "3.0"
+  },
+  "relu": {
+    "numeric": 0.0,
+    "type": "f64",
+    "value": "0.0"
+  },
+  "round": {
+    "numeric": 0.0,
+    "type": "f64",
+    "value": "0.0"
+  },
+  "shape": {
+    "numeric": [
+      2,
+      2
+    ],
+    "type": "vec",
+    "value": "[2, 2]"
+  },
+  "sigmoid": {
+    "numeric": 0.5,
+    "type": "f64",
+    "value": "0.5"
+  },
+  "sin": {
+    "numeric": 0.3894183423086505,
+    "type": "f64",
+    "value": "0.3894183423086505"
+  },
+  "size": {
+    "numeric": 3,
+    "type": "i64",
+    "value": "3"
+  },
+  "sma": {
+    "error": "unsupported operation: Custom(\"sma\") on lists"
+  },
+  "smith_gamma": {
+    "numeric": [
+      0.0,
+      0.0
+    ],
+    "type": "vec",
+    "value": "[0.0, 0.0]"
+  },
+  "smith_sphere": {
+    "numeric": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "type": "vec",
+    "value": "[0.0, 0.0, 1.0]"
+  },
+  "softmax": {
+    "numeric": [
+      0.5,
+      0.5
+    ],
+    "type": "vec",
+    "value": "[0.5, 0.5]"
+  },
+  "solve": {
+    "numeric": [
+      2.0,
+      3.0
+    ],
+    "type": "vec",
+    "value": "[2.0, 3.0]"
+  },
+  "sort": {
+    "numeric": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "type": "vec",
+    "value": "[1.0, 2.0, 3.0]"
+  },
+  "spmv": {
+    "numeric": [
+      6.0,
+      20.0
+    ],
+    "type": "vec",
+    "value": "[6.0, 20.0]"
+  },
+  "spsolve": {
+    "numeric": [
+      3.0,
+      5.0
+    ],
+    "type": "vec",
+    "value": "[3.0, 5.0]"
+  },
+  "sqrt": {
+    "numeric": 0.6324555320336759,
+    "type": "f64",
+    "value": "0.6324555320336759"
+  },
+  "std": {
+    "numeric": 1.0,
+    "type": "f64",
+    "value": "1.0"
+  },
+  "sum": {
+    "numeric": 6.0,
+    "type": "f64",
+    "value": "6.0"
+  },
+  "svd": {
+    "numeric": [
+      9.0,
+      4.0
+    ],
+    "type": "vec",
+    "value": "[9.0, 4.0]"
+  },
+  "swish": {
+    "numeric": 0.0,
+    "type": "f64",
+    "value": "0.0"
+  },
+  "syntax/assert": {
+    "numeric": 4,
+    "type": "i64",
+    "value": "4"
+  },
+  "syntax/compound": {
+    "numeric": 9,
+    "type": "i64",
+    "value": "9"
+  },
+  "syntax/comprehension": {
+    "numeric": [
+      1,
+      4,
+      9
+    ],
+    "type": "vec",
+    "value": "[1, 4, 9]"
+  },
+  "syntax/conditional": {
+    "numeric": 3,
+    "type": "i64",
+    "value": "3"
+  },
+  "syntax/fn": {
+    "numeric": 9.0,
+    "type": "f64",
+    "value": "9.0"
+  },
+  "syntax/for": {
+    "numeric": 10,
+    "type": "i64",
+    "value": "10"
+  },
+  "syntax/index": {
+    "numeric": 9,
+    "type": "i64",
+    "value": "9"
+  },
+  "syntax/let": {
+    "numeric": 7,
+    "type": "i64",
+    "value": "7"
+  },
+  "syntax/matrix multiply": {
+    "numeric": [
+      [
+        1.0,
+        2.0
+      ],
+      [
+        3.0,
+        4.0
+      ]
+    ],
+    "type": "vec",
+    "value": "[[1.0, 2.0], [3.0, 4.0]]"
+  },
+  "syntax/plot value": {
+    "numeric": 6.0,
+    "type": "f64",
+    "value": "6.0"
+  },
+  "syntax/power": {
+    "numeric": 8.0,
+    "type": "f64",
+    "value": "8.0"
+  },
+  "syntax/power alias": {
+    "numeric": 8.0,
+    "type": "f64",
+    "value": "8.0"
+  },
+  "syntax/reduction": {
+    "numeric": 14.0,
+    "type": "f64",
+    "value": "14.0"
+  },
+  "syntax/slice": {
+    "numeric": [
+      4,
+      8
+    ],
+    "type": "vec",
+    "value": "[4, 8]"
+  },
+  "syntax/transpose operator": {
+    "numeric": [
+      [
+        1.0,
+        3.0
+      ],
+      [
+        2.0,
+        4.0
+      ]
+    ],
+    "type": "vec",
+    "value": "[[1.0, 3.0], [2.0, 4.0]]"
+  },
+  "tan": {
+    "numeric": 0.4227932187381618,
+    "type": "f64",
+    "value": "0.4227932187381618"
+  },
+  "tanh_act": {
+    "numeric": 0.0,
+    "type": "f64",
+    "value": "0.0"
+  },
+  "to_matrix": {
+    "numeric": [
+      [
+        1.0,
+        3.0
+      ],
+      [
+        2.0,
+        4.0
+      ]
+    ],
+    "type": "vec",
+    "value": "[[1.0, 3.0], [2.0, 4.0]]"
+  },
+  "tr": {
+    "error": "unsupported operation: unknown function `tr`"
+  },
+  "trace": {
+    "error": "unsupported operation: unknown function `trace`"
+  },
+  "transpose": {
+    "error": "unsupported operation: unknown function `transpose`"
+  },
+  "unique": {
+    "numeric": [
+      1.0,
+      2.0
+    ],
+    "type": "vec",
+    "value": "[1.0, 2.0]"
+  },
+  "var": {
+    "numeric": 1.0,
+    "type": "f64",
+    "value": "1.0"
+  },
+  "variance": {
+    "error": "unsupported operation: unknown function `variance`"
+  },
+  "zeros": {
+    "error": "unsupported operation: unknown function `zeros`"
+  }
+}

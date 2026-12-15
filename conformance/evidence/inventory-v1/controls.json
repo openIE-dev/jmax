@@ -1,0 +1,684 @@
+{
+  "abs": {
+    "expected": 0.4,
+    "input": "abs(0.4)"
+  },
+  "accuracy": {
+    "expected": 1,
+    "input": "accuracy([1,0],[1,0])"
+  },
+  "acos": {
+    "expected": 1.1592794807274085,
+    "input": "acos(0.4)"
+  },
+  "asin": {
+    "expected": 0.41151684606748806,
+    "input": "asin(0.4)"
+  },
+  "atan2": {
+    "expected": 1.5707963267948966,
+    "input": "atan2(1,0)"
+  },
+  "blackman": {
+    "expected": [
+      0,
+      1,
+      0
+    ],
+    "input": "blackman(3)"
+  },
+  "ceil": {
+    "expected": 1,
+    "input": "ceil(0.4)"
+  },
+  "chol": {
+    "expected": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "input": "chol([[4.0,0.0],[0.0,9.0]])"
+  },
+  "cholesky": {
+    "expected": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "input": "cholesky([[4.0,0.0],[0.0,9.0]])"
+  },
+  "clamp": {
+    "expected": 4,
+    "input": "clamp(8,1,4)"
+  },
+  "cond": {
+    "expected": 2.25,
+    "input": "cond([[4.0,0.0],[0.0,9.0]])"
+  },
+  "convolve": {
+    "expected": [
+      1,
+      1,
+      1,
+      -3
+    ],
+    "input": "convolve([1,2,3],[1,-1])"
+  },
+  "copy": {
+    "expected": [
+      3,
+      1,
+      2
+    ],
+    "input": "copy([3.0,1.0,2.0])"
+  },
+  "corr": {
+    "expected": 1,
+    "input": "corr([1.0,2.0,3.0],[1.0,2.0,3.0])"
+  },
+  "correlation": {
+    "expected": 1,
+    "input": "correlation([1.0,2.0,3.0],[1.0,2.0,3.0])"
+  },
+  "cos": {
+    "expected": 0.9210609940028851,
+    "input": "cos(0.4)"
+  },
+  "cov": {
+    "expected": 1,
+    "input": "cov([1.0,2.0,3.0],[1.0,2.0,3.0])"
+  },
+  "covariance": {
+    "expected": 1,
+    "input": "covariance([1.0,2.0,3.0],[1.0,2.0,3.0])"
+  },
+  "cross": {
+    "expected": [
+      0,
+      0,
+      1
+    ],
+    "input": "cross([1,0,0],[0,1,0])"
+  },
+  "cumsum": {
+    "expected": [
+      3,
+      4,
+      6
+    ],
+    "input": "cumsum([3.0,1.0,2.0])"
+  },
+  "det": {
+    "expected": 36,
+    "input": "det([[4.0,0.0],[0.0,9.0]])"
+  },
+  "diff": {
+    "expected": [
+      -2,
+      1
+    ],
+    "input": "diff([3.0,1.0,2.0])"
+  },
+  "dot": {
+    "expected": 8,
+    "input": "dot([1,2],[2,3])"
+  },
+  "erf": {
+    "expected": 0.9953222650189527,
+    "input": "erf(2)"
+  },
+  "erfc": {
+    "expected": 0.004677734981047266,
+    "input": "erfc(2)"
+  },
+  "exp": {
+    "expected": 1.4918246976412703,
+    "input": "exp(0.4)"
+  },
+  "eye": {
+    "expected": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "input": "eye(2)"
+  },
+  "factorial": {
+    "expected": 2,
+    "input": "factorial(2)"
+  },
+  "fft": {
+    "expected": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "input": "fft([1.0,0.0,0.0,0.0])"
+  },
+  "fir_filter": {
+    "expected": [
+      1,
+      2,
+      3
+    ],
+    "input": "fir_filter([1.0,2.0,3.0],[1.0,0.0])"
+  },
+  "flatten": {
+    "expected": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "input": "flatten(reshape([1,2,3,4],[2,2]))"
+  },
+  "floor": {
+    "expected": 0,
+    "input": "floor(0.4)"
+  },
+  "gamma": {
+    "expected": 1,
+    "input": "gamma(2)"
+  },
+  "gelu": {
+    "expected": 0,
+    "input": "gelu(0.0)"
+  },
+  "hamming": {
+    "expected": [
+      0.08,
+      1,
+      0.08
+    ],
+    "input": "hamming(3)"
+  },
+  "hann": {
+    "expected": [
+      0,
+      1,
+      0
+    ],
+    "input": "hann(3)"
+  },
+  "identity": {
+    "expected": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "input": "identity(2)"
+  },
+  "imag": {
+    "expected": 4,
+    "input": "imag(complex(3.0,4.0))"
+  },
+  "inv": {
+    "expected": [
+      [
+        0.25,
+        0
+      ],
+      [
+        0,
+        0.1111111111111111
+      ]
+    ],
+    "input": "inv([[4.0,0.0],[0.0,9.0]])"
+  },
+  "inverse": {
+    "expected": [
+      [
+        0.25,
+        0
+      ],
+      [
+        0,
+        0.1111111111111111
+      ]
+    ],
+    "input": "inverse([[4.0,0.0],[0.0,9.0]])"
+  },
+  "len": {
+    "expected": 3,
+    "input": "len([3.0,1.0,2.0])"
+  },
+  "lgamma": {
+    "expected": 0,
+    "input": "lgamma(2)"
+  },
+  "linspace": {
+    "expected": [
+      0,
+      1,
+      2
+    ],
+    "input": "linspace(0,2,3)"
+  },
+  "ln": {
+    "expected": 0.6931471805599453,
+    "input": "ln(2)"
+  },
+  "ln_gamma": {
+    "expected": 0,
+    "input": "ln_gamma(2)"
+  },
+  "log": {
+    "expected": -0.916290731874155,
+    "input": "log(0.4)"
+  },
+  "log10": {
+    "expected": -0.3979400086720376,
+    "input": "log10(0.4)"
+  },
+  "log2": {
+    "expected": -1.3219280948873622,
+    "input": "log2(0.4)"
+  },
+  "mask": {
+    "expected": [
+      1,
+      3
+    ],
+    "input": "flatten(mask([1,2,3],[1,0,1]))"
+  },
+  "matmul": {
+    "expected": [
+      [
+        16,
+        0
+      ],
+      [
+        0,
+        81
+      ]
+    ],
+    "input": "matmul([[4.0,0.0],[0.0,9.0]],[[4.0,0.0],[0.0,9.0]])"
+  },
+  "max": {
+    "expected": 3,
+    "input": "max([3.0,1.0,2.0])"
+  },
+  "max_drawdown": {
+    "expected": 0.5,
+    "input": "max_drawdown([10.0,5.0,10.0])"
+  },
+  "mean": {
+    "expected": 2,
+    "input": "mean([3.0,1.0,2.0])"
+  },
+  "median": {
+    "expected": 2,
+    "input": "median([3.0,1.0,2.0])"
+  },
+  "min": {
+    "expected": 1,
+    "input": "min([3.0,1.0,2.0])"
+  },
+  "mse_loss": {
+    "expected": 1,
+    "input": "mse_loss([1.0,2.0],[0.0,1.0])"
+  },
+  "ndims": {
+    "expected": 2,
+    "input": "ndims(reshape([1,2,3,4],[2,2]))"
+  },
+  "norm": {
+    "expected": 5,
+    "input": "norm([3,4])"
+  },
+  "normal_cdf": {
+    "atol": 1e-09,
+    "expected": 0.5,
+    "input": "normal_cdf(0.0)"
+  },
+  "normal_pdf": {
+    "expected": 0.3989422804014327,
+    "input": "normal_pdf(0.0)"
+  },
+  "npv": {
+    "expected": 6,
+    "input": "npv(0.0,[1.0,2.0,3.0])"
+  },
+  "ones": {
+    "expected": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "input": "ones(2,2)"
+  },
+  "pearson": {
+    "expected": 1,
+    "input": "pearson([1.0,2.0,3.0],[1.0,2.0,3.0])"
+  },
+  "percentile": {
+    "expected": 2,
+    "input": "percentile([1,2,3],0.5)"
+  },
+  "phase": {
+    "expected": 0.9272952180016122,
+    "input": "phase(complex(3.0,4.0))"
+  },
+  "pinv": {
+    "expected": [
+      [
+        0.25,
+        0
+      ],
+      [
+        0,
+        0.1111111111111111
+      ]
+    ],
+    "input": "pinv([[4.0,0.0],[0.0,9.0]])"
+  },
+  "polyval": {
+    "expected": 9,
+    "input": "polyval([1,2,1],2)"
+  },
+  "pow": {
+    "expected": 8,
+    "input": "pow(2,3)"
+  },
+  "prod": {
+    "expected": 6,
+    "input": "prod([3.0,1.0,2.0])"
+  },
+  "rank": {
+    "expected": 2,
+    "input": "rank([[4.0,0.0],[0.0,9.0]])"
+  },
+  "real": {
+    "expected": 3,
+    "input": "real(complex(3.0,4.0))"
+  },
+  "relu": {
+    "expected": 0,
+    "input": "relu(0.0)"
+  },
+  "round": {
+    "expected": 0,
+    "input": "round(0.4)"
+  },
+  "shape": {
+    "expected": [
+      2,
+      2
+    ],
+    "input": "shape(reshape([1,2,3,4],[2,2]))"
+  },
+  "sigmoid": {
+    "expected": 0.5,
+    "input": "sigmoid(0.0)"
+  },
+  "sin": {
+    "expected": 0.3894183423086505,
+    "input": "sin(0.4)"
+  },
+  "size": {
+    "expected": 3,
+    "input": "size([3.0,1.0,2.0])"
+  },
+  "sma": {
+    "expected": [
+      1.5,
+      2.5
+    ],
+    "input": "sma([1.0,2.0,3.0],2)"
+  },
+  "smith_gamma": {
+    "expected": [
+      0,
+      0
+    ],
+    "input": "smith_gamma([50.0,0.0,50.0])"
+  },
+  "smith_sphere": {
+    "expected": [
+      0,
+      0,
+      1
+    ],
+    "input": "smith_sphere([0.0,0.0])"
+  },
+  "softmax": {
+    "expected": [
+      0.5,
+      0.5
+    ],
+    "input": "softmax([0.0,0.0])"
+  },
+  "solve": {
+    "expected": [
+      2,
+      3
+    ],
+    "input": "solve([[4.0,0.0],[0.0,9.0]],[8.0,27.0])"
+  },
+  "sort": {
+    "expected": [
+      1,
+      2,
+      3
+    ],
+    "input": "sort([3.0,1.0,2.0])"
+  },
+  "spmv": {
+    "expected": [
+      6,
+      20
+    ],
+    "input": "spmv(sparse([0,1],[0,1],[2.0,4.0],2,2),[3.0,5.0])"
+  },
+  "spsolve": {
+    "expected": [
+      3,
+      5
+    ],
+    "input": "spsolve(sparse([0,1],[0,1],[2.0,4.0],2,2),[6.0,20.0],\"lu\").x"
+  },
+  "sqrt": {
+    "expected": 0.6324555320336759,
+    "input": "sqrt(0.4)"
+  },
+  "std": {
+    "expected": 1,
+    "input": "std([3.0,1.0,2.0])"
+  },
+  "sum": {
+    "expected": 6,
+    "input": "sum([3.0,1.0,2.0])"
+  },
+  "svd": {
+    "expected": [
+      9,
+      4
+    ],
+    "input": "svd([[4.0,0.0],[0.0,9.0]])"
+  },
+  "swish": {
+    "expected": 0,
+    "input": "swish(0.0)"
+  },
+  "syntax/assert": {
+    "expected": 4,
+    "input": "assert 3 > 2, \"relation\"\n4"
+  },
+  "syntax/compound": {
+    "expected": 9,
+    "input": "let mut x = 5\nx += 4\nx"
+  },
+  "syntax/comprehension": {
+    "expected": [
+      1,
+      4,
+      9
+    ],
+    "input": "[i*i for i in 1..4]"
+  },
+  "syntax/conditional": {
+    "expected": 3,
+    "input": "fn choose(n: i64) -> i64:\n  if n < 2:\n    return 3\n  else:\n    return 9\nchoose(1)"
+  },
+  "syntax/fn": {
+    "expected": 9,
+    "input": "fn sq(x: float) -> float:\n  x*x\nsq(3.0)"
+  },
+  "syntax/for": {
+    "expected": 10,
+    "input": "let mut total = 0\nfor i in 1..5:\n  total += i\ntotal"
+  },
+  "syntax/index": {
+    "expected": 9,
+    "input": "[9,4,8][0]"
+  },
+  "syntax/let": {
+    "expected": 7,
+    "input": "let x = 3\nx + 4"
+  },
+  "syntax/matrix multiply": {
+    "expected": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "input": "[[1,2],[3,4]] * [[1,0],[0,1]]"
+  },
+  "syntax/plot value": {
+    "expected": 6,
+    "input": "let x = [1,2,3]\nplot line x\nsum(x)"
+  },
+  "syntax/power": {
+    "expected": 8,
+    "input": "2^3"
+  },
+  "syntax/power alias": {
+    "expected": 8,
+    "input": "2**3"
+  },
+  "syntax/reduction": {
+    "expected": 14,
+    "input": "sum([i*i for i in 1..4])"
+  },
+  "syntax/slice": {
+    "expected": [
+      4,
+      8
+    ],
+    "input": "[9,4,8][1:]"
+  },
+  "syntax/transpose operator": {
+    "expected": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "input": "[[1,2],[3,4]]'"
+  },
+  "tan": {
+    "expected": 0.4227932187381618,
+    "input": "tan(0.4)"
+  },
+  "tanh_act": {
+    "expected": 0,
+    "input": "tanh_act(0.0)"
+  },
+  "to_matrix": {
+    "expected": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "input": "to_matrix(reshape([1,2,3,4],[2,2]))"
+  },
+  "tr": {
+    "expected": 13,
+    "input": "tr([[4.0,0.0],[0.0,9.0]])"
+  },
+  "trace": {
+    "expected": 13,
+    "input": "trace([[4.0,0.0],[0.0,9.0]])"
+  },
+  "transpose": {
+    "expected": [
+      [
+        4,
+        0
+      ],
+      [
+        0,
+        9
+      ]
+    ],
+    "input": "transpose([[4.0,0.0],[0.0,9.0]])"
+  },
+  "unique": {
+    "expected": [
+      1,
+      2
+    ],
+    "input": "unique([1,1,2])"
+  },
+  "var": {
+    "expected": 1,
+    "input": "var([3.0,1.0,2.0])"
+  },
+  "variance": {
+    "expected": 1,
+    "input": "variance([3.0,1.0,2.0])"
+  },
+  "zeros": {
+    "expected": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "input": "zeros(2,2)"
+  }
+}

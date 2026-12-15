@@ -1,0 +1,146 @@
+[
+  {
+    "name": "GNU Octave",
+    "targets": [
+      "Octave"
+    ],
+    "tracks": "ABCDFHNOSTUVWX",
+    "reference": "11.1.0 for the migration study",
+    "syntax": "Single scalar assignments, decimal arithmetic, brackets and one power per expression.",
+    "functions": "sqrt abs exp log10 sum mean",
+    "tools": "Matrix factors, spectra, filters, control studies and script migration.",
+    "exclusions": "Rewrite matrix syntax, one-based indexing and loops because assignment and indexing rules differ. No Octave package installer or binary module ABI."
+  },
+  {
+    "name": "MATLAB",
+    "targets": [
+      "MATLAB",
+      "MATLAB RF Toolbox"
+    ],
+    "tracks": "ABCDKMNOPRSTUVWX",
+    "reference": "MATLAB version unverified. Octave and arithmetic controls only",
+    "syntax": "Scalar assignment scripts via jmax-migrate. Existing JMax syntax for vectors, equations and RF studies.",
+    "functions": "sqrt abs exp log10 sum mean",
+    "tools": "Dense and sparse algebra, DSP, signal plots, Touchstone, matching, bandwidth and measurement studies.",
+    "exclusions": "MATLAB classes, cell arrays, native toolbox installation and MEX modules lack a compatible runtime. RF Toolbox end-to-end comparison and calibrated instrument imports still need approved references."
+  },
+  {
+    "name": "MathWorks Simulink",
+    "targets": [
+      "MathWorks Simulink"
+    ],
+    "tracks": "DMRUVWX",
+    "reference": "No direct Simulink reference run",
+    "syntax": "JMax block diagrams and versioned project JSON. Two-rate loops and event schedules use JMax clock rules.",
+    "functions": "diagram model_project",
+    "tools": "Block editing, feedback, events, custom expressions, parameter studies and report export.",
+    "exclusions": "SLX and MDL import, proprietary blocks and generated embedded targets lack a translation and validation contract. Analytic agreement alone cannot establish agreement at solver event times."
+  },
+  {
+    "name": "R",
+    "targets": [
+      "R",
+      "RStudio",
+      "ggplot2"
+    ],
+    "tracks": "EFGJKMSTUVWX",
+    "reference": "4.5.2 for formula controls",
+    "syntax": "One formula with intercept and numeric JSON columns. Use + for main terms and * or : for two-way interactions.",
+    "functions": "lm",
+    "tools": "Regression, inference, tables, time series, plots and study reports.",
+    "exclusions": "Transformation calls, missing observations and factors need explicit encoding before migration. R package binaries, lazy promises and arbitrary plotting grammars require runtime behavior JMax does not provide."
+  },
+  {
+    "name": "Julia",
+    "targets": [
+      "Julia",
+      "Julia SciML",
+      "Julia Pkg",
+      "Makie"
+    ],
+    "tracks": "ABCDGKMSTUVWX",
+    "reference": "1.11.9 for project migration",
+    "syntax": "A directory containing Project.toml with a name and main.jl with scalar assignments. Decimal arithmetic uses binary64.",
+    "functions": "sqrt abs exp log10 sum",
+    "tools": "Method dispatch, linear algebra, simulation, scientific solvers, package resolution and charts.",
+    "exclusions": "Macros, generated code, package activation and Julia integer overflow rules require explicit porting. JMax package locks cannot load an arbitrary Julia environment."
+  },
+  {
+    "name": "Mathematica",
+    "targets": [
+      "Mathematica"
+    ],
+    "tracks": "HILUVWX",
+    "reference": "Wolfram kernel version unverified. Arithmetic controls only",
+    "syntax": "Single numeric Wolfram expression with explicit multiplication and supported bracketed heads.",
+    "functions": "Sqrt Abs Exp Log10 Mean Total",
+    "tools": "Conditional integration, symbolic identities, transformations, reasoning and notebook export.",
+    "exclusions": "Pattern rules, evaluation attributes, assumptions and arbitrary precision cannot be preserved by this numeric converter. Reproduction of a Mathematica conditional study needs direct kernel evidence."
+  },
+  {
+    "name": "Python",
+    "targets": [
+      "Python",
+      "Jupyter",
+      "Quarto"
+    ],
+    "tracks": "EFGJLSTUVWX",
+    "reference": "Jupyter interchange tested by workflow. No CPython execution claim",
+    "syntax": "Import or export notebook content with the declared interchange formats. Port programs to JMax explicitly.",
+    "functions": "notebook transcode dataset",
+    "tools": "Tabular interchange, notebook replay, figures, models and reproducible reports.",
+    "exclusions": "Python cell execution, arbitrary module imports and environment recreation are excluded because notebook import preserves content separately from executable JMax code."
+  },
+  {
+    "name": "Rust and proof",
+    "targets": [
+      "Lean",
+      "Aeneas",
+      "Charon"
+    ],
+    "tracks": "HIJLSUVWX",
+    "reference": "Tool versions belong to each proof receipt",
+    "syntax": "Rust APIs and explicit proof artifacts. Only obligations with a successful checker receipt count as checked.",
+    "functions": "reason verify",
+    "tools": "Symbolic obligations, counterexamples, checked derivations and proof export.",
+    "exclusions": "Proof generation alone cannot establish correctness. Unsupported language features, unmodeled effects and external trusted assumptions need explicit review before extending any theorem."
+  },
+  {
+    "name": "Studio and assistants",
+    "targets": [
+      "MCP",
+      "JMax"
+    ],
+    "tracks": "AJKLMSTUVWX",
+    "reference": "Studio kernel and MCP tool schema pinned separately",
+    "syntax": "JMax modules, notebooks and JSON requests over stdio. Session and fresh notebook runs are different interfaces.",
+    "functions": "session notebook reason verify fmt",
+    "tools": "Browser editing, reports, debugging, undo, profiling, local assistance and MCP discovery.",
+    "exclusions": "Discovery is an interface contract only. File privileges, offline isolation, confidential data handling and equivalent execution of every assistant tool still require independent review."
+  },
+  {
+    "name": "ThermoEdge",
+    "targets": [
+      "ThermoEdge",
+      "GIS"
+    ],
+    "tracks": "GMNOPQRTUVWX",
+    "reference": "Model and experiment versions are pinned by study",
+    "syntax": "JMax scripts, Touchstone and study files. Use the units and reference planes specified in each experiment.",
+    "functions": "touchstone network energy site_study",
+    "tools": "Energy harvesting, propagation, RF, Smith charts, site planning, simulation and packet delivery.",
+    "exclusions": "Analytic and synthetic studies cannot establish calibrated hardware performance, licensed carrier interoperability or field reliability. Bench and field claims require measurements."
+  },
+  {
+    "name": "Accelerators",
+    "targets": [
+      "GPU computing"
+    ],
+    "tracks": "CGNTUVWX",
+    "reference": "Hardware study accelerators-0.1.0",
+    "syntax": "Use experimental network JSON inputs. Explicit device selection and automatic CPU fallback are distinct.",
+    "functions": "network",
+    "tools": "CPU, Metal, WebGPU and CUDA packet model training with independent error and allocation checks.",
+    "exclusions": "Only the recorded devices and workload were compared. GPU coverage of other operations and general throughput or energy advantages need individual measurements."
+  }
+]

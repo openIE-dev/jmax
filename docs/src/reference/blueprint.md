@@ -1,5 +1,7 @@
 # JMax completion blueprint
 
+> **Recheck 0.1.33 results that used `clamp`.** The notebook and browser kernel ignored the upper bound in `clamp(8,1,4)` and returned 1. The corrected builds return 4. [Inspect the compatibility inventory](./inventory.html) for syntax, examples, numerical differences and exclusions across interfaces.
+
 > **Recheck results that depended on `assert`.** The Linux x86-64 build of JMax 0.1.31 and an earlier Studio kernel returned a result after a failed function assertion. Validate the input independently and rerun affected calculations with JMax 0.1.32 or the updated Studio kernel. Test your installation with [the reproduction](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assertions). An unhandled assertion must stop the run. [Trace an error and recover](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions).
 
 > **Recompute results that used indexed writes inside functions.** JMax 0.1.18 could ignore an assignment such as `x[0] = 9` and return the old value. Version 0.1.19 rejects this operation. Upgrade to 0.1.32 and rerun the original script. [Reproduce the issue and verify the fix](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).

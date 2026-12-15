@@ -1,0 +1,48 @@
+{
+  "criteria": [
+    "X01"
+  ],
+  "engines": {
+    "corrected-bindings": "9579a8497289cd48105e668f055601481da82a2538a26eb0755e924b1a0ef234",
+    "corrected-linux": "b0bbf5ee25b59b724cdd54a8e27611f0cd14a9d74861e802beb6fd9cf4971786",
+    "corrected-mac": "f53495de47a919d734c9c05707916b0402716b18caf3292683fd78048c34654b",
+    "corrected-web": "998243859c931a26c50b5a488b8483ecacbb660465694b9b2b1c46616473fd22",
+    "release-bindings": "ed52cef218e3469ea16604c83647c63669e5fe18c741740ebd6533311e5d86ad",
+    "release-linux": "ada240ef90d914d466034fdb2f30aa14dbb2f95dcc9ae4b454170566dcd709b6",
+    "release-web": "7182d2f328630bee103a474171828a5483e8a43aea6efcb5b7b36524016ebdcd"
+  },
+  "evidence": {
+    "browser.json": "231f96227245fe1f33f16783cb8f6245c317d026fbead00250d25da858c746ac",
+    "builtins.json": "2ddced6106349bbe0d18449b5d5aae2454cd85e2f8d5a6585e763c453a3ae7c6",
+    "catalog.json": "0560727ef5d244916fd9f3435b7ecfa1562a79f315766d36873416c90d932eba",
+    "controls.json": "dd7f66ba1825800d37c75e527fee9ed98eb02ffa32bff419bd99e0506e01bbdb",
+    "interfaces.json": "a72c927669ef794cb7ce75827344884bb4d9d01087dd3628ccce8712123113f8",
+    "migrations.json": "efcb5109cc469308cda657478b552bd5009d1b2800934b5c8ac4b5d783bfea4f",
+    "native.json": "c047edc1e7a2aaad26de3feae91fcd89fb9a9249276dc0d66b836725dc1572d0",
+    "next-browser.json": "d96bd103473c8f32a04399359f6070f38be07347e54224d5b6156bb60cb0e83e",
+    "next-native.json": "dcec999635a94e0fd892763c9870ed213c3e19188a69d6a1951943037f7c036a",
+    "regression.json": "acbc72bde4c11561d94b7927d7bc848ba515eefd14c3d040352f5fff10170662",
+    "workflows.json": "d163d32aecc64c17bf5d34514f246392bcc690f497e8aad4d132a75302a4dd57"
+  },
+  "page": "25a6dc1634cf85765b22dea787fd6b2da9b6b2eb0ddb52437e11f5436155ae5f",
+  "preview_rust": "fb38f8bc4512a0c02cecdb045bfda6fecbb1eb5f",
+  "release": "0.1.33",
+  "release_rust": "6b46c091831040abe651e1b7418605fb28b80ebf",
+  "snapshot": "4478bbd954279540a6433548c5524d3e54c0b2ac",
+  "source": {
+    "README.md": "ef109b064c744b28b73890f659a817d15f9354cc0a6b84ac960ec55c723d173c",
+    "browser.mjs": "fc886c78a32b7ecc9fda6c1868da772d53bc4d736024f23403b33c3708d601f2",
+    "check.py": "72d031191151fd4be33e18451c420fff5191ec61369e38464f825e3eee7a2f99",
+    "controls.py": "f43aed1773a563f3e8fa69e03f006022e77fe347736dbcabdd455fe063a5e079",
+    "declarations.json": "6c19197683a7be557c13a4fec0bc81f063aa60134edf95cfb2e10f15e0bab450",
+    "guard.mjs": "2202a2263b4eb283e6eada307310e675576a0fef97a927c4062024f6a26112b0",
+    "interfaces.py": "173d59c5280bb5a11bfc43d4596c6fb62f98098c448f24a0c466334226248740",
+    "judge.py": "79db84c4b027bbf52fb91aca65e7128954a56e4db72cb1dbcc14b2675a99485c",
+    "limits.json": "581f713a718630f7a1b207aedc2a13cf99b1f9184f7791e72482dd68302e6fef",
+    "native.py": "3f8ae987048fb8f1e0365c0677f796c0103289a1c02d16512ea3e3793d690602",
+    "profiles.json": "252de82452e361caed0a2f5439782aa7b94c2af3a2ca1b151d0cb7c629d81f1a",
+    "regression.py": "d25709f3cdbc51b5a7b29e55d027057c9bf7aa2dbdbde9786ba4de1753304ce2",
+    "scope-v1.json": "eb92f72100449726a52b3ec05fce69963357081bfca93705587701be4fedd138"
+  },
+  "tested": "2026-12-15"
+}

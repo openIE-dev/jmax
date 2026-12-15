@@ -1,0 +1,21 @@
+{
+ "H05":"Awaiting an independent Wolfram kernel run with the same domain assumptions and substitution checks.",
+ "O04":"No matching MATLAB RF Toolbox run of the full instrument-to-export workflow.",
+ "O05":"Approved calibrated instrument logs, reference planes and uncertainties are still missing.",
+ "R02":"The analytic control passed. A multirate Simulink reference at the same samples and events is pending.",
+ "U02":"The individual limits have no comprehensive cross-interface resource and error replay yet.",
+ "U03":"An end-to-end permissions, isolation, offline and redaction review remains outstanding.",
+ "U04":"A complete signed build chain, dependency remediation and license review remains outstanding.",
+ "V02":"Intel hardware, notarization and clean Mac lifecycle evidence remain outstanding.",
+ "V03":"A signed clean Windows lifecycle including repair is still required.",
+ "V05":"Full compiler and signed installer reproduction across platforms remains open.",
+ "W02":"A first-time scientist must complete and document the statistical study independently.",
+ "W03":"An engineer has yet to reproduce and explain the signal and power design independently.",
+ "W04":"An independent researcher must demonstrate the full derivation-to-publication path.",
+ "W05":"All guides and migration workflows still need complete execution in a clean environment.",
+ "X01":"This inventory freezes the pre-review ledger. Its acceptance is reported separately on the live dashboard.",
+ "X02":"Reference products have not all run the common workload set.",
+ "X03":"The entire reference, release and regression suite has yet to pass on a second host.",
+ "X04":"The release has a confirmed clamp error. Full recovery and rollback remain to be verified.",
+ "X05":"Final acceptance requires all prior criteria and an independent report."
+}

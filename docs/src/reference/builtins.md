@@ -1,5 +1,7 @@
 # Built-in functions
 
+> **Recheck 0.1.33 results that used `clamp`.** The notebook and browser kernel ignored the upper bound in `clamp(8,1,4)` and returned 1. The corrected builds return 4. [Inspect the compatibility inventory](./inventory.html) for syntax, examples, numerical differences and exclusions across interfaces.
+
 [Array operations](./arrays.md) include `reshape`, `permute`, `shape`, `ndims`, `mask`, `mask_axis`, `broadcast`, `reduce_axes`, `flatten` and `to_matrix`.
 
 JMax has several evaluation paths. A function can be available in native
