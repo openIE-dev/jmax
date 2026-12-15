@@ -1,6 +1,8 @@
 # JMax
 
-[Completion blueprint](docs/src/reference/blueprint.md) · [Percentage tracker](docs/src/reference/completion.md)
+> **0.1.8 loop warning.** Recheck studies that rely on loops inside functions. A four-term range sum returned 1 instead of 10. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
+
+[Interactive dashboard](https://openie-dev.github.io/jmax/reference/dashboard.html) · [Completion blueprint](docs/src/reference/blueprint.md) · [Percentage tracker](docs/src/reference/completion.md)
 
 **A math-native programming language for science, data, and visualization.**
 

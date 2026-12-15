@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JMax · Completion dashboard</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102941;--teal:#00697d;--muted:#435d72;--line:#cedce5;--back:#f2f6f9;--amber:#ffca71}
+body{margin:0;background:var(--back);color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+header{background:#102941;color:white}
+.wrap{width:min(1120px,92%);margin:auto}
+nav{display:flex;gap:1.5rem;align-items:center;font-size:.94rem;padding:20px 0;border-bottom:1px solid #385269}
+a{color:var(--teal);text-underline-offset:3px;overflow-wrap:anywhere}
+nav a{color:#c5edf6}nav strong{margin-right:auto;font-size:1.1rem}
+.overview{display:grid;grid-template-columns:1fr 33%;align-items:center;padding:34px 0 38px;gap:32px}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.043em;margin:9px 0 13px}
+.stamp, .code{font:600 14px ui-monospace,monospace;letter-spacing:.04em;color:var(--teal)}
+.stamp{color:var(--amber);letter-spacing:.08em}
+.overview p{margin:0;max-width:56ch;color:#d5e4ef}
+.big{font-size:46px;line-height:1.2;font-weight:620;letter-spacing:-.045em}
+meter{display:block;width:100%;height:10px;background:#425a6e;border-radius:3px;overflow:hidden;margin:10px 0}
+meter::-webkit-meter-bar{border:none;height:10px;background:#425a6e}
+meter::-webkit-meter-optimum-value{background:#56dbe7}
+meter::-moz-meter-bar{background:#56dbe7}
+#counter{color:#e4edf5;font-variant-numeric:tabular-nums}
+form{display:grid;grid-template-columns:2fr 1.3fr 1fr auto;gap:12px;align-items:end;margin:23px 0 18px}
+label{font-weight:600;font-size:.87rem;color:var(--muted);min-width:0}
+input,select,button{font:inherit;font-size:1rem;font-weight:400;color:var(--ink);background:white;border:1px solid #a5bac9;border-radius:6px;padding:9px 12px;min-height:45px}
+input,select{display:block;margin-top:5px;width:100%}
+button,summary{cursor:pointer}
+button:hover{background:#e5f3f7}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #ce7900;outline-offset:3px}
+#summary{display:flex;gap:16px;align-items:center;margin:10px 0 16px;color:var(--muted);font-size:.95rem}
+#summary button{margin-left:auto;font-size:.94rem;border:none;background:none;padding:0;color:var(--teal);font-weight:600;min-height:35px}
+#results{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+details+details{border-top:1px solid var(--line)}
+summary{list-style:none;display:grid;grid-template-columns:1.1em 1.7em minmax(0,1fr) 140px 45px 54px;gap:12px;align-items:center;padding:15px 19px}
+summary:hover,details[open] summary{background:#edf7fa}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"›";font-size:1.45rem;line-height:1;color:var(--teal);text-align:center}
+details[open] summary:before{transform:rotate(90deg)}
+summary b,summary small{display:block}
+summary small,.note{font-size:.89rem;color:var(--muted)}
+.bar{display:flex;gap:4px}
+.bar i{flex:1;height:10px;border-radius:2px;background:#dfe8ee}
+.bar i.done{background:#008699}
+.ratio,.percent{text-align:right;font-variant-numeric:tabular-nums}
+.percent{font-weight:700}.ratio{font-size:.88rem;color:var(--muted)}
+article{padding:17px 24px 17px 65px;display:grid;grid-template-columns:48px 1fr 142px;gap:12px;border-top:1px solid #e0e9ef}
+article:target{background:#fff5df}
+article .code{padding-top:4px}article p{margin:0}
+.state{font-size:.86rem;font-weight:650;text-align:right;color:var(--muted)}
+.verified{color:var(--teal)}.blocked,.regressed,.active{color:#924e00}
+.proof{margin-top:7px;font-size:.88rem}.proof a{display:inline-block;margin:0 14px 3px 0}
+footer{padding:24px 0 40px;color:var(--muted);font-size:.94rem}
+#empty{margin:24px}
+@media(max-width:760px){
+ nav{gap:.85rem;font-size:.85rem;flex-wrap:wrap}
+ .overview{grid-template-columns:1fr;gap:15px;padding:22px 0}
+ .big{font-size:34px}
+ form{grid-template-columns:1fr 1fr;gap:10px}form label:first-child{grid-column:1/-1}
+ form button{grid-column:1/-1}
+ summary{grid-template-columns:14px 18px minmax(0,1fr) 50px;gap:6px;padding:14px 10px}
+ summary .bar{grid-column:3;max-width:145px}
+ summary .ratio{grid-column:4;grid-row:2}
+ summary .percent{grid-column:4;grid-row:1}
+ summary b{font-size:.98rem}
+ summary small{font-size:.8rem}
+ article{grid-template-columns:auto 1fr;padding:16px;gap:8px}
+ article div{grid-column:1/-1;grid-row:2}
+ .state{grid-column:2;grid-row:1}
+ #summary{font-size:.88rem}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="JMax manual"><strong>JMax</strong><a href="blueprint.html">Blueprint</a><a href="completion.html">History</a><a href="completion.csv" download>Full CSV</a></nav>
+<div class="overview">
+<div><div class="stamp" id="release"></div><h1>Completion dashboard</h1>
+<p>Each verified criterion earns one point. The score measures the workflows in this blueprint. Full compatibility with other ecosystems remains unverified.</p></div>
+<div><div class="big" id="total"></div><meter id="progress" aria-label="Overall completion"></meter><div id="counter"></div></div>
+</div></div></header>
+<main class="wrap">
+<form id="filters" role="search">
+<label>Find a workflow<input type="search" placeholder="Try Julia, bandwidth or B02" id="query"></label>
+<label>Phase<select id="phase"><option value="">All phases</option></select></label>
+<label>Status<select id="state"><option value="">All criteria</option><option value="remaining">Remaining</option><option>Active</option><option>Open</option><option>Blocked</option><option>Regressed</option><option>Verified</option></select></label>
+<button type="reset">Reset filters</button>
+</form>
+<div id="summary"><span role="status" id="count"></span><button type="button" id="expand">Expand all</button></div>
+<div id="results"></div>
+<noscript><a href="completion.html">Open the complete text tracker</a></noscript>
+</main>
+<footer class="wrap">Filters change the visible criteria. Percentages always use the full scope. Open a workstream to see its evidence and remaining work.</footer>
+<script id="dataset" type="application/json">__DATA__</script>
+<script>
+const {rows,phases,version,date}=JSON.parse(document.getElementById('dataset').textContent);
+const get=id=>document.getElementById(id);
+const el=(tag,content='',className='')=>{const x=document.createElement(tag);x.className=className;x.textContent=content;return x};
+const credit=items=>items.reduce((a,b)=>a+b.credit,0);
+const verified=credit(rows);
+get('release').textContent='JMAX '+version+'  /  '+date;
+get('total').textContent=Number((verified*100/rows.length).toFixed(1))+'%';
+get('progress').max=rows.length;get('progress').value=verified;
+get('counter').textContent=verified+' of '+rows.length+' verified · '+(rows.length-verified)+' remaining';
+phases.forEach((phase,i)=>get('phase').add(new Option(phase,i+1)));
+const all=new Map();
+for(const r of rows){let k=r.id[0];if(!all.has(k))all.set(k,[]);all.get(k).push(r)}
+function criterion(r){
+ const item=el('article');item.id=r.id;
+ const link=el('a',r.id,'code');link.href='#'+r.id;
+ const body=el('div');body.append(el('p',r.criterion));
+ if(r.note)body.append(el('p',r.note,'note'));
+ if(r.evidence){
+  const proofs=el('div','','proof');
+  for(const url of r.evidence.split(' ')){
+   const proof=el('a',url.split('/').pop().split('.')[0].replaceAll('-',' '));
+   proof.href=url;proofs.append(proof)
+  }
+  body.append(proofs)
+ }
+ item.append(link,body,el('span',r.state[0].toUpperCase()+r.state.slice(1)+' · '+r.completion,'state '+r.state));
+ return item
+}
+function toggleLabel(){
+ const list=[...document.querySelectorAll('details')];
+ get('expand').disabled=!list.length;
+ get('expand').textContent=list.length&&list.every(x=>x.open)?'Collapse all':'Expand all'
+}
+function draw(){
+ const terms=get('query').value.toLowerCase().replaceAll('gnu octave','octave').trim().split(/\s+/);
+ const status=get('state').value.toLowerCase(), phase=get('phase').value;
+ const view=get('results');view.replaceChildren();let count=0;
+ for(const [id,items] of all){
+  const first=items[0];
+  if(phase&&String(first.phase)!==phase)continue;
+  const visible=items.filter(r=>{
+   const text=[r.id,r.track,r.reference,r.criterion,r.note].join(' ').toLowerCase();
+   return (!status||(status==='remaining'?!r.credit:r.state===status))&&terms.every(s=>s==='r'
+     ? r.reference.split(' · ').includes('R') || /\bR\b/.test(r.criterion)
+     : text.includes(s))
+  });
+  if(!visible.length)continue;
+  count+=visible.length;
+  const box=el('details'), summary=el('summary'), title=el('div');
+  box.open=Boolean(terms[0]||status);
+  box.addEventListener('toggle',toggleLabel);
+  title.append(el('b',first.track),el('small',first.reference));
+  const bar=el('span','','bar');bar.setAttribute('aria-hidden','true');
+  for(const r of items)bar.append(el('i','',r.credit?'done':''));
+  const n=credit(items);
+  summary.append(el('span',id,'code'),title,bar,el('span',n+'/'+items.length,'ratio'),el('span',100*n/items.length+'%','percent'));
+  box.append(summary,...visible.map(criterion));view.append(box)
+ }
+ if(!count){const blank=el('p','No matching criteria. Try another term or reset the filters.');blank.id='empty';view.append(blank)}
+ get('count').textContent=count+' of '+rows.length+' criteria shown';toggleLabel()
+}
+get('filters').oninput=draw;
+get('filters').onsubmit=e=>e.preventDefault();
+get('filters').onreset=()=>queueMicrotask(draw);
+get('expand').onclick=()=>{const open=get('expand').textContent==='Expand all';document.querySelectorAll('details').forEach(x=>x.open=open);toggleLabel()};
+function reveal(){
+ const key=location.hash.slice(1);
+ if(!rows.some(r=>r.id===key))return;
+ if(!get(key)){get('filters').reset();queueMicrotask(reveal);return}
+ const item=get(key);item.parentElement.open=true;item.scrollIntoView({block:'center'})
+}
+draw();reveal();window.addEventListener('hashchange',reveal)
+</script>
+</body></html>

@@ -8,3 +8,5 @@ python3 compare-references.py "$(command -v jmax)"
 ```
 
 The first script runs 60 inverses and 60 solves against Julia. The second runs six datasets through five statistics in R and Octave. It also checks five FFT magnitude spectra and four more linear solves in Octave, then compares 19 selections using [the JMax rank rules](../../docs/src/reference/selection.md). Independent checks stop on the first mismatch. See the [coverage table](../../docs/src/reference/parity.md) for versions and tolerances.
+
+[Development checks](./development) cover typed dispatch in the next compiler revision. They are tracked separately from 0.1.8 results.

@@ -1,8 +1,10 @@
 # JMax completion blueprint
 
+> **0.1.8 loop warning.** Recheck studies that rely on loops inside functions. A four-term range sum returned 1 instead of 10. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
+
 **Scope v1 · 24 workstreams · 120 acceptance criteria**
 
-[View the percentage tracker](./completion.md) · [Open the architecture diagram](../architecture.html) · [Download the tracker](./completion.csv)
+[Filter the dashboard](./dashboard.html) · [View the percentage tracker](./completion.md) · [Open the architecture diagram](../architecture.html) · [Download the tracker](./completion.csv)
 
 A researcher should be able to take a measurement, explore a model, derive a result, check its assumptions and hand another person a study they can run again. A ThermoEdge engineer should be able to use the same tools to decide which design delivers the required signal within a power, cost and deployment budget.
 

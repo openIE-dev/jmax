@@ -1,4 +1,6 @@
 import json
+import csv
+import io
 import tempfile
 import shutil
 import unittest
@@ -13,6 +15,7 @@ class Coverage(unittest.TestCase):
         self.base = Path(tmp.name)/'conformance'
         shutil.copytree(BASE, self.base)
         self.results = self.base/'results.json'
+        self.version = json.loads((self.base/'baseline.json').read_text())["version"]
 
     def change(self, **changes):
         self.results.write_text(json.dumps({**json.loads(self.results.read_text()), **changes}))
@@ -29,7 +32,7 @@ class Coverage(unittest.TestCase):
         self.assertEqual(tally(score(self.base)[2])[0],old-1)
 
     def test_no_claim_without_evidence(self):
-        self.change(X04={"version":"0.1.7","evidence":{}})
+        self.change(X04={"version":self.version,"evidence":{}})
         with self.assertRaises(ValueError):score(self.base)
 
     def test_wrong_release(self):
@@ -37,12 +40,48 @@ class Coverage(unittest.TestCase):
         with self.assertRaises(ValueError):score(self.base)
 
     def test_early_close(self):
-        self.change(X05=json.loads(self.results.read_text())["A01"])
-        with self.assertRaises(ValueError):score(self.base)
+        sample = json.loads(self.results.read_text())["A01"]
+        policy = self.base/'checks.json'
+        policy.write_text(json.dumps({**json.loads(policy.read_text()), "X05":sample["evidence"]}))
+        self.change(X05=sample)
+        with self.assertRaisesRegex(ValueError,"Final acceptance"):score(self.base)
 
     def test_changed_evidence(self):
-        (self.base/'evidence/0.1.7/native.txt').write_text("")
+        (self.base/'evidence'/self.version/'native.txt').write_text("")
         with self.assertRaises(ValueError):score(self.base)
+
+    def test_unrelated_evidence(self):
+        self.change(B01=json.loads(self.results.read_text())["A01"])
+        with self.assertRaisesRegex(ValueError,"Unreviewed evidence"):
+            score(self.base)
+
+    def test_history_is_recomputed(self):
+        old = self.base/'history'/'0.1.7'/'results.json'
+        archived = json.loads(old.read_text())
+        archived["A01"] = {"state":"regressed","reason":"test"}
+        old.write_text(json.dumps(archived))
+        self.assertIn("24/120", render(self.base)["completion.md"])
+
+    def test_history_integrity(self):
+        (self.base/'evidence/0.1.7/native.txt').write_text("partial")
+        with self.assertRaisesRegex(ValueError,"Changed evidence"):
+            render(self.base)
+
+    def test_exports_match(self):
+        files = render(self.base)
+        rows = list(csv.DictReader(io.StringIO(files["completion.csv"])))
+        data = files["dashboard.html"].split('type="application/json">',1)[1].split('</script>',1)[0]
+        dashboard = json.loads(data)
+        self.assertEqual(dashboard["version"], self.version)
+        self.assertEqual(len(rows),120)
+        for record, visible in zip(rows, dashboard["rows"], strict=True):
+            self.assertEqual(record, {k:str(v) for k,v in visible.items()})
+            self.assertEqual(record["completion"],"100%" if record["state"]=="verified" else "0%")
+            self.assertIn(record["criterion"], files["completion.md"])
+
+    def test_reason_cannot_terminate_dashboard_data(self):
+        self.change(F01={"state":"regressed","reason":"</script> updated"})
+        self.assertNotIn("</script> updated",render(self.base)["dashboard.html"])
 
     def test_scope_change(self):
         (self.base/'scope-v1.json').write_text("[]")

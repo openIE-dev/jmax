@@ -1,5 +1,7 @@
 # Scientific computing coverage
 
+> **0.1.8 loop warning.** Recheck studies that rely on loops inside functions. A four-term range sum returned 1 instead of 10. [See the reproductions](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development#loop-regressions-in-018).
+
 [Completion blueprint](./blueprint.md) · [Percentage tracker](./completion.md)
 
 JMax 0.1.8 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.

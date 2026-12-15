@@ -4,6 +4,8 @@ The [blueprint](../docs/src/reference/blueprint.md) defines the scoring policy. 
 
 - `scope-v1.json` fixes 24 workstreams and 120 outcomes. Dependencies describe sequencing, not retroactive credit for upstream tasks.
 - `baseline.json` identifies the release, source revisions and SHA-256 hashes of the evidence files. The files contain selected terminal records from the release run. They are not independently signed attestations.
+- `checks.json` fixes the required log fragments for each reviewed criterion. Approve changes against the actual outcome before collecting results. A passing record borrowed from another criterion cannot substitute for its requirements.
+- `history/` retains previous scorecards, rule sets and release metadata. Generation rechecks their evidence and recomputes gains and losses against the same denominator. The [dashboard](https://openie-dev.github.io/jmax/reference/dashboard.html) embeds the reviewed rows and can be used offline.
 - `results.json` maps verified criteria to required log fragments. Missing criteria are open. Use a state of `active`, `blocked` or `regressed` for incomplete work. Blocked and regressed entries require a reason.
 - Review every acceptance decision. The script checks integrity and required log text. Reviewers must still check that the test exercises the actual named behavior. Evidence links point to the first relevant line of each file. The ledger lists the remaining markers.
 - At a new baseline retain prior evidence directories, collect fresh receipts, change the version and hashes, and revalidate each result. Remove unsupported claims or mark them regressed. Do not transfer pass counts between versions merely because the code looks similar.
@@ -16,5 +18,7 @@ python3 conformance/track.py
 python3 conformance/track.py --check
 python3 conformance/test_track.py
 ```
+
+With Playwright and Chromium installed, run `python3 conformance/check_dashboard.py` against the generated file or append the published dashboard URL. It checks selection, navigation, evidence, stable percentages and mobile layout.
 
 The [reference scripts](../examples/conformance) reproduce the Julia, GNU Octave and R comparisons. Native test records also cover private Rust packages. A passing library test never certifies a full product workflow.

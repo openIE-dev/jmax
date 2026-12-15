@@ -1,0 +1,54 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import json,sys
+path=Path(__file__).resolve().parent.parent/"docs/src/reference/dashboard.html"
+url=sys.argv[1] if len(sys.argv)>1 else path.as_uri()
+with sync_playwright() as tool:
+ browser=tool.chromium.launch()
+ for width in (390,1280):
+  page=browser.new_page(viewport={"width":width,"height":860})
+  errors=[]
+  page.on("pageerror",lambda x:errors.append(x))
+  page.goto(url)
+  data=json.loads(page.locator('#dataset').text_content())
+  n=sum(r["credit"] for r in data["rows"])
+  total=page.locator('#total').inner_text()
+  assert total==f"{n/120:.1%}".replace(".0%","%")
+  assert page.locator('details').count()==24 and page.locator('article').count()==120
+  def check():
+   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
+   assert not errors,errors
+   assert page.locator('#total').inner_text()==total
+  check()
+
+  page.click('#expand')
+  assert page.locator('details[open]').count()==24
+  check()
+  page.click('#expand')
+  assert page.locator('details[open]').count()==0
+  page.select_option('#state','remaining')
+  assert page.locator('article').count()==120-n
+  page.select_option('#phase','1')
+  assert page.locator('article').count()==sum(r["phase"]==1 and not r['credit'] for r in data['rows'])
+  page.fill('#query','nonmatching-phrase-000')
+  assert page.locator('#empty').is_visible()
+  page.click('button[type=reset]')
+  page.fill('#query','B02')
+  assert page.locator('article').count()==1
+  assert page.locator('#B02').is_visible()
+  page.evaluate("location.hash='A01'")
+  page.wait_for_selector('#A01',state='visible')
+  check()
+  page.fill("#query","R")
+  assert 1 < page.locator("details").count() < 24
+  page.fill("#query","GNU Octave")
+  assert page.locator("#B02").is_visible()
+  page.fill('#query','Julia')
+  assert page.locator('details').count()>1
+  check()
+  page.select_option('#state','Verified')
+  assert page.locator('article').count()==page.locator('article .proof').count()>0
+  assert page.locator('article .proof a').first.get_attribute('href').startswith('https://github.com/openIE-dev/jmax/')
+  page.close()
+  print('PASS',width,total,'24 workstreams, 120 criteria, filter invariants, direct links, evidence, no page overflow')
+ browser.close()

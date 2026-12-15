@@ -1,0 +1,5 @@
+fn main() -> float:
+  let i = 0
+  while i < 4:
+    i += 1
+  i

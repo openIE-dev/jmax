@@ -1,6 +1,6 @@
 {
   "A01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "native.txt": [
         "test interpret_function_call ... ok",
@@ -10,8 +10,40 @@
       ]
     }
   },
+  "B01": {
+    "version": "0.1.8",
+    "evidence": {
+      "compare.log": [
+        "PASS Octave selections 19/19 exact values and nested shapes"
+      ],
+      "live-browser.txt": [
+        "Array slicing and bounds recovery PASS 390",
+        "Array slicing and bounds recovery PASS 1350"
+      ],
+      "native.txt": [
+        "test ranges_and_strides_agree_across_science_surfaces ... ok",
+        "test invalid_subscripts_always_fail ... ok",
+        "test edited_bounds_invalidate_cached_values_and_recover_after_errors ... ok"
+      ]
+    }
+  },
+  "B02": {
+    "version": "0.1.8",
+    "evidence": {
+      "compare.log": [
+        "PASS Octave selections 19/19 exact values and nested shapes"
+      ],
+      "live-browser.txt": [
+        "Array slicing and bounds recovery PASS 390",
+        "Array slicing and bounds recovery PASS 1350"
+      ],
+      "native.txt": [
+        "test matrix_selection_drops_only_scalar_axes ... ok"
+      ]
+    }
+  },
   "B03": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "native.txt": [
         "broadcasting_add",
@@ -21,19 +53,19 @@
     }
   },
   "C01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
+      "linux-pack.log": [
+        "PASS 60 inverses and 60 solves"
+      ],
       "native.txt": [
         "invalid_matrix_is_an_error_on_every_surface",
         "inverse_keeps_matrix_shape"
-      ],
-      "linux-pack.log": [
-        "PASS 60 inverses and 60 solves"
       ]
     }
   },
   "C02": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "native.txt": [
         "csr_matvec_matches_dense",
@@ -43,7 +75,7 @@
     }
   },
   "D01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "native.txt": [
         "autodiff::tests::agrees_with_finite_differences",
@@ -53,19 +85,19 @@
     }
   },
   "E01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
-      "native.txt": [
-        "Native notebook and fresh results PASS"
-      ],
       "live-browser.txt": [
         "Table workflow PASS 390",
         "Table workflow PASS 1350"
+      ],
+      "native.txt": [
+        "Native notebook and fresh results PASS"
       ]
     }
   },
   "F01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "compare.log": [
         "PASS R 30/30",
@@ -74,7 +106,7 @@
     }
   },
   "G01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "native.txt": [
         "arima_d1_forecast_continues_linear_trend",
@@ -84,19 +116,19 @@
     }
   },
   "H01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
-      "native.txt": [
-        "polynomial_and_matrix_solve_are_distinct"
-      ],
       "live-browser.txt": [
         "Scientific result and failure recovery PASS 390",
         "Scientific result and failure recovery PASS 1350"
+      ],
+      "native.txt": [
+        "polynomial_and_matrix_solve_are_distinct"
       ]
     }
   },
   "H02": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "native.txt": [
         "by_parts_log_x",
@@ -107,7 +139,7 @@
     }
   },
   "I01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "native.txt": [
         "never_clear_a_denominator_or_hide_a_domain",
@@ -117,7 +149,7 @@
     }
   },
   "J01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "native.txt": [
         "schema_types_scalar_array_and_flag",
@@ -128,7 +160,7 @@
     }
   },
   "K01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "native.txt": [
         "failed_edits_leave_previous_snapshot_intact",
@@ -138,7 +170,7 @@
     }
   },
   "L01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "live-browser.txt": [
         "Notebook edits, fresh run, reorder, stop, export and reload PASS 390",
@@ -147,7 +179,7 @@
     }
   },
   "L02": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "native.txt": [
         "notebook_encodings_preserve_unicode_and_reject_truncation",
@@ -156,7 +188,7 @@
     }
   },
   "M01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "live-browser.txt": [
         "RF plane, sphere rotation, marker, match, solve, CSV and SVG PASS 390",
@@ -165,31 +197,31 @@
     }
   },
   "N01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
-      "native.txt": [
-        "ifft_inverts_fft"
-      ],
       "compare.log": [
         "PASS Octave 39/39"
+      ],
+      "native.txt": [
+        "ifft_inverts_fft"
       ]
     }
   },
   "O01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
-      "native.txt": [
-        "Import and clean replay PASS coupler.ts",
-        "Incomplete record rejected PASS"
-      ],
       "live-browser.txt": [
         "Network notebook, DB angles, 12_21 order, marker and replay PASS 390",
         "Network notebook, DB angles, 12_21 order, marker and replay PASS 1350"
+      ],
+      "native.txt": [
+        "Import and clean replay PASS coupler.ts",
+        "Incomplete record rejected PASS"
       ]
     }
   },
   "O02": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "live-browser.txt": [
         "Line power, tolerance search, CSV, tune rollback, Smith sphere and one-port SOL PASS 390",
@@ -200,7 +232,7 @@
     }
   },
   "O03": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "live-browser.txt": [
         "Two-sided bandwidth export and restoration PASS phase 390",
@@ -215,7 +247,7 @@
     }
   },
   "P01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "native.txt": [
         "Finite differences, SI energy and failed edit rollback PASS 1001 points"
@@ -223,7 +255,7 @@
     }
   },
   "T01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "native.txt": [
         "parallel_spmv_is_deterministic_and_correct",
@@ -234,49 +266,49 @@
     }
   },
   "U01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
-      "native.txt": [
-        "invalid_matrix_is_an_error_on_every_surface",
-        "inverse_keeps_matrix_shape"
-      ],
       "live-browser.txt": [
         "Scientific result and failure recovery PASS 390",
         "Scientific result and failure recovery PASS 1350"
+      ],
+      "native.txt": [
+        "invalid_matrix_is_an_error_on_every_surface",
+        "inverse_keeps_matrix_shape"
       ]
     }
   },
   "V01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "checksums.log": [
-        "jmax-0.1.7-aarch64-apple-darwin.tar.gz: OK",
-        "jmax-0.1.7-aarch64-unknown-linux-gnu.tar.gz: OK",
-        "jmax-0.1.7-universal-macos.pkg: OK",
-        "jmax-0.1.7-x86_64-apple-darwin.tar.gz: OK",
-        "jmax-0.1.7-x86_64-pc-windows-msvc.msi: OK",
-        "jmax-0.1.7-x86_64-pc-windows-msvc.zip: OK",
-        "jmax-0.1.7-x86_64-unknown-linux-gnu.tar.gz: OK",
-        "jmax_0.1.7_amd64.deb: OK",
-        "jmax_0.1.7_arm64.deb: OK"
+        "jmax-0.1.8-aarch64-apple-darwin.tar.gz: OK",
+        "jmax-0.1.8-aarch64-unknown-linux-gnu.tar.gz: OK",
+        "jmax-0.1.8-universal-macos.pkg: OK",
+        "jmax-0.1.8-x86_64-apple-darwin.tar.gz: OK",
+        "jmax-0.1.8-x86_64-pc-windows-msvc.msi: OK",
+        "jmax-0.1.8-x86_64-pc-windows-msvc.zip: OK",
+        "jmax-0.1.8-x86_64-unknown-linux-gnu.tar.gz: OK",
+        "jmax_0.1.8_amd64.deb: OK",
+        "jmax_0.1.8_arm64.deb: OK"
       ],
       "docs-check.log": [
-        "HTML byte matches 18 / 18"
+        "HTML byte matches 22 / 22"
       ],
       "site-check.log": [
         "50 of 50 matched"
       ],
       "tap-check.log": [
         "Syntax OK",
-        "Verified jmax-0.1.7-aarch64-apple-darwin.tar.gz",
-        "Verified jmax-0.1.7-x86_64-apple-darwin.tar.gz",
-        "Verified jmax-0.1.7-aarch64-unknown-linux-gnu.tar.gz",
-        "Verified jmax-0.1.7-x86_64-unknown-linux-gnu.tar.gz"
+        "Verified jmax-0.1.8-aarch64-apple-darwin.tar.gz",
+        "Verified jmax-0.1.8-x86_64-apple-darwin.tar.gz",
+        "Verified jmax-0.1.8-aarch64-unknown-linux-gnu.tar.gz",
+        "Verified jmax-0.1.8-x86_64-unknown-linux-gnu.tar.gz"
       ]
     }
   },
   "W01": {
-    "version": "0.1.7",
+    "version": "0.1.8",
     "evidence": {
       "live-browser.txt": [
         "Tradeoff constraints, Pareto set, refinement and replay PASS 390",
@@ -292,7 +324,12 @@
       ]
     }
   },
-  "B01": {
-    "state": "active"
+  "A02": {
+    "state": "active",
+    "reason": "Typed dispatch passed development checks against Julia and WebAssembly. Release verification is pending."
+  },
+  "A04": {
+    "state": "active",
+    "reason": "Recheck studies using loops inside functions. In 0.1.8 a range sum from 1 through 4 returned 1 instead of 10."
   }
 }

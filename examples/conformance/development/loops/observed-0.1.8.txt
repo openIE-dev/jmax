@@ -1,0 +1,10 @@
+jmax 0.1.8
+counted-fn.jm
+  1
+iterator-fn.jm
+  0.0
+range-fn.jm
+  1
+selection-fn.jm
+error: unsupported operation: unknown function `comprehension`
+error

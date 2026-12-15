@@ -1,0 +1,17 @@
+{
+  "scope": "eb92f72100449726a52b3ec05fce69963357081bfca93705587701be4fedd138",
+  "version": "0.1.7",
+  "tested": "2026-12-14",
+  "rust": "f54df78de662d7ecaaf8a1234b36ac65ef03887a",
+  "web": "663ffb125648e7d1465e25cd1bfa5e834eb802d8",
+  "files": {
+    "checksums.log": "0feaa41defbf9b2b728284cf68e7da874f60ccd328c412d8781cd0846397bfc4",
+    "compare.log": "e996263c4142cbff31d9f6db24e4701197f778530afd663fa4df0d43c2ee4222",
+    "docs-check.log": "048cb2d0046c74f3a8c9bc5ecde01862eee3d9e0c607199f35e9fceee415eec3",
+    "linux-pack.log": "a9bb6bea9173ce661e9fb34bf1ca1cd864bcf8ce56f457a9109634a091b3a15c",
+    "live-browser.txt": "23ce219e3f0e25a79a54e9764eb7f9f44df84c3d00c231eb541d9c3cada3d851",
+    "native.txt": "6124f7da0287e85c43a98887f7f31889e94f524bd1f4a9b18df91093c5c656aa",
+    "site-check.log": "ae8d024eee553339864996f3aa80ab4bf356d711b39da9566bf0974efebd2282",
+    "tap-check.log": "e9ec5ea6eeeb1c7be3273cbcb3ebeed2de0ebe7887bef4104795c2972ea71d60"
+  }
+}

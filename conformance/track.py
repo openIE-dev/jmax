@@ -28,8 +28,13 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def score(base=BASE):
-    plan, meta, results = [load(base / name) for name in ("scope-v1.json", "baseline.json", "results.json")]
+def score(base=BASE, snapshot=None):
+    plan = load(base / "scope-v1.json")
+    folder = snapshot or base
+    meta, results = [load(folder / name) for name in ("baseline.json", "results.json")]
+    if snapshot:
+        require(snapshot.name == meta["version"], "Snapshot version mismatch")
+    rules = load(folder / "checks.json")
     require(meta["scope"] == digest(base / "scope-v1.json"), "Scope changed. Publish a new version with an explicit migration.")
     require([t["id"] for t in plan] == list("ABCDEFGHIJKLMNOPQRSTUVWX"), "Missing track")
     evidence = {}
@@ -51,6 +56,8 @@ def score(base=BASE):
             links = []
             if status == "verified":
                 require(result["version"] == meta["version"], f"Stale result {key}")
+                required = rules.get(key)
+                require(required and required == result["evidence"], f"Unreviewed evidence for {key}")
                 for file, anchors in result["evidence"].items():
                     require(file in evidence and anchors, f"No evidence for {key}")
                     positions = []
@@ -64,7 +71,8 @@ def score(base=BASE):
             elif status in ("blocked", "regressed"):
                 require(result.get("reason"), f"Missing reason {key}")
             rows.append(dict(id=key, phase=t["phase"], track=t["area"], reference=t["reference"],
-                             state=status, credit=int(status=="verified"), criterion=text,
+                             state=status, credit=int(status=="verified"),
+                             completion="100%" if status=="verified" else "0%", criterion=text,
                              evidence=" ".join(links), note=result.get("reason","")))
     require(not results, "Unknown criteria in results")
     return plan, meta, rows
@@ -73,6 +81,30 @@ def score(base=BASE):
 def tally(group):
     n = sum(r["credit"] for r in group)
     return n, len(group), f"{n/len(group):.1%}".replace(".0%", "%")
+
+
+def history(base, current):
+    records = []
+    for path in (base / "history").glob("*/baseline.json"):
+        _, meta, rows = score(base, path.parent)
+        records.append((meta["version"], rows))
+    records.append(current)
+    require(len(records) == len(set(v for v,_ in records)), "Duplicate release")
+    records.sort(key=lambda row: tuple(int(x) for x in row[0].split(".")))
+    require(records[-1][0] == current[0], "Obsolete current baseline")
+    output = ["## Release history", "", "| Release | Verified | Progress | Newly verified | Reopened |",
+              "|---|---:|---:|---|---|"]
+    prior = None
+    for version, rows in records:
+        a,b,percent = tally(rows)
+        ids = {r["id"] for r in rows if r["credit"]}
+        def links(keys):
+            return ", ".join(f"[{k}](#track-{k[0].lower()})" for k in sorted(keys)) or "—"
+        gains = "Baseline" if prior is None else links(ids - prior)
+        losses = "—" if prior is None else links(prior - ids)
+        output.append(f"| [{version}]({REPO}/releases/tag/v{version}) | {a}/{b} | {percent} | {gains} | {losses} |")
+        prior = ids
+    return output
 
 
 def render(base=BASE):
@@ -86,11 +118,14 @@ def render(base=BASE):
     out = [
         "# JMax completion tracker", "",
         f'**{percent} verified** · {n} of {count} criteria · {count-n} remaining · JMax {meta["version"]} · {meta["tested"]}', "",
-        "[Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · "
+        "[Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · "
         f"[Scope and evidence]({root}) · [Reproduce numerical comparisons]({REPO}/tree/main/examples/conformance)", "",
         "Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. "
         "Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. "
         "A library check earns credit only for the library behavior it names.", "",
+        *history(base, (meta["version"], rows)), "",
+        "[Development checks for typed methods](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development) "
+        "remain separate from release credit.", "",
         "## Delivery phases", "", "| Phase | Verified | Progress |", "|---|---:|---:|"
     ]
     for i, name in enumerate(STAGES,1):
@@ -109,9 +144,14 @@ def render(base=BASE):
         for r in group:
             proofs = " ".join(f"[{url.split('/')[-1].split('.')[0]}]({url})" for url in r["evidence"].split())
             state = r["state"].capitalize()
-            sections.append(f'- **{r["id"]} · {state}** — {r["criterion"]} {r["note"]} {proofs}'.rstrip())
+            sections.append(f'- **{r["id"]} · {state} · {r["completion"]}** — {r["criterion"]} {r["note"]} {proofs}'.rstrip())
     out += ["", "## Acceptance criteria", ""] + sections
-    return {"completion.md":"\n".join(out)+"\n", "completion.csv":buf.getvalue()}
+    payload = json.dumps(dict(rows=rows, phases=STAGES, version=meta["version"], date=meta["tested"]),
+                         ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    template = (base / "dashboard.html").read_text()
+    require(template.count("__DATA__") == 1, "Missing dashboard data marker")
+    return {"completion.md":"\n".join(out)+"\n", "completion.csv":buf.getvalue(),
+            "dashboard.html":template.replace("__DATA__",payload)}
 
 
 if __name__ == "__main__":

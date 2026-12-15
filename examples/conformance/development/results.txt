@@ -1,0 +1,15 @@
+Development compiler revision b73ac7516068ff44072615ab68b1d5f9f450e286
+PASS Julia 1.11.9 typed dispatch 72 exact results across two declaration orders, missing and ambiguous calls rejected
+PASS typed method dispatch, missing/ambiguous diagnostics and recovery in WebAssembly, session and notebook
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test nominal_methods_choose_by_all_parameters ... ok
+test nominal_dispatch_rejects_missing_and_ambiguous_matches ... ok
+test nested_structs_and_overloads_preserve_declared_types ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
