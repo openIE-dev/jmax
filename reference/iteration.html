@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-502d2cc1.js";
+            window.path_to_searchindex_js = "../searchindex-c490bdf8.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-66ba242f.js"></script>
@@ -191,9 +191,33 @@ let west = calibrate(1.25, -0.5)
 let east = calibrate(0.75, 0.5)
 [west(2.0),east(2.0),west(8.0),east(8.0)]
 </code></pre>
-<p>The output is <code>[2.0, 2.0, 9.5, 6.5]</code>. The readings agree at input 2 and diverge at input 8. The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/closures">Julia comparison</a> checks 297 cases. The example uses positional real scalar arguments. It requires a newer kernel than the 0.1.31 installers.</p>
+<p>The output is <code>[2.0, 2.0, 9.5, 6.5]</code>. The readings agree at input 2 and diverge at input 8. The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/closures">Julia comparison</a> checks 297 cases. The example uses positional real scalar arguments. It runs in JMax 0.1.32 and the current Studio kernel.</p>
 <h2 id="check-a-precondition-before-trusting-a-result"><a class="header" href="#check-a-precondition-before-trusting-a-result">Check a precondition before trusting a result</a></h2>
-<p>A failed assertion must stop evaluation. Try the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assertions">two-file reproduction</a>. If the negative case returns −4, the installation ignored the condition. Recheck any previous work that relied on it. The second file should return 4. Ordinary assertions here do not establish catchable exceptions or a full call stack.</p>
+<p>An unhandled assertion failure must stop evaluation. Try the <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assertions">two-file reproduction</a>. If the negative case returns −4, the installation ignored the condition. Recheck any previous work that relied on it. The second file should return 4.</p>
+<h2 id="recover-a-failed-calibration"><a class="header" href="#recover-a-failed-calibration">Recover a failed calibration</a></h2>
+<p>Run <a href="https://github.com/openIE-dev/jmax/blob/v0.1.32/examples/conformance/development/exceptions/diagnostics.jm">diagnostics.jm</a> in Studio or JMax 0.1.32. The reading is negative. The trace identifies the failed assertion in <code>validate</code> at line 2, column 3, then the calls from <code>adjust</code> at 6:10 and the script at 8:1. The CLI exits with status 1 and leaves standard output empty.</p>
+<p>Now protect the two writes and try a fresh reading.</p>
+<pre><code class="language-text">fn validate(x: f64) -&gt; f64:
+  assert x &gt; 0.0, "nonpositive power"
+  return x
+
+fn adjust(x: f64) -&gt; f64:
+  return validate(x) * 1.25
+
+let mut readings = [2.0, 4.0]
+let status = try:
+  readings[0] = 99.0
+  readings[1] = adjust(-1.0)
+  1.0
+catch issue:
+  0.0
+
+let retry = adjust(8.0)
+[status, readings[0], readings[1], retry]
+</code></pre>
+<p>The result is <code>[0, 2, 4, 10]</code>. The first write to 99 was tentative. When validation failed, the handler saw the original readings. The last value comes from the independent retry. Change <code>adjust(-1.0)</code> to <code>adjust(2.0)</code> to commit both writes and get <code>[1, 99, 2.5, 10]</code>.</p>
+<p>Use <code>catch:</code> if you don’t need the message. In <code>catch issue:</code> the message is local to the handler. Use <code>raise issue</code> to pass it up, or <code>raise "bad sample"</code> to report a problem. The two branches must have compatible values. Use the protected block as a statement or the whole right side of a binding.</p>
+<p>This covers numeric closures with snapshot captures and direct calls. The trace follows JMax calls. A handler can catch failed assertions, explicit raises and trapped integer division errors. Recursion depth, iteration limits and invalid operations still stop the run. Rollback covers JMax bindings in the protected block. It cannot reverse external effects. These examples do not establish general higher-order dispatch, typed exception hierarchies, shared mutable captures or equivalence to Julia.</p>
 <h2 id="accumulate-measurements"><a class="header" href="#accumulate-measurements">Accumulate measurements</a></h2>
 <p>Save the block below as <code>energy.jm</code>, then run <code>jmax run energy.jm</code>. You can also paste the block into the <a href="https://charlot-lang.dev/playground/">Playground</a> and select numeric evaluation.</p>
 <pre><code class="language-text">let watts = [1.0,2.0,3.0]
