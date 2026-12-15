@@ -1,6 +1,6 @@
 # Neural receiver controls
 
-G05 remains open. These synthetic binary classifiers provide independent floating-point reference results for a future JMax CPU and GPU comparison. The binary target represents successful delivery. The input features model signal margin, supply reserve and channel load.
+For the G05 comparison, see [the packet delivery study](../../../neural/). The binary target represents successful delivery. The input features model signal margin, supply reserve and channel load.
 
 Recreate the four JSON files with Python 3.12, NumPy 2.2.4 and Autograd 1.8.0. Work in a separate directory because the script writes the input and reference files.
 

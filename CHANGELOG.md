@@ -2,6 +2,11 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.28, 2026-12-15
+
+- [Train and calibrate a binary classifier](examples/neural/) from three explicit data splits. Reports include the loss history, gradients, probabilities and reliability bins.
+- Use `--backend gpu` on macOS or x86-64 Linux to run forward and reverse passes on hardware. CPU is the default.
+
 ## 0.1.27, 2026-12-15
 
 - [Forecast seasonal changes](examples/seasonal/) at explicit timestamps, including missing observations and irregular gaps.

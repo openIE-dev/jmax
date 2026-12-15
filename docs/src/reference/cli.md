@@ -4,9 +4,29 @@
 
 Use `jmax --help` to list commands and `jmax <command> --help` for their options.
 
+## Neural classification
+
+How likely is a packet to arrive given signal margin, power reserve and channel load? [Download the study](https://github.com/openIE-dev/jmax/tree/v0.1.28/examples/neural) and run these commands from its directory. Each command writes a new file and prints the same JSON. Use a fresh output name for each run.
+
+```sh
+jmax network input-719.json --out cpu.json
+jmax network input-719.json --backend gpu --out gpu.json
+```
+
+[Open the synthetic study’s calibration report](./calibration.html). To produce your own report, run `python3 report.py cpu.json calibration.html` in the example directory. The standalone HTML includes training loss, raw and calibrated reliability, scores and a table of nonempty bins. The report uses only the Python standard library and requires a new output path.
+
+The CPU path is available on all five native targets. The GPU path ships on macOS and Linux x86-64. It requires a discrete or integrated adapter. Check `execution` for the device name, API and batch count. A missing hardware backend causes an error. A GPU can take longer on this small dataset.
+
+1. Put your feature names in `features` and choose `hidden` tanh units. Each row in `train`, `validation` and `test` contains the features in order and a final label of 0 or 1. Assign disjoint splits before fitting. Normalize using training data only. The program cannot infer whether two rows refer to the same observation.
+2. Supply `weights` as one input weight per feature followed by a bias for each hidden unit. Append one output weight per unit and one output bias. The result uses the same order. Choose `epochs` full-batch updates and a learning `rate`. A reverse-mode program differentiates binary cross-entropy on logits. GPU execution computes each example’s forward and reverse passes in f32. Both paths accumulate in row order, update weights and score in f64.
+3. Choose a grid of positive `temperatures`. JMax divides each validation logit by the candidate temperature and selects the first minimum negative log likelihood. Read `validation_nll` in grid order. The test split stays out of fitting and selection.
+4. Compare `raw` and `calibrated` on the test split. Lower Brier score and negative log likelihood indicate better probability estimates on these rows. Each reliability bin contains the number of predictions, sum of predicted probabilities and number of observed successes. Expected calibration error (ECE) averages the absolute gap between confidence and observed rate, weighted by bin count. The probability 1 belongs to the last bin. Accuracy uses a threshold of 0.5.
+
+The `jmax.network.v1` request accepts up to 8 MiB, 1–64 features and hidden units, 256 parameters, 1–10000 epochs, rates in (0, 100], 1–128 temperatures in [10⁻⁶, 10⁶] and 2–100 bins. Scale features and initial weights to magnitude at most 10000. Each nonempty split allows at most 65536 rows and 4194304 output scalars, counting one logit plus one gradient per parameter per row. Training rows × (epochs + 1) × parameter count must fit within 100 million. This command fits a single hidden layer for a binary target.
+
 ## Seasonal forecasts
 
-How much power will a receiver draw after its logger comes back online? [Download the forecasting study](https://github.com/openIE-dev/jmax/tree/v0.1.27/examples/seasonal). Run the native CLI from the example directory.
+How much power will a receiver draw after its logger comes back online? [Download the forecasting study](https://github.com/openIE-dev/jmax/tree/v0.1.28/examples/seasonal_028). Run the native CLI from the example directory.
 
 ```sh
 jmax forecast window.json --model seasonal --out predictions.json --plot power.svg
@@ -31,7 +51,7 @@ The request may contain up to 100,000 rows and 10,000 future times within 4 MiB.
 
 ## Receiver reliability and power
 
-[Download the model study](https://github.com/openIE-dev/jmax/tree/v0.1.27/examples/models_027). From that directory, run the native CLI twice to produce a JSON file for analysis and a standalone report for review.
+[Download the model study](https://github.com/openIE-dev/jmax/tree/v0.1.28/examples/models_028). From that directory, run the native CLI twice to produce a JSON file for analysis and a standalone report for review.
 
 ```sh
 jmax infer deployment.json > results.json
@@ -62,7 +82,7 @@ Use up to 100,000 trials, prior shapes between 0.25 and 10,000, and between 1 an
 
 ## Statistical inference
 
-Does a receiver redesign save power? [Download the study](https://github.com/openIE-dev/jmax/tree/v0.1.27/examples/inference_027) and run it from the example directory with the native CLI.
+Does a receiver redesign save power? [Download the study](https://github.com/openIE-dev/jmax/tree/v0.1.28/examples/inference_028) and run it from the example directory with the native CLI.
 
 ```sh
 jmax infer paired.json
@@ -95,7 +115,7 @@ One request accepts 1 to 64 named analyses in a regular JSON file up to 4 MiB. S
 
 ## Streaming SQL queries
 
-Download [power.csv](https://github.com/openIE-dev/jmax/blob/v0.1.27/examples/streaming_027/power.csv) and [power.schema.json](https://github.com/openIE-dev/jmax/blob/v0.1.27/examples/streaming_027/power.schema.json) to the same directory. Find readings of at least 8.25 mW from stations other than 003.
+Download [power.csv](https://github.com/openIE-dev/jmax/blob/v0.1.28/examples/streaming_028/power.csv) and [power.schema.json](https://github.com/openIE-dev/jmax/blob/v0.1.28/examples/streaming_028/power.schema.json) to the same directory. Find readings of at least 8.25 mW from stations other than 003.
 
 ```sh
 jmax query power.csv selected.csv --sql "SELECT seq, station, mw AS power FROM power WHERE mw >= 8.25 AND station <> '003'"
@@ -119,7 +139,7 @@ Use `query` for a single [typed CSV](#typed-table-conversion) with its companion
 
 ## Scientific datasets
 
-Keep the axes of a receiver sweep intact while moving it between tools. Download [receiver.json](https://github.com/openIE-dev/jmax/blob/v0.1.27/examples/datasets_027/receiver.json). Each of the three frequencies has a power reading for two receivers and one time slot.
+Keep the axes of a receiver sweep intact while moving it between tools. Download [receiver.json](https://github.com/openIE-dev/jmax/blob/v0.1.28/examples/datasets_028/receiver.json). Each of the three frequencies has a power reading for two receivers and one time slot.
 
 ```sh
 jmax dataset receiver.json sweep.mat
@@ -149,7 +169,7 @@ Only array names, logical dimensions and finite binary64 values travel between f
 
 Move a typed table between CSV, JSON, Arrow IPC and Parquet with `jmax transcode`. Keep units, nested records and missing measurements together.
 
-Download [readings.json](https://github.com/openIE-dev/jmax/blob/v0.1.27/examples/exchange_027/readings.json) and run these commands in a new directory.
+Download [readings.json](https://github.com/openIE-dev/jmax/blob/v0.1.28/examples/exchange_028/readings.json) and run these commands in a new directory.
 
 ```sh
 jmax transcode readings.json sample.parquet
@@ -177,7 +197,7 @@ The native command accepts regular files up to 32 MiB, 100,000 rows, 256 fields 
 
 Unsupported inputs include Arrow streams, dictionary-typed Arrow fields, timestamps, decimals, maps, unsigned integers and nonfinite numbers. Use `jmax convert` for unit arithmetic. Transcoding preserves the unit label and leaves the measurement unchanged.
 
-[Reproduce the comparison with PyArrow](https://github.com/openIE-dev/jmax/tree/v0.1.27/examples/exchange_027).
+[Reproduce the comparison with PyArrow](https://github.com/openIE-dev/jmax/tree/v0.1.28/examples/exchange_028).
 
 ## Studio and notebooks
 
