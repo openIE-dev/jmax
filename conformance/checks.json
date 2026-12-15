@@ -954,6 +954,33 @@
       "13f703de977f883438acf1ff1eb7fa4335969d96747dad2084b2a2cda325fce5"
     ]
   },
+  "S01": {
+    "packages-0.1.0.json": [
+      "\"linux-x86_64\":",
+      "\"linux-aarch64\":",
+      "\"windows-x86_64\":"
+    ],
+    "packages-0.1.0.log": [
+      "PASS semver backtracking",
+      "OFFLINE x86_64 lo 4 304.0",
+      "OFFLINE aarch64 lo 4 304.0",
+      "GLIBC_2.39 missing, no output"
+    ]
+  },
+  "S02": {
+    "packages-0.1.0.json": [
+      "\"registry\":",
+      "\"policy\":"
+    ],
+    "packages-0.1.0.log": [
+      "SIGNATURE panel@1.0.0.jmx",
+      "REJECT lock dependency conflict",
+      "REJECT run revoked package",
+      "PASS revoked upgrade blocked",
+      "REJECT lock invalid package signature",
+      "REJECT rollback revoked package"
+    ]
+  },
   "T01": {
     "native.txt": [
       "parallel_spmv_is_deterministic_and_correct",

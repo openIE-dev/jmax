@@ -1,0 +1,297 @@
+Rust ae6e02e78a126395ace7d1104a30ef40af683d9e
+Public 6ca0ba75f81d50900a248694fcb17de9a2e969a8
+https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.1.0
+pkg-v0.1.0
+31922affbe954f42300fa5b7ef3d739a2746e2feeedb175c371e4b1ee0fdd97d  examples/packages/.gitattributes
+ce276e00655e4c7c05295ce02bd8d0f1f580a984b7d46d808070970b3cc0906d  examples/packages/.gitignore
+2a60526c22909aa718f9d4cb709cb6ea869d80fb61bac381f0827aa2b6ae8433  examples/packages/README.md
+13790c270710218e15378bd88f6c2eb159d59e5e8cb197bd9d015edc675cc149  examples/packages/canopy/JMax.json
+de7e16c32610b7724331a063468bc8d8974981e73177d24f6c479ad2e6c932df  examples/packages/canopy/main.jm
+c5ab9417e4c637b04e92a59810b71c1bcfe499bfece2a5bdc5013f38a8a17819  examples/packages/catalog/public.hex
+fdf36115954ca7c59c322e8b64406f3db4ab5a471a20cc64e3056b5f13ec53eb  examples/packages/catalog/registry/inverter@1.0.0.jmx
+8b075a16cccc9292305878115f5785ca3ea12339189a2f2590f8670b1fe95924  examples/packages/catalog/registry/inverter@1.1.0.jmx
+af42b6f9211ee8d2d14a9b0370a3d84ad6180b9da68c8dc0ae46049c0c3d1fe5  examples/packages/catalog/registry/inverter@1.2.0.jmx
+0f93046d71af8a774646a211248ddfe3d73d756276b13a509e177591632a988e  examples/packages/catalog/registry/inverter@1.3.0.jmx
+c6bdd52800e20892421048515439ad1d9ce8f7f852446805f48546e09077e3fb  examples/packages/catalog/registry/panel@1.0.0.jmx
+317571d2444e6912a6f351c92a3167a6249ce1473667b15e391bfe566477cdf1  examples/packages/catalog/registry/panel@1.1.0.jmx
+58c13eb87d32d3f3509dc2d78ece6db139533091f0fcaac82f6c5da61f8514a7  examples/packages/catalog/registry/power@1.0.0.jmx
+9327d0298c763ed354c9ea52dc37fa37a6a1bf0f1aa0778f039bcabd98918bc0  examples/packages/catalog/registry/power@1.1.0.jmx
+316bc98e8cfb7ca830cf616115d3d36ea46454a09572c6624f44e04332d29b24  examples/packages/catalog/registry/power@2.0.0.jmx
+cab6f9fc8b49e14d2153c47ded14d8a9cbe59fe52c18daaf4c4fffca27eaffca  examples/packages/catalog/trust.json
+2270c784310869d15717f2331f07a57620b5e693e745363ab396f981720f54c4  examples/packages/check.py
+6aa39690f4156211bf656d970a77d145e369fc10bf95c38501a32cda88d59322  examples/packages/offline.sh
+b33dde27f6418d4a2203780855ba5bd9ce927e4b6d18d09df3d05fe70215781b  examples/packages/publish.py
+74e03de7c8fabb4c8eedcb39f7a9d04614121122932abf13dba4dde1c2d84f04  examples/packages/sources/inverter-1.0.0/JMax.json
+cf8d0c7e62d90420763359282a90e4d8bb40a95ea764329ad8165de3e0702ce9  examples/packages/sources/inverter-1.0.0/lib.jm
+467ce3e3cc870f0488587a7e967c5ef89e9baf84dbb0dca32d720b61057163ee  examples/packages/sources/inverter-1.1.0/JMax.json
+ea795fadbf15e0aaf4a0afad932eb24a1046e7144a18acbdae46bb4a7222ce0f  examples/packages/sources/inverter-1.1.0/lib.jm
+0e94062151f6dc6312a1b02471602e56f2810f51167d746883422f4aaa9eddac  examples/packages/sources/inverter-1.2.0/JMax.json
+8874780f19aa339077a4ee9f9198d577aacc287ca8eec6618cb87924bbf9da30  examples/packages/sources/inverter-1.2.0/lib.jm
+79a95fae1298d591fd53f24107955f3a705d3df214561530da4c098bef7da430  examples/packages/sources/inverter-1.3.0/JMax.json
+66c3438330b20f7b9203a7cd455022e4a9a6e5b6702062092063a72b66bf651d  examples/packages/sources/inverter-1.3.0/lib.jm
+589f322f3166ffc050c3000bad83313a3097c982453e4f99a5cfa877e6b88f1f  examples/packages/sources/panel-1.0.0/JMax.json
+227d0a3799783eb2149b99476bda9c7f5c515a26013f09591ad96e3e957f6d9f  examples/packages/sources/panel-1.0.0/lib.jm
+928e862740297cf3c08d2f2fb2ff9474c9f3a2ee05d2b3f662836e827b1092cb  examples/packages/sources/panel-1.1.0/JMax.json
+227d0a3799783eb2149b99476bda9c7f5c515a26013f09591ad96e3e957f6d9f  examples/packages/sources/panel-1.1.0/lib.jm
+f6b9b1f517cfa9902b94821e310de4eedf1dbca7d99714ebc27ae2480cb2bb9e  examples/packages/sources/power-1.0.0/JMax.json
+783e6b75aaddb56ad6dbd841981b96649e0daf093a4a7a7b0572507d6c1c34bc  examples/packages/sources/power-1.0.0/lib.jm
+64311b981ab4442aa21b0c264aff995801b574f49db1950b4e27f9d03e629181  examples/packages/sources/power-1.1.0/JMax.json
+783e6b75aaddb56ad6dbd841981b96649e0daf093a4a7a7b0572507d6c1c34bc  examples/packages/sources/power-1.1.0/lib.jm
+55089fd698ddafb7061ed4a149e29a96d60a3cd213f3b9e7261cfa0898463a00  examples/packages/sources/power-2.0.0/JMax.json
+783e6b75aaddb56ad6dbd841981b96649e0daf093a4a7a7b0572507d6c1c34bc  examples/packages/sources/power-2.0.0/lib.jm
+54f6966995de2db36e6df716db814965b5fa4496ef6ce46814f6598e21911cbe  examples/packages/verify_catalog.py
+Checksums 9c0e437d9d95181585738140a40247cfc58936efedd2d9ed32613c3421b0f520
+ARCHIVE jmax-pkg-0.1.0-linux-aarch64.tar.gz 9f407edb2dba1af08a405203fa81f98f2c279df56946614c9a4ab1b50352c2dd 42 90fd1d8ba157232a150c64b550ae73aba1018e2ea67f03cccf777b9b9b281992
+ARCHIVE jmax-pkg-0.1.0-linux-x86_64.tar.gz 11add528be5df7d2ad40d06a1736f89b073e6fee5d196ff3eaae49ab40ab7863 42 928d3523e23de585d2979fcecad055f9673b952607051bfc8792067e411985ff
+ARCHIVE jmax-pkg-0.1.0-macos-aarch64.tar.gz b60512008cd36ed3866597d329fcd58d848acafa09bbe79e79f2a6010a105d27 42 be83d4dcf613a17a1be966fccd49c80dcdff68509d4e9ddd5601204db2170349
+ARCHIVE jmax-pkg-0.1.0-macos-x86_64.tar.gz 11de5c27567bdba0840272dec160c5717bc5b8c6deb5f325a193c474b53b029a 42 0ec3e8ef097144823289a14518837573e2a5243eef35d7471d23cb41140b02f8
+ARCHIVE jmax-pkg-0.1.0-windows-x86_64.zip 3d75d4e00542a6cbe798f256da8dced9998bcef4ecdcc918e0c5d7df3fa83291 42 5714c0b096a177f0cdff58cc547facc25b3a9fd01bd5a3317c9e270fa403961c
+OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+SIGNATURE inverter@1.0.0.jmx fdf36115954ca7c59c322e8b64406f3db4ab5a471a20cc64e3056b5f13ec53eb
+SIGNATURE inverter@1.1.0.jmx 8b075a16cccc9292305878115f5785ca3ea12339189a2f2590f8670b1fe95924
+SIGNATURE inverter@1.2.0.jmx af42b6f9211ee8d2d14a9b0370a3d84ad6180b9da68c8dc0ae46049c0c3d1fe5
+SIGNATURE inverter@1.3.0.jmx 0f93046d71af8a774646a211248ddfe3d73d756276b13a509e177591632a988e
+SIGNATURE panel@1.0.0.jmx c6bdd52800e20892421048515439ad1d9ce8f7f852446805f48546e09077e3fb
+SIGNATURE panel@1.1.0.jmx 317571d2444e6912a6f351c92a3167a6249ce1473667b15e391bfe566477cdf1
+SIGNATURE power@1.0.0.jmx 58c13eb87d32d3f3509dc2d78ece6db139533091f0fcaac82f6c5da61f8514a7
+SIGNATURE power@1.1.0.jmx 9327d0298c763ed354c9ea52dc37fa37a6a1bf0f1aa0778f039bcabd98918bc0
+SIGNATURE power@2.0.0.jmx 316bc98e8cfb7ca830cf616115d3d36ea46454a09572c6624f44e04332d29b24
+linux test tests::cycles_and_unreachable_packages ... ok
+linux test tests::names_cannot_control_storage_or_shadow_main ... ok
+linux test tests::policy_duplicate_key_and_ambiguous_digest_rejected ... ok
+linux test tests::writer_exclusion ... ok
+linux test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+arm test tests::names_cannot_control_storage_or_shadow_main ... ok
+arm test tests::writer_exclusion ... ok
+arm test tests::cycles_and_unreachable_packages ... ok
+arm test tests::policy_duplicate_key_and_ambiguous_digest_rejected ... ok
+arm test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+RUNTIME linux-aarch64 jmax-0.1.16-aarch64-unknown-linux-gnu.tar.gz c1f3f3364fead50894ee3ac98c98d6206d7289bbc1fa081c8ee3550dcc82ebaf f462724de9b204d6755751bc9c622d1bcd377f6855085aefe0d77fe1adf40bdd
+linux-aarch64 published inverter@1.0.0.jmx e26135affb5372fb4cebbdc487b66b4ff5e713c8f2a93ca407c82801134445c6
+linux-aarch64 published inverter@1.1.0.jmx dd0370c189a09b37cc257718ab1976bb12624cc47847d3cb3afacda98d9e70f5
+linux-aarch64 published inverter@1.2.0.jmx df27de2df694d9097ea7a20eefeba8da28828cbf8ebf8fe0515f36e119872967
+linux-aarch64 published inverter@1.3.0.jmx fbb98a2ad3d674a632552b7121afc0a8d52e0e46e0ad684ae59f9df878f38513
+linux-aarch64 published panel@1.0.0.jmx bc993a55398395030e95cad630e51d3b41181d477a83d9a13b8ba4d2941e3862
+linux-aarch64 published panel@1.1.0.jmx cfba44b882a69c56cf1b09a7680556be15f3206f71476d685fd4616bda4b42ab
+linux-aarch64 published power@1.0.0.jmx 2793dd102fd462ff20bc94e60e5ddb1f0af1da784e4540b56bea94c94bd2b911
+linux-aarch64 published power@1.1.0.jmx d9a69f755cba8a2f88b5430722ac541534ecfef8ace72784081e410099b8e26d
+linux-aarch64 published power@2.0.0.jmx 2249f5d0eefba263984d7ee6beef4aeb30fde36ad7b5800c151f374655d84602
+linux-aarch64 COMPANION jmax-pkg 0.1.0 90fd1d8ba157232a150c64b550ae73aba1018e2ea67f03cccf777b9b9b281992
+linux-aarch64 ENGINE jmax 0.1.16 f462724de9b204d6755751bc9c622d1bcd377f6855085aefe0d77fe1adf40bdd
+linux-aarch64 WATTS 288 b2a914240ec3ce55f883354b094555f0a9665529080ca1e25a08623bb4dff562
+linux-aarch64 WATTS 304 70b31c4fae9e7c96d1165dca5e25155f2f26645403e24baa40d1f15cdb6fa5ae
+linux-aarch64 PASS upgrade 288 to 304 W and idempotent resolution
+linux-aarch64 REJECT lock dependency conflict
+linux-aarch64 REJECT lock incompatible platform
+linux-aarch64 REJECT lock incompatible platform or runtime
+linux-aarch64 PASS conflict, unsupported target and runtime leave both locks intact
+linux-aarch64 REJECT run revoked package
+linux-aarch64 REJECT bundle revoked package
+linux-aarch64 WATTS 288 b2a914240ec3ce55f883354b094555f0a9665529080ca1e25a08623bb4dff562
+linux-aarch64 REJECT rollback revoked package
+linux-aarch64 PASS revoked upgrade blocked, previous lock restored, revoked rollback blocked
+linux-aarch64 REJECT verify revoked publisher key
+linux-aarch64 REJECT run untrusted publisher
+linux-aarch64 REJECT lock invalid package signature
+linux-aarch64 REJECT publish destination already exists
+linux-aarch64 REJECT lock untrusted publisher
+linux-aarch64 PASS publisher scopes, key revocation, signature and immutable version
+linux-aarch64 REJECT run project changed
+linux-aarch64 REJECT verify lock metadata mismatch
+linux-aarch64 REJECT run runtime hash
+linux-aarch64 REJECT run package hash mismatch
+linux-aarch64 WATTS 288 b2a914240ec3ce55f883354b094555f0a9665529080ca1e25a08623bb4dff562
+linux-aarch64 PASS edited source, lock, engine and stored package rejected before run
+linux-aarch64 PASS semver backtracking, shared transitive package and platform filtering
+linux-aarch64 REJECT restore bundle hash mismatch
+linux-aarch64 REJECT restore revoked package
+linux-aarch64 REJECT restore restore needs a new directory
+linux-aarch64 PASS deterministic bundle, rejected wrong digest, revoked dependency and existing destination
+linux-aarch64 verified 3 packages linux-aarch64 b8f2f49e4280da3132beb051e6081bfc8217030f867dd53a3f93469c4b36d814
+linux-aarch64 RESTORED 304.0 0c76577b728904ba613f58e4ba1beef7c2e928f540ed01ec72490be304402694 e3dee24247a98be807109d59cc32ed000c8a7725c83c9ee897036150aa3bec1d
+linux-aarch64 IMAGE debian:bookworm sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+linux-aarch64 REJECT debian:bookworm aarch64 GLIBC_2.39 missing, no output
+linux-aarch64 IMAGE debian:trixie sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+linux-aarch64 verified 3 packages linux-aarch64 b8f2f49e4280da3132beb051e6081bfc8217030f867dd53a3f93469c4b36d814
+linux-aarch64 OFFLINE aarch64 lo 4 304.0 0c76577b728904ba613f58e4ba1beef7c2e928f540ed01ec72490be304402694 e3dee24247a98be807109d59cc32ed000c8a7725c83c9ee897036150aa3bec1d
+linux-aarch64 IMAGE ubuntu:24.04 sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+linux-aarch64 verified 3 packages linux-aarch64 b8f2f49e4280da3132beb051e6081bfc8217030f867dd53a3f93469c4b36d814
+linux-aarch64 OFFLINE aarch64 lo 4 304.0 0c76577b728904ba613f58e4ba1beef7c2e928f540ed01ec72490be304402694 e3dee24247a98be807109d59cc32ed000c8a7725c83c9ee897036150aa3bec1d
+RUNTIME linux-x86_64 jmax-0.1.16-x86_64-unknown-linux-gnu.tar.gz 91ca059cb182339c5901d403fc4aa8770f497e0add2086b84f7422d3559a67fa d5bbde76f271f16d4e18d5a8f11aa6888a9624503efe85df11c0cd01c8469676
+linux-x86_64 published inverter@1.0.0.jmx 7e89195e1a0e87367203f3030a895f3040d1be30a3a6ad32acb186c68820b091
+linux-x86_64 published inverter@1.1.0.jmx eace93727328ce4e8a2abeaa9eb3f3008b18f12ca4e80eeb5106da592d91d3a7
+linux-x86_64 published inverter@1.2.0.jmx e9d8a88f123dcddf012cc14036e89a6f634fa9df063c81e99e643ef6a5b88ccb
+linux-x86_64 published inverter@1.3.0.jmx 3e0fac5b773b520650bd5920d2d736ee3320c71df1a58679d95b4bde0e505807
+linux-x86_64 published panel@1.0.0.jmx f5f30404685c17dc19bde4c92304e8bf3988af66fa22579b9b5bed975beb6f31
+linux-x86_64 published panel@1.1.0.jmx 27c5437aab5ccd27bbea6921a7a945038633f693c73a3ea48297bbaa374e622b
+linux-x86_64 published power@1.0.0.jmx c72dd099530506126affdda470d05bd0c0e8b7f48095e4967d742f24d9f08667
+linux-x86_64 published power@1.1.0.jmx 771dcf5fbc5630af5e54de76df749c929a1b29ad871b2e8ae1aff2d6813a11e4
+linux-x86_64 published power@2.0.0.jmx ec4d59a8406677c85c103020f5c2b7825fdf55b678501e38f2366b8aee194f73
+linux-x86_64 COMPANION jmax-pkg 0.1.0 928d3523e23de585d2979fcecad055f9673b952607051bfc8792067e411985ff
+linux-x86_64 ENGINE jmax 0.1.16 d5bbde76f271f16d4e18d5a8f11aa6888a9624503efe85df11c0cd01c8469676
+linux-x86_64 WATTS 288 427547ee610b56b7a59fc044b5d1bd222cc46f0a87796efb728f3f5731ed98a6
+linux-x86_64 WATTS 304 5724f1d199504951fa01e97f3cb3342f6d5f3de88aa985ad8fb10bf827b049b7
+linux-x86_64 PASS upgrade 288 to 304 W and idempotent resolution
+linux-x86_64 REJECT lock dependency conflict
+linux-x86_64 REJECT lock incompatible platform
+linux-x86_64 REJECT lock incompatible platform or runtime
+linux-x86_64 PASS conflict, unsupported target and runtime leave both locks intact
+linux-x86_64 REJECT run revoked package
+linux-x86_64 REJECT bundle revoked package
+linux-x86_64 WATTS 288 427547ee610b56b7a59fc044b5d1bd222cc46f0a87796efb728f3f5731ed98a6
+linux-x86_64 REJECT rollback revoked package
+linux-x86_64 PASS revoked upgrade blocked, previous lock restored, revoked rollback blocked
+linux-x86_64 REJECT verify revoked publisher key
+linux-x86_64 REJECT run untrusted publisher
+linux-x86_64 REJECT lock invalid package signature
+linux-x86_64 REJECT publish destination already exists
+linux-x86_64 REJECT lock untrusted publisher
+linux-x86_64 PASS publisher scopes, key revocation, signature and immutable version
+linux-x86_64 REJECT run project changed
+linux-x86_64 REJECT verify lock metadata mismatch
+linux-x86_64 REJECT run runtime hash
+linux-x86_64 REJECT run package hash mismatch
+linux-x86_64 WATTS 288 427547ee610b56b7a59fc044b5d1bd222cc46f0a87796efb728f3f5731ed98a6
+linux-x86_64 PASS edited source, lock, engine and stored package rejected before run
+linux-x86_64 PASS semver backtracking, shared transitive package and platform filtering
+linux-x86_64 REJECT restore bundle hash mismatch
+linux-x86_64 REJECT restore revoked package
+linux-x86_64 REJECT restore restore needs a new directory
+linux-x86_64 PASS deterministic bundle, rejected wrong digest, revoked dependency and existing destination
+linux-x86_64 verified 3 packages linux-x86_64 b8f2f49e4280da3132beb051e6081bfc8217030f867dd53a3f93469c4b36d814
+linux-x86_64 RESTORED 304.0 7a792871cf0705699f67bbcdd7135cf0f1324fa9c33983b3b14ed36af1a2cd76 9a3a65e7c10a5e2b9a73946c218fbaa6f77dcf098d5add79f50c2c880d1d14de
+linux-x86_64 IMAGE debian:bookworm sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+linux-x86_64 verified 3 packages linux-x86_64 b8f2f49e4280da3132beb051e6081bfc8217030f867dd53a3f93469c4b36d814
+linux-x86_64 OFFLINE x86_64 lo 4 304.0 7a792871cf0705699f67bbcdd7135cf0f1324fa9c33983b3b14ed36af1a2cd76 9a3a65e7c10a5e2b9a73946c218fbaa6f77dcf098d5add79f50c2c880d1d14de
+linux-x86_64 IMAGE debian:trixie sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+linux-x86_64 verified 3 packages linux-x86_64 b8f2f49e4280da3132beb051e6081bfc8217030f867dd53a3f93469c4b36d814
+linux-x86_64 OFFLINE x86_64 lo 4 304.0 7a792871cf0705699f67bbcdd7135cf0f1324fa9c33983b3b14ed36af1a2cd76 9a3a65e7c10a5e2b9a73946c218fbaa6f77dcf098d5add79f50c2c880d1d14de
+RUNTIME macos-aarch64 jmax-0.1.16-aarch64-apple-darwin.tar.gz 791a47b2b258e3c65f20497e36ab97f81c01a550169f2c05858d75784308d094 4d0dd61238cb3475ba68353fc580f1a4d073e926e9a99af898c6b2fe0017e574
+macos-aarch64 published inverter@1.0.0.jmx 2697783e78eda927234622fdb924a076d464621516f1a4d197b983861bda4a59
+macos-aarch64 published inverter@1.1.0.jmx 339eb4052c89b1ccb2b09f0dff3c2b6b54766f53306ee63c82a875d365810f65
+macos-aarch64 published inverter@1.2.0.jmx 7a619166f945b134ba9933a3dfb588c90b77b66127b632480cfbc4166782b4f3
+macos-aarch64 published inverter@1.3.0.jmx ea06786e1f5ce28c7117479269946e184a09798acf60ceea67ec0f6a7d88e0f1
+macos-aarch64 published panel@1.0.0.jmx f27c44caf77b8f93164fa335e539fa5a1c31a192e67593e40b806073a2710492
+macos-aarch64 published panel@1.1.0.jmx 0c0cfd343fe16353c558242f665e8757270e6838de3a1402092c93df5b1a6a74
+macos-aarch64 published power@1.0.0.jmx 5d298e1209f01cc27764664ee86755b46fd0dd61b307977f05b326c522cc172a
+macos-aarch64 published power@1.1.0.jmx c982b91eac526521b49f074871339d7053839ac11fe111bd3322563544cedbab
+macos-aarch64 published power@2.0.0.jmx ba966d35c732455be68782162c4e5a6d63a205dc87d745d3ebcbdf2752e59c8f
+macos-aarch64 COMPANION jmax-pkg 0.1.0 be83d4dcf613a17a1be966fccd49c80dcdff68509d4e9ddd5601204db2170349
+macos-aarch64 ENGINE jmax 0.1.16 4d0dd61238cb3475ba68353fc580f1a4d073e926e9a99af898c6b2fe0017e574
+macos-aarch64 WATTS 288 3ddcedeb531f8b8ab6631e20e179f8915765032a67627ab3f29429c5203a7213
+macos-aarch64 WATTS 304 2d8d9f6a62dcdbb55b7e9de5f3b81e455a2d94f13f1479ebd713d7e9e9a2210f
+macos-aarch64 PASS upgrade 288 to 304 W and idempotent resolution
+macos-aarch64 REJECT lock dependency conflict
+macos-aarch64 REJECT lock incompatible platform
+macos-aarch64 REJECT lock incompatible platform or runtime
+macos-aarch64 PASS conflict, unsupported target and runtime leave both locks intact
+macos-aarch64 REJECT run revoked package
+macos-aarch64 REJECT bundle revoked package
+macos-aarch64 WATTS 288 3ddcedeb531f8b8ab6631e20e179f8915765032a67627ab3f29429c5203a7213
+macos-aarch64 REJECT rollback revoked package
+macos-aarch64 PASS revoked upgrade blocked, previous lock restored, revoked rollback blocked
+macos-aarch64 REJECT verify revoked publisher key
+macos-aarch64 REJECT run untrusted publisher
+macos-aarch64 REJECT lock invalid package signature
+macos-aarch64 REJECT publish destination already exists
+macos-aarch64 REJECT lock untrusted publisher
+macos-aarch64 PASS publisher scopes, key revocation, signature and immutable version
+macos-aarch64 REJECT run project changed
+macos-aarch64 REJECT verify lock metadata mismatch
+macos-aarch64 REJECT run runtime hash
+macos-aarch64 REJECT run package hash mismatch
+macos-aarch64 WATTS 288 3ddcedeb531f8b8ab6631e20e179f8915765032a67627ab3f29429c5203a7213
+macos-aarch64 PASS edited source, lock, engine and stored package rejected before run
+macos-aarch64 PASS semver backtracking, shared transitive package and platform filtering
+macos-aarch64 REJECT restore bundle hash mismatch
+macos-aarch64 REJECT restore revoked package
+macos-aarch64 REJECT restore restore needs a new directory
+macos-aarch64 PASS deterministic bundle, rejected wrong digest, revoked dependency and existing destination
+macos-aarch64 verified 3 packages macos-aarch64 b8f2f49e4280da3132beb051e6081bfc8217030f867dd53a3f93469c4b36d814
+macos-aarch64 RESTORED 304.0 a762f23715d8a406b2ca5ce8e16184c086d9ab84e0f9875644aa080c912229a4 ab5f08658d0b3c67aa49ecc450498b8a6cf0eca58cbfd0bb5a145234dbe52425
+RUNTIME macos-x86_64 jmax-0.1.16-x86_64-apple-darwin.tar.gz 58af09b4053e676d7df8013f777b1a0fa919d3689269bad0aff518aa3a5ea461 01d9079ead5cc8e8d473e63aa58e36a79b4bf4509162f21715c24b3d07dd86c1
+macos-x86_64 published inverter@1.0.0.jmx 122598039a56f402878e2d714eb2d204bfdb5aee3fccea4a0f6f08258f388660
+macos-x86_64 published inverter@1.1.0.jmx 8072ce3c1a3a62a4a2947bb04bd92341869ea4bbd792e5a28f4c2c809872e12a
+macos-x86_64 published inverter@1.2.0.jmx a32cc33468fa2e5820c4609d8c67cc6e1a048bebda4f670239de77f6a383e699
+macos-x86_64 published inverter@1.3.0.jmx 1dc00e46a98a508b46b59dc95a6af172ad35b647da9c0782235b5e4ea8ba4f54
+macos-x86_64 published panel@1.0.0.jmx cfbdea27faa50002dcf4a3cacd781e04b0fd643de5d479a53c92369bdcc9fc0b
+macos-x86_64 published panel@1.1.0.jmx 9190fdea88c2d772fe7be43a789cdf8aff49154ed7c936d1588545512d72c484
+macos-x86_64 published power@1.0.0.jmx 36a19ed3fb75a5f163370711c9c6e8955bb6b0bea1cfdb4563319a48f3370ed5
+macos-x86_64 published power@1.1.0.jmx e50ec93c8e057fe82f9c086314223be26696d1a04bafe20a1c1e02f295f6c78e
+macos-x86_64 published power@2.0.0.jmx 81e4835fe91ab5a45198677286147e77b9a9eb331f9c05dc245a1d13ad5ed07b
+macos-x86_64 COMPANION jmax-pkg 0.1.0 0ec3e8ef097144823289a14518837573e2a5243eef35d7471d23cb41140b02f8
+macos-x86_64 ENGINE jmax 0.1.16 01d9079ead5cc8e8d473e63aa58e36a79b4bf4509162f21715c24b3d07dd86c1
+macos-x86_64 WATTS 288 332ec8d7b0c245d05def33bdb55b882d5fcca77bda3979ee3534c76549ab7718
+macos-x86_64 WATTS 304 7b0c51c06279b148bbdc36d3137719379d8d90211f455f5b83a3e986eba30421
+macos-x86_64 PASS upgrade 288 to 304 W and idempotent resolution
+macos-x86_64 REJECT lock dependency conflict
+macos-x86_64 REJECT lock incompatible platform
+macos-x86_64 REJECT lock incompatible platform or runtime
+macos-x86_64 PASS conflict, unsupported target and runtime leave both locks intact
+macos-x86_64 REJECT run revoked package
+macos-x86_64 REJECT bundle revoked package
+macos-x86_64 WATTS 288 332ec8d7b0c245d05def33bdb55b882d5fcca77bda3979ee3534c76549ab7718
+macos-x86_64 REJECT rollback revoked package
+macos-x86_64 PASS revoked upgrade blocked, previous lock restored, revoked rollback blocked
+macos-x86_64 REJECT verify revoked publisher key
+macos-x86_64 REJECT run untrusted publisher
+macos-x86_64 REJECT lock invalid package signature
+macos-x86_64 REJECT publish destination already exists
+macos-x86_64 REJECT lock untrusted publisher
+macos-x86_64 PASS publisher scopes, key revocation, signature and immutable version
+macos-x86_64 REJECT run project changed
+macos-x86_64 REJECT verify lock metadata mismatch
+macos-x86_64 REJECT run runtime hash
+macos-x86_64 REJECT run package hash mismatch
+macos-x86_64 WATTS 288 332ec8d7b0c245d05def33bdb55b882d5fcca77bda3979ee3534c76549ab7718
+macos-x86_64 PASS edited source, lock, engine and stored package rejected before run
+macos-x86_64 PASS semver backtracking, shared transitive package and platform filtering
+macos-x86_64 REJECT restore bundle hash mismatch
+macos-x86_64 REJECT restore revoked package
+macos-x86_64 REJECT restore restore needs a new directory
+macos-x86_64 PASS deterministic bundle, rejected wrong digest, revoked dependency and existing destination
+macos-x86_64 verified 3 packages macos-x86_64 b8f2f49e4280da3132beb051e6081bfc8217030f867dd53a3f93469c4b36d814
+macos-x86_64 RESTORED 304.0 39c11303727136020fc66de01481cf47623bc42b96a9c37745c909e7395f1885 d52a1ef9dd2c4a821a44cd789b0a7ac717e9a8577491412458a27f792ac2a06b
+RUNTIME windows-x86_64 jmax-0.1.16-x86_64-pc-windows-msvc.zip 786340179e67ea95a3d4be6c55aa97581dcbf22525fcdc4b5c49c050ba7b94b7 56fcbaf71aaca3e10fbc1d5cb1f4b8ccc6688c4c7519561f7003baae55a66709
+windows-x86_64 published inverter@1.0.0.jmx 9f1acdb3419627ffa1cc868d180c5f644974dd23f694687072f7ff40c09755cc
+windows-x86_64 published inverter@1.1.0.jmx 6308d21eaa4570081cc3fac998c79d44d3af6a7fdaf88c9b8e8a7d02c7c9cb9f
+windows-x86_64 published inverter@1.2.0.jmx e0284dda3b909eabcd67a07a4440a54147dd89a00c46dd014f7e4e7ccc0b5aa0
+windows-x86_64 published inverter@1.3.0.jmx 7f773112b3ce0996f5ce7903c7723aa0b8a1591c81a4ea1cf0bfc4d5d6273eff
+windows-x86_64 published panel@1.0.0.jmx ec226be5a47ffee02df87d98178e21268585ae9db267d133a6ae370a314dfb90
+windows-x86_64 published panel@1.1.0.jmx f26fc443222816ae0680b7a236559c2aecc50f69c789017e12b928c8040b99b9
+windows-x86_64 published power@1.0.0.jmx c6a32e0eefa69176a75e803c49fbdc8d319385a7c3adb1a0c265dfbcd5f689ea
+windows-x86_64 published power@1.1.0.jmx 71c1305e300dffed7879c092de800a5b1ce43314be4a73dbc9c933aee2f24a64
+windows-x86_64 published power@2.0.0.jmx 27b97b0d6603f76cdc547d3e7c7adbbf25bcbe631e5b0ef9fa4e6d08b4bd4fbc
+windows-x86_64 COMPANION jmax-pkg 0.1.0 5714c0b096a177f0cdff58cc547facc25b3a9fd01bd5a3317c9e270fa403961c
+windows-x86_64 ENGINE jmax 0.1.16 56fcbaf71aaca3e10fbc1d5cb1f4b8ccc6688c4c7519561f7003baae55a66709
+windows-x86_64 WATTS 288 86a7b1f4766d07090284a1aaedf5e3ad32d2f0b62c95f361e3b3c1a8f96d37f9
+windows-x86_64 WATTS 304 9f16c90b9ddff953ba6f6057da655971850706c94182dd5504da401ddc572542
+windows-x86_64 PASS upgrade 288 to 304 W and idempotent resolution
+windows-x86_64 REJECT lock dependency conflict
+windows-x86_64 REJECT lock incompatible platform
+windows-x86_64 REJECT lock incompatible platform or runtime
+windows-x86_64 PASS conflict, unsupported target and runtime leave both locks intact
+windows-x86_64 REJECT run revoked package
+windows-x86_64 REJECT bundle revoked package
+windows-x86_64 WATTS 288 86a7b1f4766d07090284a1aaedf5e3ad32d2f0b62c95f361e3b3c1a8f96d37f9
+windows-x86_64 REJECT rollback revoked package
+windows-x86_64 PASS revoked upgrade blocked, previous lock restored, revoked rollback blocked
+windows-x86_64 REJECT verify revoked publisher key
+windows-x86_64 REJECT run untrusted publisher
+windows-x86_64 REJECT lock invalid package signature
+windows-x86_64 REJECT publish destination already exists
+windows-x86_64 REJECT lock untrusted publisher
+windows-x86_64 PASS publisher scopes, key revocation, signature and immutable version
+windows-x86_64 REJECT run project changed
+windows-x86_64 REJECT verify lock metadata mismatch
+windows-x86_64 REJECT run runtime hash
+windows-x86_64 REJECT run package hash mismatch
+windows-x86_64 WATTS 288 86a7b1f4766d07090284a1aaedf5e3ad32d2f0b62c95f361e3b3c1a8f96d37f9
+windows-x86_64 PASS edited source, lock, engine and stored package rejected before run
+windows-x86_64 PASS semver backtracking, shared transitive package and platform filtering
+windows-x86_64 REJECT restore bundle hash mismatch
+windows-x86_64 REJECT restore revoked package
+windows-x86_64 REJECT restore restore needs a new directory
+windows-x86_64 PASS deterministic bundle, rejected wrong digest, revoked dependency and existing destination
+windows-x86_64 verified 3 packages windows-x86_64 b8f2f49e4280da3132beb051e6081bfc8217030f867dd53a3f93469c4b36d814
+windows-x86_64 RESTORED 304.0 93be2916faa58be48bb813585a1f98ad88e1b9caf1795d8eb39d32d503192526 8850a6cc24a5a45bf227679962cee14a39944533ccbaeef173ec43a4c27d7032

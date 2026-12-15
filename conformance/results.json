@@ -1129,6 +1129,39 @@
       ]
     }
   },
+  "S01": {
+    "version": "0.1.16",
+    "evidence": {
+      "packages-0.1.0.json": [
+        "\"linux-x86_64\":",
+        "\"linux-aarch64\":",
+        "\"windows-x86_64\":"
+      ],
+      "packages-0.1.0.log": [
+        "PASS semver backtracking",
+        "OFFLINE x86_64 lo 4 304.0",
+        "OFFLINE aarch64 lo 4 304.0",
+        "GLIBC_2.39 missing, no output"
+      ]
+    }
+  },
+  "S02": {
+    "version": "0.1.16",
+    "evidence": {
+      "packages-0.1.0.json": [
+        "\"registry\":",
+        "\"policy\":"
+      ],
+      "packages-0.1.0.log": [
+        "SIGNATURE panel@1.0.0.jmx",
+        "REJECT lock dependency conflict",
+        "REJECT run revoked package",
+        "PASS revoked upgrade blocked",
+        "REJECT lock invalid package signature",
+        "REJECT rollback revoked package"
+      ]
+    }
+  },
   "T01": {
     "version": "0.1.16",
     "evidence": {

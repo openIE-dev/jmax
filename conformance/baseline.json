@@ -101,11 +101,15 @@
     "verify.log": "4a8926c000297b0965a23c1cba504c2d4a1bbdd6f6c81bdac0a7cb1a3177a8ec",
     "wasm-result.log": "2568064dde767e7c76041198fbaf186ef0e5afb459aabf763ceae5ef18fece78",
     "web-3f0dc0601167.txt": "d0d3832c683f606da7d57c2b808cd1b14ff2fc45109ea6165c9c84816bed976c",
-    "web-browser.txt": "2e5432ebd19e83175e9907d23c18f89ec3ef6dd36b1869f9b9074c7ebdf0980d"
+    "web-browser.txt": "2e5432ebd19e83175e9907d23c18f89ec3ef6dd36b1869f9b9074c7ebdf0980d",
+    "packages-0.1.0.json": "91df7f1ae1ad7d0c7bb844db0caa7ec000b788632c73558f445e500c31c991e6",
+    "packages-0.1.0.log": "c6698d8cbe1f4ae8da673c1a20b435d343891bef08e376b204f7fd6d1ee79f40"
   },
   "iq_rust": "b0ee1726ad78268a8e6de835c594f2738f9f404c",
   "diagram_rust": "b0ee1726ad78268a8e6de835c594f2738f9f404c",
   "hybrid_rust": "b0ee1726ad78268a8e6de835c594f2738f9f404c",
   "project_rust": "b0ee1726ad78268a8e6de835c594f2738f9f404c",
-  "learn_rust": "b0ee1726ad78268a8e6de835c594f2738f9f404c"
+  "learn_rust": "b0ee1726ad78268a8e6de835c594f2738f9f404c",
+  "package_rust": "ae6e02e78a126395ace7d1104a30ef40af683d9e",
+  "package_release": "6ca0ba75f81d50900a248694fcb17de9a2e969a8"
 }

@@ -75,6 +75,15 @@ with sync_playwright() as tool:
    assert set(anchors.all_inner_texts())=={"Fits and predictions","Independent comparisons",
                                            "Candidate tests","Production tests","Deployed files"}
    check()
+  for key in ('S01', 'S02'):
+   row=next(r for r in data["rows"] if r["id"]==key)
+   if row["credit"]:
+    page.fill("#query",key)
+    article=page.locator("#"+key)
+    assert article.is_visible()
+    assert set(article.locator(".proof a").all_inner_texts())=={"Package locks and bundles","Platform and signature checks"}
+    assert article.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
+    check()
   page.fill("#query","GNU Octave")
   assert page.locator("#B02").is_visible()
   page.fill('#query','Julia')

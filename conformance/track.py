@@ -735,6 +735,102 @@ def validate_controller(evidence, meta):
         require(len(binaries)==2, "Identical executable across architectures")
 
 
+def validate_packages(evidence, meta):
+    """Check one signed catalog against five engines and cold Linux restores."""
+    import re
+    data = json.loads("\n".join(evidence['packages-0.1.0.json']))
+    lines = evidence['packages-0.1.0.log']
+    targets = ('linux-aarch64', 'linux-x86_64', 'macos-aarch64', 'macos-x86_64', 'windows-x86_64')
+    expected = {'panel':'1.0.0', 'inverter':'1.1.0', 'power':'1.1.0'}
+    def sha(text):
+        return hashlib.sha256(text.encode()).hexdigest()
+    def canonical(value):
+        return json.dumps(value, ensure_ascii=False, separators=(',', ':'))
+    require(data['rust'] == meta['package_rust'] and data['release'] == meta['package_release']
+            and all(re.fullmatch('[a-f0-9]{40}', data[k]) for k in ('rust','release'))
+            and lines[:2] == ['Rust '+data['rust'], 'Public '+data['release']], 'Wrong package revision')
+    require(data['version'] == '0.1.0' and REPO+'/releases/tag/pkg-v0.1.0' in lines, 'Wrong companion')
+    require(set(data['assets']) == set(data['runs']) == set(targets), 'Missing platform')
+    policy = data['policy']
+    key = policy['publishers']['inverter'][0]
+    require(re.fullmatch('[a-f0-9]{64}', key) and policy == dict(schema=1,
+            publishers={n:[key] for n in expected}, revoked_keys=[], revoked_packages=[]), 'Publisher scope')
+    require(f'{sha(key)}  examples/packages/catalog/public.hex' in lines, 'Different publisher')
+    require(len(data['registry']) == 9, 'Incomplete signed catalog')
+    for file, text in data['registry'].items():
+        artifact = json.loads(text)
+        manifest = artifact['payload']['manifest']
+        require(artifact['key'] == key and re.fullmatch('[a-f0-9]{128}', artifact['signature'])
+                and file == f"{manifest['name']}@{manifest['version']}.jmx"
+                and f'SIGNATURE {file} {sha(text)}' in lines
+                and f'{sha(text)}  examples/packages/catalog/registry/{file}' in lines, 'Unsigned package')
+    builds = set()
+    checksums = []
+    for target in targets:
+        asset = data['assets'][target]
+        binary = asset['binary']
+        builds.add(binary)
+        extension = '.zip' if target.startswith('windows') else '.tar.gz'
+        filename = 'jmax-pkg-0.1.0-'+target+extension
+        require(asset['file'] == filename and f"ARCHIVE {filename} {asset['archive']} 42 {binary}" in lines,
+                'Different distributed archive')
+        checksums.append(asset['archive']+'  '+filename+'\n')
+        trace = [s[len(target)+1:] for s in lines if s.startswith(target+' ')]
+        run = data['runs'][target]
+        lock, bundle = json.loads(run['lock']), json.loads(run['bundle'])
+        lsha, bsha = sha(run['lock']), sha(run['bundle'])
+        engine = lock['engine']
+        require(engine['target'] == target and engine['version'] == meta['version']
+                and f"ENGINE jmax {meta['version']} {engine['sha256']}" in trace
+                and any(s.startswith('RUNTIME '+target+' ') and s.endswith(' '+engine['sha256']) for s in lines)
+                and f"COMPANION jmax-pkg 0.1.0 {binary}" in trace, 'Different runtime')
+        require(lock['schema'] == 1 and bundle['lock'] == lock
+                and sha(canonical(bundle['root'])) == lock['root_sha256']
+                and set(lock['packages']) == set(bundle['artifacts']) == set(expected), 'Different bundle')
+        root = bundle['root']
+        require(root['manifest']['dependencies'] == {'inverter':'^1.0','panel':'^1.0'}
+                and target in root['manifest']['targets']
+                and sha(root['source'])+'  examples/packages/canopy/main.jm' in lines, 'Different project')
+        source = ''
+        for name in ('power', 'inverter', 'panel'):
+            version = expected[name]
+            pin = lock['packages'][name]
+            item = bundle['artifacts'][name]
+            text = data['registry'][f'{name}@{version}.jmx']
+            m = item['payload']['manifest']
+            require(canonical(item) == text and pin['version'] == version and pin['publisher'] == key
+                    and pin['sha256'] == sha(text) and m['targets'] == pin['targets'] == list(targets)
+                    and m['jmax'] == pin['jmax'] == '>=0.1.16, <0.2.0'
+                    and pin['dependencies'] == m['dependencies'] == ({} if name=='power' else {'power':'^1'}),
+                    'Package graph changed')
+            source += item['payload']['source']+'\n\n'
+        source += root['source']+'\n'
+        require(f'verified 3 packages {target} {sha(source)}' in trace
+                and f'RESTORED 304.0 {lsha} {bsha}' in trace, 'Restored project mismatch')
+        points = [s.split() for s in trace if s.startswith('WATTS ')]
+        require([p[1] for p in points] == ['288','304','288','288']
+                and points[0] == points[2] == points[3] and points[0][2] != points[1][2],
+                'No exact rollback')
+        require(sum(s.startswith('published ') for s in trace) == 9, 'Incomplete publication')
+        for detail in ('lock dependency conflict','lock incompatible platform','lock incompatible platform or runtime',
+                       'run revoked package','bundle revoked package','rollback revoked package',
+                       'verify revoked publisher key','run untrusted publisher','lock invalid package signature',
+                       'publish destination already exists','lock untrusted publisher','run project changed',
+                       'verify lock metadata mismatch','run runtime hash','run package hash mismatch',
+                       'restore bundle hash mismatch','restore revoked package','restore restore needs a new directory'):
+            require(trace.count('REJECT '+detail) == 1, 'Missing rejection '+detail)
+        if target.startswith('linux'):
+            arch = target.split('-')[1]
+            images = [s.split()[1] for s in trace if re.fullmatch(r'IMAGE [^ ]+ sha256:[a-f0-9]{64}',s)]
+            require(images == ['debian:bookworm','debian:trixie']+(['ubuntu:24.04'] if arch=='aarch64' else []),
+                    'Missing clean image')
+            if arch == 'aarch64':
+                require('REJECT debian:bookworm aarch64 GLIBC_2.39 missing, no output' in trace,
+                        'Missing unsupported runtime test')
+            require(trace.count(f'OFFLINE {arch} lo 4 304.0 {lsha} {bsha}') == 2, 'Offline restore mismatch')
+    require(len(builds) == 5 and 'Checksums '+sha(''.join(checksums)) in lines, 'Missing download verification')
+
+
 def validate_learning(evidence, meta):
     """Reconstruct validation splits and evaluate each fitted model independently."""
     from learning_reference import METHODS, compare, validate
@@ -898,6 +994,8 @@ def score(base=BASE, snapshot=None):
                     validate_project(evidence, meta)
                 if key == "R05":
                     validate_controller(evidence, meta)
+                if key in ("S01","S02"):
+                    validate_packages(evidence, meta)
                 if key == "T02":
                     validate_performance(evidence, meta)
                 if key == "V04":
@@ -978,7 +1076,8 @@ def render(base=BASE):
         out.append(f"| {i} · {name} | {a}/{b} | {p} |")
     out += ["", "## Workstreams", "", "| Area | Reference | Verified | Progress |", "|---|---|---:|---:|"]
     tag = meta["web"][:12]
-    labels = {f"learn-{tag}.json": "Fits and predictions", f"learn-{tag}.log": "Independent comparisons",
+    labels = {"packages-0.1.0.json":"Package locks and bundles", "packages-0.1.0.log":"Platform and signature checks",
+              f"learn-{tag}.json": "Fits and predictions", f"learn-{tag}.log": "Independent comparisons",
               f"web-{tag}.txt": "Candidate tests", f"live-{tag}.txt": "Production tests",
               f"site-{tag}.log": "Deployed files"}
 

@@ -79,6 +79,48 @@ class Coverage(unittest.TestCase):
             with self.subTest(problem=problem), self.assertRaises(ValueError):
                 validate_controller({**files,name:[json.dumps(receipt)],log:logs},meta)
 
+    def test_package_replay(self):
+        from track import validate_packages
+        meta = json.loads((self.base/'baseline.json').read_text())
+        name, log = 'packages-0.1.0.json', 'packages-0.1.0.log'
+        original = {f:(self.base/'evidence'/self.version/f).read_text().splitlines() for f in (name, log)}
+        validate_packages(original, meta)
+        for case in ('key','signature','build','platform','host','lock','dependency','source',
+                     'offline','conflict','revoked','rollback','target','asset','revision'):
+            with self.subTest(case=case):
+                evidence = dict(original)
+                doc = json.loads('\n'.join(original[name]))
+                linux = doc['runs']['linux-aarch64']
+                if case == 'key':
+                    doc['policy']['publishers']['panel'] = []
+                if case == 'signature':
+                    doc['registry']['panel@1.0.0.jmx'] += ' '
+                if case == 'asset':
+                    doc['assets']['macos-aarch64']['archive'] = 'a'*64
+                if case == 'revision':
+                    doc['rust'] = 'a'*40
+                if case == 'platform':
+                    del doc['runs']['windows-x86_64']
+                if case == 'host':
+                    linux['lock'] = doc['runs']['linux-x86_64']['lock']
+                if case == 'lock':
+                    linux['lock'] += ' '
+                if case in ('dependency','source'):
+                    b = json.loads(linux['bundle'])
+                    if case == 'source':
+                        b['root']['source'] += ' '
+                    else:
+                        b['artifacts']['panel']['payload']['manifest']['dependencies']['power'] = '^2'
+                    linux['bundle'] = json.dumps(b)
+                for key, token in [('offline','linux-aarch64 OFFLINE'),('conflict','REJECT lock dependency conflict'),
+                                   ('revoked','REJECT rollback revoked package'),('rollback','WATTS 288'),
+                                   ('target','REJECT debian:bookworm'),('build','ARCHIVE jmax-pkg')]:
+                    if key == case:
+                        evidence[log] = [s for s in original[log] if token not in s]
+                evidence[name] = [json.dumps(doc)]
+                with self.assertRaises(ValueError):
+                    validate_packages(evidence, meta)
+
     def test_learning_replay(self):
         from track import validate_learning
         meta = json.loads((self.base/'baseline.json').read_text())
