@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-3799aefa.js";
+            window.path_to_searchindex_js = "../searchindex-25d2f95a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-ec7f17a1.js"></script>
@@ -183,8 +183,37 @@
                         <h1 id="the-jmax-command-line"><a class="header" href="#the-jmax-command-line">The <code>jmax</code> command line</a></h1>
 <p><a href="./parity.html#numerical-boundaries">Check integration, interpolation, special functions and roots</a> with <code>quad</code>, <code>interp</code>, <code>scalar</code> and <code>root</code>. Use <code>--json</code> for machine-readable values and diagnostics.</p>
 <p>Use <code>jmax --help</code> to list commands and <code>jmax &lt;command&gt; --help</code> for their options.</p>
+<h2 id="statistical-inference"><a class="header" href="#statistical-inference">Statistical inference</a></h2>
+<p>Does a receiver redesign save power? <a href="https://github.com/openIE-dev/jmax/tree/v0.1.25/examples/inference">Download the study</a> and run it from the example directory with the native CLI.</p>
+<pre><code class="language-sh">jmax infer paired.json
+</code></pre>
+<p>The 12 simulated pairs compare the baseline and candidate in milliwatts. The mean saving is 1.25 mW. The paired t interval at 95% runs from −0.237 to 2.737 mW. It includes zero, so this study alone cannot establish a saving. The Welch calculation treats the groups as independent for comparison. Use the paired result when the observations share a measurement condition.</p>
+<p>To run just one test, save this as <code>trial.json</code> and run <code>jmax infer trial.json</code>.</p>
+<pre><code class="language-json">{"schema":"jmax.inference.v1","analyses":{
+  "saving":{"method":"paired_t","x":[10,12,11,13],"y":[8,11,14,10],"level":0.95}
+}}
+</code></pre>
+<p>Results use the same names under <code>results</code> in <code>jmax.inference.result.v1</code>. Differences use x minus y. The tests are two-sided. Confidence levels default to 0.95 and range from 0.5 through 0.999999.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Method</th><th>Inputs and interpretation</th></tr>
+</thead>
+<tbody>
+<tr><td><code>paired_t</code>, <code>welch_t</code></td><td>Supply <code>x</code> and <code>y</code>. The paired effect divides the mean difference by the sample standard deviation of differences. Welch reports pooled Cohen’s d separately from the unequal-variance test.</td></tr>
+<tr><td><code>wilcoxon</code></td><td>Paired <code>x</code> and <code>y</code>. Positive signed rank sum with tied ranks averaged, zero differences dropped and a tie-adjusted normal approximation without continuity correction.</td></tr>
+<tr><td><code>binomial</code></td><td><code>successes</code>, <code>trials</code> and <code>null</code> probability. Exact probability ordering with a Clopper–Pearson interval.</td></tr>
+<tr><td><code>fisher</code></td><td>A 2 × 2 <code>table</code> of counts. Exact conditional test with fixed margins and probability ordering.</td></tr>
+<tr><td><code>pearson</code></td><td><code>observed</code> counts and positive <code>probabilities</code> summing to one. Check <code>small_expected</code> before relying on the chi-square approximation.</td></tr>
+<tr><td><code>adjust</code></td><td>A vector <code>p</code>. Bonferroni, Holm, Benjamini–Hochberg and Benjamini–Yekutieli adjustments preserve input order.</td></tr>
+<tr><td><code>t_power</code></td><td><code>design</code> is <code>paired</code> or <code>two_sample</code>. Use <code>n</code> pairs or <code>n</code> observations per equal-sized group, standardized <code>effect</code> and <code>alpha</code> between 0.000001 and 0.5. Power includes both rejection tails.</td></tr>
+<tr><td><code>bootstrap</code></td><td>Paired <code>x</code> and <code>y</code>, unsigned 64-bit <code>seed</code> and <code>resamples</code>. The percentile interval uses linear interpolation (type 7). Set <code>trace</code> to true for replicate means and flat one-based indices in draw order.</td></tr>
+</tbody>
+</table>
+</div>
+<p>One request accepts 1 to 64 named analyses in a regular JSON file up to 4 MiB. Samples, power design sizes and replicate counts range from 2 to 100,000. Exact tests allow up to 100,000 trials or total counts. Pearson accepts 2 to 1,000 categories. A batch may draw up to ten million indices, including at most 200,000 traced indices. Invalid inputs fail the whole batch. This command runs locally outside MCP.</p>
 <h2 id="streaming-sql-queries"><a class="header" href="#streaming-sql-queries">Streaming SQL queries</a></h2>
-<p>Download <a href="https://github.com/openIE-dev/jmax/blob/v0.1.24/examples/streaming/power.csv">power.csv</a> and <a href="https://github.com/openIE-dev/jmax/blob/v0.1.24/examples/streaming/power.schema.json">power.schema.json</a> to the same directory. Find readings of at least 8.25 mW from stations other than 003.</p>
+<p>Download <a href="https://github.com/openIE-dev/jmax/blob/v0.1.25/examples/streaming_025/power.csv">power.csv</a> and <a href="https://github.com/openIE-dev/jmax/blob/v0.1.25/examples/streaming_025/power.schema.json">power.schema.json</a> to the same directory. Find readings of at least 8.25 mW from stations other than 003.</p>
 <pre><code class="language-sh">jmax query power.csv selected.csv --sql "SELECT seq, station, mw AS power FROM power WHERE mw &gt;= 8.25 AND station &lt;&gt; '003'"
 jmax transcode selected.csv sample.json
 </code></pre>
@@ -209,7 +238,7 @@ jmax transcode selected.csv sample.json
 <li>Both destination paths must be new. JMax stages the output in the destination directory, so leave enough disk space for all matching rows. A malformed tail record cancels the write. The command is local to the native CLI and excluded from MCP.</li>
 </ul>
 <h2 id="scientific-datasets"><a class="header" href="#scientific-datasets">Scientific datasets</a></h2>
-<p>Keep the axes of a receiver sweep intact while moving it between tools. Download <a href="https://github.com/openIE-dev/jmax/blob/v0.1.24/examples/datasets_024/receiver.json">receiver.json</a>. Each of the three frequencies has a power reading for two receivers and one time slot.</p>
+<p>Keep the axes of a receiver sweep intact while moving it between tools. Download <a href="https://github.com/openIE-dev/jmax/blob/v0.1.25/examples/datasets_025/receiver.json">receiver.json</a>. Each of the three frequencies has a power reading for two receivers and one time slot.</p>
 <pre><code class="language-sh">jmax dataset receiver.json sweep.mat
 jmax dataset sweep.mat
 jmax dataset sweep.mat power.nc --array power
@@ -238,7 +267,7 @@ jmax run power.jm
 <p>Only array names, logical dimensions and finite binary64 values travel between formats. Keep units, axis labels and other metadata separately. Use trusted local files up to 32 MiB, 1–128 arrays, ranks 2–16, positive dimensions, at most 262,144 values per array and one million in total. Names start with an ASCII letter and contain up to 63 ASCII letters, digits or underscores. Selection validates the entire input before writing. File conversion is unavailable over MCP.</p>
 <h2 id="typed-table-conversion"><a class="header" href="#typed-table-conversion">Typed table conversion</a></h2>
 <p>Move a typed table between CSV, JSON, Arrow IPC and Parquet with <code>jmax transcode</code>. Keep units, nested records and missing measurements together.</p>
-<p>Download <a href="https://github.com/openIE-dev/jmax/blob/v0.1.24/examples/exchange_024/readings.json">readings.json</a> and run these commands in a new directory.</p>
+<p>Download <a href="https://github.com/openIE-dev/jmax/blob/v0.1.25/examples/exchange_025/readings.json">readings.json</a> and run these commands in a new directory.</p>
 <pre><code class="language-sh">jmax transcode readings.json sample.parquet
 jmax transcode sample.parquet sample.arrow
 jmax transcode sample.arrow sample.csv
@@ -263,7 +292,7 @@ jmax transcode sample.csv recovered.json
 <p>Each field has a unique <code>name</code> among its siblings, a <code>type</code>, a boolean <code>nullable</code> and optional string-to-string <code>metadata</code>. Store a unit such as <code>mW</code> under the key <code>unit</code>. A list has one child field in <code>children</code>. A struct has a nonempty ordered list of children. Use <code>bool</code>, <code>utf8</code>, <code>int32</code>, <code>int64</code> and finite <code>float64</code> for leaves. Use <code>int64</code> for large integer identifiers. Integer literals outside ±2⁵³ are rejected for <code>float64</code>.</p>
 <p>The native command accepts regular files up to 32 MiB, 100,000 rows, 256 fields across 12 levels, and one million value slots. Null struct children still occupy slots. Decoded strings and field names in binary input have a separate 32 MiB budget. Work on trusted local files. This in-memory command is excluded from the MCP tool list.</p>
 <p>Unsupported inputs include Arrow streams, dictionary-typed Arrow fields, timestamps, decimals, maps, unsigned integers and nonfinite numbers. Use <code>jmax convert</code> for unit arithmetic. Transcoding preserves the unit label and leaves the measurement unchanged.</p>
-<p><a href="https://github.com/openIE-dev/jmax/tree/v0.1.24/examples/exchange_024">Reproduce the comparison with PyArrow</a>.</p>
+<p><a href="https://github.com/openIE-dev/jmax/tree/v0.1.25/examples/exchange_025">Reproduce the comparison with PyArrow</a>.</p>
 <h2 id="studio-and-notebooks"><a class="header" href="#studio-and-notebooks">Studio and notebooks</a></h2>
 <p>Export a notebook from the <a href="https://charlot-lang.dev/notebook/">browser editor</a> and save it as <code>study.jmnb</code>. A Studio sweep project (<code>.jmx</code>) opens in <a href="https://charlot-lang.dev/studio/">Studio</a>. Choose a notebook export for the native runner.</p>
 <pre><code class="language-sh">jmax notebook study.jmnb --json
