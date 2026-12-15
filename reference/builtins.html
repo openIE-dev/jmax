@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a699d57e.js";
+            window.path_to_searchindex_js = "../searchindex-fa96e7f3.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-a41ae0dc.js"></script>
+        <script src="../toc-ddacc9bd.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -198,7 +198,7 @@ the CLI, and the Rust library. This page mirrors
 <tr><td><code>svd(A)</code></td><td>Singular values via eigendecomposition of A’A.</td></tr>
 <tr><td><code>qr(A)</code></td><td>QR decomposition via Gram-Schmidt.</td></tr>
 <tr><td><code>cholesky(A)</code></td><td>Cholesky decomposition. A must be symmetric positive definite.</td></tr>
-<tr><td><code>inv(A)</code></td><td>Matrix inverse via Gauss-Jordan elimination.</td></tr>
+<tr><td><code>inv(A)</code></td><td>Matrix inverse. Singular or rectangular inputs produce an error.</td></tr>
 <tr><td><code>det(A)</code></td><td>Determinant via LU decomposition.</td></tr>
 <tr><td><code>trace(A)</code></td><td>Sum of diagonal elements.</td></tr>
 <tr><td><code>rank(A)</code></td><td>Matrix rank via SVD.</td></tr>
@@ -217,7 +217,9 @@ the CLI, and the Rust library. This page mirrors
 <tr><th>Signature</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr><td><code>mean(data)</code></td><td>Arithmetic mean.</td></tr>
+<tr><td><code>sum(data)</code></td><td>Compensated sum of the entries.</td></tr>
+<tr><td><code>prod(data)</code></td><td>Product of the entries.</td></tr>
+<tr><td><code>mean(data)</code></td><td>Arithmetic mean with compensated summation.</td></tr>
 <tr><td><code>std(data)</code></td><td>Standard deviation (sample).</td></tr>
 <tr><td><code>var(data)</code></td><td>Variance (sample).</td></tr>
 <tr><td><code>median(data)</code></td><td>Median value.</td></tr>
@@ -372,7 +374,7 @@ the CLI, and the Rust library. This page mirrors
 <tr><td><code>integrate(f, x)</code></td><td>Rule-based symbolic integration (linearity, power rule, standard functions).</td></tr>
 <tr><td><code>expand(e)</code></td><td>Distribute products and expand integer powers of sums.</td></tr>
 <tr><td><code>simplify(e)</code></td><td>Canonical simplification via equality-saturation (e-graph).</td></tr>
-<tr><td><code>solve(expr, x)</code></td><td>Solve polynomial equations exactly (linear, quadratic).</td></tr>
+<tr><td><code>solve(expr, x)</code></td><td>Linear and quadratic polynomials. See <a href="./parity.html">real versus symbolic results</a>.</td></tr>
 <tr><td><code>grad(f, point)</code></td><td>Gradient by reverse-mode automatic differentiation.</td></tr>
 <tr><td><code>hessian(f, point)</code></td><td>Full Hessian by second-order AD.</td></tr>
 </tbody>
