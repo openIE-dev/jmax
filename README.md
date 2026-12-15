@@ -1,5 +1,7 @@
 # JMax
 
+[Trace a radio power budget in Studio](https://charlot-lang.dev/studio/?example=debug). Choose **Debug** and set `watts > 1.0` on line 4. [Inspect the 39 J draw, step through the callers and fix a failed assertion](examples/conformance/development/debugger/).
+
 [Check a power budget in JMax Notebook](https://charlot-lang.dev/notebook/?example=proof). The nominal 5.25 J reserve can fall to −1.942 J within the stated input limits. [Replay the Lean proofs and edit tests](examples/conformance/development/certified/).
 
 [Run seeded notebooks in parallel](examples/conformance/development/parallel/). Build the Rust companion to checkpoint, cancel and resume a batch, including transfer to a second machine.

@@ -12,6 +12,12 @@
 
 JMax targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
 
+## Inspect a radio power budget
+
+[Open the script](https://charlot-lang.dev/studio/?example=debug) and choose **Debug**. Select line 4, enter `watts > 1.0` under **Breakpoints**, add `watts * seconds` under **Watches**, then choose **Continue**. The first call uses 24 J and the second uses 39 J. Select the caller in **Call stack** to find the 36 J budget. Step out and over to see the 3 J shortfall.
+
+Studio records one deterministic script in a separate worker. It compares the result or error with a fresh run before showing the trace. **Back** and **Restart** move through recorded steps. **Edit line** selects the statement in the editor for a fresh run. The 15-second worker limit, 2,048-step trace limit and compact previews make this suitable for small reproductions. [Trigger an assertion and replay the browser test](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger).
+
 ## Verify a notebook calculation
 
 Open the [power budget](https://charlot-lang.dev/notebook/?example=proof) and select **Run fresh**. Expand **reserve** in **Proofs and bounds**. The radio and auxiliary load use 32.25 J at their nominal settings, leaving 5.25 J. At the allowed high load and longest duration they use 37.942 J. The budget may be as low as 36 J, so the design can fall short by 1.942 J.

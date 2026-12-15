@@ -1,0 +1,32 @@
+{
+  "width": 1350,
+  "steps": "Step 1 / 17",
+  "hit": {
+    "seconds": 30,
+    "watts": 1.3
+  },
+  "stack": [
+    "consumeLine 4",
+    "reserveLine 8",
+    "scriptLine 15"
+  ],
+  "watch": "39",
+  "caller": {
+    "budget": 36,
+    "seconds": 30,
+    "watts": 1.3
+  },
+  "script": {
+    "budget": 36,
+    "duration": 30,
+    "normal": 12
+  },
+  "remaining": -3,
+  "result": "Finished · result [12,-3]",
+  "fault": "Runtime failure · last step at line 3 · Assertion failed in consume at 3:3 · Window must be positive\n  called from reserve at 8:14\n  called from script at 14:14",
+  "failed": {
+    "seconds": 0,
+    "watts": 0.8
+  },
+  "recovered": "Finished · result [12,-3]"
+}

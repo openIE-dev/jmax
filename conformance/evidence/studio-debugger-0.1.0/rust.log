@@ -1,0 +1,8 @@
+test result: ok. 51 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test debug::tests::loop_and_branch ... ok
+test debug::tests::recover ... ok
+test debug::tests::recursion ... ok
+test debug::tests::nested_calls_and_bindings ... ok
+test debug::tests::bounded ... ok
+test result: ok. 101 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out

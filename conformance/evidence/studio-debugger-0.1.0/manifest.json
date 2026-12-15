@@ -1,0 +1,23 @@
+{
+  "criteria": [
+    "K03"
+  ],
+  "evidence": {
+    "candidate.log": "e38fc322ba804c6155df9d972a518d8d6da95bd3e00bbdead389b938777a3f91",
+    "debug-1350.json": "aa8dcbe3a84a26b561046c3b0ac2c6e24e992e63c049930ce90a21220b8c1ded",
+    "debug-390.json": "25d77fc3d29502ba2a0579e5a7b218dcc32128f2c138ec36c6aa76c04da64719",
+    "debug-assets.log": "16bfd87eef7e5d9a8a42253ffa4f05463c6298e91a1e31298ecca96105a20d1b",
+    "live.log": "e38fc322ba804c6155df9d972a518d8d6da95bd3e00bbdead389b938777a3f91",
+    "replay.log": "e38fc322ba804c6155df9d972a518d8d6da95bd3e00bbdead389b938777a3f91",
+    "rust.log": "bf761484a00179e350848c32d3b3d4df82d0a09d0f37ff3694cc1aeffb2c884f"
+  },
+  "example": {
+    "README.md": "3104602d8dbf4da3aac37a2c6deb12af65b8e3abd3bd5bc93c1b90b2035a8ae6",
+    "debug.mjs": "706a001f452b862ec7306929f314853bcfd356a2ff35bf299f2eb3a948699393",
+    "reserve.jm": "d60da0daca73fa23334c423f6d59f85060a5d6f08dac7bac56eb778da92e066b",
+    "run.mjs": "422273b9fa5a86a40233eeff76cf29cb2d78798ecd74c455851167ddfe582fe3"
+  },
+  "rust": "1f89f75061b9154efa5f5ebfb69a58d061a27cd5",
+  "tested": "2026-12-15",
+  "web": "0b00e4ac175e5fa1c43bc8789db24ed66923a1e1"
+}

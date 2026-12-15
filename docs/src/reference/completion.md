@@ -1,12 +1,12 @@
 # JMax completion tracker
 
-**80% verified** · 96 of 120 criteria · 24 remaining · 2026-12-15
+**80.8% verified** · 97 of 120 criteria · 23 remaining · 2026-12-15
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
 Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.
 
-1 workflow passed on 0.1.33. 11 additional workflows passed in Studio. 2 workflows passed with Rust companions. 82 retain earlier evidence and await a new run. Each workflow counts once.
+1 workflow passed on 0.1.33. 12 additional workflows passed in Studio. 2 workflows passed with Rust companions. 82 retain earlier evidence and await a new run. Each workflow counts once.
 
 ## Release history
 
@@ -59,15 +59,16 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [studio-8bb7870b10e5](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-8bb7870b10e5) · Studio only | 94/120 | 78.3% | [K05](#track-k) | — |
 | [batch-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/batch-0.1.0) · Rust companion | 95/120 | 79.2% | [T04](#track-t) | — |
 | [certify-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/certify-0.1.0) · Rust companion | 96/120 | 80% | [I04](#track-i) | — |
+| [studio-debugger-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-debugger-0.1.0) · Studio only | 97/120 | 80.8% | [K03](#track-k) | — |
 
-[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · [Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · [Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · [Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · [Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · [Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
+[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · [Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · [Debug a radio budget](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger) · [Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · [Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · [Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · [Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
 ## Delivery phases
 
 | Phase | Verified | Progress |
 |---|---:|---:|
 | 1 · Foundations | 19/25 | 76% |
-| 2 · Scientific workflows | 45/50 | 90% |
+| 2 · Scientific workflows | 46/50 | 92% |
 | 3 · Extension and scale | 26/30 | 86.7% |
 | 4 · Customer studies | 6/10 | 60% |
 | 5 · Independent acceptance | 0/5 | 0% |
@@ -86,7 +87,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [H · Computer algebra](#track-h) | Mathematica · Octave | 4/5 | 80% |
 | [I · Proof and reasoning](#track-i) | Lean · Aeneas · Charon | 5/5 | 100% |
 | [J · AI scientific assistant](#track-j) | MCP · JMax | 5/5 | 100% |
-| [K · Studio and debugging](#track-k) | MATLAB · Julia · RStudio | 4/5 | 80% |
+| [K · Studio and debugging](#track-k) | MATLAB · Julia · RStudio | 5/5 | 100% |
 | [L · Notebooks and reports](#track-l) | Mathematica · Jupyter · Quarto | 4/5 | 80% |
 | [M · Visualization](#track-m) | Makie · MATLAB · ggplot2 | 5/5 | 100% |
 | [N · Signals and communications](#track-n) | MATLAB · Octave | 5/5 | 100% |
@@ -226,13 +227,13 @@ Phase 3 · Inputs from [I](#track-i), [E](#track-e) · [All workstreams](#workst
 
 <a id="track-k"></a>
 
-### K · Studio and debugging — 80%
+### K · Studio and debugging — 100%
 
 Phase 2 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 
 - **K01 · Verified · 100%** — Check failed edits preserve prior state, independent branches agree with fresh runs and changed dependencies invalidate cached results. Verified on 0.1.31. [native.txt](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/native.txt#L1057)
 - **K02 · Verified · 100%** — Run completion, type hints, help, rename, jump to definition and diagnostics on a multi-file project with Unicode paths. Verified on studio-542f8c5e94e9. Studio only. Nested Unicode paths, signature completion, help, jump, safe function rename and diagnostics. [Editor manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project.json) [Compiler replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-kernel.log) [Candidate checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-candidate.log) [Live editor](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-live.log) [Study replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-replay.log) [Kernel regressions](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-regressions.log) [Storage faults](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-storage.log) [Deployed assets](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-site.log)
-- **K03 · Open · 0%** — Step through functions with conditional breakpoints, call stack, watches and variable inspection. Recover from a runtime failure.
+- **K03 · Verified · 100%** — Step through functions with conditional breakpoints, call stack, watches and variable inspection. Recover from a runtime failure. Verified on studio-debugger-0.1.0. Studio recorded single-file debugger. Conditional stop at the second call, three frames, 39 J watch, runtime failure and source recovery at two screen sizes. No live process control. [Debugger manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-debugger-0.1.0/manifest.json) [Phone trace](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-debugger-0.1.0/debug-390.json) [Desktop trace](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-debugger-0.1.0/debug-1350.json) [Debugger candidate](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-debugger-0.1.0/candidate.log) [Production run](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-debugger-0.1.0/live.log) [Isolated replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-debugger-0.1.0/replay.log) [Rust trace tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-debugger-0.1.0/rust.log) [Deployed debugger](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-debugger-0.1.0/debug-assets.log)
 - **K04 · Verified · 100%** — Profile time, allocations, energy provenance and graph hotspots per cell with an exportable comparison. Verified on 0.1.16. [Cell measurements](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/profile-8530533018db.json#L9) [Kernel and trace checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/profile-8530533018db.log#L15) [Candidate tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/web-8530533018db.txt#L18) [Production tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/live-8530533018db.txt#L18) [Deployed files](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/site-8530533018db.log#L34)
 - **K05 · Verified · 100%** — Verify keyboard-only editing, screen reader labels, high contrast, zoom, small screens, offline restore and crash recovery. Verified on studio-8bb7870b10e5. Studio only. Chromium keyboard workflow, accessibility tree, contrast, zoom, three sizes, offline execution and renderer crash recovery. Spoken feedback remains untested. [Access manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-8bb7870b10e5/access.json) [Candidate checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-8bb7870b10e5/access-candidate.log) [Live checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-8bb7870b10e5/access-live.log) [Isolated replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-8bb7870b10e5/access-replay.log) [Site fingerprints](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-8bb7870b10e5/access-site.log) [Accessibility and cache results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-8bb7870b10e5/access-results.json)
 

@@ -1185,6 +1185,7 @@ def history(base, current, partial=()):
 def render(base=BASE):
     plan, meta, baseline = score(base)
     rows = [r.copy() for r in baseline]
+    import debugger_evidence as debugger
     study_labels = {}
     partial = []
     coverage = ""
@@ -1366,6 +1367,16 @@ def render(base=BASE):
                    evidence=" ".join(f"{root}/{name}" for name in proofs.LABELS))
         origins["I04"] = proofs.ID
         partial.append((proofs.ID, [r.copy() for r in rows], 1))
+        record = debugger.check(base, load, digest)
+        date = max(date, record["tested"])
+        root = f"{REPO}/blob/main/conformance/evidence/{debugger.ID}"
+        row = next(r for r in rows if r["id"] == "K03")
+        require(row["state"] == "open", "Conflicting Studio debugger")
+        row.update(credit=1, completion="100%", state="verified",
+                   note="Studio recorded single-file debugger. Conditional stop at the second call, three frames, 39 J watch, runtime failure and source recovery at two screen sizes. No live process control.",
+                   evidence=" ".join(f"{root}/{name}" for name in debugger.LABELS))
+        origins["K03"] = debugger.ID
+        partial.append((debugger.ID, [r.copy() for r in rows], 1))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
@@ -1396,6 +1407,7 @@ def render(base=BASE):
         *history(base, (meta["version"], baseline), partial), "",
         "[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · "
         "[Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · "
+        "[Debug a radio budget](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger) · "
         "[Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · "
         "[Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · "
         "[Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · "
@@ -1427,6 +1439,8 @@ def render(base=BASE):
 
     def proof_link(url):
         file = url.rsplit("/", 1)[-1].split("#", 1)[0]
+        if f"/{debugger.ID}/" in url:
+            return f"[{debugger.LABELS[file]}]({url})"
         return f"[{labels.get(file, file)}]({url})"
 
     sections = []
