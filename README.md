@@ -4,6 +4,8 @@
 
 [Search the compatibility inventory](https://openie-dev.github.io/jmax/reference/inventory.html) for supported forms, outstanding differences and reproducible inputs. **Recheck 0.1.33 calculations that used clamp.** The notebook and browser kernel returned 1 for `clamp(8,1,4)`. The corrected builds return 4. [Inspect the evidence](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/inventory-v1).
 
+[Compare 115 numerical examples in GNU Octave, R, Julia and JMax](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/common-v1). The corrected kernels match 100 and reject 15. The study identifies equivalent formulas separately from library calls. Native MATLAB, Simulink and Mathematica runs remain open.
+
 [Train a packet delivery model](https://openie-dev.github.io/jmax/reference/accelerators.html) in your browser or [replay the independent checks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/accelerators) for CPU, Metal, WebGPU and CUDA. The lab accepts local JSON and exports a scored report.
 
 [Compare JMax with Julia, R and GNU Octave](https://openie-dev.github.io/jmax/reference/parity.html#interactive-performance) on four workloads. [Replay the regression check](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/performance) against the [raw timings and answers](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/performance-0.1.33).
