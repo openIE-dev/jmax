@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-94753f89.js";
+            window.path_to_searchindex_js = "../searchindex-04807e60.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-66ba242f.js"></script>
@@ -397,6 +397,47 @@ let margins = 105.0 - 10.0 - loss
 <h2 id="path-margins-and-alert-delivery"><a class="header" href="#path-margins-and-alert-delivery">Path margins and alert delivery</a></h2>
 <p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/links">link comparison</a> studies eight paths. Under the stated loss allowances, the ground, aerial and low-orbit paths retain positive margins in the stress case. The tunnel, underwater and optical paths cross from positive to negative. Medium and geostationary orbits start below zero. Try raising an allowance or reducing an excess loss and replay the notebook.</p>
 <p>A separate experiment compares radio, free-space optical, acoustic, JANUS baseline timing and guided fiber over 100 metres. Each carries 16 useful bits. Persistent blockage can defeat all three attempts. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/links.log">calculation record</a> includes active energy, delivery probability, airtime and expected delivered bits. These results use assumed probabilities. They do not demonstrate JANUS conformance or measured availability.</p>
+<h2 id="interactive-performance"><a class="header" href="#interactive-performance">Interactive performance</a></h2>
+<p><strong>JMax returned the first answer fastest on all four tasks. Julia, R and GNU Octave answered repeated edits faster.</strong> In the variance study, an edit that took 6.568 ms in JMax took 0.076 ms in Octave. This is a substantial difference for a parameter sweep.</p>
+<p>The <a href="https://github.com/openIE-dev/jmax/tree/5affd747f2515c8d05f41d96445575f8dc6ed32f/examples/conformance/performance">fixed protocol</a> uses CPU 8 of one AMD Ryzen AI Max+ 395 on Linux x86-64 with the performance governor. Each task uses eleven fresh processes per engine. Each process answers a first request, three warmup edits and 21 measured edits. The test checks all 5,500 replies against analytic results. The numbers include parsing, evaluation and exchange of a line of text. The JMax expressions sum generators. The reference scripts use vector expressions. These results apply to the listed interactive programs on this host.</p>
+<p>Each entry gives <strong>first answer / warm edit</strong>, in milliseconds. The first includes process startup. Warm time is the median of eleven within-process medians.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Task</th><th style="text-align: right">JMax 0.1.32</th><th style="text-align: right">JMax 0.1.33</th><th style="text-align: right">Julia 1.11.9</th><th style="text-align: right">R 4.5.2</th><th style="text-align: right">Octave 11.1</th></tr>
+</thead>
+<tbody>
+<tr><td>Solar yield, 1,440 minutes</td><td style="text-align: right">2.471 / 0.510</td><td style="text-align: right">2.728 / 0.531</td><td style="text-align: right">411.441 / 0.153</td><td style="text-align: right">125.940 / 0.043</td><td style="text-align: right">61.577 / 0.056</td></tr>
+<tr><td>Tone projection, 4,096 samples</td><td style="text-align: right">4.378 / 2.141</td><td style="text-align: right">4.644 / 2.497</td><td style="text-align: right">404.026 / 0.350</td><td style="text-align: right">132.596 / 0.133</td><td style="text-align: right">58.975 / 0.118</td></tr>
+<tr><td>Delivery, 8,192 sites</td><td style="text-align: right">4.880 / 3.063</td><td style="text-align: right">4.381 / 2.307</td><td style="text-align: right">327.641 / 0.184</td><td style="text-align: right">121.793 / 0.177</td><td style="text-align: right">49.373 / 0.040</td></tr>
+<tr><td>Variance, 16,384 samples</td><td style="text-align: right">8.122 / 6.220</td><td style="text-align: right">8.875 / 6.568</td><td style="text-align: right">359.366 / 0.249</td><td style="text-align: right">120.723 / 0.116</td><td style="text-align: right">56.225 / 0.076</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="release-decision"><a class="header" href="#release-decision">Release decision</a></h3>
+<p>The release test pairs neighboring JMax processes and takes the median of their ratios. Dividing the two column medians above can give a different answer. For delivery the paired warm ratio is 1.052, even though the separate medians favor 0.1.33. Treat that case as variable. A value above one means more time or memory in the candidate.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Candidate / baseline</th><th style="text-align: right">First</th><th style="text-align: right">Warm</th><th style="text-align: right">Warm p95</th><th style="text-align: right">Peak RSS</th></tr>
+</thead>
+<tbody>
+<tr><td>Maximum allowed</td><td style="text-align: right">1.250</td><td style="text-align: right">1.150</td><td style="text-align: right">1.300</td><td style="text-align: right">1.100</td></tr>
+<tr><td>Solar yield</td><td style="text-align: right">1.071</td><td style="text-align: right">1.043</td><td style="text-align: right">1.051</td><td style="text-align: right">0.984</td></tr>
+<tr><td>Tone projection</td><td style="text-align: right">1.060</td><td style="text-align: right">1.068</td><td style="text-align: right">1.059</td><td style="text-align: right">0.991</td></tr>
+<tr><td>Delivery</td><td style="text-align: right">1.051</td><td style="text-align: right">1.052</td><td style="text-align: right">1.062</td><td style="text-align: right">0.992</td></tr>
+<tr><td>Variance</td><td style="text-align: right">1.045</td><td style="text-align: right">1.066</td><td style="text-align: right">1.062</td><td style="text-align: right">0.999</td></tr>
+</tbody>
+</table>
+</div>
+<p>All 16 checks passed. The warm ratios indicate slowdowns of about 4–7% against 0.1.32. The limits measure release stability. They grant no claim of speed parity. Peak RSS is the worker’s high-water mark before exit. The <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/performance-0.1.33/report.json">full results</a> include warm p95 and memory for every engine.</p>
+<p>To reproduce the decision, run the following from the <a href="https://github.com/openIE-dev/jmax">public checkout</a> with Python 3.11 or newer. The last command challenges the check with a doubled delivery latency, a missing Octave run and an incorrect answer. Each changed copy must fail.</p>
+<pre><code class="language-sh">study=examples/conformance/performance
+raw=conformance/evidence/performance-0.1.33/raw.json
+python3 "$study/test_gate.py"
+python3 "$study/gate.py" "$raw"
+python3 "$study/challenge.py" "$raw"
+</code></pre>
 <h2 id="native-session-performance-on-two-linux-hosts"><a class="header" href="#native-session-performance-on-two-linux-hosts">Native session performance on two Linux hosts</a></h2>
 <p>The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/baseline.py">measurement script</a> pins the client and JMax to CPU 8. It uses the same Linux x86-64 release executable on two AMD Ryzen AI Max+ 395 hosts. A cold sample starts a new process and waits for the first validated answer. It does not flush the operating system’s file cache. The warm session sends five untimed requests, then five batches of 64 requests each. Each timed request replaces the source with a different triangular sum and checks its exact answer. Startup and warm latency are medians. Throughput includes request construction and JSON exchange. Memory is the largest process high-water mark across the ten JMax processes.</p>
 <div class="table-wrapper">
