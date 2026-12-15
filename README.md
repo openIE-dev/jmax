@@ -1,5 +1,7 @@
 # JMax
 
+> **Recheck results that depended on `assert`.** The Linux x86-64 build of JMax 0.1.31 and an earlier Studio kernel returned a result after a failed function assertion. Validate the input independently and rerun affected calculations with a corrected build. Test your installation with [the reproduction](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assertions). A failing assertion must stop the run.
+
 > **Recheck equations with canceled denominators from 0.1.29.** The ordinary solver could report all values for `solve(x/x-1,x)`. Version 0.1.30 rejects unsafe polynomial solves. Use `reduce_real(x/x-1,x,eq)` to keep zero excluded. [Reproduce the issue](examples/conformance/development/domains/).
 
 > **Recompute results that used indexed writes inside functions.** JMax 0.1.18 could ignore an assignment such as `x[0] = 9` and return the old value. Version 0.1.19 rejects this operation. Upgrade to 0.1.31 and rerun the original script. [Reproduce the issue and verify the fix](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).

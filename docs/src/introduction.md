@@ -1,5 +1,7 @@
 # Introduction
 
+> **Recheck results that depended on `assert`.** The Linux x86-64 build of JMax 0.1.31 and an earlier Studio kernel returned a result after a failed function assertion. Validate the input independently and rerun affected calculations with a corrected build. Test your installation with [the reproduction](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assertions). A failing assertion must stop the run.
+
 [Plan a marker network](./reference/site.md). See why the site with the most usable radio paths can serve fewer markers.
 
 [Inspect temperature and velocity in 3D](./reference/fields.md). Compare a volume, a section and a surface at the same sample.
