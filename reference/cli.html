@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-c490bdf8.js";
+            window.path_to_searchindex_js = "../searchindex-88ccba6e.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-66ba242f.js"></script>
@@ -183,6 +183,34 @@
                         <h1 id="the-jmax-command-line"><a class="header" href="#the-jmax-command-line">The <code>jmax</code> command line</a></h1>
 <p><a href="./parity.html#numerical-boundaries">Check integration, interpolation, special functions and roots</a> with <code>quad</code>, <code>interp</code>, <code>scalar</code> and <code>root</code>. Use <code>--json</code> for machine-readable values and diagnostics.</p>
 <p>Use <code>jmax --help</code> to list commands and <code>jmax &lt;command&gt; --help</code> for their options.</p>
+<h2 id="format-a-source-file"><a class="header" href="#format-a-source-file">Format a source file</a></h2>
+<p>In <a href="https://charlot-lang.dev/studio/">Studio</a>, open a JMax file and choose <strong>Format</strong> or press <strong>Alt + Shift + F</strong>. On macOS, Alt is Option. Undo restores all spacing in one step. Formatting does not execute a script. If the parser reports an error, fix it in the original source and try again.</p>
+<p>In JMax 0.1.33, try the same <a href="https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format">two-instrument calibration</a>. Run these commands from the example directory.</p>
+<pre><code class="language-sh">jmax fmt calibration.jm &gt; clean.jm
+jmax fmt --check clean.jm
+jmax run clean.jm
+jmax fmt --json calibration.jm &gt; changes.json
+</code></pre>
+<p>The readings are 10 and 6. Their difference is 4. The source retains both section markers, the literal containing a # sign, scientific notation and escaped quotes. Use a different output filename. Redirecting into the input file can erase it before JMax starts.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmax fmt file.jm</code></td><td>Write the formatted module to standard output. Omit the filename or pass <code>-</code> to read standard input.</td></tr>
+<tr><td><code>jmax fmt --check file.jm</code></td><td>Exit 0 for clean input, 1 for needed changes, 2 for a parse or read error.</td></tr>
+<tr><td><code>jmax fmt --json file.jm</code></td><td>Return <code>source</code>, <code>edits</code> and <code>anchors</code>. The input file stays unchanged.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The formatter aligns blocks with two spaces and adjusts spacing between tokens. It preserves comments, blank lines, line endings and the spelling of literals. It rechecks the tokens, reparses and compares syntax trees with the original locations restored. A second pass should produce zero edits.</p>
+<p>An edit replaces a half-open range <code>[from, to)</code> in the <strong>original</strong> source, counting UTF-16 code units from zero. Apply the list in reverse order. An anchor pairs an original token location with its formatted location. Lines and columns start at one and count Unicode scalar values. For example, in <code>diagnostics.jm</code> the error moves from line 2, column 5 to line 2, column 3. The call from <code>scale</code> moves from column 13 to 10 on line 6. The outer call stays at line 8, column 1. These locations let an editor trace an error back to the original file.</p>
+<h3 id="enter-a-matrix-by-rows"><a class="header" href="#enter-a-matrix-by-rows">Enter a matrix by rows</a></h3>
+<pre><code class="language-text">let A = [1, 2; 3, 4]
+A * A
+</code></pre>
+<p>This gives <code>[[7, 10], [15, 22]]</code>. A semicolon separates rows. Commas separate entries within each row. Rows must have equal length. Use <code>[[1, 2], [3, 4]]</code> for older JMax installations. Spaces alone do not separate matrix entries.</p>
 <h2 id="conditional-integration"><a class="header" href="#conditional-integration">Conditional integration</a></h2>
 <p><a href="./integrals.html">Inspect 38 records</a> · <a href="https://github.com/openIE-dev/jmax/tree/v0.1.31/examples/integrals">Run the study</a></p>
 <p>Use the native CLI to integrate a real exponential on the positive half-line or a two-sided pulse centered at b. A negative exponent coefficient gives decay. For a nonzero pulse, a zero or positive coefficient gives a divergent integral.</p>
