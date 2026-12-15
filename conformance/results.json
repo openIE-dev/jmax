@@ -1,6 +1,6 @@
 {
   "A01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "test interpret_function_call ... ok",
@@ -21,7 +21,7 @@
     }
   },
   "A02": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "methods-julia.log": [
         "typed dispatch 72 exact results across two declaration orders, missing and ambiguous calls rejected"
@@ -41,7 +41,7 @@
     }
   },
   "A04": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "iteration.log": [
         "PASS 4 loop regressions",
@@ -67,7 +67,7 @@
     }
   },
   "B01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "compare.log": [
         "PASS Octave selections 19/19 exact values and nested shapes"
@@ -84,13 +84,14 @@
     }
   },
   "B02": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "compare.log": [
         "PASS Octave selections 19/19 exact values and nested shapes"
       ],
       "native.txt": [
-        "test matrix_selection_drops_only_scalar_axes ... ok"
+        "test matrix_selection_drops_only_scalar_axes ... ok",
+        "test iteration_reuse_tests::captured_user_call_runs_once_per_evaluation_frame ... ok"
       ],
       "live-e0c51d1390fc.txt": [
         "Array slicing and bounds recovery PASS 390",
@@ -101,11 +102,16 @@
       "web-e0c51d1390fc.txt": [
         "Call reuse, distinct calls and per-iteration values PASS 390",
         "Call reuse, distinct calls and per-iteration values PASS 1350"
+      ],
+      "function-reuse.log": [
+        "PASS Windows shared user call",
+        "Call reuse, distinct calls and per-iteration values PASS 390",
+        "Call reuse, distinct calls and per-iteration values PASS 1350"
       ]
     }
   },
   "B03": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "broadcasting_add",
@@ -115,7 +121,7 @@
     }
   },
   "C01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "linux-pack.log": [
         "PASS 60 inverses and 60 solves"
@@ -127,7 +133,7 @@
     }
   },
   "C02": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "csr_matvec_matches_dense",
@@ -137,7 +143,7 @@
     }
   },
   "C03": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "test complex_eigen_qr_and_minimum_norm ... ok",
@@ -156,7 +162,7 @@
     }
   },
   "C04": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "spectrum.log": [
         "PASS 75 spectra, ranks and pseudoinverses vs Julia 1.11.9 including four Penrose identities"
@@ -177,7 +183,7 @@
     }
   },
   "D01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "autodiff::tests::agrees_with_finite_differences",
@@ -187,7 +193,7 @@
     }
   },
   "D02": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "test analytic_stiff_fast_and_slow_modes_dense_output ... ok",
@@ -210,7 +216,7 @@
     }
   },
   "D03": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "test boundary_results_require_finite_values_and_convergence ... ok"
@@ -228,7 +234,7 @@
     }
   },
   "D04": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "feasibility_cannot_mask_failed_optimization_or_invalid_callbacks ... ok",
@@ -244,7 +250,7 @@
     }
   },
   "D05": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "payload.log": [
         "  jmax"
@@ -264,6 +270,12 @@
         "PASS incremental 15 shared cells"
       ],
       "mesh-arm.log": [
+        "PASS fresh 12 grids",
+        "PASS incremental 12 grids",
+        "PASS fresh 15 shared cells",
+        "PASS incremental 15 shared cells"
+      ],
+      "mesh-apple.log": [
         "PASS fresh 12 grids",
         "PASS incremental 12 grids",
         "PASS fresh 15 shared cells",
@@ -292,7 +304,7 @@
     }
   },
   "E01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "Native notebook and fresh results PASS"
@@ -304,7 +316,7 @@
     }
   },
   "F01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "compare.log": [
         "PASS R 30/30",
@@ -313,7 +325,7 @@
     }
   },
   "F02": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "one_degree_of_freedom_and_interval_ordering ... ok",
@@ -329,7 +341,7 @@
     }
   },
   "F03": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "logistic_intercept_and_information ... ok",
@@ -346,7 +358,7 @@
     }
   },
   "G01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "arima_d1_forecast_continues_linear_trend",
@@ -356,7 +368,7 @@
     }
   },
   "H01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "polynomial_and_matrix_solve_are_distinct"
@@ -368,7 +380,7 @@
     }
   },
   "H02": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "by_parts_log_x",
@@ -379,7 +391,7 @@
     }
   },
   "I01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "never_clear_a_denominator_or_hide_a_domain",
@@ -389,7 +401,7 @@
     }
   },
   "I02": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "lean.log": [
         "PASS Lean replay 6 checked theorems and 6 independently validated counterexamples"
@@ -405,7 +417,7 @@
     }
   },
   "I03": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "runtime-proofs.log": [
         "'arithmetic.narrow_exact' depends on axioms:",
@@ -429,11 +441,11 @@
     }
   },
   "I05": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "offline.log": [
         "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
-        "jmax 0.1.14",
+        "jmax 0.1.15",
         "PASS missing verifier returned unverified and exit 2",
         "PASS counterexample returned without verifier and exit 1",
         "PASS deadline returned unverified and released temporary files",
@@ -444,7 +456,7 @@
         "test process_checks::excessive_diagnostics_cannot_earn_a_receipt ... ok"
       ],
       "proof.json": [
-        "\"jmax\": \"jmax 0.1.14\"",
+        "\"jmax\": \"jmax 0.1.15\"",
         "\"binary_sha256\":"
       ],
       "payload.log": [
@@ -453,7 +465,7 @@
     }
   },
   "J01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "schema_types_scalar_array_and_flag",
@@ -464,7 +476,7 @@
     }
   },
   "K01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "failed_edits_leave_previous_snapshot_intact",
@@ -474,7 +486,7 @@
     }
   },
   "L01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "live-e0c51d1390fc.txt": [
         "Notebook edits, fresh run, reorder, stop, export and reload PASS 390",
@@ -483,7 +495,7 @@
     }
   },
   "L02": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "notebook_encodings_preserve_unicode_and_reject_truncation",
@@ -492,7 +504,7 @@
     }
   },
   "L03": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "web-e0c51d1390fc.txt": [
         "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 390",
@@ -516,7 +528,7 @@
     }
   },
   "L04": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "web-e0c51d1390fc.txt": [
         "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 390",
@@ -540,7 +552,7 @@
     }
   },
   "M01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "live-e0c51d1390fc.txt": [
         "RF plane, sphere rotation, marker, match, solve, CSV and SVG PASS 390",
@@ -549,7 +561,7 @@
     }
   },
   "M02": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "web-e0c51d1390fc.txt": [
         "Linked scatter, histogram, cumulative distribution, band and row export PASS 390",
@@ -568,7 +580,7 @@
     }
   },
   "N01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "compare.log": [
         "PASS Octave 39/39"
@@ -579,7 +591,7 @@
     }
   },
   "N05": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "links.log": [
         "per_j 22000.994259261017 10911.255719544148 30.850833513747563 4.841115324538979 153091.2948208881",
@@ -600,7 +612,7 @@
     }
   },
   "O01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "Import and clean replay PASS coupler.ts",
@@ -613,7 +625,7 @@
     }
   },
   "O02": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "live-e0c51d1390fc.txt": [
         "Line power, tolerance search, CSV, tune rollback, Smith sphere and one-port SOL PASS 390",
@@ -624,7 +636,7 @@
     }
   },
   "O03": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "live-e0c51d1390fc.txt": [
         "Two-sided bandwidth export and restoration PASS phase 390",
@@ -639,7 +651,7 @@
     }
   },
   "P01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "Finite differences, SI energy and failed edit rollback PASS 1001 points"
@@ -647,7 +659,7 @@
     }
   },
   "P02": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "solar.log": [
         "pvlib 0.15.2 Lambert W",
@@ -669,7 +681,7 @@
     }
   },
   "P03": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "energy.log": [
         "Sources 0.0 1600.0000000000005 2534.4 403.2000000000002 700.0000000000001 1108.8 576.0000000000001 800.0 1056.0000000000002 0.0 6.0 7.92",
@@ -690,7 +702,7 @@
     }
   },
   "P04": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "energy.log": [
         "Brownouts 0.0 59.0 22.0 109.0",
@@ -711,7 +723,7 @@
     }
   },
   "P05": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "energy.log": [
         "Winner 0.6093397849001934 1.0 17.0 16.0 2.0 2.0 28.0 54.0 2265.470557589512 26.0",
@@ -732,7 +744,7 @@
     }
   },
   "Q01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "links.log": [
         "Stressed 3.8019697156740335 0.6691248977477784 3.7243630749521515 -7.575410524095446 -12.54264628708657 -20.876205103212328 -2.321825181113624 -13.69260334851797",
@@ -753,7 +765,7 @@
     }
   },
   "Q03": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "marker.log": [
         "PASS changed archive, mesh, drawing and duplicate assembly rejected",
@@ -782,7 +794,7 @@
     }
   },
   "Q04": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "fleet.log": [
         "PASS paused margins mWh [1900, -8100, 5500, 14200] versions [12, 12, 12]",
@@ -810,7 +822,7 @@
     }
   },
   "Q05": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "city.log": [
         "PASS 24 outputs and 16 site margins fresh",
@@ -831,7 +843,7 @@
     }
   },
   "T01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "parallel_spmv_is_deterministic_and_correct",
@@ -842,7 +854,7 @@
     }
   },
   "U01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "native.txt": [
         "invalid_matrix_is_an_error_on_every_surface",
@@ -855,28 +867,28 @@
     }
   },
   "V01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "checksums.log": [
-        "jmax-0.1.14-aarch64-apple-darwin.tar.gz: OK",
-        "jmax-0.1.14-aarch64-unknown-linux-gnu.tar.gz: OK",
-        "jmax-0.1.14-universal-macos.pkg: OK",
-        "jmax-0.1.14-x86_64-apple-darwin.tar.gz: OK",
-        "jmax-0.1.14-x86_64-pc-windows-msvc.msi: OK",
-        "jmax-0.1.14-x86_64-pc-windows-msvc.zip: OK",
-        "jmax-0.1.14-x86_64-unknown-linux-gnu.tar.gz: OK",
-        "jmax_0.1.14_amd64.deb: OK",
-        "jmax_0.1.14_arm64.deb: OK"
+        "jmax-0.1.15-aarch64-apple-darwin.tar.gz: OK",
+        "jmax-0.1.15-aarch64-unknown-linux-gnu.tar.gz: OK",
+        "jmax-0.1.15-universal-macos.pkg: OK",
+        "jmax-0.1.15-x86_64-apple-darwin.tar.gz: OK",
+        "jmax-0.1.15-x86_64-pc-windows-msvc.msi: OK",
+        "jmax-0.1.15-x86_64-pc-windows-msvc.zip: OK",
+        "jmax-0.1.15-x86_64-unknown-linux-gnu.tar.gz: OK",
+        "jmax_0.1.15_amd64.deb: OK",
+        "jmax_0.1.15_arm64.deb: OK"
       ],
       "docs-check.log": [
         "HTML byte matches 24 / 24"
       ],
       "tap-check.log": [
         "Syntax OK",
-        "Verified jmax-0.1.14-aarch64-apple-darwin.tar.gz",
-        "Verified jmax-0.1.14-x86_64-apple-darwin.tar.gz",
-        "Verified jmax-0.1.14-aarch64-unknown-linux-gnu.tar.gz",
-        "Verified jmax-0.1.14-x86_64-unknown-linux-gnu.tar.gz"
+        "Verified jmax-0.1.15-aarch64-apple-darwin.tar.gz",
+        "Verified jmax-0.1.15-x86_64-apple-darwin.tar.gz",
+        "Verified jmax-0.1.15-aarch64-unknown-linux-gnu.tar.gz",
+        "Verified jmax-0.1.15-x86_64-unknown-linux-gnu.tar.gz"
       ],
       "site-e0c51d1390fc.log": [
         "52 of 52 matched"
@@ -884,7 +896,7 @@
     }
   },
   "V04": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "download-revision.log": [
         "PASS all 19 release assets downloaded and byte-matched"
@@ -895,7 +907,7 @@
         "PASS amd64 debian:trixie new replay and purge",
         "PASS amd64 debian:trixie upgrade replay and purge",
         "PASS amd64 debian:bookworm rejected unmet libc6 dependency",
-        "PASS notices installed and 0.1.14 executable matches archive",
+        "PASS notices installed and 0.1.15 executable matches archive",
         "PASS proportional rows have rank 1"
       ],
       "deb-arm64.log": [
@@ -904,21 +916,21 @@
         "PASS arm64 debian:trixie new replay and purge",
         "PASS arm64 debian:trixie upgrade replay and purge",
         "PASS arm64 debian:bookworm rejected unmet libc6 dependency",
-        "PASS notices installed and 0.1.14 executable matches archive",
+        "PASS notices installed and 0.1.15 executable matches archive",
         "PASS proportional rows have rank 1"
       ],
       "rev-arm.log": [
-        "a0b370faeca833e4cd3365b394b05cc352c5d0cebed2f014b5fc3ef8c0e67114  jmax_0.1.14_amd64.deb",
-        "b6014e06c9ffb0f294ac516572b460f3161d6218de24bf65e8fafee274dc6445  jmax_0.1.14_arm64.deb"
+        "67f905c4e2106f75d06d51a937c2552f19b3614ef2402e08977a872e68d25d5b  jmax_0.1.15_amd64.deb",
+        "3f10a2e04ccf742146c51c6e8b693e1b39c5c2949bff3821c56b8492630e88a1  jmax_0.1.15_arm64.deb"
       ],
       "rev-fw1.log": [
-        "a0b370faeca833e4cd3365b394b05cc352c5d0cebed2f014b5fc3ef8c0e67114  jmax_0.1.14_amd64.deb",
-        "b6014e06c9ffb0f294ac516572b460f3161d6218de24bf65e8fafee274dc6445  jmax_0.1.14_arm64.deb"
+        "67f905c4e2106f75d06d51a937c2552f19b3614ef2402e08977a872e68d25d5b  jmax_0.1.15_amd64.deb",
+        "3f10a2e04ccf742146c51c6e8b693e1b39c5c2949bff3821c56b8492630e88a1  jmax_0.1.15_arm64.deb"
       ]
     }
   },
   "W01": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "evidence": {
       "live-e0c51d1390fc.txt": [
         "Tradeoff constraints, Pareto set, refinement and replay PASS 390",
