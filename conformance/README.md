@@ -64,7 +64,7 @@ K04 uses the [solar prefix study](../examples/profiling/) on the browser build r
 
 ### Matrix study and release attribution
 
-The full baseline is 0.1.16. The separate [matrix study](../examples/matrix/) on 0.1.17 verifies C05. The dashboard and CSV combine distinct outcomes and name the tested release in every verified row. The history table and the score function retain the original baseline. Full requalification of earlier outcomes on 0.1.17 is still outstanding.
+The full baseline is 0.1.16. The separate [matrix study](../examples/matrix/) on 0.1.17 verifies C05. The [partial ledger](partial/0.1.17) records repeats against the new release using the same rules and updated evidence. Check the new results with the full score function, including its independent validators. The dashboard and CSV combine distinct outcomes and name the tested release in every verified row. The history table and the score function retain the original baseline. An outcome counts once. The newest verified evidence appears on each row. Regressions withdraw credit. Earlier outcomes still awaiting a new run retain their original version.
 
 Keep the repository's examples/matrix directory alongside conformance. The checker uses the same numerical verifier as the downloadable study. It checks the input hashes, the Julia reference, native and WebAssembly outputs, four Studio captures, five distinct native binary receipts, archive checksums and the deployed kernel. The raw native sample is from Linux x86-64. The other platforms report their replay results and binary hashes. The Intel Mac binary ran under translation.
 

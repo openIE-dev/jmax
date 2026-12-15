@@ -1,0 +1,24 @@
+JMax SHA256 f4281dfcdbaa0faeb0d4c473084db0e393cfca6c0ea14d043986aecbdbdf08ea
+R version 4.5.2 (2025-10-31)
+PASS y ~ x baseline=- level=0.9 df=14 error=2.132e-14
+PASS y ~ site + x baseline=north level=0.9 df=11 error=3.376e-14
+PASS y ~ x * site baseline=north level=0.9 df=9 error=3.486e-14
+PASS y ~ site + x + x:site baseline=north level=0.9 df=9 error=4.327e-14
+PASS y ~ site + x baseline=east level=0.9 df=11 error=2.631e-14
+PASS y ~ x * site baseline=east level=0.9 df=9 error=2.67e-14
+PASS y ~ site + x + x:site baseline=east level=0.9 df=9 error=2.554e-14
+PASS y ~ x baseline=- level=0.95 df=14 error=1.865e-14
+PASS y ~ site + x baseline=north level=0.95 df=11 error=5.329e-14
+PASS y ~ x * site baseline=north level=0.95 df=9 error=6.217e-14
+PASS y ~ site + x + x:site baseline=north level=0.95 df=9 error=7.816e-14
+PASS y ~ site + x baseline=east level=0.95 df=11 error=3.997e-14
+PASS y ~ x * site baseline=east level=0.95 df=9 error=4.707e-14
+PASS y ~ site + x + x:site baseline=east level=0.95 df=9 error=4.263e-14
+PASS y ~ x baseline=- level=0.99 df=14 error=8.653e-15
+PASS y ~ site + x baseline=north level=0.99 df=11 error=5.329e-14
+PASS y ~ x * site baseline=north level=0.99 df=9 error=6.306e-14
+PASS y ~ site + x + x:site baseline=north level=0.99 df=9 error=8.26e-14
+PASS y ~ site + x baseline=east level=0.99 df=11 error=3.819e-14
+PASS y ~ x * site baseline=east level=0.99 df=9 error=6.217e-14
+PASS y ~ site + x + x:site baseline=east level=0.99 df=9 error=6.04e-14
+PASS 21 paired R fits and 10 rejected requests

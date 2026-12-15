@@ -512,6 +512,33 @@ class Coverage(unittest.TestCase):
         self.assertEqual(row["credit"], "1")
         self.assertTrue(all("/0.1.17/" in url for url in row["evidence"].split()))
 
+    def test_partial_release_cannot_double_count(self):
+        rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
+        newer = [r for r in rows if "Verified on 0.1.17." in r["note"]]
+        replay = score(self.base, self.base / "partial/0.1.17")[2]
+        self.assertEqual(len(newer), tally(replay)[0] + 1)
+        for row in newer:
+            self.assertTrue(all("/0.1.17/" in url for url in row["evidence"].split()))
+        self.assertEqual([r["id"] for r in newer if r["id"].startswith("C")],
+                         ["C01", "C02", "C03", "C04", "C05"])
+
+    def test_missing_replay_does_not_fall_back(self):
+        p = self.base / "partial/0.1.17/results.json"
+        data = json.loads(p.read_text())
+        del data["C03"]
+        p.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "Incomplete partial release"):
+            render(self.base)
+
+    def test_partial_regression_withdraws_previous_credit(self):
+        p = self.base / "partial/0.1.17/results.json"
+        data = json.loads(p.read_text())
+        data["C04"] = dict(state="regressed", reason="Failed replay")
+        p.write_text(json.dumps(data))
+        rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
+        row = next(r for r in rows if r["id"] == "C04")
+        self.assertEqual((row["state"], row["credit"], row["evidence"]), ("regressed", "0", ""))
+
     def test_matrix_wrong_lu(self):
         self.alter_matrix("matrix-browser.json",
                           lambda d: d["live-390"]["lu"]["matrix"].update(permutation=[0,0]))

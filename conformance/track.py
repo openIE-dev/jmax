@@ -1134,19 +1134,33 @@ def render(base=BASE):
         from matrix_reference import check_study
         study = load(base / "matrix.json")
         study_labels = check_study(base, study, load, digest, validate_web)
-        date = max(date, study["tested"])
-        for row in rows:
-            if row["credit"]:
-                row["note"] = ("Verified on " + meta["version"] + ". " + row["note"]).strip()
+        version = study["version"]
+        folder = base / "partial" / version
+        _, replay, checked = score(base, folder)
+        require(all(study[k] == replay[k] for k in ("web", "rust", "release", "wasm", "kernel", "scope"))
+                and study["files"].items() <= replay["files"].items(), "Mismatched partial release")
+        require(set(load(folder / "checks.json")) == set(load(folder / "results.json")),
+                "Incomplete partial release")
+        date = max(date, replay["tested"], study["tested"])
+        root = f"{REPO}/blob/main/conformance/evidence/{version}"
+        fresh = 0
+        for row, current in zip(rows, checked, strict=True):
+            require(row["id"] == current["id"], "Partial release order changed")
             if row["id"] == "C05":
-                require(row["state"] == "open", "Resolve conflicting C05 records before combining releases")
-                root = f'{REPO}/blob/main/conformance/evidence/{study["version"]}'
-                row.update(credit=1, completion="100%", state="verified",
-                           evidence=" ".join(f"{root}/{name}" for name in study_labels),
-                           note=f'Verified on {study["version"]}.')
-        coverage = (f'{tally(baseline)[0]} criteria passed on {meta["version"]}. '
-                    f'C05 passed on {study["version"]}. The combined score counts distinct workflows. '
-                    f'Full requalification on {study["version"]} remains open.')
+                require(row["state"] == current["state"] == "open", "Conflicting C05 records")
+                current.update(credit=1, completion="100%", state="verified",
+                               evidence=" ".join(f"{root}/{name}" for name in study_labels))
+            if current["state"] in ("blocked", "regressed", "active"):
+                row.update(current)
+            elif current["credit"] and row["state"] != "regressed":
+                row.update(current)
+                row["note"] = f"Verified on {version}."
+                fresh += 1
+            elif row["credit"]:
+                row["note"] = ("Verified on " + meta["version"] + ". " + row["note"]).strip()
+        older = tally(rows)[0] - fresh
+        coverage = (f'{fresh} workflows passed on {version}. Another {older} have evidence from '
+                    f'{meta["version"]} and await a new run. Each workflow counts once.')
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(rows[0]), lineterminator="\n")
     writer.writeheader()
