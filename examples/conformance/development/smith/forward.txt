@@ -1,0 +1,5 @@
+cb5e713c0ad5508e10ca4b2f28da2f657355b63345b783a418961bc6a23e5b4f  smith.json
+7e8ea494fc9dc7432870ddf8d63c0065967de538e5878d06ff018a790a85db3d  kernel.mjs
+WASM f6bab3976b5768fc5effc2dc34a58c4984e6c001cb87ebc3c88e1dcccdd2f76a
+PASS 9 Smith spheres, 9 frequency/power lifts and 28 general lifts
+Maximum absolute forward error 2.220446049250313e-16
