@@ -1,5 +1,11 @@
 # Numerics
 
+For reproducible inputs, save [inputs.py](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/manual-v1/inputs.py)
+in a new directory and run `python3 inputs.py` there. It writes synthetic
+matrix, signal, time-series and table files used below. Run the commands
+from that directory. The solver examples use a positive definite 3×3
+matrix and a right-hand side with solution `[1,2,3]`.
+
 See [multidimensional arrays](./arrays.md) for axis order, broadcasting and reductions. As of 0.1.18, `linspace` preserves integer coordinates when its two integer endpoints lie within ±2⁵³ and the interval divides evenly. Recompute equality masks or generated indices that depended on earlier floating-point interpolation.
 
 JMax includes special functions, interpolation, polynomials, matrix decompositions, regression and signal processing. See the [numerical checks](./parity.md) for current results and differences between interactive and script execution.
@@ -199,7 +205,7 @@ truncated SVD (Eckart–Young); `--report` shows the singular values, the retain
 energy, the Frobenius error `‖A − Aₖ‖`, and the storage ratio:
 
 ```bash
-jmax lowrank data.dat --rank 5 --report    # rank-5 approximation + compression stats
+jmax lowrank counts.dat --rank 5 --report    # rank-5 approximation + compression stats
 ```
 
 Where SVD gives signed orthogonal factors, `jmax nmf` gives *non-negative* ones
@@ -510,20 +516,27 @@ and so on); see the [Simulation](./simulation.md) reference.
 
 ### Interactive output
 
-`jmax plot`, `quad`, `ode`, `fit`, and `interp` also accept `--html <dir>`, which
-writes a self-contained interactive bundle (an `index.html`, the figure as
-`viz.json`, and the WebGPU viewer) instead of a static SVG. The same figure is
-rendered on a canvas you can drag to pan, scroll to zoom, shift-drag to brush,
-and double-click to reset:
+The native preview writes a portable SVG explorer for `--html` when
+the optional WebGPU viewer is absent. Open the generated `index.html`
+inside its folder. Keep the sibling SVG and JSON files with it.
+Use + and − to zoom, drag to pan, Shift-drag to enlarge a region
+and Home to reset. Download the data to inspect individual samples.
+
+The original 0.1.33 archives require a separately built WebGPU viewer.
+Without that package the command can write an incomplete page and
+return success. For that version set `JMAX_VIZ_PKG` to the viewer
+directory containing `jmax_viz_web.js` and `jmax_viz_web_bg.wasm`
+and serve the folder over a local HTTP connection. In the preview
+an explicitly configured viewer still selects the WebGPU path.
 
 ```bash
 jmax plot "sin(x)/x" --from -20 --to 20 --html playground
-cd playground && python3 -m http.server   # then open the page
+
 ```
 
-`jmax df --html` writes a multi-canvas facet of interactive column histograms (or
+`jmax df --html` writes a set of interactive column histograms (or
 an interactive bar chart for a `--groupby` result). `jmax spectrogram --html`
-writes an interactive viridis heatmap, and `jmax minimize --contour --html` writes
+writes an interactive heatmap, and `jmax minimize --contour --html` writes
 an interactive contour of the objective with the descent path overlaid (the same
 `--contour` also writes a static SVG). All support drag-pan, wheel-zoom, and
 double-click reset:

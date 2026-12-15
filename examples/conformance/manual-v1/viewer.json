@@ -1,0 +1,50 @@
+[
+  {
+    "errors": [],
+    "panels": {
+      "descent": 1,
+      "dist": 2,
+      "flow": 1,
+      "playground": 1,
+      "spec": 1
+    },
+    "run": "fw1",
+    "width": 390
+  },
+  {
+    "errors": [],
+    "panels": {
+      "descent": 1,
+      "dist": 2,
+      "flow": 1,
+      "playground": 1,
+      "spec": 1
+    },
+    "run": "fw1",
+    "width": 1350
+  },
+  {
+    "errors": [],
+    "panels": {
+      "descent": 1,
+      "dist": 2,
+      "flow": 1,
+      "playground": 1,
+      "spec": 1
+    },
+    "run": "macpeer",
+    "width": 390
+  },
+  {
+    "errors": [],
+    "panels": {
+      "descent": 1,
+      "dist": 2,
+      "flow": 1,
+      "playground": 1,
+      "spec": 1
+    },
+    "run": "macpeer",
+    "width": 1350
+  }
+]

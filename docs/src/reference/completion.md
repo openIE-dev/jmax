@@ -384,7 +384,7 @@ Phase 4 · Inputs from [G](#track-g), [J](#track-j), [L](#track-l), [Q](#track-q
 - **W02 · Open · 0%** — Complete a statistical report from raw data with a scientist unfamiliar with JMax. Record task success, time and failure points.
 - **W03 · Open · 0%** — Have an engineer reproduce a saved signal and power design from scratch, compare against a reference and explain the result.
 - **W04 · Open · 0%** — Demonstrate a researcher moving from a symbolic derivation through independent proof, numerical validation and publication.
-- **W05 · Open · 0%** — Verify reference guides, examples, tutorials and migration instructions by executing each published workflow on a clean environment.
+- **W05 · Active · 0%** — Verify reference guides, examples, tutorials and migration instructions by executing each published workflow on a clean environment. Nine chapters and two example guides exercised on Linux x86-64 and Apple silicon. Preview passed 141 of 141 commands per host. Release 0.1.33 passed 136 with five missing viewers. Full clean-machine and migration coverage remains open. [README.md](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/manual-v1/README.md) [replay.py](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/manual-v1/replay.py) [viewer.json](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/manual-v1/viewer.json)
 
 <a id="track-x"></a>
 

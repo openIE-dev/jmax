@@ -4,6 +4,15 @@
 
 Use `jmax --help` to list commands and `jmax <command> --help` for their options.
 
+## Offline figures
+
+The [manual replay](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/manual-v1)
+found five HTML exports in 0.1.33 that needed a separate viewer package.
+Check the rendered figure even when the command exits successfully.
+The preview supplies an offline SVG viewer and companion JSON.
+Open the exported `index.html` with the other files in the same directory.
+Use Shift and drag to zoom in, arrow keys to pan and Home to reset.
+
 ## Evaluation limits in the research builds
 
 The [limit table and replay](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/limits-v1)

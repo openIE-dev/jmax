@@ -1,0 +1,1342 @@
+{
+  "native": "70c6a5f7ad448a21f41b3a28ebada0e4502ad8578d3bf4b79da1e00281773be1",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "published": false,
+  "cases": [
+    {
+      "key": "docs/src/hello.md:2.1",
+      "source": "68459fa04039cb399d102c00a3a0bd63452de0d04ac36778e88de53d37a3bd05",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "5.0",
+      "svg": []
+    },
+    {
+      "key": "docs/src/hello.md:3.1",
+      "source": "be318e49b3a844cfaf639666ffdc04733d47729680a1d9e30e6f2294cb8a84b7",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "5",
+      "svg": []
+    },
+    {
+      "key": "docs/src/hello.md:4.1",
+      "source": "34809767ecddd8974716fd5a7130b9add1b9939d44831f5ff787fe5b69eac66d",
+      "command": "repl",
+      "state": "pass",
+      "exit": 0,
+      "output": "JMax 0.1.33 — math-native language Type expressions to evaluate. Ctrl+D to quit. 5 exit",
+      "svg": []
+    },
+    {
+      "key": "docs/src/tutorial/index.md:1.1",
+      "source": "a3474aa5f39dd148d382f3f8fe01b37654a8a7b79c8fe478ecfd06dd897fa4a7",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "Array([F64(1.0), F64(3.0)])",
+      "svg": []
+    },
+    {
+      "key": "docs/src/tutorial/index.md:3.1",
+      "source": "799880b5a1aa4155110f772cd795671921b0427c2dc1dc002db7347ca764dd93",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "5.0",
+      "svg": []
+    },
+    {
+      "key": "docs/src/tutorial/index.md:4.1",
+      "source": "f3578640a41b7be9d733f67ffd5dbfb109e263604da6c80240320cfc77f9ea16",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "1/3*x^3",
+      "svg": []
+    },
+    {
+      "key": "docs/src/tutorial/index.md:4.2",
+      "source": "ab30b18099f7ab4c5be22294002fcfda62b9897061b2f8c8f9c95f1b45ef98da",
+      "command": "grad",
+      "state": "pass",
+      "exit": 0,
+      "output": "f = 2.146558185417193 ∂f/∂x = 2.0874988286245872 ∂f/∂y = 1.6900000000000002",
+      "svg": []
+    },
+    {
+      "key": "docs/src/tutorial/index.md:4.3",
+      "source": "eade5f4629fece87667b562e604c0ad1f07e02156c57b69f7afbba617d9d2cc4",
+      "command": "minimize",
+      "state": "pass",
+      "exit": 0,
+      "output": "f* = 0.000000000000000000003743975643139474 x = 0.9999999999400667 y = 0.9999999998789006 [converged in 21 iters, ‖∇‖=3.73e-10]",
+      "svg": []
+    },
+    {
+      "key": "docs/src/tutorial/index.md:6.1",
+      "source": "55e73412a485490e2d450eceacfb0c1f85af7eb2dc00ecf623eb727ea2b218cd",
+      "command": "plot",
+      "state": "pass",
+      "exit": 0,
+      "output": "plot : ./plot_0.svg",
+      "svg": [
+        "plot_0.svg"
+      ]
+    },
+    {
+      "key": "docs/src/tutorial/index.md:8.1",
+      "source": "c8ad74a8447abee2c10a5ca00b1ba49d52aa028976d0261de49320c30bcc91e5",
+      "command": "fit",
+      "state": "pass",
+      "exit": 0,
+      "output": "fit 5 point(s): a = 1.9999999999999976 b = 0.25000000000000033 [converged in 7 iters, rms=1.768e-15]",
+      "svg": []
+    },
+    {
+      "key": "docs/src/tutorial/index.md:9.1",
+      "source": "d691e85c1460b3479ddb4e3826d8dbe18a9b1eabf0c509a061aaa43edc228f79",
+      "command": "heat",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ steady heat (700×700 cells, 491401 nodes) temperature range : 0.0000 … 100.0000 CG iterations : 464 (residual 2.61e-5) energy : ≈ 7.5 GFLOP, ~450.3 ",
+      "svg": [
+        "heat.svg"
+      ]
+    },
+    {
+      "key": "docs/src/cookbook/index.md:1",
+      "source": "0ca999517f1df3fb19d94191528053e317d36c7f1d838d705a6c159a12195bac",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "[1.0, 3.0]",
+      "svg": []
+    },
+    {
+      "key": "docs/src/cookbook/index.md:2",
+      "source": "d01b8f49103e741e57e3d623f88a112b092da5b44d4b518bb38b50a3ea1afdc3",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "[[0.6, -0.2], [-0.2, 0.4]]",
+      "svg": []
+    },
+    {
+      "key": "docs/src/cookbook/index.md:3",
+      "source": "c64fac38aaee3c1d0e8a9347f7fbe39a1be2cd645f04357d048931245fd8e05f",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "[18.0, 13.490737563232042, 15.5, 32.5]",
+      "svg": []
+    },
+    {
+      "key": "docs/src/cookbook/index.md:4",
+      "source": "f6becef3dd77f2fcfa868b7131d8d78abaa22a7f8309a1783c08046ca8bf0fbe",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "[0.0500000000000016, 1.9899999999999998, 0.9973053289009771]",
+      "svg": []
+    },
+    {
+      "key": "docs/src/cookbook/index.md:5",
+      "source": "532e1cb3738f2519fab11de58c87a92804b2d1da194544b9196397ec73431831",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "[128.0, 128.0000000000003]",
+      "svg": []
+    },
+    {
+      "key": "docs/src/cookbook/index.md:6.1",
+      "source": "659cb77aaacb3b07392ef2e8c17c8cd101aa1b8371b46f927c63664b1ab85880",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "2*x*sin(x) + cos(x)*x^2",
+      "svg": []
+    },
+    {
+      "key": "docs/src/cookbook/index.md:6.2",
+      "source": "2c9c08c355ebf48ebab704ea8b3734afe0ebffb54c7cc9c4be61fabbcfe638c8",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "1/3*x^3",
+      "svg": []
+    },
+    {
+      "key": "docs/src/cookbook/index.md:6.3",
+      "source": "7d784a813c93a1fdd23105648fbfeb748c2781017129414f114374f01672d6e0",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "1 + 2*x",
+      "svg": []
+    },
+    {
+      "key": "docs/src/cookbook/index.md:6.4",
+      "source": "4a30409baa0bb1a0bc886bbbf92914b32998f50994d2bc0b80907f4f09c840db",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "x = 1 x = -1",
+      "svg": []
+    },
+    {
+      "key": "docs/src/cookbook/index.md:7.1",
+      "source": "d6b202069e7f3cddad1e65e293a5d66e974d52d4f2de5b4ecd2a0970bd8b3939",
+      "command": "minimize",
+      "state": "pass",
+      "exit": 0,
+      "output": "f* = 0.000000000000000000003743975643139474 x = 0.9999999999400667 y = 0.9999999998789006 [converged in 21 iters, ‖∇‖=3.73e-10]",
+      "svg": []
+    },
+    {
+      "key": "docs/src/cookbook/index.md:8",
+      "source": "66c32a96dca18447bb4fc33868299188c4e2cdc356aed301580ebb2f5bf7ccbc",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "8.02136397242733",
+      "svg": []
+    },
+    {
+      "key": "docs/src/cookbook/index.md:10.1",
+      "source": "cfb7dcb73960dedeab28552a6f657febf578b052e412a4668364b493438a0e82",
+      "command": "df",
+      "state": "pass",
+      "exit": 0,
+      "output": "group by city, sum(revenue): city sum_revenue NY 210 LA 200 SF 150",
+      "svg": []
+    },
+    {
+      "key": "docs/src/cookbook/index.md:11",
+      "source": "ed1da3b8e28602b382613b7eba035ca5ad24415e8a13bc00cf19eabfc8d0362d",
+      "command": "plot",
+      "state": "pass",
+      "exit": 0,
+      "output": "plot : ./plot_0.svg",
+      "svg": [
+        "plot_0.svg"
+      ]
+    },
+    {
+      "key": "docs/src/cookbook/index.md:12.1",
+      "source": "7a705b173f86c16c690845a04654c572d9c4b0fcff90b320ab1340a03e3af5f5",
+      "command": "convert",
+      "state": "pass",
+      "exit": 0,
+      "output": "60 km/hour = 16.666666666666668 m/s",
+      "svg": []
+    },
+    {
+      "key": "docs/src/cookbook/index.md:13.1",
+      "source": "89d9f83e9e28cd7998bfee587a8a1c73ff3f72a277c738de3fc9f9cfc4871461",
+      "command": "verify",
+      "state": "pass",
+      "exit": 0,
+      "output": "CAS residual = \"0\" Lean \"verified\"",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:1.1",
+      "source": "78c061fa2564168ba2dd08098b90df4033aed8562fb48cf48224e7e791194a83",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "1.772453850905515",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:1.2",
+      "source": "ff6af077657ed90b5a2a56930f9bfafc3e5ba358dce7a1a4b297da3966ca537a",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "[ 3.0000, 0.0000] [ 1.0000, 0.0000] [ 2.0000, 0.0000]",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:2.2",
+      "source": "f11fb6220d87995ed6dd09524178eed4dce5c976133288bdab79a3ec6e4567cc",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "3.25",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:3.1",
+      "source": "b70f88dc1c41ffc1c4f14394620f60df7cc2707914e3d7e6f547645490f4cc24",
+      "command": "interp",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ interpolate 17 points [spline] spline(2.5) = 3.7364919148644447 plot : interp.svg",
+      "svg": [
+        "interp.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:3.2",
+      "source": "91d295d41c797322dd3c3e24a0f545e239bf1a15b26e52e27db66dab6cb59073",
+      "command": "interp",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ interpolate 17 points [pchip] plot : pchip.svg",
+      "svg": [
+        "pchip.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:4.1",
+      "source": "fcc9c06f51d4cdd23e4c67aef1dc2bc8b911112bdcec46ab52ab1aed20f01ec4",
+      "command": "cheb",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ cheb approx exp(x) on [-1, 1] (n=20) max |p − f| over [-1, 1] = 2.220e-15 (21 nodes)",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:4.2",
+      "source": "04d7cf661d37a121889ef7edac3d784a01296a57e2942c669501f5acc50f1310",
+      "command": "cheb",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ cheb diff sin(x) on [-1, 1] (n=32) f'(1) = 0.540302305868 exact 0.5403 error = 2.31e-6",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:4.3",
+      "source": "fd775879a593b95641b1266975c75f4dd9de8a214aab7c38f000799f3f59f229",
+      "command": "cheb",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ cheb integrate 4/(1+x^2) over [0, 1] (Clenshaw–Curtis, n=32) ∫ = 3.141592653590 exact 3.14159265 error = 3.59e-9",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:4.4",
+      "source": "9c9fd68ce49057168879ffbc202833795196d704569a4f4fb95fd2d60de051a8",
+      "command": "cheb",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ cheb roots sin(3.14159*x) on [-2.5, 2.5] (colleague matrix, n=32) x = -2.0000016893 x = -1.0000008447 x = -0.0000000000 x = 1.0000008447 x = 2.00000",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:5.1",
+      "source": "fc055a9bbee52e387ff690b1934001f570ebd52d39d0460de831a1234dd346ac",
+      "command": "eigvals",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ eigvals — 3 eigenvalue(s) of a 3×3 matrix (3 real, 0 complex) 1.2679491924 3.0000000000 4.7320508076",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:6.1",
+      "source": "1b8b52531bf7fc4887a32b36f6fc9ef6d8d076cf22c742393bf4d5271aed24e1",
+      "command": "eigvals",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ eigvals — 3 eigenpair(s) of a 3×3 matrix λ = 4.732051 v = [0.788675, 0.577350, 0.211325] λ = 3.000000 v = [-0.577350, 0.577350, 0.577350] λ = 1.2679",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:6.2",
+      "source": "9493f7cfca3ff415e06cc70de3ed32665411e742be11c2af72eedd07d18c2a0b",
+      "command": "rrqr",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ rrqr — rank-revealing pivoted QR of a 3×3 matrix numerical rank (tol 1e-10) = 3 (of max 3) |R diagonal| (non-increasing): [4.123e0, 2.849e0, 1.532e0",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:7.1",
+      "source": "84cdab6e238b3863f2fe11ee50f396ffbf0a68549798549825e9d1dd619bfd3f",
+      "command": "geneig",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ geneig — 3 generalized eigenvalue(s) of K x = λ M x λ = 0.4774118791 λ = 1.5000000000 λ = 4.1892547876",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:8.1",
+      "source": "eaba448b025f7e089d228c6d9a2300f18223d39ce8bfc3d0f92ea75b25f31b4a",
+      "command": "expm",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ expm — e^(A·0.5) of a 3×3 matrix 8.205556 3.127755 0.596111 3.127755 5.673912 1.935532 0.596111 1.935532 3.142268",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:9.1",
+      "source": "d1fb7e99fac06f9fa69c05b6bd337c398f57a2f3ea947e3f55ed61bff31fdcbf",
+      "command": "sqrtm",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ sqrtm — √A (principal square root) of a 3×3 matrix 1.980709 0.275782 -0.027124 0.275782 1.677804 0.330029 -0.027124 0.330029 1.374898",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:9.2",
+      "source": "2fc4c725ad5f60602b756e3120a24d56ce14475d7efa86348f3ecbdc22e239d6",
+      "command": "logm",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ logm — log A (principal logarithm) of a 3×3 matrix 1.343630 0.312595 -0.067578 0.312595 0.963457 0.447751 -0.067578 0.447751 0.583284",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:10.1",
+      "source": "a309c8fbc8799b0be594bbe7cb4d4b5c968557731a40f665bf6d2a205ccdc096",
+      "command": "eigs",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ eigs — 5 largest eigenvalue(s) of a 16×16 symmetric matrix (Lanczos, 16 steps) λ1 = 5.9659461994 λ2 = 5.8649444588 λ3 = 5.7004342715 λ4 = 5.47801783",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:10.2",
+      "source": "02bce31e69dcb94ea4ae6952b194a4ad18ba408f412f336a0665367196df82c6",
+      "command": "eigs",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ eigs — 3 smallest eigenvalue(s) of a 16×16 symmetric matrix (Lanczos, 16 steps) λ1 = 2.0340538006 λ2 = 2.1350555412 λ3 = 2.2995657285",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:10.3",
+      "source": "714e502af2d255cbc1779ff877fc5e36a2db8c29d4249630abd652050d408b5f",
+      "command": "eigs",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ eigs — 2 largest eigenvalue(s) of a 16×16 symmetric matrix (Lanczos, 16 steps) λ1 = 5.9659461994 λ2 = 5.8649444588",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:11.1",
+      "source": "65dac996f8597a501e1746fae0c93986071a7bfe201d43ca446758d9ea0a5d70",
+      "command": "eigs",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ eigs — 3 eigenvalue(s) of a 16×16 symmetric matrix nearest σ=2 (shift-invert Lanczos) λ1 = 2.0340538006 (|λ−σ| = 3.405e-2) λ2 = 2.1350555412 (|λ−σ| ",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:12.1",
+      "source": "b4c92c1a61cd4f7128294ed6a5548fdb09a3373db1de7d44e0cc557de70ab965",
+      "command": "lusolve",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ LU (sparse, partial pivoting) solve of a 3×3 sparse system residual ‖Ax − b‖ = 0.000e0 x[0] = 1.0000000000 x[1] = 2.0000000000 x[2] = 3.0000000000",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:12.2",
+      "source": "73b4be7bfbbd923d097933e73218edc51e6afd65ed9a30440ef2969e107ca537",
+      "command": "lusolve",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ LDLᵀ (sparse Cholesky) solve of a 3×3 sparse system residual ‖Ax − b‖ = 0.000e0 x[0] = 1.0000000000 x[1] = 2.0000000000 x[2] = 3.0000000000",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:12.3",
+      "source": "3a24a96f507f9852f2e5ae17e45a20bbe1e773d8cacf59fc161965968a4e2fc0",
+      "command": "lusolve",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ LU (sparse, partial pivoting) solve of a 3×3 sparse system residual ‖Ax − b‖ = 0.000e0 x[0] = 1.0000000000 x[1] = 2.0000000000 x[2] = 3.0000000000",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:13.1",
+      "source": "e94acc950d38d40c3d9108afeadcd16e30cc9085fb359c4d9895602ed86a6a17",
+      "command": "einsum",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ einsum \"ij,jk->ik\" → shape [3, 2] 7.000000 12.000000 15.000000 20.000000 13.000000 16.000000",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:13.2",
+      "source": "7b7882a18d1aad25cd0d2364cd10325e10148544d32c64d616290100816cadad",
+      "command": "einsum",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ einsum \"ii->\" → shape [] 9.0000000000",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:13.3",
+      "source": "62cebd5ff32dc29637575f19454c9cc746a68f0e60a6b6ce0dba2d93af5af130",
+      "command": "einsum",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ einsum \"ij->ji\" → shape [3, 3] 4.000000 1.000000 0.000000 1.000000 3.000000 1.000000 0.000000 1.000000 2.000000",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:14.1",
+      "source": "fe0920bee589edae6f6249e7981e85d087e44bda3bae30b76442732dce0e145e",
+      "command": "lowrank",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ lowrank — best rank-5 approximation of a 16×8 matrix singular values: [79.4203, 21.9943, 20.4826, 16.0063, 13.2977, 11.3134, …] retained energy : 0.",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:15.1",
+      "source": "36c1a3dd1ea80f28af9b0896d7e7814869e23463bee7182471b94c1cb27ffa1e",
+      "command": "nmf",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ nmf — rank-3 non-negative factorization of a 16×8 matrix (500 sweeps) reconstruction ‖A−WH‖ = 2.6237e1 (relative 2.958e-1) W (16×3) — the non-negati",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:16.1",
+      "source": "2d2c0f6d754d36b719c7965a91d7f7bd79c5d078bd5739b8012b8aec2c8bed92",
+      "command": "forecast",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ forecast — ARIMA(2,1,0) — AR [1.5608, -0.7290], MA [], σ² = 0.00155 12-step ahead: +1 7.718243 +2 8.010848 +3 8.232037 +4 8.366439 +5 8.417445 +6 8.",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:16.2",
+      "source": "7897d0d302e3d341088147135be24a2ee07897783b8e4340a8ad88fb59755a34",
+      "command": "forecast",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ forecast — Holt-Winters (season 12) — α=0.200, β=0.100, γ=0.800, SSE=3.5673 24-step ahead: +1 19.569583 +2 20.167139 +3 20.658035 +4 20.921313 +5 20",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:17.1",
+      "source": "1d622727fdba7d65c626b3f6ad80a44252d6c139ccd274c977129deb5e2f35ad",
+      "command": "kalman",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ kalman — constant-velocity tracker, 50 measurements (dt=1, meas-noise=0.4, proc-noise=0.001), RTS-smoothed filtered vs measured RMS = 0.055792 step ",
+      "svg": [
+        "k.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:18.1",
+      "source": "08a2a132f75fb47661cb0d2ebf7915aef2aa1386f9174258216ae83466c79186",
+      "command": "wavelet",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ wavelet decompose (db4) — 1024 samples, 4 level(s) approx cA[64] energy 27.1% level 1 cD[512] energy 0.8% level 2 cD[256] energy 3.1% level 3 cD[128",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:18.2",
+      "source": "392aabeef6ccdf1107ece6aa6bd428abac3caf273860718087683f15239cf451",
+      "command": "wavelet",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ wavelet denoise (db4, 4 level(s)) — 1024 samples RMS of removed component = 0.213746 plot : d.svg plot -> d.svg",
+      "svg": [
+        "d.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:19.1",
+      "source": "8b3332077aa0d2b14d33fe597385719b4b4bba584d3c293a6678b7728d1f6083",
+      "command": "minimize",
+      "state": "pass",
+      "exit": 0,
+      "output": "minimize x^2 + y^2 subject to x + y = 1 x = 0.4999999973 y = 0.4999999973 f = 0.4999999947 max violation = 5.304e-9 (8 outer iters) stationarity = 7.0",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:19.2",
+      "source": "e957b0835e09e1e57fa40a2bacb6c24b232264e8e821ba1b32acec21bacf5064",
+      "command": "minimize",
+      "state": "pass",
+      "exit": 0,
+      "output": "minimize (x-2)^2 + (y-1)^2 subject to x^2 + y^2 <= 1 x = 0.8944271949 y = 0.4472135975 f = 1.5278640342 max violation = 8.737e-9 (8 outer iters) stati",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:19.3",
+      "source": "5009ee38105b24c10c237898e3a074eb0c2dd3e4be4a05be8d7770165998db7b",
+      "command": "minimize",
+      "state": "pass",
+      "exit": 0,
+      "output": "minimize x^2+y^2+z^2 subject to x+y+z = 1; x >= 0.6 x = 0.5999999971 y = 0.2000000022 z = 0.2000000021 f = 0.4399999983 max violation = 2.869e-9 (13 o",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:20.2",
+      "source": "576e08aaee4c19f978b4f0811344c3c5a63023d0bdb650b94f50b1949554a1e4",
+      "command": "minimize",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ global minimize 20 + (x^2-10*cos(6.2831853*x)) + (y^2-10*cos(6.2831853*y)) over (x, y) [Differential Evolution, 100 gens, 3030 evals] x = -0.0000000",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:21.1",
+      "source": "2d57b853fe51e908425ccccdd9290e9770579343ffc497a46d8a2259bde88b26",
+      "command": "quad",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ ∫ exp(-x^2) dx on [-5, 5] [adaptive Gauss-Kronrod (G7-K15)] value : 1.772453850903 error (est.) : 9.71e-10",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:21.2",
+      "source": "2f9858bdbd3996ddc82cf2a1b7604156a7aba35c82eafdda18da4f8e639cae63",
+      "command": "quad",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ ∫ x^7 dx on [0, 1] [Gauss-Legendre] value : 0.125000000000",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:22.1",
+      "source": "8bf5ef590a74db45e2b2335801a37520019284e75bd2c20ac36826a2622c083e",
+      "command": "quad2",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ quad2 ∫∫ exp(-(x^2+y^2)) over [-3,3]×[-3,3] = 3.141453856437",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:22.2",
+      "source": "979a2fc7482e5328e4aa489b709979c8fbc6a7168853788971817a7c938200a9",
+      "command": "quad3",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ quad3 ∫∫∫ x*y*z over [0,1]×[0,1]×[0,1] = 0.125000000000",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:23.2",
+      "source": "2738d56d5ff8f4bfb797732e127a7c8338a2fcfe7ad5273e67f580ece2845b34",
+      "command": "sde",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ dX = (0.05*y) dt + (0.2*y) dW [Euler-Maruyama, 4000 paths] y(1) : mean 1.047043, std 0.211886 (X0=1, dt=0.001) plot : path.svg",
+      "svg": [
+        "path.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:24.1",
+      "source": "34cd5e883e3bac240bc72a96eb80dcd78330157c12e666ae4e74a96fc67b19f4",
+      "command": "ode",
+      "state": "pass",
+      "exit": 0,
+      "output": "dy/dt = -1000*(y - cos(t)) - sin(t) [rosenbrock, 11 steps] t=0 y=1 t=0.000007 y=0.9999999999755076 t=0.000259 y=0.9999999665062821 t=0.009330999999999",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:25.1",
+      "source": "2a7abcd5ab7331d70459c2ce47fd4248e6278c6b919b8910eab029669d6e7ef4",
+      "command": "bvp",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ bvp y'' = -y on [0, 1.5708], y(0) = 0, y(1.5708) = 1 recovered slope y'(0) = 1.0000001076 (2 shots) boundary hit y(1.5708) = 1.0000000000 (target 1,",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:25.2",
+      "source": "35db3a2514515ffd79e6e52859ea02e18710e000385bda2259e211673e857b7b",
+      "command": "bvp",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ bvp y'' = 6*x on [0, 1], y(0) = 0, y(1) = 1 recovered slope y'(0) = 0.0000000000 (0 shots) boundary hit y(1) = 1.0000000000 (target 1, residual 3.33",
+      "svg": [
+        "cubic.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:25.3",
+      "source": "8cee491fedef3864e1b2e882560f43d91d4a78af0559ff0e2ef279d5fb2505bd",
+      "command": "bvp",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ bvp y'' = -sin(y) - 0.1*yp on [0, 4], y(0) = 1, y(4) = -0.3 recovered slope y'(0) = 1.5394700136 (117 shots) boundary hit y(4) = -0.3000000000 (targ",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:26.1",
+      "source": "c50a3e6af07669ba25cb1405969f546caa9068322ce91ac57b93880c8ae73d74",
+      "command": "bvp",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ bvp y'' = 6*x on [0, 1], y(0) = 0, y(1) = 1 [Hermite–Simpson collocation, 41 nodes] converged in 2 Newton iterations, max defect = 3.89e-16 x y y' 0",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:27.1",
+      "source": "bd3ada6c12bb5c4ad7d40185105a73b043e913d6740885ad8a57b68d4d3b9b29",
+      "command": "bvp",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ bvp y'' = 80*sinh(y) on [0, 1], y(0) = 0, y(1) = 1 [adaptive collocation, 9→94 nodes over 6 round(s)] converged, max interval error = 9.05e-7 x y y'",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:28.1",
+      "source": "0087967e03522617f0243d3f900d0905cb7704961dc5b0107d807f686a502231",
+      "command": "bvp",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ bvp u'' + (0)·u' + (1)·u = 0 on [0, 1.5708], u(0)=0, u(1.5708)=1 [Chebyshev spectral, 51 nodes] x u(x) 0.00000 0.00000000 0.31416 0.30901769 0.62832",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:29.1",
+      "source": "e138edce30ca658e56408450a8ccd6864d0c1f3d7b77e5f20ac02463bf10293b",
+      "command": "fno",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ Fourier Neural Operator — learned differentiation grid 64, 12 modes, 8 training fields held-out test relative error : 1.934e-15 plot : fno.svg",
+      "svg": [
+        "fno.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:29.2",
+      "source": "9b327499bb88b62522405d6a65328fa35542895a0bbd0f5fb9f7f6ba0f3f24e9",
+      "command": "fno",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ Fourier Neural Operator — learned Gaussian smoothing grid 64, 12 modes, 8 training fields held-out test relative error : 1.012e-15",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:30.1",
+      "source": "dd3e91603379ed24e7321a655f7009c75ff0078f80534cfe23fed76dd8d558b2",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "cos(x) + 3*x^2",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:30.2",
+      "source": "38db539872da7b30d8a0ee9769ffcc2126b5decc3571ae38e757e6ced069b6e6",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "sin(x) - x*cos(x)",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:30.3",
+      "source": "02d1c429d386a6cc61c5e40d468f2bc461c8f1725da26b53af5d6d05c16235fc",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "-1/2*log(1 + x) + 1/2*log(-1 + x)",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:30.4",
+      "source": "e45ffd14f970b8f19c9b25e1bef41d775a750bc767de5ce0aef579c9141b1d98",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "2*cos(x)*sin(x)",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:30.5",
+      "source": "0878fb1b8c261657df01a47ae71faac752f306e23bd5310b8d1fe41285051f7a",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "1",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:31.1",
+      "source": "014af6162d11106c6a7d753d61f091132b4a444e357959e0a5a6eca507226fa4",
+      "command": "solve-system",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ solve { x^2 + y^2 - 1 = 0, x - y = 0 } over (x, y) 2 solution(s): x = -0.707107, y = -0.707107 x = 0.707107, y = 0.707107",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:31.2",
+      "source": "06fd1548b3691af7a54f682996a6639b968446781a63d593f492469eea5af1a7",
+      "command": "solve-system",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ solve { x^2 - y = 0, y - 4 = 0 } over (x, y) 2 solution(s): x = -2.000000, y = 4.000000 x = 2.000000, y = 4.000000",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:32.1",
+      "source": "27513c7fa6a8cdcd8e83e0c2694ea7ccd7c3ef25180d9ad7713a98ba22a28b7b",
+      "command": "fsolve",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ fsolve { x*cos(y) - 1 = 0, x*sin(y) - 1 = 0 } over (x, y) x = 1.4142135623 y = 0.7853981634 residual ‖F‖ = 4.10e-11 (4 iterations)",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:32.2",
+      "source": "6556838793f7fde85d34c21cee5ac5853b381e8db0ef5b35214073d3c65db550",
+      "command": "fsolve",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ fsolve { x^2 + y^2 - 1 = 0, y - x = 0 } over (x, y) x = -0.7071067812 y = -0.7071067812 residual ‖F‖ = 1.71e-11 (5 iterations)",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:32.3",
+      "source": "aba9834922c2df9d71b187996707d7995e0fe5202a100b0c90acd8f1480ef298",
+      "command": "fsolve",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ fsolve { x+y+z-6 = 0, x^2+y^2+z^2-14 = 0, x*y*z-6 = 0 } over (x, y, z) x = 1.0000000000 y = 2.0000000000 z = 3.0000000000 residual ‖F‖ = 8.88e-16 (6",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:33.2",
+      "source": "172b319832b1a7bc471cfdc48800c980b1be19ace1e9dae845109af663d09216",
+      "command": "lsq",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ least squares min ½Σrᵢ² over (a, b) [4 residuals, 2 unknowns] a = 1.1000000008 b = 1.0999999996 residual ‖r‖ = 1.6432e0 cost ½‖r‖² = 1.3500e0 (5 ite",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:33.4",
+      "source": "8fb546410ffa816364a2aa4d83b04b06356ab370ecc4b3d5bba983c9765ba4f3",
+      "command": "lsq",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ least squares min ½Σrᵢ² over (x, y) [3 residuals, 2 unknowns] x = 0.9999904101 y = 0.9999904101 residual ‖r‖ = 1.9180e-5 cost ½‖r‖² = 1.8394e-10 (6 ",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:34.1",
+      "source": "196610e92e7e5c8c2b6029c27eafc6c200d533bd811b5cd84a6e4542205c206d",
+      "command": "dsolve",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ y' = 1 - y y = exp(-x)*(C + exp(x))",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:34.2",
+      "source": "97567c3a7fed727c19e11db9b0fffc4ac44a366cde784fd108d1f6b8a09d6827",
+      "command": "dsolve",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ 1 y'' + 0 y' + 1 y = 0 y = C1*cos(x) + C2*sin(x)",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:35.1",
+      "source": "2efba215cb3f925d79901738f45eeeb34852399ec89d328739b7a12961a4d763",
+      "command": "plot",
+      "state": "pass",
+      "exit": 0,
+      "output": "plot : sinc.svg",
+      "svg": [
+        "sinc.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:35.2",
+      "source": "5573f97267acbc246582e14e921200698b65edba41dde17b3b1a957b203dcbcb",
+      "command": "plot",
+      "state": "pass",
+      "exit": 0,
+      "output": "plot : plot.svg",
+      "svg": [
+        "plot.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:35.3",
+      "source": "05609ee45b4b0f5748efd64eb53bfe004572d44b05fb39ecab87e53e6973ded8",
+      "command": "plot",
+      "state": "pass",
+      "exit": 0,
+      "output": "plot : plot.svg",
+      "svg": [
+        "plot.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:36.1",
+      "source": "a1dc7a9d562d7a9e7b76c3e215c4ad3859cf63d18bc7566cadfcb683b340dccc",
+      "command": "minimize",
+      "state": "pass",
+      "exit": 0,
+      "output": "f* = 0.000000000000000000040160866303446793 [L-BFGS] x = 0.9999999997996043 y = 0.9999999995990527 [converged in 38 iters] plot : rosen.svg",
+      "svg": [
+        "rosen.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:37.1",
+      "source": "e4a8f4bd49b328acbf83ddbbc4c3257772463902f57ae24539f95b68523cedd6",
+      "command": "quad",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ ∫ exp(-x^2) dx on [-3, 3] [adaptive Gauss-Kronrod (G7-K15)] value : 1.772414696519 error (est.) : 4.35e-10 plot : integral.svg",
+      "svg": [
+        "integral.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:37.2",
+      "source": "a54f97f701d62c1e3e0a7582ff3cd08d4ac2865171940b471ea30ab7f4628828",
+      "command": "ode",
+      "state": "pass",
+      "exit": 0,
+      "output": "dy/dt = cos(t) on [0, 7] [dopri45 (adaptive), 16 steps] t= 0.0000 y= 0.00000000 t= 0.3100 y= 0.30505864 t= 1.9291 y= 0.93651015 t= 3.5239 y= -0.373052",
+      "svg": [
+        "trajectory.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:37.3",
+      "source": "f2e27a8d2487b4743f72bfc5d76dbb009af70e8be9111979e31de00c6a60a7f7",
+      "command": "ode",
+      "state": "pass",
+      "exit": 0,
+      "output": "dy/dt = cos(t) [rk45, 19 steps] t=1 y=0 t=1.000111 y=0.00005996837194621122 t=1.3134854973261274 y=0.1256068317467383 t=2.9107834394439824 y=-0.612705",
+      "svg": [
+        "ev.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:37.4",
+      "source": "74286dfe9f09a004116db296d3caa589bf7943060415fd55c0213ab9dd199155",
+      "command": "fit",
+      "state": "pass",
+      "exit": 0,
+      "output": "fit 17 point(s): a = 2 b = 0.25000000000000006 [converged in 7 iters, rms=6.897e-16] plot : fit.svg",
+      "svg": [
+        "fit.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:37.5",
+      "source": "12bcfdbac4f86081d1eb22c6721c880c8d6347a78e1fa046c497493fe359603d",
+      "command": "spectrogram",
+      "state": "pass",
+      "exit": 0,
+      "output": "spectrogram: 127 frames × 9 bins (frame=16, hop=8) frame 0: peak bin 0 (mag 6.465) frame 1: peak bin 1 (mag 2.433) frame 2: peak bin 0 (mag 6.465) fra",
+      "svg": [
+        "spec.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:37.6",
+      "source": "5fbef65145b8c10c7e0adc75cc2d9747c0f85ee2d1bb6fc70d8a3fa21eca4ea4",
+      "command": "df",
+      "state": "pass",
+      "exit": 0,
+      "output": "4 rows × 3 columns columns: region:text, sales:float, cost:float head: region sales cost east 10 4 west 15 8 east 11 5 west 7 3 describe (numeric): sa",
+      "svg": [
+        "dist.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:37.7",
+      "source": "68e729dcb41cef665e97747dc519c1458136b0b3b7d8d83851805f62ab76f9d3",
+      "command": "df",
+      "state": "pass",
+      "exit": 0,
+      "output": "group by region, mean(sales): region mean_sales east 10.5 west 11 plot : bar.svg",
+      "svg": [
+        "bar.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/numerics.md:38.1",
+      "source": "a6dd26a9159f222e17be8d119f66e5c2c99d4d06ba577d60f724a3dd3d02bd6e",
+      "command": "plot",
+      "state": "pass",
+      "exit": 0,
+      "output": "wrote offline SVG viewer → playground/index.html",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:39.1",
+      "source": "d54c0a6b470dea5607031a7ad1e38f9ce630b493ea5dc98b56ab30209882bf58",
+      "command": "df",
+      "state": "pass",
+      "exit": 0,
+      "output": "4 rows × 3 columns columns: region:text, sales:float, cost:float head: region sales cost east 10 4 west 15 8 east 11 5 west 7 3 describe (numeric): sa",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:39.2",
+      "source": "c4f6158a096b36d57b60a62935fd3f2d2773bc0642989a28f31d1b5adaf9da2b",
+      "command": "spectrogram",
+      "state": "pass",
+      "exit": 0,
+      "output": "spectrogram: 127 frames × 9 bins (frame=16, hop=8) frame 0: peak bin 0 (mag 6.465) frame 1: peak bin 1 (mag 2.433) frame 2: peak bin 0 (mag 6.465) fra",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/numerics.md:39.3",
+      "source": "255c26101d35fe8c2883d30983d0f2437317ea84a3194868ae1f3335f025c1ee",
+      "command": "minimize",
+      "state": "pass",
+      "exit": 0,
+      "output": "f* = 0.000000000000000000040160866303446793 [L-BFGS] x = 0.9999999997996043 y = 0.9999999995990527 [converged in 38 iters] plot : rosen.svg wrote offl",
+      "svg": [
+        "rosen.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/simulation.md:1.2",
+      "source": "3053df1413e9e932951c15d35955062c22d18cea64258fadcb0a76fdce4d2b29",
+      "command": "heat",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ steady heat (60×60 cells, 3721 nodes) temperature range : 0.0000 … 100.0000 CG iterations : 65 (residual 4.98e-6) energy : ≈ 7.7 MFLOP, ~462.5 µJ (e",
+      "svg": [
+        "heat.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/simulation.md:1.5",
+      "source": "25e2b42ca819d9eaf2cd124ee6b9fdeffc3cd602fc5e38d14f4403e6f407b896",
+      "command": "stress",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ cantilever (80×26 cells, 4374 DOFs) max displacement : 1.194086e-2 peak von Mises : 2.277633e4 CG iterations : 172 (residual 1.53e-6) energy : ≈ 44.",
+      "svg": [
+        "stress.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/simulation.md:1.8",
+      "source": "2ccd14d2c1036086cb8ae536c093808d9d82d92aadfd7a90433c997fae29e5a1",
+      "command": "modal",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ modal analysis (60×20 cells, 2562 DOFs) mode 1 : f = 52.8767 Hz (ω = 332.2339 rad/s) mode 2 : f = 242.3239 Hz (ω = 1522.5657 rad/s) mode 3 : f = 264",
+      "svg": [
+        "mode.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/simulation.md:1.11",
+      "source": "2a0c7934c1d5194cfdc54f82c8ed45df0ff41244e0b59de0f374703c82283ebb",
+      "command": "topopt",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ topology optimization (80×40 cells, 6400 elements) volume fraction : 0.400 (target 0.400) compliance : 6.1492e2 → 7.7875e1 (7.9× stiffer) discretene",
+      "svg": [
+        "topology.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/simulation.md:2.1",
+      "source": "6835a5a67a65384114071768885d86d42c814c346033b1b78aaf8c9c825e6ee7",
+      "command": "lbm",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ lattice-Boltzmann cavity (64x64, D2Q9 BGK, 4000 steps) max speed : 0.100000 total mass : 4070.932883 (conserved) plot : cavity.svg",
+      "svg": [
+        "cavity.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/simulation.md:2.2",
+      "source": "d9fdbb47ad143b8d75607363b25304155067d34e8042f4f9b66b54fa63418814",
+      "command": "lbm",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ lattice-Boltzmann channel (64x64, D2Q9 BGK, 4000 steps) max speed : 0.003718 total mass : 4096.000000 (conserved) wrote offline SVG viewer → flow/in",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/simulation.md:3.2",
+      "source": "5da7dfa8951953a5c2707af8c73753df2bdad44af4d0e970501a04b6ad9ce045",
+      "command": "stokes",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ lid-driven cavity (40×40 cells, 1681 nodes) Stokes (creeping), GMRES 358 iters energy : ≈ 764.6 MFLOP, ~45.9 mJ (est.) max speed : 1.0000 (lid 1) ma",
+      "svg": [
+        "cavity.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/simulation.md:3.5",
+      "source": "e11e12e39a4862882a7b78fcd3aee9431a2808263f9ec9ae723e03e902c5489c",
+      "command": "stokes",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ lid-driven cavity (48×48 cells, 2401 nodes) Navier–Stokes Re=200, Picard 18 iters (converged) energy : ≈ 34.6 GFLOP, ~2.1 J (est.) max speed : 1.000",
+      "svg": [
+        "cavity-re200.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/simulation.md:3.8",
+      "source": "3f6ff67c60ec7a2d15ab66d7a783bcf9b7b1ecc05ec0df8f838d35e270e35da0",
+      "command": "advect",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ advection–diffusion boundary layer (Pe ≈ 50, 24×8 cells, 225 nodes) SUPG : converged true in 5 iters range [-0.0047, 1.0000] — monotone (no overshoo",
+      "svg": [
+        "advect-galerkin.svg",
+        "advect.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/simulation.md:4.1",
+      "source": "c16e0bb35d6786e2b9cf175af532464b3e9f3d6c9bbced9c846a351bfada37a3",
+      "command": "inverse-design",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ multi-excitation inverse design (1152 elements, 1152 unknowns) excitation patterns : 4 (requested 4) descent iterations : 300 (lr 0.4) J: 1.5249e0 →",
+      "svg": [
+        "recovered-true.svg",
+        "recovered.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/simulation.md:5.1",
+      "source": "577e5d376d9412797f2ff8241afb774c0a73bed3706dd8b7bc6e236489245bb7",
+      "command": "bench",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ sparse FEM solver scaling — 3-D Poisson on the unit cube hardware threads: 32 (rayon-parallel SpMV) n nodes free DOF iters time (ms) Mdof·it/s 8 729",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/simulation.md:5.2",
+      "source": "cc6a5300ebca2cc5977aa06a5523712cb44b66bdeb061241f472651a3ff30b6b",
+      "command": "energy",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ sparse-Poisson energy receipts — 3-D Laplacian, ILU(0)-preconditioned CG linux-rapl counters available. Each row identifies its energy source. n unk",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/simulation.md:6.1",
+      "source": "7613068944a34de21256818fd50127b85b8ac37c9de1cfa3085618d174d15799",
+      "command": "heat",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ steady heat (700×700 cells, 491401 nodes) temperature range : 0.0000 … 100.0000 CG iterations : 464 (residual 2.61e-5) energy : ≈ 7.5 GFLOP, 45.8 J ",
+      "svg": [
+        "heat.svg"
+      ]
+    },
+    {
+      "key": "docs/src/reference/simulation.md:6.2",
+      "source": "ce8b29a547b7177808fe0632e6c295a40f345d1e99323a5404d572d29234826c",
+      "command": "energy",
+      "state": "pass",
+      "exit": 0,
+      "output": "▸ sparse-Poisson energy receipts — 3-D Laplacian, ILU(0)-preconditioned CG linux-rapl counters available. Each row identifies its energy source. n unk",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/simulation.md:7.1",
+      "source": "4b65dc751ec79859798bba82596345cdd6f054049de567fca101cb6ef6c69817",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "0",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/simulation.md:7.2",
+      "source": "23487abe46273f30fea786b6523b0a7834477b481004789bad01e846f0375b73",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "7.3570804253190385",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/simulation.md:7.3",
+      "source": "b1a6b9e7081a4d0938cd63fc897e5731b0120ff3f1555535982fe7d34ec081a0",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "[53.248084, 243.946542, 264.520134, 536.846088]",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/selection.md:1",
+      "source": "2a43a9c01d0f842bde0b3c3e2c8279a0609191100c01fb5107de8d2f8dab1f88",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "[5.0, 17.0]",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/selection.md:2",
+      "source": "c9b33d471b37c3aa90a004f5fd42af66bd11d63770b21a8bd8408f24696d3814",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "[[3.0, 5.0, 7.0], [29.0, 31.0, 37.0]]",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/iteration.md:1",
+      "source": "799998b8a982df8271c94acc48e2ff6456e247e5e3833865a03e9b172de1214d",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "[2.0, 2.0, 9.5, 6.5]",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/iteration.md:2",
+      "source": "c16143558b9e8bfccacf176e6249c1205ecac035f5a0d784082b43b034cebf4d",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "[0.0, 2.0, 4.0, 10.0]",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/iteration.md:3",
+      "source": "8e5f3f8784edeb4849e3dad96afff694b7373def5478a1dd8e16dc334efb055a",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "12.0",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/iteration.md:4",
+      "source": "b98a6b63740505f98297a97c3bdfc0655df8b2ff5f31b1a581580da6d8e4e21a",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "4",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/iteration.md:5",
+      "source": "9d894d6eca004127fdf674e12f6014efe3424850fc59fda605d39dedd1f3aba7",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "[245000350000.0, 245000350000.0, 245000350000.0]",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/iteration.md:7",
+      "source": "e1e95500672663c5c98b9a36829a67b5796a1795ad8f0712e05d982f3b53bc3b",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "[12.0, 12.0]",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/matrix.md:1",
+      "source": "bbf3f8a7de5341f515f9651ba433b8ce08f8827d27ad5ca59d51a3f76e783c0f",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "{$matrix: \"solve_report\", method: \"cg\", preconditioner: \"jacobi\", converged: true, reason: \"converged\", iterations: 2, residual: 0.0000000000000008881",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/arrays.md:1",
+      "source": "47faa09b02c9a48b5ee799f915226b954f16e31ef79dfd3b8ef5b4004b741ac6",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "{order: \"column-major\", ndims: 3, shape: [3, 4, 2], values: [2.0, 2.0, 16.0, 3.0, 3.0, 18.0, 4.0, 4.0, 24.0, 5.0, 5.0, 30.0, 1.0, 1.5, 10.0, 2.0, 2.0,",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/arrays.md:2",
+      "source": "915a3c8e240a873d6a0d369c7a1e456706c9cc7ab517b2d1430b2698876dc923",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "{order: \"column-major\", ndims: 2, shape: [2, 4], values: [2.0, 4.0, 3.0, 6.0, 4.0, 10.0, 5.0, 12.0]}",
+      "svg": []
+    },
+    {
+      "key": "docs/src/reference/arrays.md:3",
+      "source": "e57164fdf869d706f52428ba5441f51d45afcb6f04081ea4969a7e8484dda5e7",
+      "command": "run",
+      "state": "pass",
+      "exit": 0,
+      "output": "[1, 8, 3]",
+      "svg": []
+    },
+    {
+      "key": "examples/optimization/README.md:1.1",
+      "source": "d6b202069e7f3cddad1e65e293a5d66e974d52d4f2de5b4ecd2a0970bd8b3939",
+      "command": "minimize",
+      "state": "pass",
+      "exit": 0,
+      "output": "f* = 0.000000000000000000003743975643139474 x = 0.9999999999400667 y = 0.9999999998789006 [converged in 21 iters, ‖∇‖=3.73e-10]",
+      "svg": []
+    },
+    {
+      "key": "examples/optimization/README.md:1.2",
+      "source": "a31ff424f80666026fabf0cec9a0c475c8eefad6eca5c2cfdfba4eadb260ccb5",
+      "command": "root",
+      "state": "pass",
+      "exit": 0,
+      "output": "x = 0.7390851332151607",
+      "svg": []
+    },
+    {
+      "key": "examples/optimization/README.md:1.3",
+      "source": "2cc45bc8c75352de3a2305e489781336b1cb9e132c01fc151dd394b6021064a2",
+      "command": "fit",
+      "state": "pass",
+      "exit": 0,
+      "output": "fit 17 point(s): a = 1.9999999999999976 b = 0.25000000000000044 [converged in 7 iters, rms=1.813e-15]",
+      "svg": []
+    },
+    {
+      "key": "examples/symbolic/README.md:1.1",
+      "source": "a1927b1b147fcf25e794b9620151f06cbc380f096221ddd3baee06b4f43b0513",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "1/3*x^3",
+      "svg": []
+    },
+    {
+      "key": "examples/symbolic/README.md:1.2",
+      "source": "4f77368d2c3dc89aaf46ac6eb1dea996f534b30c18498decf67c665228b3ae1a",
+      "command": "eval",
+      "state": "pass",
+      "exit": 0,
+      "output": "1 + x^2 + 2*x",
+      "svg": []
+    },
+    {
+      "key": "examples/symbolic/README.md:2.1",
+      "source": "5f5450c5cce350be0d6a951833c9cd02c5f502caa0a9136c5224be0e6450b857",
+      "command": "verify",
+      "state": "pass",
+      "exit": 0,
+      "output": "CAS residual = \"0\" Lean \"verified\"",
+      "svg": []
+    }
+  ]
+}

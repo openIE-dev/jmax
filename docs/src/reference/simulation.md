@@ -127,19 +127,17 @@ Other work on the same machine can change the readings. Repeat runs under compar
 
 ## From the language
 
-Several solvers are callable directly from JMax source (`jmax eval` and
-`jmax run`), composing with the linear-algebra surface:
+Use the native expression evaluator for these solvers. In 0.1.33
+the script runner does not resolve the same set of function names.
 
-```jmax
-# Sparse solve on the GPU (falls back to CPU if no adapter); residual ~ 0.
-norm([[4.0,1.0],[1.0,3.0]] * gpu_solve([[4.0,1.0],[1.0,3.0]], [1.0,2.0]) - [1.0,2.0])
-
-# Steady heat on a grid returns a matrix of temperatures.
-max(poisson_grid(24, 100.0))      # -> ~7.37 (the 0.0737*f result)
-
-# Natural frequencies of a cantilever as a vector.
-modal_freqs(40, 12, 4)
+```bash
+jmax eval "norm([[4.0,1.0],[1.0,3.0]] * gpu_solve([[4.0,1.0],[1.0,3.0]], [1.0,2.0]) - [1.0,2.0])"
+jmax eval "max(poisson_grid(24,100.0))"
+jmax eval "modal_freqs(40,12,4)"
 ```
+
+Check a residual near zero, a maximum near 7.35708 and four increasing
+frequencies beginning near 53.25 Hz. The solve can fall back to CPU.
 
 Available builtins: `cg_solve`, `bicgstab_solve`, `gmres_solve`, `heat_grid`,
 `poisson_grid`, `modal_freqs`, `gpu_solve`, `stokes_lid`.

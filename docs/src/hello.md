@@ -12,23 +12,23 @@ fn main() -> float:
   det(A)                   # the program's result → 5.0
 ```
 
-Run it:
+Save the code as `hello.jmax`. In the same directory run the following command.
 
 ```bash
 jmax run hello.jmax
 # → 5.0
 ```
 
-Or evaluate an expression directly, no file:
+You can also evaluate the determinant directly.
 
 ```bash
 jmax eval "det([[2,1],[1,3]])"   # → 5
 ```
 
-Or open a REPL:
+For an interactive session, open the REPL. Enter `det([[2,1],[1,3]])` and send an end-of-file character to finish.
 
 ```bash
-jmax repl
+jmax
 ```
 
 No imports, no project scaffold, no numerics package to install — `A \ b` and

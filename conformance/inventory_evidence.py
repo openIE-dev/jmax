@@ -99,3 +99,43 @@ def check_isolation(base, load, digest):
                 and run["default_denied"] == 6 and run["scoped_denied"] == 5
                 and run["startup_denied"] == run["private_markers"] == 3
                 and run["recovery"] is True, "permission replay")
+
+
+def check_manual(base, load, digest):
+    """Reconcile the same command signatures across both builds and hosts."""
+    path = base / "evidence/manual-v1/manifest.json"
+    require(path.is_file() and digest(path) == "d983c1b9dbbe79f590f5e4761bb51bf90b0ab93385c15e9856a5bdd631c4c66a", "manual manifest")
+    info = load(path)
+    require(info["id"] == "W05" and info["credit"] == 0 and info["missing"], "manual scope")
+    for name, sha in info["files"].items():
+        require((ROOT/name).is_file() and digest(ROOT/name) == sha, name)
+    folder = SOURCE.parent / "manual-v1"
+    unavailable = {"docs/src/reference/numerics.md:" + n for n in ("38.1", "39.1", "39.2", "39.3")}
+    unavailable.add("docs/src/reference/simulation.md:2.2")
+    expected, engines = None, set()
+    for platform, arch in (("linux-x86_64", "x86_64-unknown-linux"), ("macos-arm64", "arm64-apple")):
+        for build in ("preview", "release"):
+            report = load(folder / f"{platform}-{build}.json")
+            rows = report["cases"]
+            published = build == "release"
+            require(report["published"] is published and arch in report["lean"]
+                    and "4.36.0" in report["lean"], "manual platform")
+            engines.add(report["native"])
+            signature = [(r["key"], r["source"], r["command"]) for r in rows]
+            if expected is None:
+                expected = signature
+            require(len(rows) == len({r["key"] for r in rows}) == 141 and
+                    signature == expected, "manual commands")
+            missing = {r["key"] for r in rows if r["state"] == "missing viewer"}
+            require(missing == (unavailable if published else set()) and
+                    all(r["exit"] == 0 and r["state"] in ("pass", "missing viewer") for r in rows),
+                    "manual results")
+            proofs = [r["output"] for r in rows if r["command"] == "verify"]
+            require(len(proofs) == 2 and all('Lean "verified"' in s for s in proofs), "manual proof")
+    require(len(engines) == 4, "manual binaries")
+    views = load(folder / "viewer.json")
+    require(len(views) == 4 and {(r["run"], r["width"]) for r in views} ==
+            {(host, width) for host in ("fw1", "macpeer") for width in (390, 1350)}, "viewer runs")
+    for view in views:
+        require(view["errors"] == [] and view["panels"] ==
+                {"dist": 2, "flow": 1, "playground": 1, "descent": 1, "spec": 1}, "viewer panels")

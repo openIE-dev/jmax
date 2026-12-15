@@ -1458,6 +1458,13 @@ def render(base=BASE):
         row.update(state="active",
                    note="Native MCP grants, private staging, credential filters and Studio include consent exercised. Full confinement, persistence review and all tool paths remain open.",
                    evidence=f"{study}/README.md {study}/grants.py {study}/privacy.mjs")
+        inventory.check_manual(base, load, digest)
+        row = next(r for r in rows if r["id"] == "W05")
+        require(row["state"] == "open" and not row["credit"], "Conflicting manual replay")
+        study = f"{REPO}/blob/main/examples/conformance/manual-v1"
+        row.update(state="active",
+                   note="Nine chapters and two example guides exercised on Linux x86-64 and Apple silicon. Preview passed 141 of 141 commands per host. Release 0.1.33 passed 136 with five missing viewers. Full clean-machine and migration coverage remains open.",
+                   evidence=f"{study}/README.md {study}/replay.py {study}/viewer.json")
         inventory.check_references(base, load, digest)
         row = next(r for r in rows if r["id"] == "X02")
         require(row["state"] == "open" and not row["credit"], "Conflicting common workload evidence")
@@ -1538,7 +1545,7 @@ def render(base=BASE):
 
     def proof_link(url):
         file = url.rsplit("/", 1)[-1].split("#", 1)[0]
-        if "/limits-v1/" in url or "/isolation-v1/" in url:
+        if "/limits-v1/" in url or "/isolation-v1/" in url or "/manual-v1/" in url:
             return f"[{file}]({url})"
         if f"/{inventory.ID}/" in url:
             return f"[{inventory.LABELS[file]}]({url})"

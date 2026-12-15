@@ -1,0 +1,33 @@
+{
+  "credit": 0,
+  "files": {
+    "docs/src/cookbook/index.md": "6292607c8d22dde12caaf9f41ab30d20ef4ba9a3635bd524cf1537aa8d94b53a",
+    "docs/src/hello.md": "2aa57454367ae4acd19e1057ff549a01b94f5409412c9324e3c93d11c0976541",
+    "docs/src/reference/arrays.md": "2c9f1f6ccd728f88a8116616e18b174faf8a58a2d867b6e97cd1fc23f2778fc3",
+    "docs/src/reference/iteration.md": "aad1798228b6c2644603b063d3026a78306ef410c7d8e35167937cbc68ca3018",
+    "docs/src/reference/matrix.md": "4cc268178cc2dea13cdfd4177cf27cfd6b719896c93889a13ffc48526d1a2b58",
+    "docs/src/reference/numerics.md": "e8672f4f2db2277dd989fa142dd307929c969d9690d9dc66327ed0d4f0b1feec",
+    "docs/src/reference/selection.md": "649493128127a1efef556e4f174f1ed8e03edc470344cac827a52f3e08d7811f",
+    "docs/src/reference/simulation.md": "2073a05d145a740f8c4f87a53970c01bfc251aeddd41360711c86ec2bed03503",
+    "docs/src/tutorial/index.md": "5deff58c3b6d17102bbafb4e12ef39227acd420f88b9e9c378c83eb718628f78",
+    "examples/conformance/manual-v1/README.md": "370ed8fb12cc59e833537a8cca31aec1469ca5b68ee985408509e52e40274d39",
+    "examples/conformance/manual-v1/inputs.py": "22149ba24b3fc001beec76c84cfd9d4a034e29c95eb46dcc5e1faab8f41886dd",
+    "examples/conformance/manual-v1/linux-x86_64-preview.json": "8be44b5e7dbb8651a765436500602c86f652d60527da429985ffc9f34e851828",
+    "examples/conformance/manual-v1/linux-x86_64-release.json": "6484e34ac0a352a53de5fa283a63dcd53bf90b539d1a9382069919e876b9bd7a",
+    "examples/conformance/manual-v1/macos-arm64-preview.json": "51f71e3fb9ddb3c62300d4601bb957e15e7367110f9d303754f36f72e9663f66",
+    "examples/conformance/manual-v1/macos-arm64-release.json": "df4391b6cca4984023895eb6631a2bafa3061789c1617d87528d9597319d6a9c",
+    "examples/conformance/manual-v1/replay.py": "b283aeb38844a955a1887f4bc7bf143af1e5475f623cc0fc39cfd8c0ed1de2f9",
+    "examples/conformance/manual-v1/viewer.json": "00605c7ab26084ca45695efa30aff519f0ffff1cf82b5e6d46eec3d3f7218cb9",
+    "examples/conformance/manual-v1/viewer.py": "9a42c3bc4b499668c8cb7bc645b0ca6de8f8e9ad27f98c3ffefc4481af2e80a6",
+    "examples/optimization/README.md": "a6cffdb7aafc2d9cd5703895eaca08a0703ee1e4f4fb81e7ca348c60585a25f2",
+    "examples/symbolic/README.md": "832f038133d8e20e632ae696942c1017bb757118486d537a29ac326a7987ff85"
+  },
+  "id": "W05",
+  "missing": [
+    "Remaining published workflows and migration instructions",
+    "Full clean-machine replay",
+    "Released standalone viewers"
+  ],
+  "rust": "c69a0fc42d0f2a0c89c597878b0bad81230d63b8",
+  "studio": "3a2240ee32694670c9de060d6b303a8f335a1b83"
+}
