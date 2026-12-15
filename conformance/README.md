@@ -74,7 +74,7 @@ When the next full baseline is ready, preserve this partial study, collect fresh
 
 The [0.1.18 replay](partial/0.1.18/) includes B04 and 39 repeated checks. The [receiver study](../examples/arrays/) uses a pinned Julia 1.11.9 run. It covers rank zero, ranks one through six and a rank-16 case. The comparison requires exact values for the integer and binary-fraction fixtures, including empty output shapes. In particular a vector varies over the first dimension of a cube. Masking an integer grid tests whether interpolation accidentally crosses an equality boundary.
 
-Run the tracker from a checkout containing examples/arrays, examples/stations and examples/matrix. The checker recomputes the comparison from native Linux and WebAssembly output, validates the platform binary hashes and archive receipts, checks both Studio deployments at both widths, and verifies every CSV coordinate against Julia. Intel macOS ran under translation. Indexed mutation and shared views remain separate in B05.
+Run the tracker from a checkout containing examples/arrays, examples/exchange, examples/stations and examples/matrix. The checker recomputes the comparison from native Linux and WebAssembly output, validates the platform binary hashes and archive receipts, checks both Studio deployments at both widths, and verifies every CSV coordinate against Julia. Intel macOS ran under translation. Indexed mutation and shared views remain separate in B05.
 
 The dashboard attributes each criterion to the newest accepted evidence from the full baseline and ordered partial releases. Missing required evidence stops publication. Explicit failures withdraw credit. The release history compares full baselines only. To qualify a new full release, replay the complete inventory, including the partial studies.
 
@@ -89,3 +89,7 @@ The [0.1.20 replay](partial/0.1.20/) records B05 and repeats 40 previously accep
 ### Typed station tables in 0.1.21
 
 The [0.1.21 replay](partial/0.1.21/) adds E02 and repeats 41 prior workflows. The [station study](../examples/stations/) compares five tables against R 4.5.2. Each platform receipt must match a tested binary in the release. The tracker reads the native and WebAssembly results, both Studio viewports before and after deployment, and the exported CSV values. A lost unused level, reordered tied samples or a zero in place of missing data invalidates the comparison. The original 120 criteria remain unchanged.
+
+### Typed file exchange in 0.1.22
+
+The [0.1.22 replay](partial/0.1.22/) adds E03 and repeats 42 earlier workflows. [The independent verifier](../examples/exchange/) writes and reads every ordered pair of CSV with a companion schema, JSON, Arrow IPC and Parquet using Python and PyArrow 19.0.1. For each of four datasets, 16 decoded document hashes must match. Canonical JSON sorts keys and preserves field order in arrays. The test compares values, Unicode, nested null positions and metadata. All five native executables must pass portable conversion, rejection and recovery checks. Local file creation remains excluded from MCP. The in-memory exchange study leaves E04 and E05 open.

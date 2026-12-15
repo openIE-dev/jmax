@@ -506,9 +506,9 @@ class Coverage(unittest.TestCase):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["B04", "B05", "C05", "E02"])
+                          if int(r["credit"]) != b["credit"]], ["B04", "B05", "C05", "E02", "E03"])
         assignment = next(r for r in rows if r["id"] == "B05")
-        self.assertEqual(assignment["note"], "Verified on 0.1.21.")
+        self.assertEqual(assignment["note"], "Verified on 0.1.22.")
         self.assertIn("mutation-native.json", assignment["evidence"])
         self.assertIn("mutation-wasm.json", assignment["evidence"])
         self.assertIn("mutation-browser.json", assignment["evidence"])
@@ -521,7 +521,7 @@ class Coverage(unittest.TestCase):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
         verified.add("C05")
-        for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21"):
+        for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
         self.assertEqual(verified, {r["id"] for r in rows if int(r["credit"])})
@@ -530,9 +530,9 @@ class Coverage(unittest.TestCase):
                 continue
             version = row["note"].split()[2].rstrip(".")
             self.assertTrue(all(f"/{version}/" in url for url in row["evidence"].split()))
-        for key in ("C01","C02","C03","C04","C05","B04","B05","E02"):
+        for key in ("C01","C02","C03","C04","C05","B04","B05","E02","E03"):
             self.assertIn(key, verified)
-        latest = {r["id"] for r in rows if "Verified on 0.1.21." in r["note"]}
+        latest = {r["id"] for r in rows if "Verified on 0.1.22." in r["note"]}
         self.assertEqual(latest, {r["id"] for r in partial if r["credit"]})
 
     def test_assignment_receipt_must_match_platform(self):
@@ -574,6 +574,34 @@ class Coverage(unittest.TestCase):
         p.write_text(json.dumps(data))
         meta["files"][filename] = digest(p)
         manifest.write_text(json.dumps(meta))
+
+    def alter_exchange(self, change):
+        from track import digest
+        manifest = self.base / "partial/0.1.22/baseline.json"
+        meta = json.loads(manifest.read_text())
+        path = self.base / "evidence/0.1.22/exchange-results.json"
+        data = json.loads(path.read_text())
+        change(data)
+        path.write_text(json.dumps(data, indent=2))
+        meta["files"][path.name] = digest(path)
+        manifest.write_text(json.dumps(meta))
+
+    def test_missing_empty_table_conversion(self):
+        self.alter_exchange(lambda d: d["pairs"].pop("empty/json/csv"))
+        with self.assertRaisesRegex(ValueError, "Exchange values"):
+            render(self.base)
+
+    def test_multibatch_results_cannot_reuse_short_example(self):
+        def corrupt(data):
+            data["pairs"]["batches/arrow/csv"] = data["pairs"]["stations/arrow/csv"]
+        self.alter_exchange(corrupt)
+        with self.assertRaisesRegex(ValueError, "Exchange values"):
+            render(self.base)
+
+    def test_reference_output_from_unpublished_build(self):
+        self.alter_exchange(lambda d: d.update(binary="a"*64))
+        with self.assertRaisesRegex(ValueError, "Wrong PyArrow comparison binary"):
+            render(self.base)
 
     def alter_station(self, filename, change):
         from track import digest
@@ -742,6 +770,7 @@ class Coverage(unittest.TestCase):
 
         self.assertEqual(record("0.1.20", 41), ["71/120", "59.2%", "[B05](#track-b)", "—"])
         self.assertEqual(record("0.1.21", 42), ["72/120", "60%", "[E02](#track-e)", "—"])
+        self.assertEqual(record("0.1.22", 43), ["73/120", "60.8%", "[E03](#track-e)", "—"])
 
     def test_history_is_recomputed(self):
         old = self.base/'history'/'0.1.7'/'results.json'

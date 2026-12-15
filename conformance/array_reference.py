@@ -21,7 +21,7 @@ def validate_arrays(base, meta, logs, load, digest):
           "Mismatched array build")
     for name in ("bands.jm", "reference.jl", "reference.csv", "verify.py"):
         check(digest(source / name) + "  examples/arrays/" + name in lines, "Array study changed")
-    if version in ("0.1.20", "0.1.21"):
+    if version in ("0.1.20", "0.1.21", "0.1.22"):
         replay = source / f"verify_0{version.split('.')[-1]}.py"
         check(replay.read_bytes() == (source / "verify.py").read_bytes().replace(b"0.1.18", version.encode())
               and digest(replay) + "  examples/arrays/" + replay.name in lines, "Array replay changed")
@@ -87,7 +87,7 @@ def validate_arrays(base, meta, logs, load, digest):
 def validate_updates(base, meta, logs, load, digest):
     check = verify.check
     version = meta["version"]
-    check(version in ("0.1.20", "0.1.21"), "Unreviewed indexed assignment release")
+    check(version in ("0.1.20", "0.1.21", "0.1.22"), "Unreviewed indexed assignment release")
     path = base / "evidence" / version
     lines = logs["arrays.log"]
     for name in ("updates.jl", "updates.m", "updates.txt", "repair.jm", "verify_writes.py"):
@@ -95,9 +95,9 @@ def validate_updates(base, meta, logs, load, digest):
     check(logs["comparisons.txt"] == (source / "updates.txt").read_text().splitlines(),
           "Mutation reference changed")
     script = source / "verify_writes.py"
-    if version == "0.1.21":
+    if version in ("0.1.21", "0.1.22"):
         expected = script.read_bytes().replace(b"0.1.20", version.encode())
-        script = source / "verify_writes_021.py"
+        script = source / f"verify_writes_0{version.split('.')[-1]}.py"
         check(script.read_bytes() == expected, "Update replay changed")
     writes = [digest(script) + "  examples/arrays/" + script.name]
     for target in ("x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "aarch64-apple-darwin",
@@ -134,7 +134,7 @@ def validate_updates(base, meta, logs, load, digest):
 
 def validate_stations(base, meta, logs, load, digest):
     check = verify.check
-    check(meta["version"] == "0.1.21", "Unreviewed telemetry release")
+    check(meta["version"] in ("0.1.21", "0.1.22"), "Unreviewed telemetry release")
     path = base / "evidence" / meta["version"]
     folder = source.parent / "stations"
     files = ("readings.csv", "stations.csv", "reference.R", "reference.txt")
@@ -142,13 +142,19 @@ def validate_stations(base, meta, logs, load, digest):
     reference = (folder / "reference.txt").read_text().splitlines()
     check(logs["station-r.log"] == expected + reference, "R reference or station inputs changed")
     names = sorted((*files, "README.md", "stations.jm", "verify_stations.py"))
+    script = folder / "verify_stations.py"
+    if meta["version"] == "0.1.22":
+        expected = script.read_bytes().replace(b"0.1.21", b"0.1.22")
+        script = folder / "verify_stations_022.py"
+        check(script.read_bytes() == expected, "Station replay changed")
+        names = sorted([*names, script.name])
     receipts = [digest(folder / name) + "  examples/stations/" + name for name in names]
     for target in ("x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "aarch64-apple-darwin",
                    "x86_64-apple-darwin", "x86_64-pc-windows-msvc"):
         binary = next(row.split()[-1] for row in logs["arrays.log"] if row.startswith(target+" PASS 47 array scripts"))
         receipts.append(target+" PASS station telemetry against R, 12 invalid inputs "+binary)
     check(logs["stations.log"] == receipts, "Station study or platform mismatch")
-    spec = spec_from_file_location("station_verifier", folder / "verify_stations.py")
+    spec = spec_from_file_location("station_verifier", script)
     study = module_from_spec(spec)
     spec.loader.exec_module(study)
     check(len(study.INVALID) == 12, "Station rejection coverage changed")
@@ -162,3 +168,31 @@ def validate_stations(base, meta, logs, load, digest):
         marker = f"PASS telemetry {width} dates, levels, joins, windows, pivot and exports"
         check(log.count(marker) == 1 and report["kernel"] == meta["kernel"], "Station browser build mismatch")
         study.validate_tables(report["telemetry"], report["files"])
+
+
+def validate_exchange(base, meta, logs, load, digest):
+    """Match the four independent datasets and the five native release executables."""
+    check = verify.check
+    version = meta["version"]
+    check(version == "0.1.22", "Unreviewed exchange release")
+    folder = source.parent / "exchange"
+    files = ("README.md", "fixtures.json", "readings.json", "reference.py", "verify_exchange.py")
+    lines = [digest(folder / name) + "  examples/exchange/" + name for name in files]
+    check(load(folder / "readings.json") == load(folder / "fixtures.json")["stations"], "Tutorial drift")
+    record = load(base / "evidence" / version / "exchange-results.json")
+    check(record["version"] == version and record["pyarrow"] == "19.0.1", "Unexpected exchange engine")
+    for target in ("x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "aarch64-apple-darwin",
+                   "x86_64-apple-darwin", "x86_64-pc-windows-msvc"):
+        binary = next(row.split()[-1] for row in logs["arrays.log"] if row.startswith(target+" PASS 47 array scripts"))
+        if target == "x86_64-unknown-linux-gnu":
+            check(record["binary"] == binary, "Wrong PyArrow comparison binary")
+        lines.append(target+" PASS 3 typed round trips, 21 rejections, recovery and MCP isolation "+binary)
+    counts = {"stations":6, "channels":4, "empty":0, "batches":2064}
+    lines.extend(f"PASS {case} {size} rows across 16 format pairs" for case,size in counts.items())
+    check(logs["exchange.log"] == lines, "Exchange files or platforms differ")
+    spec = spec_from_file_location("exchange_verifier", folder / "verify_exchange.py")
+    replay = module_from_spec(spec)
+    spec.loader.exec_module(replay)
+    pairs = replay.expected_pairs()
+    check(len(pairs) == 64 and len(set(pairs.values())) == 4 and record["pairs"] == pairs,
+          "Exchange values, schema or conversion inventory changed")

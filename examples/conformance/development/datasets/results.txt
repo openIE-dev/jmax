@@ -1,0 +1,14 @@
+PASS MAT 4 arrays, 64 exact coordinates
+PASS HDF5 4 arrays, 64 exact coordinates
+PASS NetCDF 4 arrays, 64 exact coordinates
+PASS RDS 4 arrays, 64 exact coordinates
+R version 4.5.2 (2025-10-31)
+PASS RDS dimensions, double storage and all values
+11.1.0
+PASS Octave MAT and HDF5 shape and coordinates
+PASS Octave MAT 4 arrays, 64 exact coordinates
+PASS Octave HDF5 4 arrays, 64 exact coordinates
+PASS NetCDF 64-bit offset 4 arrays, 64 exact coordinates
+PASS reversed axes, lost singleton, reordered samples, precision loss and missing array rejected
+PASS R XDR v2 4 arrays, 64 exact coordinates
+PASS R XDR v3 4 arrays, 64 exact coordinates
