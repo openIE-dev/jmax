@@ -2,6 +2,11 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.19, 2026-12-15
+
+- Functions now report unsupported assignment targets. In 0.1.18 an indexed write could appear to succeed and leave the old value in place. Recompute affected results with an explicit replacement value.
+- Added [script and notebook checks](examples/conformance/development/indexed-writes/) for all five native builds. Studio also checks recovery after an error. Indexed mutation remains open under B05.
+
 ## 0.1.18, 2026-12-15
 
 - Added first-axis broadcasting, shape-preserving reductions, permutation, masks, negative indices, slices and rank-zero arrays through rank 16 in scripts and Studio.

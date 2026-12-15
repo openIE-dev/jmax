@@ -1,6 +1,6 @@
 # Introduction
 
-> **JMax 0.1.18 can silently ignore indexed writes inside functions.** Avoid assignments such as `x[0] = 9` in functions. Recompute affected results using an explicit replacement value. [See the failing script](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
+> **Recompute results that used indexed writes inside functions.** JMax 0.1.18 could ignore an assignment such as `x[0] = 9` and return the old value. Upgrade to 0.1.19, which reports an error, and use an explicit replacement value. [Reproduce the issue and verify the fix](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
 
 [Interactive dashboard](./reference/dashboard.html) · [Completion blueprint](./reference/blueprint.md) · [Percentage tracker](./reference/completion.md)
 

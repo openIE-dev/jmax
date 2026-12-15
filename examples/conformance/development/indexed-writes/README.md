@@ -1,4 +1,8 @@
-# Indexed assignment in 0.1.18
+# Assignment checks in 0.1.19
+
+In this directory, run `python3 verify_writes.py "$(command -v jmax)"`. Each invalid assignment inside a function must report an error and produce no value. The checks exercise an element, a compound update, a slice and a field. Ordinary scalar assignment must still return 9 in a script and in both notebook modes. A successful check confirms error reporting. Indexed mutation, views and aliasing remain open.
+
+## Indexed assignment in 0.1.18
 
 Avoid indexed writes inside functions. The compiler can silently discard the update. Rerun affected calculations using an explicit replacement value. The original result is unreliable.
 

@@ -1,6 +1,6 @@
 # Inspect multidimensional arrays
 
-> **JMax 0.1.18 can silently ignore indexed writes inside functions.** Avoid assignments such as `x[0] = 9` in functions. Recompute affected results using an explicit replacement value. [See the failing script](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
+> **Recompute results that used indexed writes inside functions.** JMax 0.1.18 could ignore an assignment such as `x[0] = 9` and return the old value. Upgrade to 0.1.19, which reports an error, and use an explicit replacement value. [Reproduce the issue and verify the fix](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/indexed-writes).
 
 Open [Receiver array in Studio](https://charlot-lang.dev/studio/?example=bands), or select **Files → Receiver array**. The input contains 24 simulated power readings in milliwatts. The axes represent three frequency bands, four times and two stations.
 
@@ -50,4 +50,4 @@ Use `+`, `-`, `.*` and `./` for elementwise operations with shaped arrays. The f
 
 JMax 0.1.18 supports real arrays up to 16 axes. The product of extents, counting each zero as 1 for resource checks, may be at most 262,144. Shape and broadcast limits apply before result allocation. A rank-zero shape `[]` holds one value. A zero-length axis holds no elements. Empty sums return zero and empty products return one. Mean and extrema reject an empty reduced axis. Duplicate axes, nonfinite outputs and nonbinary masks are errors.
 
-The [replay kit](https://github.com/openIE-dev/jmax/tree/v0.1.18/examples/arrays) compares shapes and values against Julia 1.11.9. These checks cover value operations. Shared mutable views, aliasing and indexed assignment have a separate [acceptance criterion](./completion.md#track-b).
+The [replay kit](https://github.com/openIE-dev/jmax/tree/v0.1.19/examples/arrays) compares shapes and values against Julia 1.11.9. These checks cover value operations. Shared mutable views, aliasing and indexed assignment have a separate [acceptance criterion](./completion.md#track-b).

@@ -1,15 +1,15 @@
 # Receiver calibration across bands, times and stations
 
-Use [Studio](https://charlot-lang.dev/studio/?example=bands) or JMax 0.1.18. The 24 readings are illustrative. They represent milliwatts in three frequency bands, sampled four times at each of two receivers. Calibration multiplies each band by its own dimensionless gain.
+Use [Studio](https://charlot-lang.dev/studio/?example=bands) or JMax 0.1.19. The 24 readings are illustrative. They represent milliwatts in three frequency bands, sampled four times at each of two receivers. Calibration multiplies each band by its own dimensionless gain.
 
 From this directory, with JMax on the path, run the example and the complete comparison.
 
 ```sh
 jmax run bands.jm
-python3 verify.py "$(command -v jmax)" --save report.json
+python3 verify_019.py "$(command -v jmax)" --save report.json
 ```
 
-The Python 3.11+ verifier uses only the standard library. You can pass the full path to jmax.exe on Windows. The pinned reference came from Julia 1.11.9. Regenerate it separately for comparison.
+For a historical replay on 0.1.18, use `verify.py`. The Python 3.11+ verifier uses only the standard library. You can pass the full path to jmax.exe on Windows. The pinned reference came from Julia 1.11.9. Regenerate it separately for comparison.
 
 ```sh
 julia --startup-file=no reference.jl > rerun.csv
