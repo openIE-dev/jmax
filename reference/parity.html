@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-03d86986.js";
+            window.path_to_searchindex_js = "../searchindex-ef1bc016.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3004ef0c.js"></script>
@@ -517,21 +517,21 @@ pinv(a)
 <p>A capture holds up to 512 frames. Files are limited to 9 MiB, lines to 16 KiB of ASCII JSON and the live queue to 32 waiting frames. The missing-sample count sums internal sequence gaps times 256. Loss outside the observed sequence interval is unknown. A malformed file leaves the current capture intact.</p>
 <h3 id="display-budget"><a class="header" href="#display-budget">Display budget</a></h3>
 <p>Keep the tab visible. The target is a nearest-rank 95th percentile of at most 120 ms per mode. Timing CSV measures from receipt of the complete line in the browser, or dispatch of a generated or replayed frame, through two animation-frame callbacks around the updated display. This includes browser processing and queueing. Receiver acquisition, line transmission and physical screen latency are outside the measurement. The automated check uses a simulated serial port with split lines in Chromium and exercises the actual decoder, Rust WebAssembly kernel, plots, export and replay.</p>
-<h3 id="iq-measurements-for-studio-1458ec6e0e87"><a class="header" href="#iq-measurements-for-studio-1458ec6e0e87">I/Q measurements for Studio 1458ec6e0e87</a></h3>
+<h3 id="iq-measurements-for-studio-3f0dc0601167"><a class="header" href="#iq-measurements-for-studio-3f0dc0601167">I/Q measurements for Studio 3f0dc0601167</a></h3>
 <div class="table-wrapper">
 <table>
 <thead>
 <tr><th>Build</th><th style="text-align: right">Width</th><th style="text-align: right">Generated p95</th><th style="text-align: right">Simulated port p95</th><th style="text-align: right">Replay p95</th></tr>
 </thead>
 <tbody>
-<tr><td>Candidate</td><td style="text-align: right">390 px</td><td style="text-align: right">37.3 ms</td><td style="text-align: right">38.5 ms</td><td style="text-align: right">31.4 ms</td></tr>
-<tr><td>Candidate</td><td style="text-align: right">1350 px</td><td style="text-align: right">42.9 ms</td><td style="text-align: right">39.6 ms</td><td style="text-align: right">39.4 ms</td></tr>
-<tr><td>Production</td><td style="text-align: right">390 px</td><td style="text-align: right">35.2 ms</td><td style="text-align: right">32.0 ms</td><td style="text-align: right">46.4 ms</td></tr>
-<tr><td>Production</td><td style="text-align: right">1350 px</td><td style="text-align: right">44.0 ms</td><td style="text-align: right">45.1 ms</td><td style="text-align: right">34.9 ms</td></tr>
+<tr><td>Candidate</td><td style="text-align: right">390 px</td><td style="text-align: right">39.1 ms</td><td style="text-align: right">37.1 ms</td><td style="text-align: right">37.1 ms</td></tr>
+<tr><td>Candidate</td><td style="text-align: right">1350 px</td><td style="text-align: right">39.1 ms</td><td style="text-align: right">37.4 ms</td><td style="text-align: right">34.8 ms</td></tr>
+<tr><td>Production</td><td style="text-align: right">390 px</td><td style="text-align: right">39.6 ms</td><td style="text-align: right">37.1 ms</td><td style="text-align: right">34.5 ms</td></tr>
+<tr><td>Production</td><td style="text-align: right">1350 px</td><td style="text-align: right">38.8 ms</td><td style="text-align: right">33.5 ms</td><td style="text-align: right">38.3 ms</td></tr>
 </tbody>
 </table>
 </div>
-<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/iq-1458ec6e0e87.json">Raw timings and all 256 spectral bins</a> cover 48 generated frames, 24 simulated port frames and 24 replay frames in each row. The reference is a direct transform of two ideal complex tones. Each calibrated bin must agree within 0.00001 dB.</p>
+<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/iq-3f0dc0601167.json">Raw timings and all 256 spectral bins</a> cover 48 generated frames, 24 simulated port frames and 24 replay frames in each row. The reference is a direct transform of two ideal complex tones. Each calibrated bin must agree within 0.00001 dB.</p>
 <h2 id="simulate-a-block-model"><a class="header" href="#simulate-a-block-model">Simulate a block model</a></h2>
 <p>Open <a href="https://charlot-lang.dev/studio/">Studio</a> and select <strong>Block model</strong> in Explorer. The first model charges a battery from a solar panel. Pick Battery or Power in the scope menu to inspect the two traces. The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/diagram">example files and Python comparison</a> also cover negative feedback and rebuilding a graph from a blank canvas.</p>
 <p>Each wire carries a real scalar. Select the two ports in either order. You can fan an output out to multiple inputs. Each input takes a single driver. Inspect a block to change its units or replace a wire. A scope displays the signal in its chosen unit. The CSV includes every scope in block ID order. Save a model alongside its CSV to preserve the meaning of those IDs.</p>
@@ -570,10 +570,26 @@ pinv(a)
 <h2 id="generate-a-sampled-controller"><a class="header" href="#generate-a-sampled-controller">Generate a sampled controller</a></h2>
 <p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/controller">Rust controller example</a> takes a saved two-clock voltage model and generates a standalone Rust library. The generator follows the wiring and requires the supported proportional feedback topology. Save the graph in Studio, then run the generator outside the browser. Only the control law, initial hold values and schedules go into the library. A separate test harness supplies measurements from a simulated plant.</p>
 <p>The two published studies compare the JMax model, native x86-64 software loop and native ARM64 execution with a closed-form rational solution. The controller traces matched byte for byte across machines. Checks include coincident clock order, 98 scope samples per signal and 45 model events across the two cases. The comparison covers arithmetic and logical time only. Physical I/O, wall-clock timing and the independent Simulink comparison remain unverified.</p>
-<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-1458ec6e0e87.json">Candidate and production traces</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-1458ec6e0e87.log">Graph build and file replays</a></p>
-<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/hybrid-1458ec6e0e87.json">Hybrid event traces</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/hybrid-1458ec6e0e87.log">Solver build and example checks</a></p>
-<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/project-1458ec6e0e87.json">Project and script round trips</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/project-1458ec6e0e87.log">Native and headless comparisons</a></p>
-<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/controller-1458ec6e0e87.json">Generated controller and target traces</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/controller-1458ec6e0e87.log">Builds and comparisons</a></p>
+<h3 id="validate-and-reuse-a-solar-model"><a class="header" href="#validate-and-reuse-a-solar-model">Validate and reuse a solar model</a></h3>
+<p>In <a href="https://charlot-lang.dev/studio/">Studio</a>, choose <strong>Machine learning</strong>, select an estimator and press <strong>Load example → Train and validate</strong>. Save the final model, reload the page and predict with the <a href="https://github.com/openIE-dev/jmax/blob/main/examples/learning/batch.csv">reordered batch</a>. Each of the 90 simulated observations is held out exactly once. The final model uses all rows.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Example</th><th>Out-of-fold score</th><th>Largest absolute discrepancy against scikit-learn</th></tr>
+</thead>
+<tbody>
+<tr><td>Power, ridge regression</td><td>4.44922 W RMSE</td><td>5.12 × 10⁻¹³ W</td></tr>
+<tr><td>Curtailment, binary logistic</td><td>67 correct out of 90</td><td>2.05 × 10⁻¹¹ in probability</td></tr>
+<tr><td>Operating regimes, k-means</td><td>0.13336 mean squared standardized distance</td><td>1.81 × 10⁻¹⁵ in squared distance</td></tr>
+</tbody>
+</table>
+</div>
+<p><a href="https://github.com/openIE-dev/jmax/tree/main/examples/learning">Run the studies and independent checks</a>. Both engines used the same validation rows. The scikit-learn comparison covers 90 held-out and nine final predictions for each method. Cluster IDs are local to a fit. These are random splits of synthetic data. They establish no field accuracy or future forecasting performance. Native installers at 0.1.16 predate this source command.</p>
+<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-3f0dc0601167.json">Candidate and production traces</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-3f0dc0601167.log">Graph build and file replays</a></p>
+<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/hybrid-3f0dc0601167.json">Hybrid event traces</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/hybrid-3f0dc0601167.log">Solver build and example checks</a></p>
+<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/project-3f0dc0601167.json">Project and script round trips</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/project-3f0dc0601167.log">Native and headless comparisons</a></p>
+<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/controller-3f0dc0601167.json">Generated controller and target traces</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/controller-3f0dc0601167.log">Builds and comparisons</a></p>
+<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/learn-3f0dc0601167.json">Learning runs and predictions</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/learn-3f0dc0601167.log">Native, browser and scikit-learn comparisons</a></p>
 
                     </main>
 
