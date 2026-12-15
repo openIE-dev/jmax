@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-7006cf2f.js";
+            window.path_to_searchindex_js = "../searchindex-088b1a8c.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-ec7f17a1.js"></script>
@@ -183,9 +183,37 @@
                         <h1 id="the-jmax-command-line"><a class="header" href="#the-jmax-command-line">The <code>jmax</code> command line</a></h1>
 <p><a href="./parity.html#numerical-boundaries">Check integration, interpolation, special functions and roots</a> with <code>quad</code>, <code>interp</code>, <code>scalar</code> and <code>root</code>. Use <code>--json</code> for machine-readable values and diagnostics.</p>
 <p>Use <code>jmax --help</code> to list commands and <code>jmax &lt;command&gt; --help</code> for their options.</p>
+<h2 id="scientific-datasets"><a class="header" href="#scientific-datasets">Scientific datasets</a></h2>
+<p>Keep the axes of a receiver sweep intact while moving it between tools. Download <a href="https://github.com/openIE-dev/jmax/blob/v0.1.23/examples/datasets/receiver.json">receiver.json</a>. Each of the three frequencies has a power reading for two receivers and one time slot.</p>
+<pre><code class="language-sh">jmax dataset receiver.json sweep.mat
+jmax dataset sweep.mat
+jmax dataset sweep.mat power.nc --array power
+jmax dataset power.nc results.h5
+jmax dataset results.h5 study.rds
+jmax dataset study.rds study.RData
+jmax dataset study.RData power.jm --array power
+jmax run power.jm
+</code></pre>
+<p>The inventory prints <code>{"gain":[2,3],"power":[2,1,3]}</code>. The selection keeps the singleton time axis. In R, <code>readRDS("study.rds")$power[2,1,3]</code> returns 60. The generated script binds <code>data_power</code> to a JMax array. For multiple arrays, it creates one binding per name and returns the last in alphabetical order. Choose a new output path for each conversion.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>File</th><th>Supported storage</th></tr>
+</thead>
+<tbody>
+<tr><td><code>.mat</code></td><td>Little-endian MAT Level 5, real dense double arrays. Accept zlib members and write uncompressed matrices. Excludes v7.3, cells, structs, complex and sparse data.</td></tr>
+<tr><td><code>.h5</code>, <code>.hdf5</code></td><td>Unfiltered binary64 root datasets or Octave matrix groups on input. Write plain root datasets in logical axis order. Octave’s raw HDF5 loader displays these axes in reverse order.</td></tr>
+<tr><td><code>.nc</code></td><td>NetCDF classic CDF-1 and 64-bit-offset CDF-2 input. Write CDF-1 with generated dimension names. No attributes, fill values, unlimited axes or NetCDF-4.</td></tr>
+<tr><td><code>.rds</code>, <code>.RData</code>, <code>.rda</code></td><td>XDR versions 2 and 3, plain or gzip input. RDS holds a named list, workspaces hold array bindings. Write uncompressed version 3 lists or version 2 workspaces. Only the dim attribute is supported on arrays.</td></tr>
+<tr><td><code>.json</code></td><td><code>jmax.dataset.v1</code> with <code>column-major</code> order. Every array carries its shape and flat binary64 values. Axis zero varies fastest.</td></tr>
+<tr><td><code>.jm</code></td><td>Output only. Import the generated script into JMax to compute on the values.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Only array names, logical dimensions and finite binary64 values travel between formats. Keep units, axis labels and other metadata separately. Use trusted local files up to 32 MiB, 1–128 arrays, ranks 2–16, positive dimensions, at most 262,144 values per array and one million in total. Names start with an ASCII letter and contain up to 63 ASCII letters, digits or underscores. Selection validates the entire input before writing. File conversion is unavailable over MCP.</p>
 <h2 id="typed-table-conversion"><a class="header" href="#typed-table-conversion">Typed table conversion</a></h2>
 <p>Move a typed table between CSV, JSON, Arrow IPC and Parquet with <code>jmax transcode</code>. Keep units, nested records and missing measurements together.</p>
-<p>Download <a href="https://github.com/openIE-dev/jmax/blob/v0.1.22/examples/exchange/readings.json">readings.json</a> and run these commands in a new directory.</p>
+<p>Download <a href="https://github.com/openIE-dev/jmax/blob/v0.1.23/examples/exchange_023/readings.json">readings.json</a> and run these commands in a new directory.</p>
 <pre><code class="language-sh">jmax transcode readings.json sample.parquet
 jmax transcode sample.parquet sample.arrow
 jmax transcode sample.arrow sample.csv
@@ -210,7 +238,7 @@ jmax transcode sample.csv recovered.json
 <p>Each field has a unique <code>name</code> among its siblings, a <code>type</code>, a boolean <code>nullable</code> and optional string-to-string <code>metadata</code>. Store a unit such as <code>mW</code> under the key <code>unit</code>. A list has one child field in <code>children</code>. A struct has a nonempty ordered list of children. Use <code>bool</code>, <code>utf8</code>, <code>int32</code>, <code>int64</code> and finite <code>float64</code> for leaves. Use <code>int64</code> for large integer identifiers. Integer literals outside ±2⁵³ are rejected for <code>float64</code>.</p>
 <p>The native command accepts regular files up to 32 MiB, 100,000 rows, 256 fields across 12 levels, and one million value slots. Null struct children still occupy slots. Decoded strings and field names in binary input have a separate 32 MiB budget. Work on trusted local files. This in-memory command is excluded from the MCP tool list.</p>
 <p>Unsupported inputs include Arrow streams, dictionary-typed Arrow fields, timestamps, decimals, maps, unsigned integers and nonfinite numbers. Use <code>jmax convert</code> for unit arithmetic. Transcoding preserves the unit label and leaves the measurement unchanged.</p>
-<p><a href="https://github.com/openIE-dev/jmax/tree/v0.1.22/examples/exchange">Reproduce the comparison with PyArrow</a>.</p>
+<p><a href="https://github.com/openIE-dev/jmax/tree/v0.1.23/examples/exchange_023">Reproduce the comparison with PyArrow</a>.</p>
 <h2 id="studio-and-notebooks"><a class="header" href="#studio-and-notebooks">Studio and notebooks</a></h2>
 <p>Export a notebook from the <a href="https://charlot-lang.dev/notebook/">browser editor</a> and save it as <code>study.jmnb</code>. A Studio sweep project (<code>.jmx</code>) opens in <a href="https://charlot-lang.dev/studio/">Studio</a>. Choose a notebook export for the native runner.</p>
 <pre><code class="language-sh">jmax notebook study.jmnb --json
