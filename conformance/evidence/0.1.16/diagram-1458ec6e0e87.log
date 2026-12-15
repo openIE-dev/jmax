@@ -1,0 +1,62 @@
+Rust af09ea44dbf13c5828fcb237bc5febeac7147876
+Web revision 1458ec6e0e8799f381144c9566e40b0b6a85240c
+a564a7d8cceb69b217696645d1bc2ba283b21a207ce369d768f1774aff9c8711  crates/jmax-flowg/src/diagram.rs
+a7681996bcae3f211f077e00801495e66a01b50d584d0aeaa276ca1f99ea0450  crates/jmax-flowg/src/lib.rs
+53a167efe04bff5d079bc251a31d207a4c68b47cc15147dde6eeee1319926297  crates/jmax-flowg/Cargo.toml
+f39afca139caace8b7cc1bcb53a3abcc0791dcdf0a8d19795a241a31eb134d02  crates/jmax-wasm/src/lib.rs
+a5963c25f8d554d3a3f8a7f1d586987f5f6948e160c60dc55589d1491fd35043  src/components/BlockModel.astro
+696986b5835600c77fffc51b37e6f90256ade6ac68c394a75f1c594dae16391c  src/studio/diagram-project.js
+f97eb9de6a78473b6825cee0fe5f1d2c200e753cac0239c71d39ee8b499758ae  e2e/projects.mjs
+a4a8992a98940da630d2082a17d27add65d9d4fba9f5abf1c730c0fdb50c97b5  public/studio-kernel.js
+17de830667fca0dc0b59c40f2422dd506f16e81e49d793de6ea4dd00a7924b92  src/studio/diagram.js
+9703c2f3b91caeca96be4d4f491c6688786e0e857ced82d2b0d6e9c82a6d3a1b  src/studio/diagram.css
+fabb459f6110c7ab21672042a4da6fc559752a23aa796e8c211be8b45004b4b9  src/studio/diagram-data.js
+e3d8a9a703697c96a0220307459d0ec4464e5ecb9c3fb9e9036d70c6eddabdab  src/studio/diagram-view.js
+4253c466e6c869fe3d280040952beb31e1f98fe65af98da6496dcda46b52cf08  e2e/verify.mjs
+9d22d9bf62f9d35e7de025b15c17866dd6a393ee00504666b28b6b56eb1f0e84  e2e/diagram.mjs
+50e5e696115e7796c8035f53072248f69d22d6a39540b6ad49206ae92b87f4c5  e2e/hybrid.mjs
+098db4c3780ab0836ce7f9e0a86a8c5f35b3c90d78e37ae79aab3920d9000b16  public/wasm/jmax_wasm_bg.wasm
+02ea4d7df05b43280c8adcff0df04d3e010d9d33c78a5df1c8eabfd744e43803  public/wasm/jmax_wasm.js
+3ba520df65680dcc401e1f715fac415e97974fe74336d2291872ff09a70b1a07  public/wasm/jmax_wasm.d.ts
+01e9816c7703edaf617e60b8f560b3ad70719504330a41c8f1b8bce861114a0f  public/wasm/jmax_wasm_bg.wasm.d.ts
+9af9841955452a6d4fbc895ccf24784e65dc582f1b7e9054fed2d22280e0ba72  examples/diagram/check.py
+c7215734f9faff63745c1fca092a4410a7eba14bed88f4f28b01dfb9c75ea9d0  examples/diagram/custom.csv
+7d0f0461f90a4b5773d28f66835ea666dd24a2885a7bfe21851bb97fe989f747  examples/diagram/custom.jmdg
+09fc7564ade8f9277c54907eb64970637c890f2698135779cad3c00665c1f330  examples/diagram/loop.csv
+8c7d65116feb5d7c1ff826c55b7dc541f79f181c06deaebc76778be86a03a9c4  examples/diagram/loop.jmdg
+332f53132e0077dc1540c68f0be5c698ddb29809f8a22559ffbe94e8b9c67385  examples/diagram/replay.mjs
+23b3472f2fd2f19092ae864183691f69740e97e051ec24b3a3678e1ad4119776  examples/diagram/solar.csv
+df0ad6ead82ee7a02ee731323ebd5c725b4b1e147c83bb817601d85787e45ac4  examples/diagram/solar.jmdg
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test diagram::tests::event_inside_step_preserves_energy_and_layout ... ok
+test diagram::tests::coincident_clocks_sample_atomically_and_have_a_bounded_schedule ... ok
+test diagram::tests::singular_loop_units_thresholds_and_chatter_are_diagnosed ... ok
+test diagram::tests::simultaneous_feedback_uses_state_and_dimensional_gain ... ok
+test diagram::tests::rejects_bad_units_ports_and_drivers ... ok
+test diagram::tests::hysteresis_finds_multiple_crossings_within_one_step ... ok
+test result: ok. 51 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 48 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.69s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+PASS WASM graph solar 241 b4,b5
+PASS WASM graph loop 201 b5
+PASS WASM graph custom 81 b4
+PASS solar 241 time points, 2 scopes, max error 1.42108547e-14
+PASS loop 201 time points, 1 scopes, max error 8.11423462e-09
+PASS custom 81 time points, 1 scopes, max error 5.99520433e-15
+PASS published model 390 loop
+PASS published model 390 custom
+PASS published model 390 solar
+PASS published model 1350 loop
+PASS published model 1350 custom
+PASS published model 1350 solar
+PASS loop 201 time points, 1 scopes, max error 8.11423462e-09
+PASS loop 201 time points, 1 scopes, max error 8.11423462e-09
+PASS custom 81 time points, 1 scopes, max error 5.99520433e-15
+PASS custom 81 time points, 1 scopes, max error 5.99520433e-15
+PASS solar 241 time points, 2 scopes, max error 1.42108547e-14
+PASS solar 241 time points, 2 scopes, max error 1.42108547e-14

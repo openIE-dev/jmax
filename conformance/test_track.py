@@ -45,6 +45,90 @@ class Coverage(unittest.TestCase):
             with self.subTest(row=idx), self.assertRaises(ValueError):
                 compare_simulink(path, trace, transitions)
 
+    def test_generated_controller(self):
+        from track import validate_controller
+        meta = json.loads((self.base/'baseline.json').read_text())
+        tag = meta['web'][:12]
+        name, log = f'controller-{tag}.json', f'controller-{tag}.log'
+        files = {f:(self.base/'evidence'/self.version/f).read_text().splitlines()
+                 for f in (name, log, f'site-{tag}.log')}
+        validate_controller(files, meta)
+        for problem in ('time','event','missing','action','generator','target','sil','rebuild','architecture','binary'):
+            receipt = json.loads('\n'.join(files[name]))
+            values = receipt['cases']['coincident']
+            logs = list(files[log])
+            if problem=='time':
+                values['target.csv']=values['target.csv'].replace('600000000,','600000001,',1)
+            elif problem=='event':
+                values['events.csv']=values['events.csv'].replace('b5,sample','b2,sample',1)
+            elif problem=='missing':
+                del receipt['cases']['sampled']
+            elif problem=='action':
+                for field in ('target.csv','sil.csv'):
+                    lines=values[field].splitlines()
+                    cols=lines[3].split(',')
+                    cols[4]='nan'
+                    lines[3]=','.join(cols)
+                    values[field]='\n'.join(lines)+'\n'
+            elif problem=='generator':
+                values['controller.rs']+='// changed'
+            else:
+                prefix={'target':'target host:', 'sil':'sil machine', 'rebuild':'production Local PASS',
+                        'architecture':'target machine', 'binary':'target '}[problem]
+                logs=[s for s in logs if not (s.startswith(prefix) and (problem!='binary' or s.endswith('/plant')))]
+            with self.subTest(problem=problem), self.assertRaises(ValueError):
+                validate_controller({**files,name:[json.dumps(receipt)],log:logs},meta)
+
+    def test_project_replay(self):
+        from track import validate_project
+        meta = json.loads((self.base/'baseline.json').read_text())
+        tag = meta['web'][:12]
+        name, log = f'project-{tag}.json', f'project-{tag}.log'
+        original = {f:(self.base/'evidence'/self.version/f).read_text().splitlines()
+                    for f in (name, log, f'site-{tag}.log')}
+        validate_project(original, meta)
+        for case in ('parent','membership','wire','checkpoint','set','layout','sample','event',
+                     'script','revision','native','engine','viewport','headless','stale'):
+            files = dict(original)
+            receipt = json.loads('\n'.join(files[name]))
+            for stage in receipt['runs'].values():
+                for data in stage.values():
+                    doc = data['doc']
+                    current = doc['current']
+                    if case=='parent':
+                        current['systems'][1]['parent']='root'
+                    elif case=='membership':
+                        current['owners']['b1']='s1'
+                    elif case=='wire':
+                        current['graph']['wires'][2]['from']='b1'
+                    elif case=='checkpoint':
+                        doc['versions'][0]['state']['graph']['blocks'][1]['value']=0.82
+                    elif case=='set':
+                        current['sets'][0]['values']['b1.at']=10
+                    elif case=='layout':
+                        current['graph']['blocks'][2]['y']+=1
+                    elif case=='sample':
+                        data['edited']=data['edited'].replace('0,0.1,0','0,nan,0',1)
+                    elif case=='event':
+                        data['events']=data['events'].replace('15,b1','16,b1')
+                    elif case=='script':
+                        data['script']=data['script'].replace('Station','Wrong')
+                    elif case=='engine':
+                        receipt['engine']['jmax_wasm.js']='a'*64
+                    elif case=='revision':
+                        receipt['rust']='a'*40
+                    elif case=='native':
+                        files[log]=[x for x in original[log] if not x.startswith('PASS native')]
+                    elif case=='headless':
+                        files[log]=[x for x in original[log] if not x.startswith('live PASS script station.jmds pilot')]
+                    elif case=='stale':
+                        receipt['runs']['live']['390']['base']=''
+                if case=='viewport':
+                    del stage['1350']
+            files[name]=[json.dumps(receipt)]
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                validate_project(files, meta)
+
     def test_hybrid_replay(self):
         from track import validate_hybrid
         meta = json.loads((self.base/'baseline.json').read_text())
@@ -356,7 +440,7 @@ class Coverage(unittest.TestCase):
         evidence = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
                     for f in meta['files']}
         tag = meta['web'][:12]
-        for key in ("M02", "L04", "L03", "N04", "R01", "R03"):
+        for key in ("M02", "L04", "L03", "N04", "R01", "R03", "R04"):
             if key not in json.loads(self.results.read_text()):
                 continue
             with self.subTest(key=key):

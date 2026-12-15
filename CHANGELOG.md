@@ -2,6 +2,10 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## Model projects and controller examples, 2026-12-15
+
+Studio now supports [nested model projects](examples/project/), parameter sets, saved versions and editable model scripts. A separate [generator](examples/controller/) exports the supported two-clock feedback controller as a Rust library. The examples include native x86-64 and ARM64 traces with a simulated plant. Native installer versions are unchanged.
+
 ## Studio web update, 2026-12-15
 
 The [block editor](https://charlot-lang.dev/studio/) now supports independent sample clocks, hysteretic relays and linear algebraic feedback. Inspect and export switch times between plotted samples. [Two editable models](examples/hybrid/) include reference traces and an analytic checker. The independent Simulink comparison remains open. Native installers remain at 0.1.16.

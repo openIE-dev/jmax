@@ -1,5 +1,7 @@
 # JMax
 
+[Run a solar station as a diagram or script](examples/project/) with named settings and checkpoints. [Generate a standalone Rust controller](examples/controller/) from a sampled voltage loop and compare its x86-64 and ARM64 traces.
+
 [Inspect a switching charger or a two-clock controller](examples/hybrid/) in [Studio](https://charlot-lang.dev/studio/). Download the model, scope traces and event list to check the result independently.
 
 [Check an integral, root, special function or interpolation boundary](https://openie-dev.github.io/jmax/reference/parity.html#numerical-boundaries).

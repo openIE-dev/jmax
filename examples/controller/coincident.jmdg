@@ -1,0 +1,128 @@
+{
+  "schema": "jmax.diagram.v1",
+  "name": "Coincident voltage loop",
+  "duration": 2.4,
+  "steps": 48,
+  "blocks": [
+    {
+      "id": "b1",
+      "kind": "step",
+      "label": "Command",
+      "x": 26,
+      "y": 34,
+      "unit": "V",
+      "value": 4,
+      "at": 0.6
+    },
+    {
+      "id": "b2",
+      "kind": "hold",
+      "label": "Reference",
+      "x": 226,
+      "y": 34,
+      "unit": "V",
+      "value": 0.5,
+      "at": 0,
+      "period": 0.3
+    },
+    {
+      "id": "b3",
+      "kind": "difference",
+      "label": "Error",
+      "x": 426,
+      "y": 34,
+      "unit": "V",
+      "value": 0
+    },
+    {
+      "id": "b4",
+      "kind": "gain",
+      "label": "Response",
+      "x": 626,
+      "y": 34,
+      "unit": "V/s",
+      "value": 1.25,
+      "factor": "Hz"
+    },
+    {
+      "id": "b5",
+      "kind": "hold",
+      "label": "Controller",
+      "x": 26,
+      "y": 196,
+      "unit": "V/s",
+      "value": 0,
+      "at": 0,
+      "period": 0.2
+    },
+    {
+      "id": "b6",
+      "kind": "integrator",
+      "label": "Plant",
+      "x": 226,
+      "y": 196,
+      "unit": "V",
+      "value": -1
+    },
+    {
+      "id": "b7",
+      "kind": "scope",
+      "label": "Voltage",
+      "x": 426,
+      "y": 196,
+      "unit": "V",
+      "value": 0
+    },
+    {
+      "id": "b8",
+      "kind": "scope",
+      "label": "Action",
+      "x": 626,
+      "y": 196,
+      "unit": "V/s",
+      "value": 0
+    }
+  ],
+  "wires": [
+    {
+      "from": "b1",
+      "to": "b2",
+      "port": "a"
+    },
+    {
+      "from": "b2",
+      "to": "b3",
+      "port": "a"
+    },
+    {
+      "from": "b6",
+      "to": "b3",
+      "port": "b"
+    },
+    {
+      "from": "b3",
+      "to": "b4",
+      "port": "a"
+    },
+    {
+      "from": "b4",
+      "to": "b5",
+      "port": "a"
+    },
+    {
+      "from": "b5",
+      "to": "b6",
+      "port": "a"
+    },
+    {
+      "from": "b6",
+      "to": "b7",
+      "port": "a"
+    },
+    {
+      "from": "b5",
+      "to": "b8",
+      "port": "a"
+    }
+  ]
+}

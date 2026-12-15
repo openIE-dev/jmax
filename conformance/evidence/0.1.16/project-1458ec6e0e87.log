@@ -1,0 +1,76 @@
+Rust af09ea44dbf13c5828fcb237bc5febeac7147876
+Web revision 1458ec6e0e8799f381144c9566e40b0b6a85240c
+a625d7665aad013778eabe26705bf4d0e2c9193444825a8ad25e9d235683d9c6  dist/wasm/jmax_wasm.js
+098db4c3780ab0836ce7f9e0a86a8c5f35b3c90d78e37ae79aab3920d9000b16  dist/wasm/jmax_wasm_bg.wasm
+a564a7d8cceb69b217696645d1bc2ba283b21a207ce369d768f1774aff9c8711  crates/jmax-flowg/src/diagram.rs
+58c5c78aa4d9b0ba4c2284cb32e21f4e131468c9555a86723c976b8a4da0bc2f  crates/jmax-flowg/src/diagram_project.rs
+f39afca139caace8b7cc1bcb53a3abcc0791dcdf0a8d19795a241a31eb134d02  crates/jmax-wasm/src/lib.rs
+a5963c25f8d554d3a3f8a7f1d586987f5f6948e160c60dc55589d1491fd35043  src/components/BlockModel.astro
+696986b5835600c77fffc51b37e6f90256ade6ac68c394a75f1c594dae16391c  src/studio/diagram-project.js
+f97eb9de6a78473b6825cee0fe5f1d2c200e753cac0239c71d39ee8b499758ae  e2e/projects.mjs
+a4a8992a98940da630d2082a17d27add65d9d4fba9f5abf1c730c0fdb50c97b5  public/studio-kernel.js
+17de830667fca0dc0b59c40f2422dd506f16e81e49d793de6ea4dd00a7924b92  src/studio/diagram.js
+9703c2f3b91caeca96be4d4f491c6688786e0e857ced82d2b0d6e9c82a6d3a1b  src/studio/diagram.css
+fabb459f6110c7ab21672042a4da6fc559752a23aa796e8c211be8b45004b4b9  src/studio/diagram-data.js
+e3d8a9a703697c96a0220307459d0ec4464e5ecb9c3fb9e9036d70c6eddabdab  src/studio/diagram-view.js
+4253c466e6c869fe3d280040952beb31e1f98fe65af98da6496dcda46b52cf08  e2e/verify.mjs
+9d22d9bf62f9d35e7de025b15c17866dd6a393ee00504666b28b6b56eb1f0e84  e2e/diagram.mjs
+50e5e696115e7796c8035f53072248f69d22d6a39540b6ad49206ae92b87f4c5  e2e/hybrid.mjs
+098db4c3780ab0836ce7f9e0a86a8c5f35b3c90d78e37ae79aab3920d9000b16  public/wasm/jmax_wasm_bg.wasm
+02ea4d7df05b43280c8adcff0df04d3e010d9d33c78a5df1c8eabfd744e43803  public/wasm/jmax_wasm.js
+3ba520df65680dcc401e1f715fac415e97974fe74336d2291872ff09a70b1a07  public/wasm/jmax_wasm.d.ts
+01e9816c7703edaf617e60b8f560b3ad70719504330a41c8f1b8bce861114a0f  public/wasm/jmax_wasm_bg.wasm.d.ts
+181286ad0a6ebda0af5348d5533eea0fff3cb5e8834f1a7671e02549019f11c6  examples/project/README.md
+23b3472f2fd2f19092ae864183691f69740e97e051ec24b3a3678e1ad4119776  examples/project/base.csv
+eaefb37da61b65006fb18f1beee46a6d2b5a2cb8faca8d85cdc11202bf26e7f6  examples/project/check.mjs
+9878a53147a57fac9b9c2e89d877fad090c8285a3247566a774b55258045c66a  examples/project/check.py
+8a4c66e0d1c23a9f052fd0a72c7364a866811cc8a6990d8b732f3c1bf8e0dfde  examples/project/check_native.rs
+b5f97e6182f27376e85564c3617c4b38bfd25e5bac7d2690c229e52b3819c0d3  examples/project/edited.csv
+2ec651c00c586752d9f9a1abb465b3634ced35406496d0cb9a1631e201b2efa0  examples/project/engine.json
+b34765165334d262b02851c41e99bbf0b880f37b4ec871b9cfe49f19f0072a79  examples/project/events.csv
+4f416ffd0586d8321cee21b9d74282cbbc2709feed8bee5b2e54ee2c93f31af0  examples/project/install.mjs
+dedb75db1b7d881872cdf0673032675a547e43197f7c72cc98d1d4d5a774dfd8  examples/project/overcast.csv
+250eddab52adec71f6b0c04bed178667c3733b65c222917976de6e30f33f209d  examples/project/pilot.csv
+fc01380acd188ac85bdebbcecc6d147aa44745609faf320c8b15b502d14982a6  examples/project/run.mjs
+8907b77babf1b26f0b3dd1e6ad74f4e0f90aa398724f837939977f5fb7981b2f  examples/project/station.jmdp
+41e71d36424304815c10bcc8939cd2ca5e5604d81c42efb62d11564806059981  examples/project/station.jmds
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test diagram::project::tests::nested_versions_and_parameters_round_trip ... ok
+test diagram::project::tests::hierarchy_limits_and_version_corruption ... ok
+test diagram::project::tests::malformed_projects_are_rejected_before_execution ... ok
+test result: ok. 51 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 48 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.69s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+PASS native aarch64 project and script, 4 cases x 241 samples, 2 scopes, 1 switch
+PASS analytic project 964 sample times and 1928 scope values. Maximum error 1.42109e-14
+web v22.22.1
+web Verified engine.mjs
+web Verified jmax_wasm_bg.wasm
+web PASS script station.jmdp overcast dedb75db1b7d881872cdf0673032675a547e43197f7c72cc98d1d4d5a774dfd8
+web PASS script station.jmdp base 23b3472f2fd2f19092ae864183691f69740e97e051ec24b3a3678e1ad4119776
+web PASS script station.jmdp pilot 250eddab52adec71f6b0c04bed178667c3733b65c222917976de6e30f33f209d
+web PASS script station.jmdp events b34765165334d262b02851c41e99bbf0b880f37b4ec871b9cfe49f19f0072a79
+web PASS script station.jmds overcast dedb75db1b7d881872cdf0673032675a547e43197f7c72cc98d1d4d5a774dfd8
+web PASS script station.jmds base 23b3472f2fd2f19092ae864183691f69740e97e051ec24b3a3678e1ad4119776
+web PASS script station.jmds pilot 250eddab52adec71f6b0c04bed178667c3733b65c222917976de6e30f33f209d
+web PASS script station.jmds events b34765165334d262b02851c41e99bbf0b880f37b4ec871b9cfe49f19f0072a79
+web PASS script edited b5f97e6182f27376e85564c3617c4b38bfd25e5bac7d2690c229e52b3819c0d3
+web PASS script round trip and unknown parameter and version rejections
+live v22.22.1
+live Verified engine.mjs
+live Verified jmax_wasm_bg.wasm
+live PASS script station.jmdp overcast dedb75db1b7d881872cdf0673032675a547e43197f7c72cc98d1d4d5a774dfd8
+live PASS script station.jmdp base 23b3472f2fd2f19092ae864183691f69740e97e051ec24b3a3678e1ad4119776
+live PASS script station.jmdp pilot 250eddab52adec71f6b0c04bed178667c3733b65c222917976de6e30f33f209d
+live PASS script station.jmdp events b34765165334d262b02851c41e99bbf0b880f37b4ec871b9cfe49f19f0072a79
+live PASS script station.jmds overcast dedb75db1b7d881872cdf0673032675a547e43197f7c72cc98d1d4d5a774dfd8
+live PASS script station.jmds base 23b3472f2fd2f19092ae864183691f69740e97e051ec24b3a3678e1ad4119776
+live PASS script station.jmds pilot 250eddab52adec71f6b0c04bed178667c3733b65c222917976de6e30f33f209d
+live PASS script station.jmds events b34765165334d262b02851c41e99bbf0b880f37b4ec871b9cfe49f19f0072a79
+live PASS script edited b5f97e6182f27376e85564c3617c4b38bfd25e5bac7d2690c229e52b3819c0d3
+live PASS script round trip and unknown parameter and version rejections

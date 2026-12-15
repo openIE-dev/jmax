@@ -1,0 +1,209 @@
+{
+  "schema": "jmax.project.v1",
+  "current": {
+    "graph": {
+      "schema": "jmax.diagram.v1",
+      "name": "Solar station",
+      "duration": 60,
+      "steps": 240,
+      "blocks": [
+        {
+          "id": "b1",
+          "label": "Panel",
+          "x": 28,
+          "y": 48,
+          "kind": "step",
+          "unit": "W",
+          "value": 120,
+          "at": 10
+        },
+        {
+          "id": "b2",
+          "label": "Converter",
+          "x": 232,
+          "y": 48,
+          "kind": "gain",
+          "unit": "W",
+          "value": 0.82,
+          "factor": "1"
+        },
+        {
+          "id": "b3",
+          "label": "Stored energy",
+          "x": 436,
+          "y": 48,
+          "kind": "integrator",
+          "unit": "J",
+          "value": 360
+        },
+        {
+          "id": "b4",
+          "label": "Battery",
+          "x": 640,
+          "y": 48,
+          "kind": "scope",
+          "unit": "Wh",
+          "value": 0
+        },
+        {
+          "id": "b5",
+          "label": "Power",
+          "x": 436,
+          "y": 184,
+          "kind": "scope",
+          "unit": "W",
+          "value": 0
+        }
+      ],
+      "wires": [
+        {
+          "from": "b1",
+          "to": "b2",
+          "port": "a"
+        },
+        {
+          "from": "b2",
+          "to": "b3",
+          "port": "a"
+        },
+        {
+          "from": "b3",
+          "to": "b4",
+          "port": "a"
+        },
+        {
+          "from": "b2",
+          "to": "b5",
+          "port": "a"
+        }
+      ]
+    },
+    "systems": [
+      {
+        "id": "s1",
+        "name": "Station",
+        "parent": "root"
+      },
+      {
+        "id": "s2",
+        "name": "Harvester",
+        "parent": "s1"
+      }
+    ],
+    "owners": {
+      "b1": "s2",
+      "b2": "s2",
+      "b3": "s1"
+    },
+    "sets": [
+      {
+        "name": "Overcast",
+        "values": {
+          "b1.at": 15,
+          "b1.value": 48,
+          "b2.value": 0.82,
+          "b3.value": 360
+        }
+      }
+    ],
+    "active": "Overcast"
+  },
+  "versions": [
+    {
+      "name": "Commissioning",
+      "state": {
+        "graph": {
+          "schema": "jmax.diagram.v1",
+          "name": "Solar station",
+          "duration": 60,
+          "steps": 240,
+          "blocks": [
+            {
+              "id": "b1",
+              "label": "Panel",
+              "x": 28,
+              "y": 48,
+              "kind": "step",
+              "unit": "W",
+              "value": 120,
+              "at": 10
+            },
+            {
+              "id": "b2",
+              "label": "Pilot converter",
+              "x": 232,
+              "y": 48,
+              "kind": "gain",
+              "unit": "W",
+              "value": 0.75,
+              "factor": "1"
+            },
+            {
+              "id": "b3",
+              "label": "Stored energy",
+              "x": 436,
+              "y": 48,
+              "kind": "integrator",
+              "unit": "J",
+              "value": 360
+            },
+            {
+              "id": "b4",
+              "label": "Battery",
+              "x": 640,
+              "y": 48,
+              "kind": "scope",
+              "unit": "Wh",
+              "value": 0
+            },
+            {
+              "id": "b5",
+              "label": "Power",
+              "x": 436,
+              "y": 184,
+              "kind": "scope",
+              "unit": "W",
+              "value": 0
+            }
+          ],
+          "wires": [
+            {
+              "from": "b1",
+              "to": "b2",
+              "port": "a"
+            },
+            {
+              "from": "b2",
+              "to": "b3",
+              "port": "a"
+            },
+            {
+              "from": "b3",
+              "to": "b4",
+              "port": "a"
+            },
+            {
+              "from": "b2",
+              "to": "b5",
+              "port": "a"
+            }
+          ]
+        },
+        "systems": [
+          {
+            "id": "s1",
+            "name": "Station",
+            "parent": "root"
+          }
+        ],
+        "owners": {
+          "b1": "s1",
+          "b2": "s1",
+          "b3": "s1"
+        },
+        "sets": [],
+        "active": ""
+      }
+    }
+  ]
+}

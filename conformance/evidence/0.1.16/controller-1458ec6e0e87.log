@@ -1,0 +1,126 @@
+Rust af09ea44dbf13c5828fcb237bc5febeac7147876
+Web revision 1458ec6e0e8799f381144c9566e40b0b6a85240c
+abb06d390857cbab50cce765c971253280a5cf174de72aff63035297f2a1e1be  examples/controller/README.md
+d9ff5c70d3d1fb0ad084c43cca6d7eecc20efdbe7afcecd3ef243807dbd36c53  examples/controller/check.py
+ee70382a53a0300fff3dbd6f8aa1cc62916876d2bbd2cbdc0160b0ece60fcdeb  examples/controller/coincident.jmdg
+542c29e64ea8f70f7daffd417fd21e31a567c739cfd4beadf19d566697a36908  examples/controller/controller.in.rs
+70d4bcfc209aaefb5d87dab2cee902e66ef1ebcba30b61d69907b924d15a8f35  examples/controller/generate.mjs
+cbe96055933c033dcefc2b8421bf9d46ccd41684054d08ab43718a5d163206c1  examples/controller/plant.rs
+efd9c1d34ca28cea9032874f29d73fa41e624462e33c683071fead5e0c73684a  examples/controller/reference/coincident/controller.rs
+d8fe05d54f26e630c5b3e97e85e8965d5eb1f3eb7b5db29bb38ddf19a2ab873b  examples/controller/reference/coincident/events.csv
+6f613bf83ef150810eb9080abc39db84a1ee2074330792c920a01c3051e87b36  examples/controller/reference/coincident/graph.jmdg
+3cf68f5322398d9f0ec946546e5e719166c3c3237b768391148e06d73c209021  examples/controller/reference/coincident/scenario.rs
+4cf32fc78f7c5423eda830a43db661ca33160f8d26f58ec28bc3838573ab4e07  examples/controller/reference/coincident/scopes.csv
+f06da2906863c99e8eabecadfdd207244bab01d81a240a125add25036aa1e101  examples/controller/reference/coincident/sil.csv
+f06da2906863c99e8eabecadfdd207244bab01d81a240a125add25036aa1e101  examples/controller/reference/coincident/target.csv
+a659a253272eabc69a6ac31d1286c6effb3c9072651e7abefb5cf1ce6affd3b4  examples/controller/reference/sampled/controller.rs
+195a1447c1263b6113813b40161906d5361aa01916038e45d446767bee8ff01b  examples/controller/reference/sampled/events.csv
+484deba3a60b012266ba4d3cd407c809fa537706be056297220de3d6e3c1cb89  examples/controller/reference/sampled/graph.jmdg
+d65ee78fb166aaaea3d82e9f1a00261af7e151df5bba4dcc7c88335c335e0f2a  examples/controller/reference/sampled/scenario.rs
+01ac18e36494f2825bd6ec03e5c7d858d5f87154e2e0bc23916174d485f1e5c6  examples/controller/reference/sampled/scopes.csv
+3c907aa0d615c90464a6debdeb0968d64ea3349e43edd4012bee6abd4ee0f0aa  examples/controller/reference/sampled/sil.csv
+3c907aa0d615c90464a6debdeb0968d64ea3349e43edd4012bee6abd4ee0f0aa  examples/controller/reference/sampled/target.csv
+e5dd6074ae39f28f6d47c7eea90c4459378c8132765dc9d89aea08a4a1a4e56c  examples/controller/run.sh
+28a99de5b0caa22392b4318649b629ee22bf8edefb16fdc20f27774e1f5c57f3  examples/controller/test.mjs
+2395c44dbce12efad4fa8bd377c92095bdfbd1d3cd1cbb09363179bfaecf1577  examples/hybrid/sampled.jmdg
+sil PASS generator 4 dependency checks, 11 unsupported or malformed graphs rejected
+sil a659a253272eabc69a6ac31d1286c6effb3c9072651e7abefb5cf1ce6affd3b4 controller.rs
+sil d65ee78fb166aaaea3d82e9f1a00261af7e151df5bba4dcc7c88335c335e0f2a scenario.rs
+sil 484deba3a60b012266ba4d3cd407c809fa537706be056297220de3d6e3c1cb89 graph.jmdg
+sil 01ac18e36494f2825bd6ec03e5c7d858d5f87154e2e0bc23916174d485f1e5c6 scopes.csv
+sil 195a1447c1263b6113813b40161906d5361aa01916038e45d446767bee8ff01b events.csv
+sil efd9c1d34ca28cea9032874f29d73fa41e624462e33c683071fead5e0c73684a controller.rs
+sil 3cf68f5322398d9f0ec946546e5e719166c3c3237b768391148e06d73c209021 scenario.rs
+sil 6f613bf83ef150810eb9080abc39db84a1ee2074330792c920a01c3051e87b36 graph.jmdg
+sil 4cf32fc78f7c5423eda830a43db661ca33160f8d26f58ec28bc3838573ab4e07 scopes.csv
+sil d8fe05d54f26e630c5b3e97e85e8965d5eb1f3eb7b5db29bb38ddf19a2ab873b events.csv
+sil machine Linux x86_64
+sil rustc 1.100.0 (0ef1bc386 2026-11-09)
+sil binary: rustc
+sil commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a
+sil commit-date: 2026-11-09
+sil host: x86_64-unknown-linux-gnu
+sil release: 1.100.0
+sil LLVM version: 23.1.5
+sil running 2 tests
+sil test tests::coincident_clocks_use_old_reference ... ok
+sil test tests::errors_are_atomic ... ok
+sil test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+sil a659a253272eabc69a6ac31d1286c6effb3c9072651e7abefb5cf1ce6affd3b4  generated/sampled/controller.rs
+sil d65ee78fb166aaaea3d82e9f1a00261af7e151df5bba4dcc7c88335c335e0f2a  generated/sampled/scenario.rs
+sil b528ab5ced80313d81922b118138abba4f64ce5cbb0e33632f4cc309cd87d6e6  generated/sampled/plant
+sil 3c907aa0d615c90464a6debdeb0968d64ea3349e43edd4012bee6abd4ee0f0aa  generated/sampled/trace.csv
+sil running 2 tests
+sil test tests::coincident_clocks_use_old_reference ... ok
+sil test tests::errors_are_atomic ... ok
+sil test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+sil efd9c1d34ca28cea9032874f29d73fa41e624462e33c683071fead5e0c73684a  generated/coincident/controller.rs
+sil 3cf68f5322398d9f0ec946546e5e719166c3c3237b768391148e06d73c209021  generated/coincident/scenario.rs
+sil 249fd05ff032635af14133d14a252f2b1a3b3dba3c5329a30e0377371a1eaab6  generated/coincident/plant
+sil f06da2906863c99e8eabecadfdd207244bab01d81a240a125add25036aa1e101  generated/coincident/trace.csv
+target machine Linux aarch64
+target rustc 1.100.0 (0ef1bc386 2026-11-09)
+target binary: rustc
+target commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a
+target commit-date: 2026-11-09
+target host: aarch64-unknown-linux-gnu
+target release: 1.100.0
+target LLVM version: 23.1.5
+target running 2 tests
+target test tests::coincident_clocks_use_old_reference ... ok
+target test tests::errors_are_atomic ... ok
+target test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+target a659a253272eabc69a6ac31d1286c6effb3c9072651e7abefb5cf1ce6affd3b4  generated/sampled/controller.rs
+target d65ee78fb166aaaea3d82e9f1a00261af7e151df5bba4dcc7c88335c335e0f2a  generated/sampled/scenario.rs
+target 03dea4964f080e0df26527e80ce2f26681c8b4900ee8d486694dc2e14b64e4be  generated/sampled/plant
+target 3c907aa0d615c90464a6debdeb0968d64ea3349e43edd4012bee6abd4ee0f0aa  generated/sampled/trace.csv
+target running 2 tests
+target test tests::coincident_clocks_use_old_reference ... ok
+target test tests::errors_are_atomic ... ok
+target test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+target efd9c1d34ca28cea9032874f29d73fa41e624462e33c683071fead5e0c73684a  generated/coincident/controller.rs
+target 3cf68f5322398d9f0ec946546e5e719166c3c3237b768391148e06d73c209021  generated/coincident/scenario.rs
+target 43521c6a88251c6ff262bf9afd84e57a27c2a23c0256187128be5a3b32a73c08  generated/coincident/plant
+target f06da2906863c99e8eabecadfdd207244bab01d81a240a125add25036aa1e101  generated/coincident/trace.csv
+production Verified engine.mjs
+production Verified jmax_wasm_bg.wasm
+production PASS generator 4 dependency checks, 11 unsupported or malformed graphs rejected
+production a659a253272eabc69a6ac31d1286c6effb3c9072651e7abefb5cf1ce6affd3b4 controller.rs
+production d65ee78fb166aaaea3d82e9f1a00261af7e151df5bba4dcc7c88335c335e0f2a scenario.rs
+production 484deba3a60b012266ba4d3cd407c809fa537706be056297220de3d6e3c1cb89 graph.jmdg
+production 01ac18e36494f2825bd6ec03e5c7d858d5f87154e2e0bc23916174d485f1e5c6 scopes.csv
+production 195a1447c1263b6113813b40161906d5361aa01916038e45d446767bee8ff01b events.csv
+production efd9c1d34ca28cea9032874f29d73fa41e624462e33c683071fead5e0c73684a controller.rs
+production 3cf68f5322398d9f0ec946546e5e719166c3c3237b768391148e06d73c209021 scenario.rs
+production 6f613bf83ef150810eb9080abc39db84a1ee2074330792c920a01c3051e87b36 graph.jmdg
+production 4cf32fc78f7c5423eda830a43db661ca33160f8d26f58ec28bc3838573ab4e07 scopes.csv
+production d8fe05d54f26e630c5b3e97e85e8965d5eb1f3eb7b5db29bb38ddf19a2ab873b events.csv
+production PASS production generator matches 10 archived files
+production machine Linux x86_64
+production rustc 1.100.0 (0ef1bc386 2026-11-09)
+production binary: rustc
+production commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a
+production commit-date: 2026-11-09
+production host: x86_64-unknown-linux-gnu
+production release: 1.100.0
+production LLVM version: 23.1.5
+production running 2 tests
+production test tests::coincident_clocks_use_old_reference ... ok
+production test tests::errors_are_atomic ... ok
+production test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+production a659a253272eabc69a6ac31d1286c6effb3c9072651e7abefb5cf1ce6affd3b4  generated/sampled/controller.rs
+production d65ee78fb166aaaea3d82e9f1a00261af7e151df5bba4dcc7c88335c335e0f2a  generated/sampled/scenario.rs
+production b528ab5ced80313d81922b118138abba4f64ce5cbb0e33632f4cc309cd87d6e6  generated/sampled/plant
+production 3c907aa0d615c90464a6debdeb0968d64ea3349e43edd4012bee6abd4ee0f0aa  generated/sampled/trace.csv
+production running 2 tests
+production test tests::coincident_clocks_use_old_reference ... ok
+production test tests::errors_are_atomic ... ok
+production test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+production efd9c1d34ca28cea9032874f29d73fa41e624462e33c683071fead5e0c73684a  generated/coincident/controller.rs
+production 3cf68f5322398d9f0ec946546e5e719166c3c3237b768391148e06d73c209021  generated/coincident/scenario.rs
+production 249fd05ff032635af14133d14a252f2b1a3b3dba3c5329a30e0377371a1eaab6  generated/coincident/plant
+production f06da2906863c99e8eabecadfdd207244bab01d81a240a125add25036aa1e101  generated/coincident/trace.csv
+production PASS sampled 49 samples 22 events 58 ticks per machine, max model error 1.77636e-15, max controller error 4.44089e-16
+production Local PASS sampled 49 samples 22 events 58 ticks per machine, max model error 1.77636e-15, max controller error 4.44089e-16
+production PASS coincident 49 samples 23 events 49 ticks per machine, max model error 1.11022e-15, max controller error 0
+production Local PASS coincident 49 samples 23 events 49 ticks per machine, max model error 1.11022e-15, max controller error 0

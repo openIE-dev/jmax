@@ -37,3 +37,11 @@ R01 binds the graph engine to `diagram_rust`, the Studio commit and the deployed
 ### Hybrid simulation
 
 R03 uses the same Rust revision and deployed kernel as R01. The [two hybrid examples](../examples/hybrid/) include the exported traces and event lists. The tracker recomputes both trajectories with rational time and state updates. It checks every sample and transition to absolute tolerance 1e−10, repeats the relay check on one output interval, checks the algebraic solve and bisection counts and requires four diagnostics. Both widths must pass in candidate and production runs, including a separate replay of the published files. R02 remains active with zero credit until an independent Simulink reference agrees at the sample and event times.
+
+### Model projects and scripts
+
+R04 checks a [solar project](../examples/project/) with two nested subsystems, a saved commissioning version and an overcast parameter set. The browser test constructs the project, copies a branch, edits the script, rejects invalid references, restores the checkpoint and opens both file formats at two widths. The scorecard checks the graph, layout, membership, wiring and active parameters, then recomputes each power and energy value over four scenarios. The evidence includes matching headless exports, a native Rust comparison and both deployed engine digests. This criterion gives no credit for external simulator agreement or controller deployment.
+
+### Generated controller
+
+R05 uses a [two-clock proportional controller](../examples/controller/) with a simulated integrator on a Linux x86-64 software loop and a Linux ARM64 target. For two clock arrangements the verifier compares integer schedules, JMax events and both native traces with an independent closed-form reference. It requires separate binary hashes, common generated source, reproducibility from the deployed engine, fault checks and byte-identical controller traces. The scope is a generated library for this graph family. No physical hardware loop or time-deadline qualification is claimed.

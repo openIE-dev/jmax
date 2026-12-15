@@ -647,7 +647,96 @@ def validate_hybrid(evidence, meta):
                 require(f"{sha}  examples/hybrid/{case}{suffix}" in logs, "Different example CSV")
 
 
+def validate_project(evidence, meta):
+    """Check the graphical, model script and native views of the solar station."""
+    from project_reference import verify_station, verify_outputs
+
+    tag = meta["web"][:12]
+    name = f"project-{tag}.json"
+    require(name in evidence, "Missing project receipt")
+    item = json.loads("\n".join(evidence[name]))
+    logs = evidence.get(f"project-{tag}.log", [])
+    rust = meta.get("project_rust", "")
+    require(len(rust)==40 and all(ch in "0123456789abcdef" for ch in rust)
+            and item["rust"] == rust == meta["diagram_rust"] and item["web"] == meta["web"]
+            and logs[:2] == ["Rust "+rust, "Web revision "+meta["web"]], "Wrong project revision")
+    for filename, sha in item["engine"].items():
+        require(f"PASS {sha} https://charlot-lang.dev/wasm/{filename}" in evidence[f"site-{tag}.log"]
+                and f"{sha}  dist/wasm/{filename}" in logs, "Different model engine")
+    require(set(item["engine"]) == {"jmax_wasm.js","jmax_wasm_bg.wasm"}, "Missing project engine")
+    require("PASS native aarch64 project and script, 4 cases x 241 samples, 2 scopes, 1 switch" in logs,
+            "Missing native project replay")
+    runs = item["runs"]
+    require(set(runs)=={"web","live"} and runs["web"]==runs["live"], "Project runs differ")
+    require(set(runs["web"])=={"390","1350"} and runs["web"]["390"]==runs["web"]["1350"],
+            "Project viewport mismatch")
+    data = runs["live"]["390"]
+    verify_station(data["doc"])
+    verify_outputs(data)
+    digests = {
+        "station.jmdp": json.dumps(data["doc"],indent=2,ensure_ascii=False)+"\n",
+        "station.jmds": data["script"],
+        "engine.json": json.dumps(item["engine"],indent=2)+"\n",
+    }
+    for case in ("base","pilot","overcast","events","edited"):
+        digests[case+".csv"] = data["csv" if case=="overcast" else case]
+    for filename, text in digests.items():
+        sha = hashlib.sha256(text.encode()).hexdigest()
+        require(f"{sha}  examples/project/{filename}" in logs, "Changed project file "+filename)
+        if filename.endswith(".csv"):
+            case = filename[:-4]
+            for stage in ("web","live"):
+                if case=="edited":
+                    require(logs.count(f"{stage} PASS script edited {sha}")==1, "Missing script edit")
+                else:
+                    for ext in ("jmdp","jmds"):
+                        require(logs.count(f"{stage} PASS script station.{ext} {case} {sha}")==1,
+                                "Missing headless comparison")
+
+
+def validate_controller(evidence, meta):
+    """Check both target binaries against an independent rational solution."""
+    import re
+    from controller_reference import CASES, FILES, validate
+
+    tag = meta["web"][:12]
+    name = f"controller-{tag}.json"
+    require(name in evidence, "Missing controller receipt")
+    item = json.loads("\n".join(evidence[name]))
+    logs = evidence.get(f"controller-{tag}.log", [])
+    require(item["web"]==meta["web"] and item["rust"]==meta["project_rust"] and
+            logs[:2]==["Rust "+item["rust"],"Web revision "+item["web"]], "Stale controller revision")
+    require(f'PASS {item["wasm"]} https://charlot-lang.dev/wasm/jmax_wasm_bg.wasm'
+            in evidence[f"site-{tag}.log"], "Controller graph kernel mismatch")
+    require(set(item["cases"])==set(CASES), "Missing controller scenario")
+    for stage,arch in (("sil","x86_64"),("target","aarch64")):
+        require(f"{stage} machine Linux {arch}" in logs and f"{stage} host: {arch}-unknown-linux-gnu" in logs,
+                "Missing controller architecture")
+        require(sum(line.startswith(stage+" test result: ok. 2 passed; 0 failed") for line in logs)==2,
+                "Controller fault checks missing")
+    for key, files in item["cases"].items():
+        require(set(files)==set(FILES)|{"controller.rs","scenario.rs","graph.jmdg"}, "Missing controller output")
+        summary = validate(key,files)
+        require("production Local "+summary in logs, "Controller results not reproduced")
+        for f, text in files.items():
+            sha = hashlib.sha256(text.encode()).hexdigest()
+            require(f"{sha}  examples/controller/reference/{key}/{f}" in logs, "Changed controller file")
+            if f not in ("target.csv","sil.csv"):
+                require(f"production {sha} {f}" in logs, "Regenerated controller differs")
+        binaries = set()
+        for stage in ("sil","target"):
+            for f in ("controller.rs","scenario.rs","trace.csv"):
+                sha = hashlib.sha256(files[stage+".csv" if f=="trace.csv" else f].encode()).hexdigest()
+                require(f"{stage} {sha}  generated/{key}/{f}" in logs, "Controller build differs")
+            matches = [line.split()[1] for line in logs if re.fullmatch(
+                       stage+r" [0-9a-f]{64}  generated/"+key+"/plant",line)]
+            require(len(matches)==1, "Missing target executable hash")
+            binaries.update(matches)
+        require(len(binaries)==2, "Identical executable across architectures")
+
+
 WEB_TESTS = {
+    "R04": "Nested subsystem copy, parameter isolation, version restore and script equivalence PASS",
     "R03": "Hybrid crossings, multirate events, algebraic solve and diagnostic recovery PASS",
     "R01": "Typed block diagram, unit errors, scope traces, file and layout recovery PASS",
     "N04": "I/Q serial acquisition, calibration, gap, replay, spectrum and capture recovery PASS",
@@ -753,6 +842,10 @@ def score(base=BASE, snapshot=None):
                     validate_diagram(evidence, meta)
                 if key == "R03":
                     validate_hybrid(evidence, meta)
+                if key == "R04":
+                    validate_project(evidence, meta)
+                if key == "R05":
+                    validate_controller(evidence, meta)
                 if key == "T02":
                     validate_performance(evidence, meta)
                 if key == "V04":

@@ -41,6 +41,26 @@ with sync_playwright() as tool:
   check()
   page.fill("#query","R")
   assert 1 < page.locator("details").count() < 24
+  page.fill("#query","MathWorks Simulink")
+  models = [r for r in data["rows"] if r["id"].startswith("R")]
+  assert [r["id"] for r in models]==["R01","R02","R03","R04","R05"]
+  for row in models:
+   article=page.locator("#"+row["id"])
+   assert article.is_visible()
+   assert article.locator(".state").inner_text().lower()==row["state"]+" · "+row["completion"]
+   assert article.locator(".proof a").count()==len(row["evidence"].split())
+   if row["note"]:
+    assert article.locator(".note").inner_text()==row["note"]
+  for key in ("Active","Verified"):
+   page.select_option("#state",key)
+   matching=[r for r in models if r["state"]==key.lower()]
+   for r in models:
+    assert page.locator("#"+r["id"]).is_visible()==(r in matching)
+   if matching:
+    section=page.locator("details").filter(has=page.locator("#"+matching[0]["id"]))
+    assert section.locator(".ratio").inner_text()==str(sum(r["credit"] for r in models))+"/5"
+   check()
+  page.select_option("#state","")
   page.fill("#query","GNU Octave")
   assert page.locator("#B02").is_visible()
   page.fill('#query','Julia')

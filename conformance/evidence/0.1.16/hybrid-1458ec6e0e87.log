@@ -1,0 +1,58 @@
+Rust af09ea44dbf13c5828fcb237bc5febeac7147876
+Web revision 1458ec6e0e8799f381144c9566e40b0b6a85240c
+a564a7d8cceb69b217696645d1bc2ba283b21a207ce369d768f1774aff9c8711  crates/jmax-flowg/src/diagram.rs
+6827064b6b526647aec1849ebde1495ba3786c01e25e1f99bcfe0d749c757741  crates/jmax-flowg/src/diagram_loop.rs
+04e37b19c904655df935fff1c994a23921329d0e0e44647521556b3aae8ba568  crates/jmax-flowg/src/diagram_events.rs
+f39afca139caace8b7cc1bcb53a3abcc0791dcdf0a8d19795a241a31eb134d02  crates/jmax-wasm/src/lib.rs
+a5963c25f8d554d3a3f8a7f1d586987f5f6948e160c60dc55589d1491fd35043  src/components/BlockModel.astro
+696986b5835600c77fffc51b37e6f90256ade6ac68c394a75f1c594dae16391c  src/studio/diagram-project.js
+f97eb9de6a78473b6825cee0fe5f1d2c200e753cac0239c71d39ee8b499758ae  e2e/projects.mjs
+a4a8992a98940da630d2082a17d27add65d9d4fba9f5abf1c730c0fdb50c97b5  public/studio-kernel.js
+17de830667fca0dc0b59c40f2422dd506f16e81e49d793de6ea4dd00a7924b92  src/studio/diagram.js
+9703c2f3b91caeca96be4d4f491c6688786e0e857ced82d2b0d6e9c82a6d3a1b  src/studio/diagram.css
+fabb459f6110c7ab21672042a4da6fc559752a23aa796e8c211be8b45004b4b9  src/studio/diagram-data.js
+e3d8a9a703697c96a0220307459d0ec4464e5ecb9c3fb9e9036d70c6eddabdab  src/studio/diagram-view.js
+4253c466e6c869fe3d280040952beb31e1f98fe65af98da6496dcda46b52cf08  e2e/verify.mjs
+9d22d9bf62f9d35e7de025b15c17866dd6a393ee00504666b28b6b56eb1f0e84  e2e/diagram.mjs
+50e5e696115e7796c8035f53072248f69d22d6a39540b6ad49206ae92b87f4c5  e2e/hybrid.mjs
+098db4c3780ab0836ce7f9e0a86a8c5f35b3c90d78e37ae79aab3920d9000b16  public/wasm/jmax_wasm_bg.wasm
+02ea4d7df05b43280c8adcff0df04d3e010d9d33c78a5df1c8eabfd744e43803  public/wasm/jmax_wasm.js
+3ba520df65680dcc401e1f715fac415e97974fe74336d2291872ff09a70b1a07  public/wasm/jmax_wasm.d.ts
+01e9816c7703edaf617e60b8f560b3ad70719504330a41c8f1b8bce861114a0f  public/wasm/jmax_wasm_bg.wasm.d.ts
+55a602b28c4a70ebc6722f38bd6e280235aeb87348be02061378b1128332bb54  examples/hybrid/README.md
+ff7038a14eaf47fb883f87ee78c6c3dd62fee4ee333d131a13653ccee3e9bfeb  examples/hybrid/check.py
+41b420df754ad873a6937df8f56b812b7cf31754d201af65b4da40cce7275b51  examples/hybrid/hybrid-events.csv
+5669a5bf6c5d477e330e353b56586bf4b52ab3347965c99afb14fd6e3bdb0852  examples/hybrid/hybrid.csv
+b81f0a15ac3da167bb6c0090c85af2b4549548b1c2d41ceb2260ab13a0e0d048  examples/hybrid/hybrid.jmdg
+d454f354be239106a09ab0d8e3562eaf906fc51e0010d35a698fb8590d91253c  examples/hybrid/replay.mjs
+777b564896d7d165d745c723721a64e1364bcfd2cbe90b9d3b3ab71b1fffd3c6  examples/hybrid/sampled-events.csv
+e671d601828a0ac17817b5f24fc3a2cf41a6fa728acf196abedcb26d87c08e60  examples/hybrid/sampled.csv
+2395c44dbce12efad4fa8bd377c92095bdfbd1d3cd1cbb09363179bfaecf1577  examples/hybrid/sampled.jmdg
+e2aead413b666b47ce4613465984a50c53bb821bf7c0ef50f09a51ce0b86f42a  examples/hybrid/simulink_reference.m
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test diagram::tests::event_inside_step_preserves_energy_and_layout ... ok
+test diagram::tests::coincident_clocks_sample_atomically_and_have_a_bounded_schedule ... ok
+test diagram::tests::singular_loop_units_thresholds_and_chatter_are_diagnosed ... ok
+test diagram::tests::simultaneous_feedback_uses_state_and_dimensional_gain ... ok
+test diagram::tests::rejects_bad_units_ports_and_drivers ... ok
+test diagram::tests::hysteresis_finds_multiple_crossings_within_one_step ... ok
+test result: ok. 51 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 48 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.69s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+PASS WASM hybrid hybrid 161 10 3 49
+PASS WASM hybrid sampled 49 22 0 0
+PASS hybrid 161 samples 10 events max error 5.5711e-13
+PASS sampled 49 samples 22 events max error 1.77636e-15
+PASS hybrid export 390 hybrid
+PASS hybrid export 390 sampled
+PASS hybrid export 1350 hybrid
+PASS hybrid export 1350 sampled
+PASS hybrid 161 samples 10 events max error 5.5711e-13
+PASS hybrid 161 samples 10 events max error 5.5711e-13
+PASS sampled 49 samples 22 events max error 1.77636e-15
+PASS sampled 49 samples 22 events max error 1.77636e-15

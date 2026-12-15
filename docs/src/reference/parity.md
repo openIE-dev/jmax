@@ -406,16 +406,16 @@ A capture holds up to 512 frames. Files are limited to 9 MiB, lines to 16 KiB of
 
 Keep the tab visible. The target is a nearest-rank 95th percentile of at most 120 ms per mode. Timing CSV measures from receipt of the complete line in the browser, or dispatch of a generated or replayed frame, through two animation-frame callbacks around the updated display. This includes browser processing and queueing. Receiver acquisition, line transmission and physical screen latency are outside the measurement. The automated check uses a simulated serial port with split lines in Chromium and exercises the actual decoder, Rust WebAssembly kernel, plots, export and replay.
 
-### I/Q measurements for Studio 731ce78bfbff
+### I/Q measurements for Studio 1458ec6e0e87
 
 | Build | Width | Generated p95 | Simulated port p95 | Replay p95 |
 |---|---:|---:|---:|---:|
-| Candidate | 390 px | 32.3 ms | 34.7 ms | 37.8 ms |
-| Candidate | 1350 px | 35.1 ms | 36.0 ms | 36.7 ms |
-| Production | 390 px | 36.1 ms | 33.4 ms | 41.9 ms |
-| Production | 1350 px | 40.4 ms | 33.4 ms | 41.1 ms |
+| Candidate | 390 px | 37.3 ms | 38.5 ms | 31.4 ms |
+| Candidate | 1350 px | 42.9 ms | 39.6 ms | 39.4 ms |
+| Production | 390 px | 35.2 ms | 32.0 ms | 46.4 ms |
+| Production | 1350 px | 44.0 ms | 45.1 ms | 34.9 ms |
 
-[Raw timings and all 256 spectral bins](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/iq-731ce78bfbff.json) cover 48 generated frames, 24 simulated port frames and 24 replay frames in each row. The reference is a direct transform of two ideal complex tones. Each calibrated bin must agree within 0.00001 dB.
+[Raw timings and all 256 spectral bins](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/iq-1458ec6e0e87.json) cover 48 generated frames, 24 simulated port frames and 24 replay frames in each row. The reference is a direct transform of two ideal complex tones. Each calibrated bin must agree within 0.00001 dB.
 
 ## Simulate a block model
 
@@ -454,6 +454,26 @@ The JSON schema identifier is `jmax.diagram.v1`. The root contains `schema`, `na
 
 Limits are 128 KiB per file, 64 blocks, 128 wires, 16 scopes, 1–4096 steps and a duration from 1 ns through 10⁹ s. Layout coordinates span 0–3000 horizontally and 0–2000 vertically. Inputs may be disconnected in a draft. Connect them before running. The browser check covers saving, local restoration, reopening the file, moving blocks, correcting a unit error and comparing all 523 sample times across the three models. Independent cross-tool and hardware qualification remain open.
 
-[Candidate and production traces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-731ce78bfbff.json) · [Graph build and file replays](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-731ce78bfbff.log)
+## Work with nested models
 
-[Hybrid event traces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/hybrid-731ce78bfbff.json) · [Solver build and example checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/hybrid-731ce78bfbff.log)
+Open **Block model → New… → Solar station · Project**. Select **Project → Subsystems → Harvester** to see where converter power leaves the subsystem. Use **Show on canvas** to highlight the selected branch. To reuse the branch, enter a new name and select **Copy branch**. The copy has new IDs, its own parameters and the same incoming connections. External destinations still use the original outputs.
+
+Choose **Overcast** for a 48 W panel step at 15 seconds. At 60 seconds the battery reaches 0.592 Wh. Change the active set to **Base values** to see 1.46667 Wh. Under **Project → Versions**, restore **Commissioning** and run the model. Its earlier 75% converter and single-level subsystem yield 1.35 Wh.
+
+**Project → Script** exposes the same design as editable model commands. Change the overcast panel value to 72 W and run the script for 0.838 Wh. The [project, script and headless runner](https://github.com/openIE-dev/jmax/tree/main/examples/project) include every exported sample and a standard-library Python check. The script format is specific to the model editor and runner. Native 0.1.16 installers do not include a model command.
+
+Save a plain graph as `.jmdg`, a project with hierarchy, presets or snapshots as `.jmdp`, and a model script as `.jmds`. Open accepts all three. A script or project can hold eight versions, 16 presets per model, 32 subsystems in up to eight levels and 1 MiB overall. Numeric parameters can differ between presets. Layout and connections are shared until you create a separate version. The solver uses the flattened graph. An organizational boundary adds no signal delay.
+
+## Generate a sampled controller
+
+The [Rust controller example](https://github.com/openIE-dev/jmax/tree/main/examples/controller) takes a saved two-clock voltage model and generates a standalone Rust library. The generator follows the wiring and requires the supported proportional feedback topology. Save the graph in Studio, then run the generator outside the browser. Only the control law, initial hold values and schedules go into the library. A separate test harness supplies measurements from a simulated plant.
+
+The two published studies compare the JMax model, native x86-64 software loop and native ARM64 execution with a closed-form rational solution. The controller traces matched byte for byte across machines. Checks include coincident clock order, 98 scope samples per signal and 45 model events across the two cases. The comparison covers arithmetic and logical time only. Physical I/O, wall-clock timing and the independent Simulink comparison remain unverified.
+
+[Candidate and production traces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-1458ec6e0e87.json) · [Graph build and file replays](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/diagram-1458ec6e0e87.log)
+
+[Hybrid event traces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/hybrid-1458ec6e0e87.json) · [Solver build and example checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/hybrid-1458ec6e0e87.log)
+
+[Project and script round trips](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/project-1458ec6e0e87.json) · [Native and headless comparisons](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/project-1458ec6e0e87.log)
+
+[Generated controller and target traces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/controller-1458ec6e0e87.json) · [Builds and comparisons](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/controller-1458ec6e0e87.log)

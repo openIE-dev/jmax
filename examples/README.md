@@ -18,6 +18,8 @@ Choose a [native release](https://github.com/openIE-dev/jmax/releases) or open a
 | [`iq/`](./iq/) | Calibrated complex baseband, sequence gaps and replay | Studio → I/Q monitor → Open capture |
 | [`diagram/`](./diagram/) | Typed block models, energy integration and feedback | Studio → Block model → Open |
 | [`hybrid/`](./hybrid/) | Relay crossings, algebraic feedback and two sample clocks | Studio → Block model → Open |
+| [`project/`](./project/) | Nested solar station, parameter presets, saved versions and headless model script | Studio → Block model → Open |
+| [`controller/`](./controller/) | Generate a Rust voltage controller and check x86-64 and ARM64 traces | Node, Rust and Python |
 | [`statistics/`](./statistics/) | mean/std + OLS regression | `jmax run examples/statistics/stats.jm` |
 | [`plotting/`](./plotting/) | `plot` as a statement → SVG | `jmax run examples/plotting/plot.jm` |
 | [`symbolic/`](./symbolic/) | exact algebra via `jmax eval` | see README |
