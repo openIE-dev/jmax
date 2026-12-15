@@ -1,0 +1,1274 @@
+{
+  "web-390": {
+    "kernel": "d1b67d188c4a0175c475",
+    "solved": {
+      "matrix": {
+        "converged": true,
+        "iterations": 4,
+        "method": "cg",
+        "preconditioner": "jacobi",
+        "reason": "converged",
+        "relative": 4.532466518368394e-17,
+        "residual": 1.1102230246251565e-16,
+        "threshold": 2.4494897427831785e-10,
+        "warning": "",
+        "x": [
+          0.29523809523809524,
+          0.18095238095238092,
+          0.6095238095238095,
+          0.2571428571428571,
+          0.419047619047619
+        ]
+      },
+      "name": "solved",
+      "truncated": false,
+      "type": "solve_report",
+      "value": "cg · converged · 4 iterations · residual 1.1102e-16"
+    },
+    "limited": {
+      "matrix": {
+        "converged": false,
+        "iterations": 1,
+        "method": "cg",
+        "preconditioner": "jacobi",
+        "reason": "iteration_limit",
+        "relative": 0.4577015848134467,
+        "residual": 1.1211353372561426,
+        "threshold": 2.4494897427831785e-10,
+        "warning": "",
+        "x": [
+          0.25,
+          0,
+          0.5,
+          0,
+          0.3333333333333333
+        ]
+      },
+      "name": "limited",
+      "truncated": false,
+      "type": "solve_report",
+      "value": "cg · iteration_limit · 1 iterations · residual 1.1211e0"
+    },
+    "grid": {
+      "matrix": {
+        "cols": 5,
+        "indices": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          1,
+          2,
+          3,
+          2,
+          3,
+          4,
+          3,
+          4
+        ],
+        "indptr": [
+          0,
+          2,
+          5,
+          8,
+          11,
+          13
+        ],
+        "nnz": 13,
+        "rows": 5,
+        "values": [
+          4,
+          -1,
+          -1,
+          5,
+          -1,
+          -1,
+          4,
+          -1,
+          -1,
+          4,
+          -1,
+          -1,
+          3
+        ]
+      },
+      "name": "grid",
+      "truncated": false,
+      "type": "csr",
+      "value": "5 × 5 CSR · 13 stored"
+    },
+    "csv": "row,column,value\n0,0,4\n0,1,-1\n1,0,-1\n1,1,5\n1,2,-1\n2,1,-1\n2,2,4\n2,3,-1\n3,2,-1\n3,3,4\n3,4,-1\n4,3,-1\n4,4,3\n",
+    "factors": {
+      "matrix": {
+        "condition": 3.4761904761904763,
+        "exact": true,
+        "lower": {
+          "cols": 5,
+          "indices": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4
+          ],
+          "indptr": [
+            0,
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          "nnz": 9,
+          "rows": 5,
+          "values": [
+            1,
+            -0.25,
+            1,
+            -0.21052631578947367,
+            1,
+            -0.2638888888888889,
+            1,
+            -0.26765799256505574,
+            1
+          ]
+        },
+        "permutation": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "upper": {
+          "cols": 5,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4
+          ],
+          "indptr": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            9
+          ],
+          "nnz": 9,
+          "rows": 5,
+          "values": [
+            4,
+            -1,
+            4.75,
+            -1,
+            3.7894736842105265,
+            -1,
+            3.736111111111111,
+            -1,
+            2.7323420074349443
+          ]
+        },
+        "warning": ""
+      },
+      "name": "factors",
+      "truncated": false,
+      "type": "sparse_lu",
+      "value": "Sparse LU · κ₁ = 3.4762e0"
+    },
+    "upper": "row,column,value\n0,0,4\n0,1,-1\n1,1,4.75\n1,2,-1\n2,2,3.7894736842105265\n2,3,-1\n3,3,3.736111111111111\n3,4,-1\n4,4,2.7323420074349443\n",
+    "direct": {
+      "matrix": {
+        "converged": true,
+        "iterations": 0,
+        "method": "ldlt",
+        "preconditioner": "none",
+        "reason": "converged",
+        "relative": 4.532466518368394e-17,
+        "residual": 1.1102230246251565e-16,
+        "threshold": 2.4494897427831785e-10,
+        "warning": "",
+        "x": [
+          0.29523809523809524,
+          0.18095238095238092,
+          0.6095238095238095,
+          0.2571428571428571,
+          0.419047619047619
+        ]
+      },
+      "name": "direct",
+      "truncated": false,
+      "type": "solve_report",
+      "value": "ldlt · converged · 0 iterations · residual 1.1102e-16"
+    },
+    "diagnostic": {
+      "matrix": {
+        "condition": 1000000000000,
+        "exact": true,
+        "lower": {
+          "cols": 2,
+          "indices": [
+            0,
+            1
+          ],
+          "indptr": [
+            0,
+            1,
+            2
+          ],
+          "nnz": 2,
+          "rows": 2,
+          "values": [
+            1,
+            1
+          ]
+        },
+        "permutation": [
+          0,
+          1
+        ],
+        "upper": {
+          "cols": 2,
+          "indices": [
+            0,
+            1
+          ],
+          "indptr": [
+            0,
+            1,
+            2
+          ],
+          "nnz": 2,
+          "rows": 2,
+          "values": [
+            1,
+            1e-12
+          ]
+        },
+        "warning": "Ill-conditioned matrix: small residuals can hide large solution errors"
+      },
+      "name": "diagnostic",
+      "truncated": false,
+      "type": "sparse_lu",
+      "value": "Sparse LU · κ₁ = 1.0000e12 · Ill-conditioned matrix: small residuals can hide large solution errors"
+    },
+    "lu": {
+      "matrix": {
+        "condition": 10,
+        "exact": true,
+        "lower": {
+          "cols": 2,
+          "indices": [
+            0,
+            1
+          ],
+          "indptr": [
+            0,
+            1,
+            2
+          ],
+          "nnz": 2,
+          "rows": 2,
+          "values": [
+            1,
+            1
+          ]
+        },
+        "permutation": [
+          1,
+          0
+        ],
+        "upper": {
+          "cols": 2,
+          "indices": [
+            0,
+            1,
+            1
+          ],
+          "indptr": [
+            0,
+            2,
+            3
+          ],
+          "nnz": 3,
+          "rows": 2,
+          "values": [
+            1,
+            3,
+            2
+          ]
+        },
+        "warning": ""
+      },
+      "name": "lu",
+      "truncated": false,
+      "type": "sparse_lu",
+      "value": "Sparse LU · κ₁ = 1.0000e1"
+    }
+  },
+  "web-1350": {
+    "kernel": "d1b67d188c4a0175c475",
+    "solved": {
+      "matrix": {
+        "converged": true,
+        "iterations": 4,
+        "method": "cg",
+        "preconditioner": "jacobi",
+        "reason": "converged",
+        "relative": 4.532466518368394e-17,
+        "residual": 1.1102230246251565e-16,
+        "threshold": 2.4494897427831785e-10,
+        "warning": "",
+        "x": [
+          0.29523809523809524,
+          0.18095238095238092,
+          0.6095238095238095,
+          0.2571428571428571,
+          0.419047619047619
+        ]
+      },
+      "name": "solved",
+      "truncated": false,
+      "type": "solve_report",
+      "value": "cg · converged · 4 iterations · residual 1.1102e-16"
+    },
+    "limited": {
+      "matrix": {
+        "converged": false,
+        "iterations": 1,
+        "method": "cg",
+        "preconditioner": "jacobi",
+        "reason": "iteration_limit",
+        "relative": 0.4577015848134467,
+        "residual": 1.1211353372561426,
+        "threshold": 2.4494897427831785e-10,
+        "warning": "",
+        "x": [
+          0.25,
+          0,
+          0.5,
+          0,
+          0.3333333333333333
+        ]
+      },
+      "name": "limited",
+      "truncated": false,
+      "type": "solve_report",
+      "value": "cg · iteration_limit · 1 iterations · residual 1.1211e0"
+    },
+    "grid": {
+      "matrix": {
+        "cols": 5,
+        "indices": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          1,
+          2,
+          3,
+          2,
+          3,
+          4,
+          3,
+          4
+        ],
+        "indptr": [
+          0,
+          2,
+          5,
+          8,
+          11,
+          13
+        ],
+        "nnz": 13,
+        "rows": 5,
+        "values": [
+          4,
+          -1,
+          -1,
+          5,
+          -1,
+          -1,
+          4,
+          -1,
+          -1,
+          4,
+          -1,
+          -1,
+          3
+        ]
+      },
+      "name": "grid",
+      "truncated": false,
+      "type": "csr",
+      "value": "5 × 5 CSR · 13 stored"
+    },
+    "csv": "row,column,value\n0,0,4\n0,1,-1\n1,0,-1\n1,1,5\n1,2,-1\n2,1,-1\n2,2,4\n2,3,-1\n3,2,-1\n3,3,4\n3,4,-1\n4,3,-1\n4,4,3\n",
+    "factors": {
+      "matrix": {
+        "condition": 3.4761904761904763,
+        "exact": true,
+        "lower": {
+          "cols": 5,
+          "indices": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4
+          ],
+          "indptr": [
+            0,
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          "nnz": 9,
+          "rows": 5,
+          "values": [
+            1,
+            -0.25,
+            1,
+            -0.21052631578947367,
+            1,
+            -0.2638888888888889,
+            1,
+            -0.26765799256505574,
+            1
+          ]
+        },
+        "permutation": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "upper": {
+          "cols": 5,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4
+          ],
+          "indptr": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            9
+          ],
+          "nnz": 9,
+          "rows": 5,
+          "values": [
+            4,
+            -1,
+            4.75,
+            -1,
+            3.7894736842105265,
+            -1,
+            3.736111111111111,
+            -1,
+            2.7323420074349443
+          ]
+        },
+        "warning": ""
+      },
+      "name": "factors",
+      "truncated": false,
+      "type": "sparse_lu",
+      "value": "Sparse LU · κ₁ = 3.4762e0"
+    },
+    "upper": "row,column,value\n0,0,4\n0,1,-1\n1,1,4.75\n1,2,-1\n2,2,3.7894736842105265\n2,3,-1\n3,3,3.736111111111111\n3,4,-1\n4,4,2.7323420074349443\n",
+    "direct": {
+      "matrix": {
+        "converged": true,
+        "iterations": 0,
+        "method": "ldlt",
+        "preconditioner": "none",
+        "reason": "converged",
+        "relative": 4.532466518368394e-17,
+        "residual": 1.1102230246251565e-16,
+        "threshold": 2.4494897427831785e-10,
+        "warning": "",
+        "x": [
+          0.29523809523809524,
+          0.18095238095238092,
+          0.6095238095238095,
+          0.2571428571428571,
+          0.419047619047619
+        ]
+      },
+      "name": "direct",
+      "truncated": false,
+      "type": "solve_report",
+      "value": "ldlt · converged · 0 iterations · residual 1.1102e-16"
+    },
+    "diagnostic": {
+      "matrix": {
+        "condition": 1000000000000,
+        "exact": true,
+        "lower": {
+          "cols": 2,
+          "indices": [
+            0,
+            1
+          ],
+          "indptr": [
+            0,
+            1,
+            2
+          ],
+          "nnz": 2,
+          "rows": 2,
+          "values": [
+            1,
+            1
+          ]
+        },
+        "permutation": [
+          0,
+          1
+        ],
+        "upper": {
+          "cols": 2,
+          "indices": [
+            0,
+            1
+          ],
+          "indptr": [
+            0,
+            1,
+            2
+          ],
+          "nnz": 2,
+          "rows": 2,
+          "values": [
+            1,
+            1e-12
+          ]
+        },
+        "warning": "Ill-conditioned matrix: small residuals can hide large solution errors"
+      },
+      "name": "diagnostic",
+      "truncated": false,
+      "type": "sparse_lu",
+      "value": "Sparse LU · κ₁ = 1.0000e12 · Ill-conditioned matrix: small residuals can hide large solution errors"
+    },
+    "lu": {
+      "matrix": {
+        "condition": 10,
+        "exact": true,
+        "lower": {
+          "cols": 2,
+          "indices": [
+            0,
+            1
+          ],
+          "indptr": [
+            0,
+            1,
+            2
+          ],
+          "nnz": 2,
+          "rows": 2,
+          "values": [
+            1,
+            1
+          ]
+        },
+        "permutation": [
+          1,
+          0
+        ],
+        "upper": {
+          "cols": 2,
+          "indices": [
+            0,
+            1,
+            1
+          ],
+          "indptr": [
+            0,
+            2,
+            3
+          ],
+          "nnz": 3,
+          "rows": 2,
+          "values": [
+            1,
+            3,
+            2
+          ]
+        },
+        "warning": ""
+      },
+      "name": "lu",
+      "truncated": false,
+      "type": "sparse_lu",
+      "value": "Sparse LU · κ₁ = 1.0000e1"
+    }
+  },
+  "live-390": {
+    "kernel": "d1b67d188c4a0175c475",
+    "solved": {
+      "matrix": {
+        "converged": true,
+        "iterations": 4,
+        "method": "cg",
+        "preconditioner": "jacobi",
+        "reason": "converged",
+        "relative": 4.532466518368394e-17,
+        "residual": 1.1102230246251565e-16,
+        "threshold": 2.4494897427831785e-10,
+        "warning": "",
+        "x": [
+          0.29523809523809524,
+          0.18095238095238092,
+          0.6095238095238095,
+          0.2571428571428571,
+          0.419047619047619
+        ]
+      },
+      "name": "solved",
+      "truncated": false,
+      "type": "solve_report",
+      "value": "cg · converged · 4 iterations · residual 1.1102e-16"
+    },
+    "limited": {
+      "matrix": {
+        "converged": false,
+        "iterations": 1,
+        "method": "cg",
+        "preconditioner": "jacobi",
+        "reason": "iteration_limit",
+        "relative": 0.4577015848134467,
+        "residual": 1.1211353372561426,
+        "threshold": 2.4494897427831785e-10,
+        "warning": "",
+        "x": [
+          0.25,
+          0,
+          0.5,
+          0,
+          0.3333333333333333
+        ]
+      },
+      "name": "limited",
+      "truncated": false,
+      "type": "solve_report",
+      "value": "cg · iteration_limit · 1 iterations · residual 1.1211e0"
+    },
+    "grid": {
+      "matrix": {
+        "cols": 5,
+        "indices": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          1,
+          2,
+          3,
+          2,
+          3,
+          4,
+          3,
+          4
+        ],
+        "indptr": [
+          0,
+          2,
+          5,
+          8,
+          11,
+          13
+        ],
+        "nnz": 13,
+        "rows": 5,
+        "values": [
+          4,
+          -1,
+          -1,
+          5,
+          -1,
+          -1,
+          4,
+          -1,
+          -1,
+          4,
+          -1,
+          -1,
+          3
+        ]
+      },
+      "name": "grid",
+      "truncated": false,
+      "type": "csr",
+      "value": "5 × 5 CSR · 13 stored"
+    },
+    "csv": "row,column,value\n0,0,4\n0,1,-1\n1,0,-1\n1,1,5\n1,2,-1\n2,1,-1\n2,2,4\n2,3,-1\n3,2,-1\n3,3,4\n3,4,-1\n4,3,-1\n4,4,3\n",
+    "factors": {
+      "matrix": {
+        "condition": 3.4761904761904763,
+        "exact": true,
+        "lower": {
+          "cols": 5,
+          "indices": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4
+          ],
+          "indptr": [
+            0,
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          "nnz": 9,
+          "rows": 5,
+          "values": [
+            1,
+            -0.25,
+            1,
+            -0.21052631578947367,
+            1,
+            -0.2638888888888889,
+            1,
+            -0.26765799256505574,
+            1
+          ]
+        },
+        "permutation": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "upper": {
+          "cols": 5,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4
+          ],
+          "indptr": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            9
+          ],
+          "nnz": 9,
+          "rows": 5,
+          "values": [
+            4,
+            -1,
+            4.75,
+            -1,
+            3.7894736842105265,
+            -1,
+            3.736111111111111,
+            -1,
+            2.7323420074349443
+          ]
+        },
+        "warning": ""
+      },
+      "name": "factors",
+      "truncated": false,
+      "type": "sparse_lu",
+      "value": "Sparse LU · κ₁ = 3.4762e0"
+    },
+    "upper": "row,column,value\n0,0,4\n0,1,-1\n1,1,4.75\n1,2,-1\n2,2,3.7894736842105265\n2,3,-1\n3,3,3.736111111111111\n3,4,-1\n4,4,2.7323420074349443\n",
+    "direct": {
+      "matrix": {
+        "converged": true,
+        "iterations": 0,
+        "method": "ldlt",
+        "preconditioner": "none",
+        "reason": "converged",
+        "relative": 4.532466518368394e-17,
+        "residual": 1.1102230246251565e-16,
+        "threshold": 2.4494897427831785e-10,
+        "warning": "",
+        "x": [
+          0.29523809523809524,
+          0.18095238095238092,
+          0.6095238095238095,
+          0.2571428571428571,
+          0.419047619047619
+        ]
+      },
+      "name": "direct",
+      "truncated": false,
+      "type": "solve_report",
+      "value": "ldlt · converged · 0 iterations · residual 1.1102e-16"
+    },
+    "diagnostic": {
+      "matrix": {
+        "condition": 1000000000000,
+        "exact": true,
+        "lower": {
+          "cols": 2,
+          "indices": [
+            0,
+            1
+          ],
+          "indptr": [
+            0,
+            1,
+            2
+          ],
+          "nnz": 2,
+          "rows": 2,
+          "values": [
+            1,
+            1
+          ]
+        },
+        "permutation": [
+          0,
+          1
+        ],
+        "upper": {
+          "cols": 2,
+          "indices": [
+            0,
+            1
+          ],
+          "indptr": [
+            0,
+            1,
+            2
+          ],
+          "nnz": 2,
+          "rows": 2,
+          "values": [
+            1,
+            1e-12
+          ]
+        },
+        "warning": "Ill-conditioned matrix: small residuals can hide large solution errors"
+      },
+      "name": "diagnostic",
+      "truncated": false,
+      "type": "sparse_lu",
+      "value": "Sparse LU · κ₁ = 1.0000e12 · Ill-conditioned matrix: small residuals can hide large solution errors"
+    },
+    "lu": {
+      "matrix": {
+        "condition": 10,
+        "exact": true,
+        "lower": {
+          "cols": 2,
+          "indices": [
+            0,
+            1
+          ],
+          "indptr": [
+            0,
+            1,
+            2
+          ],
+          "nnz": 2,
+          "rows": 2,
+          "values": [
+            1,
+            1
+          ]
+        },
+        "permutation": [
+          1,
+          0
+        ],
+        "upper": {
+          "cols": 2,
+          "indices": [
+            0,
+            1,
+            1
+          ],
+          "indptr": [
+            0,
+            2,
+            3
+          ],
+          "nnz": 3,
+          "rows": 2,
+          "values": [
+            1,
+            3,
+            2
+          ]
+        },
+        "warning": ""
+      },
+      "name": "lu",
+      "truncated": false,
+      "type": "sparse_lu",
+      "value": "Sparse LU · κ₁ = 1.0000e1"
+    }
+  },
+  "live-1350": {
+    "kernel": "d1b67d188c4a0175c475",
+    "solved": {
+      "matrix": {
+        "converged": true,
+        "iterations": 4,
+        "method": "cg",
+        "preconditioner": "jacobi",
+        "reason": "converged",
+        "relative": 4.532466518368394e-17,
+        "residual": 1.1102230246251565e-16,
+        "threshold": 2.4494897427831785e-10,
+        "warning": "",
+        "x": [
+          0.29523809523809524,
+          0.18095238095238092,
+          0.6095238095238095,
+          0.2571428571428571,
+          0.419047619047619
+        ]
+      },
+      "name": "solved",
+      "truncated": false,
+      "type": "solve_report",
+      "value": "cg · converged · 4 iterations · residual 1.1102e-16"
+    },
+    "limited": {
+      "matrix": {
+        "converged": false,
+        "iterations": 1,
+        "method": "cg",
+        "preconditioner": "jacobi",
+        "reason": "iteration_limit",
+        "relative": 0.4577015848134467,
+        "residual": 1.1211353372561426,
+        "threshold": 2.4494897427831785e-10,
+        "warning": "",
+        "x": [
+          0.25,
+          0,
+          0.5,
+          0,
+          0.3333333333333333
+        ]
+      },
+      "name": "limited",
+      "truncated": false,
+      "type": "solve_report",
+      "value": "cg · iteration_limit · 1 iterations · residual 1.1211e0"
+    },
+    "grid": {
+      "matrix": {
+        "cols": 5,
+        "indices": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          1,
+          2,
+          3,
+          2,
+          3,
+          4,
+          3,
+          4
+        ],
+        "indptr": [
+          0,
+          2,
+          5,
+          8,
+          11,
+          13
+        ],
+        "nnz": 13,
+        "rows": 5,
+        "values": [
+          4,
+          -1,
+          -1,
+          5,
+          -1,
+          -1,
+          4,
+          -1,
+          -1,
+          4,
+          -1,
+          -1,
+          3
+        ]
+      },
+      "name": "grid",
+      "truncated": false,
+      "type": "csr",
+      "value": "5 × 5 CSR · 13 stored"
+    },
+    "csv": "row,column,value\n0,0,4\n0,1,-1\n1,0,-1\n1,1,5\n1,2,-1\n2,1,-1\n2,2,4\n2,3,-1\n3,2,-1\n3,3,4\n3,4,-1\n4,3,-1\n4,4,3\n",
+    "factors": {
+      "matrix": {
+        "condition": 3.4761904761904763,
+        "exact": true,
+        "lower": {
+          "cols": 5,
+          "indices": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4
+          ],
+          "indptr": [
+            0,
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          "nnz": 9,
+          "rows": 5,
+          "values": [
+            1,
+            -0.25,
+            1,
+            -0.21052631578947367,
+            1,
+            -0.2638888888888889,
+            1,
+            -0.26765799256505574,
+            1
+          ]
+        },
+        "permutation": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "upper": {
+          "cols": 5,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4
+          ],
+          "indptr": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            9
+          ],
+          "nnz": 9,
+          "rows": 5,
+          "values": [
+            4,
+            -1,
+            4.75,
+            -1,
+            3.7894736842105265,
+            -1,
+            3.736111111111111,
+            -1,
+            2.7323420074349443
+          ]
+        },
+        "warning": ""
+      },
+      "name": "factors",
+      "truncated": false,
+      "type": "sparse_lu",
+      "value": "Sparse LU · κ₁ = 3.4762e0"
+    },
+    "upper": "row,column,value\n0,0,4\n0,1,-1\n1,1,4.75\n1,2,-1\n2,2,3.7894736842105265\n2,3,-1\n3,3,3.736111111111111\n3,4,-1\n4,4,2.7323420074349443\n",
+    "direct": {
+      "matrix": {
+        "converged": true,
+        "iterations": 0,
+        "method": "ldlt",
+        "preconditioner": "none",
+        "reason": "converged",
+        "relative": 4.532466518368394e-17,
+        "residual": 1.1102230246251565e-16,
+        "threshold": 2.4494897427831785e-10,
+        "warning": "",
+        "x": [
+          0.29523809523809524,
+          0.18095238095238092,
+          0.6095238095238095,
+          0.2571428571428571,
+          0.419047619047619
+        ]
+      },
+      "name": "direct",
+      "truncated": false,
+      "type": "solve_report",
+      "value": "ldlt · converged · 0 iterations · residual 1.1102e-16"
+    },
+    "diagnostic": {
+      "matrix": {
+        "condition": 1000000000000,
+        "exact": true,
+        "lower": {
+          "cols": 2,
+          "indices": [
+            0,
+            1
+          ],
+          "indptr": [
+            0,
+            1,
+            2
+          ],
+          "nnz": 2,
+          "rows": 2,
+          "values": [
+            1,
+            1
+          ]
+        },
+        "permutation": [
+          0,
+          1
+        ],
+        "upper": {
+          "cols": 2,
+          "indices": [
+            0,
+            1
+          ],
+          "indptr": [
+            0,
+            1,
+            2
+          ],
+          "nnz": 2,
+          "rows": 2,
+          "values": [
+            1,
+            1e-12
+          ]
+        },
+        "warning": "Ill-conditioned matrix: small residuals can hide large solution errors"
+      },
+      "name": "diagnostic",
+      "truncated": false,
+      "type": "sparse_lu",
+      "value": "Sparse LU · κ₁ = 1.0000e12 · Ill-conditioned matrix: small residuals can hide large solution errors"
+    },
+    "lu": {
+      "matrix": {
+        "condition": 10,
+        "exact": true,
+        "lower": {
+          "cols": 2,
+          "indices": [
+            0,
+            1
+          ],
+          "indptr": [
+            0,
+            1,
+            2
+          ],
+          "nnz": 2,
+          "rows": 2,
+          "values": [
+            1,
+            1
+          ]
+        },
+        "permutation": [
+          1,
+          0
+        ],
+        "upper": {
+          "cols": 2,
+          "indices": [
+            0,
+            1,
+            1
+          ],
+          "indptr": [
+            0,
+            2,
+            3
+          ],
+          "nnz": 3,
+          "rows": 2,
+          "values": [
+            1,
+            3,
+            2
+          ]
+        },
+        "warning": ""
+      },
+      "name": "lu",
+      "truncated": false,
+      "type": "sparse_lu",
+      "value": "Sparse LU · κ₁ = 1.0000e1"
+    }
+  }
+}

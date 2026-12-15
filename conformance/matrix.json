@@ -1,0 +1,23 @@
+{
+  "scope": "eb92f72100449726a52b3ec05fce69963357081bfca93705587701be4fedd138",
+  "version": "0.1.17",
+  "tested": "2026-12-15",
+  "web": "7561c83fa99d43c119c1da401fe0f5badc17726d",
+  "rust": "2f1d6e931c95d3f1532bf3a4dc789c0a1edb4761",
+  "release": "c54dc99045997acbb763e4d8c8753acd15ff25d6",
+  "wasm": "cb9b24a9be970ef2a136072a20a21dd55859dbdb8dbd926cc6a8dc9519617018",
+  "kernel": "d1b67d188c4a0175c475",
+  "files": {
+    "SHA256SUMS": "e19bd7cf34b47f564efbada697d6aee06bacab98e64c8f20d9a1e0691bf69344",
+    "example-7561c83fa99d.ipynb": "63872b5ad5e3f425edb60fe057ecc1e9079d1e0a3bed013aa119be90d43289b2",
+    "live-7561c83fa99d.txt": "ccab1b34e282f6d3d700bc02f0f3bed1e2cc57af8a444151ecd3e6c5f52f0bb7",
+    "matrix-browser.json": "2c70e9c27589b2ee490aa7d5dcf2a70abc604afcd949d4a3777de15c27e551fd",
+    "matrix-native.json": "180b6f752402092bb346418605685eabfda360c522bff954abc3530f619b57cd",
+    "matrix-wasm.json": "e94167c9fc2b0581bdc23d8e371186445ff642a474463e54818a5ebc768480e9",
+    "matrix.log": "b08933aac6dc703a4f12837cb6d766fcdf4ca1cc47ef32fa74f97eba7037e048",
+    "nbformat-7561c83fa99d.log": "6943ae0667abb9873daba27fd2e09d9c525db52ecfc18b7620da58d950f8ce67",
+    "pdf-7561c83fa99d.log": "93ad14e319594fe1dd982914aef4fa5dbf9a5c479b2e2d08bb86c4766353207f",
+    "site-7561c83fa99d.log": "8a967ec124a85321cc446d4cde91fbc9021a458c8d88e181185fb98c8c9b18a9",
+    "web-7561c83fa99d.txt": "0c33c764f170abc8e967e5aea46de8901394c55ee3f04b88757ae760edb26b97"
+  }
+}

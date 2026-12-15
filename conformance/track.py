@@ -1125,7 +1125,28 @@ def history(base, current):
 
 
 def render(base=BASE):
-    plan, meta, rows = score(base)
+    plan, meta, baseline = score(base)
+    rows = [r.copy() for r in baseline]
+    study_labels = {}
+    coverage = ""
+    date = meta["tested"]
+    if meta["version"] == "0.1.16":
+        from matrix_reference import check_study
+        study = load(base / "matrix.json")
+        study_labels = check_study(base, study, load, digest, validate_web)
+        date = max(date, study["tested"])
+        for row in rows:
+            if row["credit"]:
+                row["note"] = ("Verified on " + meta["version"] + ". " + row["note"]).strip()
+            if row["id"] == "C05":
+                require(row["state"] == "open", "Resolve conflicting C05 records before combining releases")
+                root = f'{REPO}/blob/main/conformance/evidence/{study["version"]}'
+                row.update(credit=1, completion="100%", state="verified",
+                           evidence=" ".join(f"{root}/{name}" for name in study_labels),
+                           note=f'Verified on {study["version"]}.')
+        coverage = (f'{tally(baseline)[0]} criteria passed on {meta["version"]}. '
+                    f'C05 passed on {study["version"]}. The combined score counts distinct workflows. '
+                    f'Full requalification on {study["version"]} remains open.')
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(rows[0]), lineterminator="\n")
     writer.writeheader()
@@ -1134,13 +1155,14 @@ def render(base=BASE):
     root = f"{REPO}/tree/main/conformance"
     out = [
         "# JMax completion tracker", "",
-        f'**{percent} verified** · {n} of {count} criteria · {count-n} remaining · JMax {meta["version"]} · {meta["tested"]}', "",
+        f'**{percent} verified** · {n} of {count} criteria · {count-n} remaining · {date}', "",
         "[Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · "
         f"[Scope and evidence]({root}) · [Reproduce numerical comparisons]({REPO}/tree/main/examples/conformance)", "",
         "Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. "
         "Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. "
         "A library check earns credit only for the library behavior it names.", "",
-        *history(base, (meta["version"], rows)), "",
+        coverage, "",
+        *history(base, (meta["version"], baseline)), "",
         "[Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)", "",
         "## Delivery phases", "", "| Phase | Verified | Progress |", "|---|---:|---:|"
     ]
@@ -1163,6 +1185,8 @@ def render(base=BASE):
                        f"web-{build}.txt": "Candidate tests", f"live-{build}.txt": "Production tests",
                        f"site-{build}.log": "Deployed files"})
 
+    labels.update(study_labels)
+
     def proof_link(url):
         file = url.rsplit("/", 1)[-1].split("#", 1)[0]
         return f"[{labels.get(file, file)}]({url})"
@@ -1181,7 +1205,7 @@ def render(base=BASE):
             state = r["state"].capitalize()
             sections.append(f'- **{r["id"]} · {state} · {r["completion"]}** — {r["criterion"]} {r["note"]} {proofs}'.rstrip())
     out += ["", "## Acceptance criteria", ""] + sections
-    payload = json.dumps(dict(rows=rows, phases=STAGES, labels=labels, version=meta["version"], date=meta["tested"]),
+    payload = json.dumps(dict(rows=rows, phases=STAGES, labels=labels, version=meta["version"], date=date, coverage=coverage),
                          ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     template = (base / "dashboard.html").read_text()
     require(template.count("__DATA__") == 1, "Missing dashboard data marker")

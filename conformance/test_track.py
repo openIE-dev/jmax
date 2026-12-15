@@ -488,6 +488,51 @@ class Coverage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Browser receiver mismatch"):
             validate_replay(files,meta,"N03")
 
+    def alter_matrix(self, name, mutate):
+        from track import digest
+        manifest = self.base / "matrix.json"
+        meta = json.loads(manifest.read_text())
+        p = self.base / "evidence" / meta["version"] / name
+        if name.endswith(".json"):
+            data = json.loads(p.read_text())
+            mutate(data)
+            p.write_text(json.dumps(data))
+        else:
+            p.write_text(mutate(p.read_text()))
+        meta["files"][name] = digest(p)
+        manifest.write_text(json.dumps(meta))
+
+    def test_matrix_coverage_does_not_change_baseline(self):
+        baseline = score(self.base)[2]
+        rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
+        self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
+                          if int(r["credit"]) != b["credit"]], ["C05"])
+        row = next(r for r in rows if r["id"] == "C05")
+        self.assertEqual(row["note"], "Verified on 0.1.17.")
+        self.assertEqual(row["credit"], "1")
+        self.assertTrue(all("/0.1.17/" in url for url in row["evidence"].split()))
+
+    def test_matrix_wrong_lu(self):
+        self.alter_matrix("matrix-browser.json",
+                          lambda d: d["live-390"]["lu"]["matrix"].update(permutation=[0,0]))
+        with self.assertRaisesRegex(ValueError, "permutation"):
+            render(self.base)
+
+    def test_matrix_missing_width(self):
+        self.alter_matrix("matrix-browser.json", lambda d: d.pop("web-1350"))
+        with self.assertRaisesRegex(ValueError, "viewport"):
+            render(self.base)
+
+    def test_matrix_missing_target(self):
+        self.alter_matrix("matrix.log", lambda s: s.replace("x86_64-pc-windows-msvc PASS", "other PASS"))
+        with self.assertRaisesRegex(ValueError, "Missing native matrix run"):
+            render(self.base)
+
+    def test_matrix_missing_receipt(self):
+        (self.base / "evidence/0.1.17/matrix-native.json").unlink()
+        with self.assertRaisesRegex(ValueError, "Changed matrix evidence"):
+            render(self.base)
+
     def test_totals(self):
         _, _, rows = score(self.base)
         self.assertEqual(len(rows),120)

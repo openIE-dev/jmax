@@ -1,0 +1,24 @@
+Rust 2f1d6e931c95d3f1532bf3a4dc789c0a1edb4761
+Web revision 7561c83fa99d43c119c1da401fe0f5badc17726d
+Public c54dc99045997acbb763e4d8c8753acd15ff25d6
+cb9b24a9be970ef2a136072a20a21dd55859dbdb8dbd926cc6a8dc9519617018  jmax_wasm_bg.wasm
+7bc9466ed6c166e1869c3ed2c55c58b5ec739d388c2ace4f00b4f24dbf47617c  examples/matrix/README.md
+15bb53e8db6a2bbce977743a281e0e1f5b55c81eb91718045b02d0944826ae23  examples/matrix/factors.jm
+a893a9ac95710413e9456691190377b33b420e93c24fd43342773e29c042ff36  examples/matrix/grid.jm
+7ef787b43e33beb5feb7596f820f5339b1619487c98f76141961e9b0927495b4  examples/matrix/reference.csv
+73cdfc41d9f9700b73392345af0e2b045a6c4734010f9194e82f1f683d5d9703  examples/matrix/reference.jl
+b790730cef78e9ba18b87030cd388db81b388633f82b665bdba91daa2f9761c5  examples/matrix/verify.py
+jmax 0.1.17 / Julia 1.11.9
+PASS 60 inverses and 60 solves, maximum relative error or normalized residual 1.776e-15
+PASS WASM 14 fresh and repeated matrix studies, 12 errors with recovery
+PASS WASM Julia values, shape, sparse residuals and conditioning
+9fe0ec80a7f35aca52c48eb152e7c6307c92e5bcdef29f73ebe99d3d9e16d0dd  jmax-0.1.17-x86_64-unknown-linux-gnu.tar.gz
+x86_64-unknown-linux-gnu PASS 14 matrix studies against Julia and reconstruction checks, 12 rejections f4281dfcdbaa0faeb0d4c473084db0e393cfca6c0ea14d043986aecbdbdf08ea
+6c045412967e0ba21acd7324f870cc6ba41e92411a5021dccf0eac21715f461f  jmax-0.1.17-aarch64-unknown-linux-gnu.tar.gz
+aarch64-unknown-linux-gnu PASS 14 matrix studies against Julia and reconstruction checks, 12 rejections b583886c0f466b39c58dc3ed3d238226dabb38b2f2a38e5482058e2b878a2b0a
+30a7312ae7064e0728f443e738e324910d731375ece37bde7069bdd8cfcf85d6  jmax-0.1.17-aarch64-apple-darwin.tar.gz
+aarch64-apple-darwin PASS 14 matrix studies against Julia and reconstruction checks, 12 rejections ec9cf0b358ebf56946493fb962c2bb50b4c9dc7caccbbbce334d5fad3895f671
+94419979cb41ab30f0cfc85d1d0e35e325c92b462aabcc31fd92f226e8ec3bd0  jmax-0.1.17-x86_64-apple-darwin.tar.gz
+x86_64-apple-darwin PASS 14 matrix studies against Julia and reconstruction checks, 12 rejections 6ab5303e9e55b9efbceef7cc8d7fa33221393e9b146bf41243233b3b524453b5
+1e59e71aeb204c8c9ba053a86e3805f81c3c041b2b81ba5ab6baa393f326200c  jmax-0.1.17-x86_64-pc-windows-msvc.zip
+x86_64-pc-windows-msvc PASS 14 matrix studies against Julia and reconstruction checks, 12 rejections ffcb6255c195107719b446875d5b25abe19fcd165d2efd84386b9ac1183c0c78

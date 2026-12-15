@@ -14,6 +14,7 @@ A researcher should be able to take a measurement, explore a model, derive a res
 
 Every [criterion](./completion.md#acceptance-criteria) must pass in the declared scope. Each letter identifies a workstream. Each workstream contains five acceptance tests. A verified test earns one point, worth 20% of its workstream. Overall completion is the number of verified points divided by 120. Weights are equal across outcomes. Points measure accepted capabilities, not person-hours or feature counts.
 
+- The dashboard counts distinct accepted outcomes across the named releases. Each verified row lists its tested version. The release history reports each full baseline separately. A partial study cannot certify a complete release or satisfy final acceptance.
 - **Open** means evidence is absent or incomplete. **Active** identifies current work. **Blocked** records an external dependency. **Regressed** reopens a previously accepted check. All four earn zero points.
 - **Verified** requires the named outcome, a relevant release, executable evidence or a recorded external verification, and review of the result. Scope determines the surface under test. A library result verifies only a library criterion. A user workflow requires the actual CLI or application, including failures and recovery.
 - Preserve the denominator when a tool, license, instrument or operating system is unavailable. Any material change to scope needs a new version, an explanation, and a mapping to the previous criteria. A regression immediately removes credit.

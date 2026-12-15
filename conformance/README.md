@@ -61,3 +61,11 @@ S03 uses [jmax-pkg 0.2.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0
 ### Browser execution profiles
 
 K04 uses the [solar prefix study](../examples/profiling/) on the browser build recorded under `profile_web` and `profile_rust`. Older studies keep the revisions on which their detailed receipts were collected. The new run rechecks the browser suite and deployed bytes, including notebook and PDF validation. The [independent checker](profile_reference.py) verifies exclusive costs, fresh and repeated results across both viewport sizes and environments, source hashes, cache reuse and energy provenance. Meter input is simulated. Trace times include instrumentation cost and provide no hardware performance guarantee.
+
+### Matrix study and release attribution
+
+The full baseline is 0.1.16. The separate [matrix study](../examples/matrix/) on 0.1.17 verifies C05. The dashboard and CSV combine distinct outcomes and name the tested release in every verified row. The history table and the score function retain the original baseline. Full requalification of earlier outcomes on 0.1.17 is still outstanding.
+
+Keep the repository's examples/matrix directory alongside conformance. The checker uses the same numerical verifier as the downloadable study. It checks the input hashes, the Julia reference, native and WebAssembly outputs, four Studio captures, five distinct native binary receipts, archive checksums and the deployed kernel. The raw native sample is from Linux x86-64. The other platforms report their replay results and binary hashes. The Intel Mac binary ran under translation.
+
+When the next full baseline is ready, preserve this partial study, collect fresh evidence for each accepted outcome and include C05 through the normal results ledger. Never add the partial score to another release or carry a failed result forward.

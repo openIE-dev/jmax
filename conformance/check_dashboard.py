@@ -75,6 +75,17 @@ with sync_playwright() as tool:
    assert set(anchors.all_inner_texts())=={"Fits and predictions","Independent comparisons",
                                            "Candidate tests","Production tests","Deployed files"}
    check()
+  if data.get("coverage"):
+   assert page.locator("#coverage").inner_text()==data["coverage"]
+   page.fill("#query","C05")
+   item=page.locator("#C05")
+   assert item.is_visible()
+   assert item.locator(".note").inner_text()=="Verified on 0.1.17."
+   row=next(r for r in data["rows"] if r["id"]=="C05")
+   assert item.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
+   assert set(item.locator(".proof a").all_inner_texts())=={"Native results","WebAssembly results",
+          "Platform checks","Studio exports","Candidate tests","Production tests","Deployed files"}
+   check()
   row=next(r for r in data["rows"] if r["id"]=="K04")
   if row["credit"]:
    page.fill("#query","K04")

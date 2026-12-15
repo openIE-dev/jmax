@@ -79,7 +79,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:.94rem}
 <nav aria-label="JMax manual"><strong>JMax</strong><a href="blueprint.html">Blueprint</a><a href="completion.html">History</a><a href="completion.csv" download>Full CSV</a></nav>
 <div class="overview">
 <div><div class="stamp" id="release"></div><h1>Completion dashboard</h1>
-<p>Each verified criterion earns one point. The score measures the workflows in this blueprint. Full compatibility with other ecosystems remains unverified.</p></div>
+<p>Each verified criterion earns one point. The score measures the workflows in this blueprint. Full compatibility with other ecosystems remains unverified.</p><p id="coverage"></p></div>
 <div><div class="big" id="total"></div><meter id="progress" aria-label="Overall completion"></meter><div id="counter"></div></div>
 </div></div></header>
 <main class="wrap">
@@ -96,12 +96,13 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:.94rem}
 <footer class="wrap">Filters change the visible criteria. Percentages always use the full scope. Open a workstream to see its evidence and remaining work.</footer>
 <script id="dataset" type="application/json">__DATA__</script>
 <script>
-const {rows,phases,version,date,labels}=JSON.parse(document.getElementById('dataset').textContent);
+const {rows,phases,version,date,labels,coverage}=JSON.parse(document.getElementById('dataset').textContent);
 const get=id=>document.getElementById(id);
 const el=(tag,content='',className='')=>{const x=document.createElement(tag);x.className=className;x.textContent=content;return x};
 const credit=items=>items.reduce((a,b)=>a+b.credit,0);
 const verified=credit(rows);
-get('release').textContent='JMAX '+version+'  /  '+date;
+get('release').textContent='JMAX '+(coverage?'WORKFLOW COVERAGE':version)+'  /  '+date;
+get('coverage').textContent=coverage;
 get('total').textContent=Number((verified*100/rows.length).toFixed(1))+'%';
 get('progress').max=rows.length;get('progress').value=verified;
 get('counter').textContent=verified+' of '+rows.length+' verified · '+(rows.length-verified)+' remaining';
