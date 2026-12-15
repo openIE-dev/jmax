@@ -243,6 +243,36 @@ def validate_performance(evidence, meta):
             require(total<=block["elapsed_ns"]<30000000000, "Invalid batch timing")
 
 
+def validate_modem(log, meta, binary):
+    import math
+    require(log[:5] == [
+        "JMax SHA256 "+binary,
+        "Notebook SHA256 "+meta["files"]["modem.jmnb"],
+        "Reference SHA256 "+meta["files"]["modem-check.py"],
+        "Generator SHA256 "+meta["files"]["modem-generate.py"],
+        "NumPy 2.5.5",
+    ] and "Web revision "+meta["web"] in log, "Wrong receiver inputs")
+    cases = [(411,2,0,101,0,0,.2683402499726167),
+             (928,5,1.1,106,0,0,.5455877974749849),
+             (101,7,-1.3,109,6,0,.6244953734624772),
+             (770,0,2.2,113,27,2,1.698157956977785)]
+    prior = []
+    for mode in ("fresh", "incremental"):
+        frames = [list(map(float,line.split()[2:])) for line in log
+                  if line.startswith("FRAME "+mode+" ")]
+        require(len(frames)==len(cases), "Missing receiver frame")
+        for row,(seed,delay,angle,loss,raw,errors,evm) in zip(frames,cases):
+            require(len(row)==15 and all(map(math.isfinite,row))
+                    and row[:4]==[seed,delay,angle,loss], "Wrong channel parameters")
+            expected = [delay,112-loss,raw/288,errors/96,evm]
+            require(all(abs(a-b)<1e-9 for a,b in zip(row[4:14],expected*2))
+                    and 0<=row[-1]<1e-9, "Receiver results outside tolerance")
+        require(not prior or frames==prior, "Receiver replay changed")
+        prior=frames
+    diffs = [float(s.split()[-1]) for s in log if s.startswith("Largest browser difference ")]
+    require(len(diffs)==2 and all(0<=x<1e-6 for x in diffs), "Browser receiver mismatch")
+
+
 def validate_filters(log, meta, binary):
     import math
     require(log[:4] == ["JMax SHA256 "+binary,
@@ -295,6 +325,9 @@ def validate_replay(evidence, meta, key):
     require(len(binary) == 64 and rows[0] == binary + "  jmax"
             and rows[1].endswith("  " + archive)
             and rows[1] in evidence["download-revision.log"], "Wrong release payload")
+    if key == "N03":
+        validate_modem(evidence["modem.log"],meta,binary)
+        return
     if key == "N02":
         validate_filters(evidence["filters.log"],meta,binary)
         return
@@ -556,7 +589,7 @@ def score(base=BASE, snapshot=None):
                         require(n is not None, f"{key} missing {line}")
                         positions.append(n)
                     links.append(f'{REPO}/blob/main/conformance/evidence/{meta["version"]}/{file}#L{min(positions)}')
-                if key in ("C03", "I05", "D02", "D03", "D04", "D05", "F02", "F03", "N02", "N05", "P02", "P03", "P04", "P05", "Q01", "Q03", "Q04", "Q05"):
+                if key in ("C03", "I05", "D02", "D03", "D04", "D05", "F02", "F03", "N02", "N03", "N05", "P02", "P03", "P04", "P05", "Q01", "Q03", "Q04", "Q05"):
                     validate_replay(evidence, meta, key)
                 if key == "I02":
                     require("proof.json" in required, "Missing Lean receipts")

@@ -14,6 +14,12 @@ Open the [sensor notebook and reference script](https://github.com/openIE-dev/jm
 
 On JMax 0.1.16, the largest absolute difference across 1,443 entries was below 8.63 × 10⁻¹¹. It occurred in FIR group delay, measured in samples. The [recorded vectors](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/filters.log) use SciPy 1.18.1 as the independent reference. Direct MATLAB toolbox comparisons remain open. The resampling cell uses the repaired built-in convolution and keeps the complete filter tail. See the [vector rules](./builtins.md#signal-processing) for limits and diagnostics.
 
+## Recover a digital frame
+
+In the [BPSK receiver study](https://github.com/openIE-dev/jmax/tree/main/examples/modem), inspect how the pilot peak moves with delay. Each simulated frame carries 96 data bits. A threefold repetition code expands them to 288 symbols. Keep the link budget visible while changing the noise or phase.
+
+At 3 dB, seed 101 produced six wrong symbol decisions and the majority vote recovered the original bits. At −1 dB, seed 770 left two errors after decoding. These are single frames under different seeded conditions. The [independent replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/modem.log) compares NumPy and JMax using the same draws. The comparison covers acquisition at integer symbol offsets, complex equalization, bit errors and RMS error vector magnitude. It assumes constant phase over each frame.
+
 ## Linked distributions in Studio
 
 Open [Studio](https://charlot-lang.dev/studio/), choose **Import CSV**, and load the [sample power readings](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/power.csv). Under **Data**, click **Explore**. Choose `time` for Horizontal, `power` for Measure, `margin` for Margin ± and four bins.

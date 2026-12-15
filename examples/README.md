@@ -14,6 +14,7 @@ Choose a [native release](https://github.com/openIE-dev/jmax/releases) or open a
 | [`hello/`](./hello/) | solve, eigenvalues, determinant | `jmax run examples/hello/hello.jm` |
 | [`linear-algebra/`](./linear-algebra/) | `\` solve, Cholesky, determinant | `jmax run examples/linear-algebra/solve.jm` |
 | [`signal-processing/`](./signal-processing/) | FFT, filter synthesis, phase, delay, power density and sample-rate conversion | `jmax notebook examples/signal-processing/filters.jmnb --fresh --json` |
+| [`modem/`](./modem/) | Synchronization, equalization and bit errors | `jmax notebook examples/modem/modem.jmnb --fresh --json` |
 | [`statistics/`](./statistics/) | mean/std + OLS regression | `jmax run examples/statistics/stats.jm` |
 | [`plotting/`](./plotting/) | `plot` as a statement → SVG | `jmax run examples/plotting/plot.jm` |
 | [`symbolic/`](./symbolic/) | exact algebra via `jmax eval` | see README |

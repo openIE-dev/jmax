@@ -1,0 +1,1004 @@
+{
+  "A01": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "test interpret_function_call ... ok",
+        "test matrix_multiply ... ok",
+        "standalone_symbolic_expression_evaluates",
+        "script_results_reach_the_browser",
+        "extrema_require_nonempty_finite_numeric_data ... ok",
+        "extrema_reduce_vectors_and_rectangular_matrices ... ok"
+      ],
+      "web-e0c51d1390fc.txt": [
+        "Extrema, invalid vector and recovery PASS 390",
+        "Extrema, invalid vector and recovery PASS 1350"
+      ],
+      "live-e0c51d1390fc.txt": [
+        "Extrema, invalid vector and recovery PASS 390",
+        "Extrema, invalid vector and recovery PASS 1350"
+      ]
+    }
+  },
+  "A02": {
+    "version": "0.1.15",
+    "evidence": {
+      "methods-julia.log": [
+        "typed dispatch 72 exact results across two declaration orders, missing and ambiguous calls rejected"
+      ],
+      "native.txt": [
+        "test nominal_methods_choose_by_all_parameters ... ok",
+        "test nominal_dispatch_rejects_missing_and_ambiguous_matches ... ok",
+        "test nested_structs_and_overloads_preserve_declared_types ... ok"
+      ],
+      "wasm-result.log": [
+        "PASS typed method dispatch, missing/ambiguous diagnostics and recovery"
+      ],
+      "live-e0c51d1390fc.txt": [
+        "Typed methods and missing signature recovery PASS 390",
+        "Typed methods and missing signature recovery PASS 1350"
+      ]
+    }
+  },
+  "A04": {
+    "version": "0.1.15",
+    "evidence": {
+      "iteration.log": [
+        "PASS 4 loop regressions",
+        "PASS runaway loop and zero stride rejected",
+        "PASS generator 1000000 terms",
+        "PASS iterator 1000000 terms",
+        "PASS comprehension 1000000 terms"
+      ],
+      "native.txt": [
+        "test iteration_carries_state_and_terminates ... ok",
+        "test filtered_ranges_stream_and_skip_rejected_values ... ok",
+        "test iteration_diagnostics_prevent_partial_results ... ok",
+        "test generator_eval_and_session_recovery ... ok"
+      ],
+      "wasm-result.log": [
+        "PASS 500000500000",
+        "PASS [500000,1000000]"
+      ],
+      "live-e0c51d1390fc.txt": [
+        "Loop state and million-term generator PASS 390",
+        "Loop state and million-term generator PASS 1350"
+      ]
+    }
+  },
+  "B01": {
+    "version": "0.1.15",
+    "evidence": {
+      "compare.log": [
+        "PASS Octave selections 19/19 exact values and nested shapes"
+      ],
+      "native.txt": [
+        "test ranges_and_strides_agree_across_science_surfaces ... ok",
+        "test invalid_subscripts_always_fail ... ok",
+        "test edited_bounds_invalidate_cached_values_and_recover_after_errors ... ok"
+      ],
+      "live-e0c51d1390fc.txt": [
+        "Array slicing and bounds recovery PASS 390",
+        "Array slicing and bounds recovery PASS 1350"
+      ]
+    }
+  },
+  "B02": {
+    "version": "0.1.15",
+    "evidence": {
+      "compare.log": [
+        "PASS Octave selections 19/19 exact values and nested shapes"
+      ],
+      "native.txt": [
+        "test matrix_selection_drops_only_scalar_axes ... ok",
+        "test iteration_reuse_tests::captured_user_call_runs_once_per_evaluation_frame ... ok"
+      ],
+      "live-e0c51d1390fc.txt": [
+        "Array slicing and bounds recovery PASS 390",
+        "Array slicing and bounds recovery PASS 1350",
+        "Call reuse, distinct calls and per-iteration values PASS 390",
+        "Call reuse, distinct calls and per-iteration values PASS 1350"
+      ],
+      "web-e0c51d1390fc.txt": [
+        "Call reuse, distinct calls and per-iteration values PASS 390",
+        "Call reuse, distinct calls and per-iteration values PASS 1350"
+      ],
+      "function-reuse.log": [
+        "PASS Windows shared user call",
+        "Call reuse, distinct calls and per-iteration values PASS 390",
+        "Call reuse, distinct calls and per-iteration values PASS 1350"
+      ]
+    }
+  },
+  "B03": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "broadcasting_add",
+        "broadcasting_mul_div_sub",
+        "matmul_equals_tensor_matmul"
+      ]
+    }
+  },
+  "C01": {
+    "version": "0.1.15",
+    "evidence": {
+      "linux-pack.log": [
+        "PASS 60 inverses and 60 solves"
+      ],
+      "native.txt": [
+        "invalid_matrix_is_an_error_on_every_surface",
+        "inverse_keeps_matrix_shape"
+      ]
+    }
+  },
+  "C02": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "csr_matvec_matches_dense",
+        "lu_detects_singular",
+        "lanczos::tests::eigenvector_residual_is_small"
+      ]
+    }
+  },
+  "C03": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "test complex_eigen_qr_and_minimum_norm ... ok",
+        "test invalid_complex_requests_and_rank_data_fail_closed ... ok",
+        "pivot_extremes_and_validation ... ok"
+      ],
+      "complex.log": [
+        "mpmath 1.3.0 70 digits",
+        "Julia 1.11.9",
+        "PASS 24 complex matrices across Julia and mpmath"
+      ],
+      "payload.log": [
+        "  jmax",
+        "x86_64-unknown-linux-gnu.tar.gz"
+      ]
+    }
+  },
+  "C04": {
+    "version": "0.1.15",
+    "evidence": {
+      "spectrum.log": [
+        "PASS 75 spectra, ranks and pseudoinverses vs Julia 1.11.9 including four Penrose identities"
+      ],
+      "native.txt": [
+        "test wide_direct_svd_and_rank_cutoff ... ok",
+        "test normalized_decomposition_and_pencil_residuals ... ok",
+        "test wide_spectrum_respects_rank_and_scale ... ok",
+        "test spectral_files_reject_silent_data_loss ... ok"
+      ],
+      "wasm-result.log": [
+        "PASS rank-deficient wide SVD, pseudoinverse and failure recovery"
+      ],
+      "live-browser.txt": [
+        "Wide matrix rank, scaled singular values and pseudoinverse PASS 390",
+        "Wide matrix rank, scaled singular values and pseudoinverse PASS 1350"
+      ]
+    }
+  },
+  "D01": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "autodiff::tests::agrees_with_finite_differences",
+        "hvp_agrees_with_finite_difference_of_gradient",
+        "adjoint_gradient_matches_finite_differences"
+      ]
+    }
+  },
+  "D02": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "test analytic_stiff_fast_and_slow_modes_dense_output ... ok",
+        "test terminal_event_stops_work_and_preserves_the_last_partial_segment ... ok",
+        "test invalid_event_tolerances_and_nonfinite_states_are_errors ... ok",
+        "test exact_endpoint_and_plateau_are_recorded_once ... ok"
+      ],
+      "ivp.log": [
+        "PASS 8 analytic integrations and 20 rejected requests",
+        "PASS rk45 9 invalid requests failed without a result",
+        "PASS rk45 terminal 0 to 3 at 0.3",
+        "PASS rk45 terminal 1 to -2 at 0.7",
+        "PASS rosenbrock 9 invalid requests failed without a result",
+        "PASS rosenbrock terminal 0 to 3 at 0.3",
+        "PASS rosenbrock terminal 1 to -2 at 0.7"
+      ],
+      "payload.log": [
+        "  jmax"
+      ]
+    }
+  },
+  "D03": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "test boundary_results_require_finite_values_and_convergence ... ok"
+      ],
+      "payload.log": [
+        "  jmax",
+        "x86_64-unknown-linux-gnu.tar.gz"
+      ],
+      "boundary.log": [
+        "mpmath 1.3.0 digits 80",
+        "PASS boundary comparisons",
+        "rejections 45",
+        "Maximum scaled errors"
+      ]
+    }
+  },
+  "D04": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "feasibility_cannot_mask_failed_optimization_or_invalid_callbacks ... ok",
+        "inequality_active_projection_onto_disk ... ok"
+      ],
+      "constrained.log": [
+        "PASS 8 seeded projections with gradients, multiplier checks and exact repeats, 4 invalid requests",
+        "PASS mixed constraints and infeasible bounds with nonzero exit"
+      ],
+      "payload.log": [
+        "  jmax"
+      ]
+    }
+  },
+  "D05": {
+    "version": "0.1.15",
+    "evidence": {
+      "payload.log": [
+        "  jmax"
+      ],
+      "arm-payload.log": [
+        "  jmax",
+        "aarch64-unknown-linux-gnu.tar.gz"
+      ],
+      "native.txt": [
+        "test iteration_reuse_tests::many_small_comprehensions_share_captured_results ... ok",
+        "test iteration_reuse_tests::generator_results_are_charged_once_but_distinct_loops_keep_the_budget ... ok"
+      ],
+      "mesh-x64.log": [
+        "PASS fresh 12 grids",
+        "PASS incremental 12 grids",
+        "PASS fresh 15 shared cells",
+        "PASS incremental 15 shared cells"
+      ],
+      "mesh-arm.log": [
+        "PASS fresh 12 grids",
+        "PASS incremental 12 grids",
+        "PASS fresh 15 shared cells",
+        "PASS incremental 15 shared cells"
+      ],
+      "mesh-apple.log": [
+        "PASS fresh 12 grids",
+        "PASS incremental 12 grids",
+        "PASS fresh 15 shared cells",
+        "PASS incremental 15 shared cells"
+      ],
+      "web-e0c51d1390fc.txt": [
+        "Captured comprehensions reuse each loop PASS 390",
+        "Captured comprehensions reuse each loop PASS 1350"
+      ],
+      "live-e0c51d1390fc.txt": [
+        "Captured comprehensions reuse each loop PASS 390",
+        "Captured comprehensions reuse each loop PASS 1350"
+      ],
+      "mesh-web.log": [
+        "Web revision e0c51d1390fcf0cac4ffadba56dfb719b564c9a5",
+        "PASS 12 grids, fields, second-order convergence and PDF 390",
+        "PASS 15 shared cells and identical field summaries 390",
+        "PASS 12 grids, fields, second-order convergence and PDF 1350",
+        "PASS 15 shared cells and identical field summaries 1350"
+      ],
+      "mesh-audit.log": [
+        "Web revision e0c51d1390fcf0cac4ffadba56dfb719b564c9a5",
+        "PASS verified 16 cells, 12 plots and units 390 21 pages 44f65f78500a9ccd309c48c32b4aa74fc6eb3bf88876d6d70339c08837dff0dc",
+        "PASS verified 16 cells, 12 plots and units 1350 16 pages 3bf108252768dc0ac110d0790847e2e5f6fac1c4a1d8f274051f396da2741846"
+      ]
+    }
+  },
+  "E01": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "Native notebook and fresh results PASS"
+      ],
+      "live-e0c51d1390fc.txt": [
+        "Table workflow PASS 390",
+        "Table workflow PASS 1350"
+      ]
+    }
+  },
+  "F01": {
+    "version": "0.1.15",
+    "evidence": {
+      "compare.log": [
+        "PASS R 30/30",
+        "PASS Octave 39/39"
+      ]
+    }
+  },
+  "F02": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "one_degree_of_freedom_and_interval_ordering ... ok",
+        "model_rejects_aliasing_and_invalid_intervals ... ok"
+      ],
+      "lm.log": [
+        "R version 4.5.2",
+        "PASS 21 paired R fits and 10 rejected requests"
+      ],
+      "payload.log": [
+        "  jmax"
+      ]
+    }
+  },
+  "F03": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "logistic_intercept_and_information ... ok",
+        "poisson_log_exposure_and_rank_rejection ... ok",
+        "logistic_separation_is_diagnostic_only ... ok"
+      ],
+      "glm-release.log": [
+        "R version 4.5.2",
+        "PASS 4 R GLMs, 4 iteration warnings, separation and 8 rejected inputs"
+      ],
+      "payload.log": [
+        "  jmax"
+      ]
+    }
+  },
+  "G01": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "arima_d1_forecast_continues_linear_trend",
+        "arima_q0_matches_plain_ar",
+        "arima_q1_is_robust_and_finite"
+      ]
+    }
+  },
+  "H01": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "polynomial_and_matrix_solve_are_distinct"
+      ],
+      "live-e0c51d1390fc.txt": [
+        "Scientific result and failure recovery PASS 390",
+        "Scientific result and failure recovery PASS 1350"
+      ]
+    }
+  },
+  "H02": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "by_parts_log_x",
+        "partial_fractions_distinct_linears",
+        "u_sub_cos_of_x_squared_times_x",
+        "declines_non_elementary"
+      ]
+    }
+  },
+  "I01": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "never_clear_a_denominator_or_hide_a_domain",
+        "exact_witness_beyond_zero_and_units",
+        "proof_is_about_the_original_expression"
+      ]
+    }
+  },
+  "I02": {
+    "version": "0.1.15",
+    "evidence": {
+      "lean.log": [
+        "PASS Lean replay 6 checked theorems and 6 independently validated counterexamples"
+      ],
+      "proof.json": [
+        "\"lean\": \"Lean (version 4.36.0",
+        "\"source_sha256\":",
+        "\"verdict\": \"verified\"",
+        "\"verdict\": \"counterexample\"",
+        "\"lean_exit\": 1",
+        "\"lean_exit\": 0"
+      ]
+    }
+  },
+  "I03": {
+    "version": "0.1.15",
+    "evidence": {
+      "runtime-proofs.log": [
+        "'arithmetic.narrow_exact' depends on axioms:",
+        "'arithmetic.add_exact' depends on axioms:",
+        "'arithmetic.sub_exact' depends on axioms:",
+        "'arithmetic.mul_exact' depends on axioms:",
+        "'arithmetic.neg_exact' depends on axioms:",
+        "'arithmetic.adjust_exact' depends on axioms:",
+        "'arithmetic.pair_exact' depends on axioms:",
+        "'arithmetic.div_exact' depends on axioms:",
+        "'arithmetic.rem_exact' depends on axioms:",
+        "'arithmetic.evaluate_exact' depends on axioms:",
+        "'graph.bounds.first_invalid_exact' depends on axioms:",
+        "'graph.bounds.check_exact' depends on axioms:",
+        "'graph.bounds.checked_scan' depends on axioms:",
+        "'graph.bounds.checked_root' depends on axioms:",
+        "'jmax_budget.reserve_spec' depends on axioms:",
+        "PASS 144 distinct theorem reports",
+        "PASS exact-fit rejection mutation failed its Lean obligation"
+      ]
+    }
+  },
+  "I05": {
+    "version": "0.1.15",
+    "evidence": {
+      "offline.log": [
+        "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+        "jmax 0.1.15",
+        "PASS missing verifier returned unverified and exit 2",
+        "PASS counterexample returned without verifier and exit 1",
+        "PASS deadline returned unverified and released temporary files",
+        "PASS Lean replay 6 checked theorems and 6 independently validated counterexamples"
+      ],
+      "native.txt": [
+        "test process_checks::deadline_interrupts_a_hung_process_and_cleans_the_claim ... ok",
+        "test process_checks::excessive_diagnostics_cannot_earn_a_receipt ... ok"
+      ],
+      "proof.json": [
+        "\"jmax\": \"jmax 0.1.15\"",
+        "\"binary_sha256\":"
+      ],
+      "payload.log": [
+        "  jmax"
+      ]
+    }
+  },
+  "J01": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "schema_types_scalar_array_and_flag",
+        "tools_list_covers_the_cli_and_hides_mcp",
+        "unknown_and_hidden_tools_are_errors",
+        "argv_missing_required_positional_errors"
+      ]
+    }
+  },
+  "K01": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "failed_edits_leave_previous_snapshot_intact",
+        "independent_branches_match_clean_runs",
+        "changed_functions_and_their_dependents_are_never_substituted"
+      ]
+    }
+  },
+  "L01": {
+    "version": "0.1.15",
+    "evidence": {
+      "live-e0c51d1390fc.txt": [
+        "Notebook edits, fresh run, reorder, stop, export and reload PASS 390",
+        "Notebook edits, fresh run, reorder, stop, export and reload PASS 1350"
+      ]
+    }
+  },
+  "L02": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "notebook_encodings_preserve_unicode_and_reject_truncation",
+        "Native notebook and fresh results PASS"
+      ]
+    }
+  },
+  "L03": {
+    "version": "0.1.15",
+    "evidence": {
+      "web-e0c51d1390fc.txt": [
+        "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 390",
+        "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 1350",
+        "JMax browser PASS"
+      ],
+      "live-e0c51d1390fc.txt": [
+        "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 390",
+        "Source, Markdown, offline HTML and PDF restoration, energy data and figures PASS 1350",
+        "JMax browser PASS"
+      ],
+      "site-e0c51d1390fc.log": [
+        "Web revision e0c51d1390fcf0cac4ffadba56dfb719b564c9a5",
+        "52 of 52 matched"
+      ],
+      "pdf-e0c51d1390fc.log": [
+        "pypdf 6.4.0",
+        "Verified PDF text, figure, units, table and source 390",
+        "Verified PDF text, figure, units, table and source 1350"
+      ]
+    }
+  },
+  "L04": {
+    "version": "0.1.15",
+    "evidence": {
+      "web-e0c51d1390fc.txt": [
+        "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 390",
+        "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 1350",
+        "JMax browser PASS"
+      ],
+      "live-e0c51d1390fc.txt": [
+        "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 390",
+        "Jupyter source round-trip, replay, 9 atomic rejections and restore PASS 1350",
+        "JMax browser PASS"
+      ],
+      "site-e0c51d1390fc.log": [
+        "Web revision e0c51d1390fcf0cac4ffadba56dfb719b564c9a5",
+        "52 of 52 matched"
+      ],
+      "nbformat-e0c51d1390fc.log": [
+        "nbformat 5.10.4",
+        "Validated Jupyter 4.5 390",
+        "Validated Jupyter 4.5 1350"
+      ]
+    }
+  },
+  "M01": {
+    "version": "0.1.15",
+    "evidence": {
+      "live-e0c51d1390fc.txt": [
+        "RF plane, sphere rotation, marker, match, solve, CSV and SVG PASS 390",
+        "RF plane, sphere rotation, marker, match, solve, CSV and SVG PASS 1350"
+      ]
+    }
+  },
+  "M02": {
+    "version": "0.1.15",
+    "evidence": {
+      "web-e0c51d1390fc.txt": [
+        "Linked scatter, histogram, cumulative distribution, band and row export PASS 390",
+        "Linked scatter, histogram, cumulative distribution, band and row export PASS 1350",
+        "JMax browser PASS"
+      ],
+      "live-e0c51d1390fc.txt": [
+        "Linked scatter, histogram, cumulative distribution, band and row export PASS 390",
+        "Linked scatter, histogram, cumulative distribution, band and row export PASS 1350",
+        "JMax browser PASS"
+      ],
+      "site-e0c51d1390fc.log": [
+        "Web revision e0c51d1390fcf0cac4ffadba56dfb719b564c9a5",
+        "52 of 52 matched"
+      ]
+    }
+  },
+  "N01": {
+    "version": "0.1.15",
+    "evidence": {
+      "compare.log": [
+        "PASS Octave 39/39"
+      ],
+      "native.txt": [
+        "ifft_inverts_fft"
+      ]
+    }
+  },
+  "N02": {
+    "version": "0.1.15",
+    "evidence": {
+      "filters.log": [
+        "SciPy 1.18.1 NumPy 2.5.5",
+        "PASS fresh 22 vectors, 4 plots, 4 results and 22 alterations rejected",
+        "PASS incremental 22 vectors, 4 plots, 4 results and 22 alterations rejected",
+        "PASS dsp 30 results and 4 plots with PDF 390",
+        "PASS dsp 30 results and 4 plots with PDF 1350",
+        "PASS verified 9 cells, 4 plots and source 390 6 pages eba2fbe87aaf636b5e2829e2cb7eb53cbf3d52e42277ef75de8ac1f356af1b04",
+        "PASS verified 9 cells, 4 plots and source 1350 5 pages 39c076923e81825ef9f484ba6c26c13aa932bf20a9fb6292003b0a610348bf13"
+      ],
+      "filters.jmnb": [
+        "Filter a sensor stream",
+        "Power by frequency",
+        "Convert 64 Hz to 96 Hz"
+      ],
+      "filters-check.py": [
+        "sp.firwin",
+        "sp.butter",
+        "sp.periodogram",
+        "sp.group_delay",
+        "sp.upfirdn"
+      ],
+      "payload.log": [
+        "  jmax"
+      ]
+    }
+  },
+  "N05": {
+    "version": "0.1.15",
+    "evidence": {
+      "links.log": [
+        "per_j 22000.994259261017 10911.255719544148 30.850833513747563 4.841115324538979 153091.2948208881",
+        "PASS fresh 16 margins, 35 service values and 3 alterations rejected",
+        "PASS incremental 16 margins, 35 service values and 3 alterations rejected",
+        "PASS links 13 results and 2 plots with PDF 390",
+        "PASS links 13 results and 2 plots with PDF 1350",
+        "PASS verified 6 cells, 2 plots and source 390 3 pages ee5c2c590a4678742e51b551e7d2d2e129f21300d1c358201c29aac5981af8ed",
+        "PASS verified 6 cells, 2 plots and source 1350 3 pages 451eeaf78bf25a19b663685710a6146d927550810f56df63b9636ab71107cb7a"
+      ],
+      "payload.log": [
+        "  jmax"
+      ],
+      "links.jmnb": [
+        "Comparable alert service",
+        "Which path can carry an alert"
+      ]
+    }
+  },
+  "O01": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "Import and clean replay PASS coupler.ts",
+        "Incomplete record rejected PASS"
+      ],
+      "live-e0c51d1390fc.txt": [
+        "Network notebook, DB angles, 12_21 order, marker and replay PASS 390",
+        "Network notebook, DB angles, 12_21 order, marker and replay PASS 1350"
+      ]
+    }
+  },
+  "O02": {
+    "version": "0.1.15",
+    "evidence": {
+      "live-e0c51d1390fc.txt": [
+        "Line power, tolerance search, CSV, tune rollback, Smith sphere and one-port SOL PASS 390",
+        "Line power, tolerance search, CSV, tune rollback, Smith sphere and one-port SOL PASS 1350",
+        "Circuit overlay, Gram matrix CSV, Touchstone roundtrip, unequal grids, cascade and fixture removal PASS 390",
+        "Circuit overlay, Gram matrix CSV, Touchstone roundtrip, unequal grids, cascade and fixture removal PASS 1350"
+      ]
+    }
+  },
+  "O03": {
+    "version": "0.1.15",
+    "evidence": {
+      "live-e0c51d1390fc.txt": [
+        "Two-sided bandwidth export and restoration PASS phase 390",
+        "Two-sided bandwidth export and restoration PASS phase 1350",
+        "Adaptive resonance, comparison and history PASS 390",
+        "Adaptive resonance, comparison and history PASS 1350",
+        "Uncertainty overlap, target, tighter grid, restore and straddling limits PASS 390",
+        "Uncertainty overlap, target, tighter grid, restore and straddling limits PASS 1350",
+        "Line sweep and tolerance report PASS 390",
+        "Line sweep and tolerance report PASS 1350"
+      ]
+    }
+  },
+  "P01": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "Finite differences, SI energy and failed edit rollback PASS 1001 points"
+      ]
+    }
+  },
+  "P02": {
+    "version": "0.1.15",
+    "evidence": {
+      "solar.log": [
+        "pvlib 0.15.2 Lambert W",
+        "PASS fresh 606 currents, 6 peaks, 12 intervals and 2 rejected alterations",
+        "PASS incremental 606 currents, 6 peaks, 12 intervals and 2 rejected alterations",
+        "PASS solar 35 results and 7 plots with PDF 390",
+        "PASS solar 35 results and 7 plots with PDF 1350",
+        "PASS verified 10 cells, 7 plots and source 390 12 pages e8213c0c02815831bf8f644ca06685ce778dc943764c10daa46df415675c92df",
+        "PASS verified 10 cells, 7 plots and source 1350 10 pages c41ab02d4cbf35abe190ec1cf5e93bd6b678153345d1baab31fc5b6f3c25bc2e"
+      ],
+      "payload.log": [
+        "  jmax"
+      ],
+      "solar.jmnb": [
+        "Solar module under changing light",
+        "One hour under moving shade",
+        "No field measurements"
+      ]
+    }
+  },
+  "P03": {
+    "version": "0.1.15",
+    "evidence": {
+      "energy.log": [
+        "Sources 0.0 1600.0000000000005 2534.4 403.2000000000002 700.0000000000001 1108.8 576.0000000000001 800.0 1056.0000000000002 0.0 6.0 7.92",
+        "PASS fresh 12 source bounds, 4 seasons/outages, 27 designs and 3 altered results rejected",
+        "PASS incremental 12 source bounds, 4 seasons/outages, 27 designs and 3 altered results rejected",
+        "PASS energy 66 results and 2 plots with PDF 390",
+        "PASS energy 66 results and 2 plots with PDF 1350",
+        "PASS verified 14 cells, 2 plots and source 390 9 pages 2a4c34f08668e274461aa65fa3d23d24d7c36f6fa1e7c01403219544fe1e592f",
+        "PASS verified 14 cells, 2 plots and source 1350 8 pages 29acb231af13d33f2c4a6fdf3dfb4506f85f9b58919c16a2ec09833598376b8c"
+      ],
+      "payload.log": [
+        "  jmax"
+      ],
+      "energy.jmnb": [
+        "Energy budget for a reporting node",
+        "All powers are modeled"
+      ]
+    }
+  },
+  "P04": {
+    "version": "0.1.15",
+    "evidence": {
+      "energy.log": [
+        "Brownouts 0.0 59.0 22.0 109.0",
+        "PASS fresh 12 source bounds, 4 seasons/outages, 27 designs and 3 altered results rejected",
+        "PASS incremental 12 source bounds, 4 seasons/outages, 27 designs and 3 altered results rejected",
+        "PASS energy 66 results and 2 plots with PDF 390",
+        "PASS energy 66 results and 2 plots with PDF 1350",
+        "PASS verified 14 cells, 2 plots and source 390 9 pages 2a4c34f08668e274461aa65fa3d23d24d7c36f6fa1e7c01403219544fe1e592f",
+        "PASS verified 14 cells, 2 plots and source 1350 8 pages 29acb231af13d33f2c4a6fdf3dfb4506f85f9b58919c16a2ec09833598376b8c"
+      ],
+      "payload.log": [
+        "  jmax"
+      ],
+      "energy.jmnb": [
+        "Fourteen days of operation",
+        "All powers are modeled"
+      ]
+    }
+  },
+  "P05": {
+    "version": "0.1.15",
+    "evidence": {
+      "energy.log": [
+        "Winner 0.6093397849001934 1.0 17.0 16.0 2.0 2.0 28.0 54.0 2265.470557589512 26.0",
+        "PASS fresh 12 source bounds, 4 seasons/outages, 27 designs and 3 altered results rejected",
+        "PASS incremental 12 source bounds, 4 seasons/outages, 27 designs and 3 altered results rejected",
+        "PASS energy 66 results and 2 plots with PDF 390",
+        "PASS energy 66 results and 2 plots with PDF 1350",
+        "PASS verified 14 cells, 2 plots and source 390 9 pages 2a4c34f08668e274461aa65fa3d23d24d7c36f6fa1e7c01403219544fe1e592f",
+        "PASS verified 14 cells, 2 plots and source 1350 8 pages 29acb231af13d33f2c4a6fdf3dfb4506f85f9b58919c16a2ec09833598376b8c"
+      ],
+      "payload.log": [
+        "  jmax"
+      ],
+      "energy.jmnb": [
+        "Select a winter design",
+        "All powers are modeled"
+      ]
+    }
+  },
+  "Q01": {
+    "version": "0.1.15",
+    "evidence": {
+      "links.log": [
+        "Stressed 3.8019697156740335 0.6691248977477784 3.7243630749521515 -7.575410524095446 -12.54264628708657 -20.876205103212328 -2.321825181113624 -13.69260334851797",
+        "PASS fresh 16 margins, 35 service values and 3 alterations rejected",
+        "PASS incremental 16 margins, 35 service values and 3 alterations rejected",
+        "PASS links 13 results and 2 plots with PDF 390",
+        "PASS links 13 results and 2 plots with PDF 1350",
+        "PASS verified 6 cells, 2 plots and source 390 3 pages ee5c2c590a4678742e51b551e7d2d2e129f21300d1c358201c29aac5981af8ed",
+        "PASS verified 6 cells, 2 plots and source 1350 3 pages 451eeaf78bf25a19b663685710a6146d927550810f56df63b9636ab71107cb7a"
+      ],
+      "payload.log": [
+        "  jmax"
+      ],
+      "links.jmnb": [
+        "Path margin",
+        "Which path can carry an alert"
+      ]
+    }
+  },
+  "Q03": {
+    "version": "0.1.15",
+    "evidence": {
+      "marker.log": [
+        "PASS changed archive, mesh, drawing and duplicate assembly rejected",
+        "PASS released housing 0a6e6b8c6fa5ee4e0c9d11cb07027fb77ce8649ef891745364d0686e8978148f 1930 triangles",
+        "PASS public model te_core_c3_pro pod_wx pod_radar 6.18 W",
+        "PASS modeled single-unit power 6.175 W and day demand 148.2 Wh",
+        "PASS 8 assemblies for each unit, 12 blank readings, 11 pending installation checks",
+        "Physical qualification pending",
+        "PASS online and offline outputs identical",
+        "Web revision e0c51d1390fcf0cac4ffadba56dfb719b564c9a5",
+        "PASS marker replayed on production 390",
+        "PASS marker replayed on production 1350"
+      ],
+      "payload.log": [
+        "  jmax"
+      ],
+      "marker-installation.csv": [
+        "pending"
+      ],
+      "marker-inspection.csv": [
+        "nominal_mm"
+      ],
+      "marker-bom.csv": [
+        "chassis_main"
+      ]
+    }
+  },
+  "Q04": {
+    "version": "0.1.15",
+    "evidence": {
+      "fleet.log": [
+        "PASS paused margins mWh [1900, -8100, 5500, 14200] versions [12, 12, 12]",
+        "PASS reported margins mWh [1900, 0, 900] versions [13, 13, 13]",
+        "PASS recovery-required margins mWh [1900, 1900, 5500, 14200] versions [12, 13, 12]",
+        "PASS 11 executable mission files, 3 JMax notebooks and 8 invalid inputs",
+        "test tests::exact_reserve_and_clean_rollout ... ok",
+        "test tests::wrong_schema_scenario_units_and_versions ... ok",
+        "test tests::receiver_loss_and_failed_recovery_never_resume ... ok",
+        "test tests::rollback_preserves_failure_and_unstaged_version ... ok",
+        "test tests::replay_fails_closed_on_ambiguous_evidence ... ok",
+        "PASS Liquid 11 mission exports and reserve checks 390",
+        "PASS JMax 3 rollout, rollback and recovery reports 390",
+        "PASS Liquid 11 mission exports and reserve checks 1350",
+        "PASS JMax 3 rollout, rollback and recovery reports 1350"
+      ],
+      "payload.log": [
+        "  jmax"
+      ],
+      "fleet.json": [
+        "paused.jmnb",
+        "reported.jmnb",
+        "recovery-required.jmnb"
+      ]
+    }
+  },
+  "Q05": {
+    "version": "0.1.15",
+    "evidence": {
+      "city.log": [
+        "PASS 24 outputs and 16 site margins fresh",
+        "PASS 24 outputs and 16 site margins incremental",
+        "PASS USD 26503 depot and 32803 local, missed intervals 8 and 2",
+        "PASS city 24 outputs, two paths, cost report and PDF/HTML replay 390",
+        "PASS city 24 outputs, two paths, cost report and PDF/HTML replay 1350"
+      ],
+      "payload.log": [
+        "  jmax"
+      ],
+      "city-corridor.jmnb": [
+        "City weather corridor",
+        "Physical qualification is pending",
+        "Three-year cost",
+        "Hold field deployment"
+      ]
+    }
+  },
+  "T01": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "parallel_spmv_is_deterministic_and_correct",
+        "tensor::tests::broadcasting_add",
+        "least_recent_file_is_evicted",
+        "budget_never_wraps_or_admits_an_excess"
+      ]
+    }
+  },
+  "T02": {
+    "version": "0.1.15",
+    "evidence": {
+      "frame-a.json": [
+        "\"host\": \"frame-a\"",
+        "\"cold_ns\"",
+        "\"peak_rss_kib\"",
+        "\"warm\"",
+        "\"end_uj\""
+      ],
+      "frame-b.json": [
+        "\"host\": \"frame-b\"",
+        "\"cold_ns\"",
+        "\"peak_rss_kib\"",
+        "\"warm\"",
+        "\"end_uj\""
+      ],
+      "baseline.py": [
+        "os.sched_setaffinity",
+        "VmHWM:"
+      ],
+      "payload.log": [
+        "  jmax"
+      ]
+    }
+  },
+  "U01": {
+    "version": "0.1.15",
+    "evidence": {
+      "native.txt": [
+        "invalid_matrix_is_an_error_on_every_surface",
+        "inverse_keeps_matrix_shape"
+      ],
+      "live-e0c51d1390fc.txt": [
+        "Scientific result and failure recovery PASS 390",
+        "Scientific result and failure recovery PASS 1350"
+      ]
+    }
+  },
+  "V01": {
+    "version": "0.1.15",
+    "evidence": {
+      "checksums.log": [
+        "jmax-0.1.15-aarch64-apple-darwin.tar.gz: OK",
+        "jmax-0.1.15-aarch64-unknown-linux-gnu.tar.gz: OK",
+        "jmax-0.1.15-universal-macos.pkg: OK",
+        "jmax-0.1.15-x86_64-apple-darwin.tar.gz: OK",
+        "jmax-0.1.15-x86_64-pc-windows-msvc.msi: OK",
+        "jmax-0.1.15-x86_64-pc-windows-msvc.zip: OK",
+        "jmax-0.1.15-x86_64-unknown-linux-gnu.tar.gz: OK",
+        "jmax_0.1.15_amd64.deb: OK",
+        "jmax_0.1.15_arm64.deb: OK"
+      ],
+      "docs-check.log": [
+        "HTML byte matches 24 / 24"
+      ],
+      "tap-check.log": [
+        "Syntax OK",
+        "Verified jmax-0.1.15-aarch64-apple-darwin.tar.gz",
+        "Verified jmax-0.1.15-x86_64-apple-darwin.tar.gz",
+        "Verified jmax-0.1.15-aarch64-unknown-linux-gnu.tar.gz",
+        "Verified jmax-0.1.15-x86_64-unknown-linux-gnu.tar.gz"
+      ],
+      "site-e0c51d1390fc.log": [
+        "52 of 52 matched"
+      ]
+    }
+  },
+  "V04": {
+    "version": "0.1.15",
+    "evidence": {
+      "download-revision.log": [
+        "PASS all 19 release assets downloaded and byte-matched"
+      ],
+      "deb-amd64.log": [
+        "PASS amd64 ubuntu:24.04 new replay and purge",
+        "PASS amd64 ubuntu:24.04 upgrade replay and purge",
+        "PASS amd64 debian:trixie new replay and purge",
+        "PASS amd64 debian:trixie upgrade replay and purge",
+        "PASS amd64 debian:bookworm rejected unmet libc6 dependency",
+        "PASS notices installed and 0.1.15 executable matches archive",
+        "PASS proportional rows have rank 1"
+      ],
+      "deb-arm64.log": [
+        "PASS arm64 ubuntu:24.04 new replay and purge",
+        "PASS arm64 ubuntu:24.04 upgrade replay and purge",
+        "PASS arm64 debian:trixie new replay and purge",
+        "PASS arm64 debian:trixie upgrade replay and purge",
+        "PASS arm64 debian:bookworm rejected unmet libc6 dependency",
+        "PASS notices installed and 0.1.15 executable matches archive",
+        "PASS proportional rows have rank 1"
+      ],
+      "rev-arm.log": [
+        "67f905c4e2106f75d06d51a937c2552f19b3614ef2402e08977a872e68d25d5b  jmax_0.1.15_amd64.deb",
+        "3f10a2e04ccf742146c51c6e8b693e1b39c5c2949bff3821c56b8492630e88a1  jmax_0.1.15_arm64.deb"
+      ],
+      "rev-fw1.log": [
+        "67f905c4e2106f75d06d51a937c2552f19b3614ef2402e08977a872e68d25d5b  jmax_0.1.15_amd64.deb",
+        "3f10a2e04ccf742146c51c6e8b693e1b39c5c2949bff3821c56b8492630e88a1  jmax_0.1.15_arm64.deb"
+      ]
+    }
+  },
+  "W01": {
+    "version": "0.1.15",
+    "evidence": {
+      "live-e0c51d1390fc.txt": [
+        "Tradeoff constraints, Pareto set, refinement and replay PASS 390",
+        "Tradeoff constraints, Pareto set, refinement and replay PASS 1350",
+        "Held baseline, signed cost, release and replay PASS 390",
+        "Held baseline, signed cost, release and replay PASS 1350",
+        "Pinned designs, current rules, replacement and replay PASS 390",
+        "Pinned designs, current rules, replacement and replay PASS 1350",
+        "Operating range, summary, invalid selections and replay PASS 390",
+        "Operating range, summary, invalid selections and replay PASS 1350",
+        "Sweep project replay PASS 390",
+        "Sweep project replay PASS 1350"
+      ]
+    }
+  }
+}

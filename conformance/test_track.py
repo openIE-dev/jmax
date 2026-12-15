@@ -42,6 +42,28 @@ class Coverage(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, reason):
                 validate_replay(files,meta,"N02")
 
+    def test_seeded_receiver_replay(self):
+        from track import validate_replay
+        _, meta, _ = score(self.base)
+        files = {f: (self.base/'evidence'/self.version/f).read_text().splitlines()
+                 for f in meta['files']}
+        original = files["modem.log"]
+        for field in (2,3,4,5,6,7,8,9,10,11,12,13,14,15,16):
+            files["modem.log"]=list(original)
+            index=next(i for i,s in enumerate(original) if s.startswith("FRAME incremental 770 "))
+            frame=original[index].split()
+            frame[field]=str(float(frame[field])+0.01)
+            files["modem.log"][index]=" ".join(frame)
+            with self.assertRaisesRegex(ValueError, "channel parameters|tolerance"):
+                validate_replay(files,meta,"N03")
+        files["modem.log"]=[s for s in original if not s.startswith("FRAME fresh 101 ")]
+        with self.assertRaisesRegex(ValueError, "Missing receiver frame"):
+            validate_replay(files,meta,"N03")
+        files["modem.log"]=["Largest browser difference nan" if s.startswith("Largest browser") else s
+                            for s in original]
+        with self.assertRaisesRegex(ValueError, "Browser receiver mismatch"):
+            validate_replay(files,meta,"N03")
+
     def test_totals(self):
         _, _, rows = score(self.base)
         self.assertEqual(len(rows),120)
