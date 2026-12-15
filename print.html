@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-fc06fa88.js";
+            window.path_to_searchindex_js = "searchindex-ebc990b4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-66ba242f.js"></script>
@@ -941,6 +941,15 @@ convolve(x,h)
 <h1 id="the-jmax-command-line"><a class="header" href="#the-jmax-command-line">The <code>jmax</code> command line</a></h1>
 <p><a href="#numerical-boundaries">Check integration, interpolation, special functions and roots</a> with <code>quad</code>, <code>interp</code>, <code>scalar</code> and <code>root</code>. Use <code>--json</code> for machine-readable values and diagnostics.</p>
 <p>Use <code>jmax --help</code> to list commands and <code>jmax &lt;command&gt; --help</code> for their options.</p>
+<h2 id="evaluation-limits-in-the-research-builds"><a class="header" href="#evaluation-limits-in-the-research-builds">Evaluation limits in the research builds</a></h2>
+<p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/limits-v1">limit table and replay</a>
+identify the newer builds by hash. They check source length, syntax complexity,
+signal window lengths, dense products and result sizes. Try <code>jmax eval 'hann(-1)'</code>
+followed by <code>jmax eval 'sum(hann(1))'</code>. The first command should report a
+length error and the second should return one. Workspaces count bindings
+as well as the final result. For large signals, plot the data directly
+or return a scalar reduction. These limits cover selected evaluation paths.
+The full resource isolation criterion remains open.</p>
 <h2 id="native-mcp-preview"><a class="header" href="#native-mcp-preview">Native MCP preview</a></h2>
 <p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/mcp-limits-v1">transport replay and binary hashes</a>
 identify the updated Linux and Apple silicon builds. Run <code>jmax mcp</code> for
@@ -2497,7 +2506,7 @@ python3 compare.py export measurements
 <p>Phase 1 · Inputs from None · <a href="#workstreams">All workstreams</a></p>
 <ul>
 <li><strong>U01 · Verified · 100%</strong> — Verify failed inverses produce diagnostics and failing CLI exit codes. Preserve matrix shape and recover in both browser sizes. Verified on 0.1.31. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/native.txt#L95">native.txt</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/live-170cf7c93381.txt#L134">Production tests</a></li>
-<li><strong>U02 · Open · 0%</strong> — Enforce input size, recursion, allocation, compute and output limits with deterministic errors across CLI, browser and MCP.</li>
+<li><strong>U02 · Active · 0%</strong> — Enforce input size, recursion, allocation, compute and output limits with deterministic errors across CLI, browser and MCP. Eight evaluation limits exercised across the CLI, MCP and WebAssembly on Linux and Apple silicon. Session reuse also survives excessive source and token counts. Full recursion, intermediate memory and per-command input and output coverage remain open. <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/limits-v1/README.md">README.md</a> <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/limits-v1/limits.py">limits.py</a> <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/limits-v1/linux-x86_64-limits.json">linux-x86_64-limits.json</a> <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/limits-v1/macos-arm64-limits.json">macos-arm64-limits.json</a></li>
 <li><strong>U03 · Open · 0%</strong> — Verify project isolation, explicit permissions, least privilege, offline execution and secret redaction for data and assistant tools.</li>
 <li><strong>U04 · Open · 0%</strong> — Run dependency and license review, signed provenance, software bill of materials, clean builds and remediation checks.</li>
 <li><strong>U05 · Verified · 100%</strong> — Test corruption recovery, migration, backups and rollback without losing a project or reusing stale numerical results. Verified on studio-542f8c5e94e9. Studio only. Legacy migration, checksum damage, previous save, manual backup, project rollback and recalculation. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project.json">Editor manifest</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-kernel.log">Compiler replay</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-candidate.log">Candidate checks</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-live.log">Live editor</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-replay.log">Study replay</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-regressions.log">Kernel regressions</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-storage.log">Storage faults</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-site.log">Deployed assets</a></li>

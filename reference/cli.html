@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-fc06fa88.js";
+            window.path_to_searchindex_js = "../searchindex-ebc990b4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-66ba242f.js"></script>
@@ -183,6 +183,15 @@
                         <h1 id="the-jmax-command-line"><a class="header" href="#the-jmax-command-line">The <code>jmax</code> command line</a></h1>
 <p><a href="./parity.html#numerical-boundaries">Check integration, interpolation, special functions and roots</a> with <code>quad</code>, <code>interp</code>, <code>scalar</code> and <code>root</code>. Use <code>--json</code> for machine-readable values and diagnostics.</p>
 <p>Use <code>jmax --help</code> to list commands and <code>jmax &lt;command&gt; --help</code> for their options.</p>
+<h2 id="evaluation-limits-in-the-research-builds"><a class="header" href="#evaluation-limits-in-the-research-builds">Evaluation limits in the research builds</a></h2>
+<p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/limits-v1">limit table and replay</a>
+identify the newer builds by hash. They check source length, syntax complexity,
+signal window lengths, dense products and result sizes. Try <code>jmax eval 'hann(-1)'</code>
+followed by <code>jmax eval 'sum(hann(1))'</code>. The first command should report a
+length error and the second should return one. Workspaces count bindings
+as well as the final result. For large signals, plot the data directly
+or return a scalar reduction. These limits cover selected evaluation paths.
+The full resource isolation criterion remains open.</p>
 <h2 id="native-mcp-preview"><a class="header" href="#native-mcp-preview">Native MCP preview</a></h2>
 <p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/mcp-limits-v1">transport replay and binary hashes</a>
 identify the updated Linux and Apple silicon builds. Run <code>jmax mcp</code> for
