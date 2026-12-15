@@ -1,5 +1,7 @@
 # JMax
 
+[Migrate a radio study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) from selected MATLAB, Octave, Julia, R and Wolfram inputs. The Rust companion reports unsupported syntax before execution. [View the two-platform results](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/migrate-0.1.0). Native MATLAB and Mathematica comparisons remain open.
+
 [Restore a signed radio study](examples/conformance/development/history/). In [Notebook](https://charlot-lang.dev/notebook/), choose **History** to invite an editor, review a conflicting calculation or recover an earlier revision with its original engine.
 
 [Trace a radio power budget in Studio](https://charlot-lang.dev/studio/?example=debug). Choose **Debug** and set `watts > 1.0` on line 4. [Inspect the 39 J draw, step through the callers and fix a failed assertion](examples/conformance/development/debugger/).

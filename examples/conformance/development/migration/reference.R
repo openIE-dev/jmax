@@ -1,0 +1,6 @@
+args <- commandArgs(trailingOnly = TRUE)
+table <- read.csv(args[2])
+fit <- lm(as.formula(readLines(args[1])), data=table)
+cat(paste(names(coef(fit)),collapse=","),"\n",sep="")
+cat(sprintf("%.17g",coef(fit)),"\n")
+cat(sprintf("%.17g",fitted(fit)),"\n")

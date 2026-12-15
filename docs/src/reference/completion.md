@@ -1,12 +1,12 @@
 # JMax completion tracker
 
-**81.7% verified** · 98 of 120 criteria · 22 remaining · 2026-12-15
+**82.5% verified** · 99 of 120 criteria · 21 remaining · 2026-12-15
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
 Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.
 
-1 workflow passed on 0.1.33. 12 additional workflows passed in Studio. 1 workflow passed in Notebook with offline replay. 2 workflows passed with Rust companions. 82 retain earlier evidence and await a new run. Each workflow counts once.
+1 workflow passed on 0.1.33. 12 additional workflows passed in Studio. 1 workflow passed in Notebook with offline replay. 3 workflows passed with Rust companions. 82 retain earlier evidence and await a new run. Each workflow counts once.
 
 ## Release history
 
@@ -61,8 +61,9 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [certify-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/certify-0.1.0) · Rust companion | 96/120 | 80% | [I04](#track-i) | — |
 | [studio-debugger-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-debugger-0.1.0) · Studio only | 97/120 | 80.8% | [K03](#track-k) | — |
 | [notebook-history-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/notebook-history-0.1.0) · Notebook and offline replay | 98/120 | 81.7% | [L05](#track-l) | — |
+| [migrate-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/migrate-0.1.0) · Rust companion | 99/120 | 82.5% | [S05](#track-s) | — |
 
-[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · [Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · [Restore a shared notebook](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history) · [Debug a radio budget](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger) · [Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · [Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · [Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · [Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
+[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · [Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · [Migrate a study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) · [Restore a shared notebook](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history) · [Debug a radio budget](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger) · [Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · [Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · [Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · [Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
 ## Delivery phases
 
@@ -70,7 +71,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 |---|---:|---:|
 | 1 · Foundations | 19/25 | 76% |
 | 2 · Scientific workflows | 47/50 | 94% |
-| 3 · Extension and scale | 26/30 | 86.7% |
+| 3 · Extension and scale | 27/30 | 90% |
 | 4 · Customer studies | 6/10 | 60% |
 | 5 · Independent acceptance | 0/5 | 0% |
 
@@ -96,7 +97,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [P · Energy and harvesting](#track-p) | ThermoEdge · MATLAB | 5/5 | 100% |
 | [Q · Engineering delivery](#track-q) | ThermoEdge · GIS | 5/5 | 100% |
 | [R · Graphical modeling](#track-r) | MathWorks Simulink | 4/5 | 80% |
-| [S · Packages and interoperation](#track-s) | Julia Pkg · R · Python | 4/5 | 80% |
+| [S · Packages and interoperation](#track-s) | Julia Pkg · R · Python | 5/5 | 100% |
 | [T · Performance and scale](#track-t) | Julia · GPU computing | 3/5 | 60% |
 | [U · Reliability and security](#track-u) | All targets | 2/5 | 40% |
 | [V · Distribution and releases](#track-v) | All targets | 2/5 | 40% |
@@ -324,7 +325,7 @@ Phase 3 · Inputs from [D](#track-d), [K](#track-k) · [All workstreams](#workst
 
 <a id="track-s"></a>
 
-### S · Packages and interoperation — 80%
+### S · Packages and interoperation — 100%
 
 Phase 3 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 
@@ -332,7 +333,7 @@ Phase 3 · Inputs from [A](#track-a) · [All workstreams](#workstreams)
 - **S02 · Verified · 100%** — Publish and consume a signed extension with dependency conflict, revoked package and rollback tests. Verified on 0.1.16. [Package locks and bundles](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.json#L54) [Platform and signature checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/packages-0.1.0.log#L54)
 - **S03 · Verified · 100%** — Compose a user-defined numeric type and two packages in Julia and JMax, comparing dispatch, allocations and cold and warm execution. Verified on 0.1.16. [Dispatch and timing samples](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/composition-0.2.0.json#L35) [Julia and package checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/composition-0.2.0.log#L38)
 - **S04 · Verified · 100%** — Exchange arrays, tables and exceptions through Rust, C and Python bindings with ownership and lifetime checks. Verified on 0.1.16. [Cross-language results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/bridge-0.1.0.json#L35) [Ownership and platform checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.16/bridge-0.1.0.log#L118)
-- **S05 · Open · 0%** — Run migration suites for selected Octave and MATLAB scripts, R formulas, Julia projects and Wolfram expressions with unsupported syntax reports.
+- **S05 · Verified · 100%** — Run migration suites for selected Octave and MATLAB scripts, R formulas, Julia projects and Wolfram expressions with unsupported syntax reports. Verified on migrate-0.1.0. Rust importer with JMax 0.1.33 on Linux and Apple silicon. Eleven conversions and five rejections. MATLAB inputs checked in Octave and Wolfram expressions against arithmetic controls. Native MATLAB and Mathematica parity remains open. [Migration inputs](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/migrate-0.1.0/manifest.json) [Reference results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/migrate-0.1.0/references.json) [Linux replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/migrate-0.1.0/linux.json) [Apple silicon replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/migrate-0.1.0/mac.json)
 
 <a id="track-t"></a>
 

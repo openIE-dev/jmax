@@ -1,5 +1,7 @@
 # JMax acceptance ledger
 
+[Migrate a radio study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) from selected MATLAB, Octave, Julia, R and Wolfram inputs. The Rust companion reports unsupported syntax before execution. [View the two-platform results](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/migrate-0.1.0). Native MATLAB and Mathematica comparisons remain open.
+
 The [blueprint](../docs/src/reference/blueprint.md) defines the scoring policy. The [generated tracker](../docs/src/reference/completion.md) and CSV come from the same inputs.
 
 - `scope-v1.json` fixes 24 workstreams and 120 outcomes. Dependencies describe sequencing, not retroactive credit for upstream tasks.

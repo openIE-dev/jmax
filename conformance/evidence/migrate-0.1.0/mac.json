@@ -1,0 +1,190 @@
+{
+  "accepted": {
+    "julia/deadline": {
+      "control": "241864224/244140625",
+      "reference": "julia",
+      "stdout": "0.990675861504",
+      "target": {
+        "artifact": "let v_shared = 0.003\nlet v_timely = 0.98\nlet v_delivery = (((1.0 - v_shared) * (71232.0 + (6528.0 * v_timely))) / 78125.0)\nv_delivery\n",
+        "command": "run"
+      }
+    },
+    "julia/reserve": {
+      "control": "53/25",
+      "reference": "julia",
+      "stdout": "2.120000000000001",
+      "target": {
+        "artifact": "let v_harvest = sum([4.2, 8.1, 3.8])\nlet v_attempts = 6.0\nlet v_draw = ((0.32 + (3.0 * 0.51)) + (4.0 * 0.12))\nlet v_reserve = (v_harvest - (v_attempts * v_draw))\nv_reserve\n",
+        "command": "run"
+      }
+    },
+    "matlab/recover.m": {
+      "control": "77408/78125",
+      "reference": "octave",
+      "stdout": "0.9908224000000001",
+      "target": {
+        "artifact": "let v_p = 0.8\nlet v_r = 0.2\nlet v_miss = (((1.0 - v_p) ^ 4.0) + ((4.0 * v_p) * ((1.0 - v_p) ^ 3.0)))\nlet v_decoded = (((1.0 - v_r) * 0.995328) + (v_r * (1.0 - v_miss)))\nv_decoded\n",
+        "command": "run"
+      }
+    },
+    "matlab/regime.m": {
+      "control": "77208/78125",
+      "reference": "octave",
+      "stdout": "0.9882624",
+      "target": {
+        "artifact": "let v_p = 0.8\nlet v_r = 0.2\nlet v_lost = (1.0 - v_p)\nlet v_miss = (((v_lost ^ 7.0) + ((7.0 * v_p) * (v_lost ^ 6.0))) + ((21.0 * (v_p ^ 2.0)) * (v_lost ^ 5.0)))\nlet v_decoded = (((1.0 - v_r) * (1.0 - v_miss)) + (v_r * (1.0 - (v_lost ^ 2.0))))\nv_decoded\n",
+        "command": "run"
+      }
+    },
+    "matlab/transfer.m": {
+      "control": "1054241/1084736",
+      "reference": "octave",
+      "stdout": "0.9718871688595193",
+      "target": {
+        "artifact": "let v_shared = (3000.0 / 1000000.0)\nlet v_required = ((((0.99 * 78125.0) / (1.0 - v_shared)) - 71232.0) / 6528.0)\nv_required\n",
+        "command": "run"
+      }
+    },
+    "octave/ceiling.m": {
+      "control": "111/736",
+      "reference": "octave",
+      "stdout": "0.1508152173913042",
+      "target": {
+        "artifact": "let v_p = 0.8\nlet v_independent = (77760.0 / 78125.0)\nlet v_burst = (1.0 - ((1.0 - v_p) ^ 2.0))\nlet v_limit = ((v_independent - 0.99) / (v_independent - v_burst))\nv_limit\n",
+        "command": "run"
+      }
+    },
+    "octave/energy.m": {
+      "control": "68125/31104",
+      "reference": "octave",
+      "stdout": "2.1902327674897117",
+      "target": {
+        "artifact": "let v_wake = 0.32\nlet v_tx = sum([0.51, 0.63, 0.72])\nlet v_cost = ((v_wake + v_tx) / 0.995328)\nv_cost\n",
+        "command": "run"
+      }
+    },
+    "r/offset.R": {
+      "control": "[0.1875, 0.625, 0.625]",
+      "reference": "r",
+      "stdout": "{\"coefficients\":[0.18750000000000067,0.625,0.6249999999999998],\"columns\":[\"(Intercept)\",\"frames\",\"cold\"],\"condition\":8.500667546870192,\"critical\":2.570581835636279,\"df\":5,\"factors\":{},\"fitted\":[0.8125000000000007,1.4375000000000007,2.062500000000001,2.687500000000001,1.4375000000000004,2.0625000000000004,2.687500000000001,3.312500000000001],\"formula\":\"draw ~ frames + cold\",\"level\":0.95,\"omitted_rows\":[],\"predictions\":[{\"confidence\":[0.4993133437693968,1.1256866562306045],\"mean\":0.8125000000000007,\"prediction\":[0.2606100883607947,1.3643899116392066],\"se\":0.12183492931011196},{\"confidence\":[1.1992006859949838,1.6757993140050176],\"mean\":1.4375000000000007,\"prediction\":[0.9243887489213619,1.9506112510786395],\"se\":0.0927024810886957},{\"confidence\":[1.824200685994984,2.300799314005018],\"mean\":2.062500000000001,\"prediction\":[1.5493887489213622,2.5756112510786395],\"se\":0.09270248108869575},{\"confidence\":[2.374313343769397,3.000686656230605],\"mean\":2.687500000000001,\"prediction\":[2.135610088360795,3.239389911639207],\"se\":0.12183492931011201},{\"confidence\":[1.1243133437693966,1.7506866562306043],\"mean\":1.4375000000000004,\"prediction\":[0.8856100883607945,1.9893899116392064],\"se\":0.12183492931011192},{\"confidence\":[1.8242006859949838,2.300799314005017],\"mean\":2.0625000000000004,\"prediction\":[1.5493887489213618,2.575611251078639],\"se\":0.09270248108869568},{\"confidence\":[2.4492006859949838,2.925799314005018],\"mean\":2.687500000000001,\"prediction\":[2.1743887489213622,3.2006112510786395],\"se\":0.09270248108869575},{\"confidence\":[2.999313343769397,3.625686656230605],\"mean\":3.312500000000001,\"prediction\":[2.760610088360795,3.864389911639207],\"se\":0.12183492931011206}],\"residuals\":[0.18749999999999933,0.062499999999999334,-0.06250000000000089,-0.1875000000000009,-0.18750000000000044,-0.06250000000000044,0.06249999999999911,0.1874999999999991],\"schema\":\"jmax.lm.v1\",\"sigma\":0.17677669529663678,\"standard_errors\":[0.1653594569415368,0.055901699437494734,0.12499999999999992],\"used_rows\":[1,2,3,4,5,6,7,8]}",
+      "target": {
+        "artifact": "{\"data\":{\"cold\":[0,0,0,0,1,1,1,1],\"draw\":[1.0,1.5,2.0,2.5,1.25,2.0,2.75,3.5],\"frames\":[1,2,3,4,1,2,3,4]},\"formula\":\"draw ~ frames + cold\"}\n",
+        "command": "lm"
+      }
+    },
+    "r/slope.R": {
+      "control": "[0.5, 0.5, 0, 0.25]",
+      "reference": "r",
+      "stdout": "{\"coefficients\":[0.5000000000000003,0.5,-4.718447854656915e-16,0.24999999999999992],\"columns\":[\"(Intercept)\",\"frames\",\"cold\",\"frames:cold\"],\"condition\":19.553414455606326,\"critical\":2.7764451051977517,\"df\":4,\"factors\":{},\"fitted\":[1.0000000000000004,1.5000000000000004,2.0000000000000004,2.5000000000000004,1.25,1.9999999999999998,2.75,3.4999999999999996],\"formula\":\"draw ~ frames * cold\",\"level\":0.95,\"omitted_rows\":[],\"predictions\":[{\"confidence\":[0.9999999999999992,1.0000000000000016],\"mean\":1.0000000000000004,\"prediction\":[0.9999999999999986,1.0000000000000022],\"se\":4.256659361141679e-16},{\"confidence\":[1.4999999999999998,1.500000000000001],\"mean\":1.5000000000000004,\"prediction\":[1.499999999999999,1.500000000000002],\"se\":2.786637675724875e-16},{\"confidence\":[1.9999999999999998,2.0000000000000013],\"mean\":2.0000000000000004,\"prediction\":[1.999999999999999,2.000000000000002],\"se\":2.7866376757248763e-16},{\"confidence\":[2.499999999999999,2.5000000000000018],\"mean\":2.5000000000000004,\"prediction\":[2.4999999999999987,2.500000000000002],\"se\":4.256659361141682e-16},{\"confidence\":[1.249999999999999,1.250000000000001],\"mean\":1.25,\"prediction\":[1.2499999999999982,1.2500000000000018],\"se\":4.256659361141685e-16},{\"confidence\":[1.9999999999999991,2.0000000000000004],\"mean\":1.9999999999999998,\"prediction\":[1.9999999999999982,2.0000000000000013],\"se\":2.7866376757248773e-16},{\"confidence\":[2.749999999999999,2.750000000000001],\"mean\":2.75,\"prediction\":[2.7499999999999982,2.7500000000000018],\"se\":2.786637675724875e-16},{\"confidence\":[3.4999999999999982,3.500000000000001],\"mean\":3.4999999999999996,\"prediction\":[3.499999999999998,3.5000000000000013],\"se\":4.2566593611416818e-16}],\"residuals\":[-4.440892098500626e-16,-4.440892098500626e-16,-4.440892098500626e-16,-4.440892098500626e-16,0.0,2.220446049250313e-16,0.0,4.440892098500626e-16],\"schema\":\"jmax.lm.v1\",\"sigma\":5.087681048627601e-16,\"standard_errors\":[6.23111127158283e-16,2.275280134513744e-16,8.812122068928313e-16,3.21773202442742e-16],\"used_rows\":[1,2,3,4,5,6,7,8]}",
+      "target": {
+        "artifact": "{\"data\":{\"cold\":[0,0,0,0,1,1,1,1],\"draw\":[1.0,1.5,2.0,2.5,1.25,2.0,2.75,3.5],\"frames\":[1,2,3,4,1,2,3,4]},\"formula\":\"draw ~ frames * cold\"}\n",
+        "command": "lm"
+      }
+    },
+    "wolfram/mixture.wl": {
+      "control": "15276/15625",
+      "reference": "arithmetic only",
+      "stdout": "0.977664",
+      "target": {
+        "artifact": "mean([0.995328, (1.0 - ((1.0 - 0.8) ^ 2.0))])\n",
+        "command": "run"
+      }
+    },
+    "wolfram/rms.wl": {
+      "control": "0.007615773105863909",
+      "reference": "arithmetic only",
+      "stdout": "0.007615773105863915",
+      "target": {
+        "artifact": "sqrt(mean([((0.98 - 0.99) ^ 2.0), ((0.994 - 0.99) ^ 2.0)]))\n",
+        "command": "run"
+      }
+    }
+  },
+  "jmax_sha256": "592e46f0a17dc949582e31745781bbd6789ac7c7c63ab05dd4189424acb3dd01",
+  "machine": "arm64",
+  "os": "Darwin",
+  "python": "3.15.3",
+  "rejected": {
+    "julia/external": {
+      "dialect": "julia",
+      "format": "jmax-migrate/1",
+      "unsupported": [
+        {
+          "byte_column": 1,
+          "file": "Project.toml",
+          "line": 2,
+          "reason": "only a named, dependency-free Julia project is supported"
+        },
+        {
+          "byte_column": 7,
+          "file": "main.jl",
+          "line": 1,
+          "reason": "expected '='"
+        }
+      ]
+    },
+    "matlab/reject.m": {
+      "dialect": "matlab",
+      "format": "jmax-migrate/1",
+      "unsupported": [
+        {
+          "byte_column": 8,
+          "file": "reject.m",
+          "line": 1,
+          "reason": "expected a simple identifier"
+        },
+        {
+          "byte_column": 9,
+          "file": "reject.m",
+          "line": 2,
+          "reason": "unsupported call eig"
+        }
+      ]
+    },
+    "octave/reject.m": {
+      "dialect": "octave",
+      "format": "jmax-migrate/1",
+      "unsupported": [
+        {
+          "byte_column": 6,
+          "file": "reject.m",
+          "line": 1,
+          "reason": "unsupported operator, index, or extra statement"
+        },
+        {
+          "byte_column": 5,
+          "file": "reject.m",
+          "line": 2,
+          "reason": "unsupported call fft"
+        }
+      ]
+    },
+    "r/reject.R": {
+      "dialect": "r",
+      "format": "jmax-migrate/1",
+      "unsupported": [
+        {
+          "byte_column": 8,
+          "file": "reject.R",
+          "line": 1,
+          "reason": "expected a data column, found log"
+        }
+      ]
+    },
+    "wolfram/reject.wl": {
+      "dialect": "wolfram",
+      "format": "jmax-migrate/1",
+      "unsupported": [
+        {
+          "byte_column": 1,
+          "file": "reject.wl",
+          "line": 1,
+          "reason": "unsupported call Piecewise"
+        }
+      ]
+    }
+  },
+  "runtime": "jmax 0.1.33",
+  "tolerance": 1e-11,
+  "tool_sha256": "b8fd76150ec4bafe1e08ec127a47513043be62f3f14f7e149177cd0deb6c2fe6"
+}

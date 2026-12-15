@@ -1154,7 +1154,7 @@ def history(base, current, partial=()):
         timeline.append((version, rows, ""))
     previous_version = timeline[-1][0]
     for version, rows, tested in partial:
-        if version.startswith(("batch-", "certify-")):
+        if version.startswith(("batch-", "certify-", "migrate-")):
             timeline.append((version, rows, " · Rust companion"))
             continue
         if version.startswith("notebook-history-"):
@@ -1178,7 +1178,7 @@ def history(base, current, partial=()):
                     suffix = f" · [{tag}]({REPO}/releases/tag/{tag})"
         gains = "Baseline" if prior is None else links(ids - prior)
         losses = "—" if prior is None else links(prior - ids)
-        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith(("studio-", "batch-", "certify-", "notebook-history-"))
+        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith(("studio-", "batch-", "certify-", "migrate-", "notebook-history-"))
                 else f"{REPO}/releases/tag/v{version}")
         output.append(f"| [{version}]({link}){suffix} | {a}/{b} | {percent} | {gains} | {losses} |")
         prior = ids
@@ -1188,6 +1188,7 @@ def history(base, current, partial=()):
 def render(base=BASE):
     plan, meta, baseline = score(base)
     rows = [r.copy() for r in baseline]
+    import migration_evidence as migration
     import history_evidence as notebook_log
     import debugger_evidence as debugger
     study_labels = {}
@@ -1391,13 +1392,23 @@ def render(base=BASE):
                    evidence=" ".join(f"{root}/{name}" for name in notebook_log.LABELS))
         origins["L05"] = notebook_log.ID
         partial.append((notebook_log.ID, [r.copy() for r in rows], 1))
+        record = migration.check(base, load, digest)
+        date = max(date, record["tested"])
+        root = f"{REPO}/blob/main/conformance/evidence/{migration.ID}"
+        row = next(r for r in rows if r["id"] == "S05")
+        require(row["state"] == "open", "Conflicting migration evidence")
+        row.update(credit=1, completion="100%", state="verified",
+                   note="Rust importer with JMax 0.1.33 on Linux and Apple silicon. Eleven conversions and five rejections. MATLAB inputs checked in Octave and Wolfram expressions against arithmetic controls. Native MATLAB and Mathematica parity remains open.",
+                   evidence=" ".join(f"{root}/{name}" for name in migration.LABELS))
+        origins["S05"] = migration.ID
+        partial.append((migration.ID, [r.copy() for r in rows], 1))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
         latest = formatting.VERSION
         fresh = sum(v == latest for v in origins.values())
         studio = sum(v.startswith("studio-") for v in origins.values())
-        companions = sum(v.startswith(("batch-", "certify-")) for v in origins.values())
+        companions = sum(v.startswith(("batch-", "certify-", "migrate-")) for v in origins.values())
         notebooks = sum(v.startswith("notebook-history-") for v in origins.values())
         older = tally(rows)[0] - fresh - studio - companions - notebooks
         coverage = (f'{fresh} workflow passed on {latest}. '
@@ -1423,6 +1434,7 @@ def render(base=BASE):
         *history(base, (meta["version"], baseline), partial), "",
         "[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · "
         "[Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · "
+        "[Migrate a study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) · "
         "[Restore a shared notebook](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history) · "
         "[Debug a radio budget](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger) · "
         "[Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · "
@@ -1456,6 +1468,8 @@ def render(base=BASE):
 
     def proof_link(url):
         file = url.rsplit("/", 1)[-1].split("#", 1)[0]
+        if f"/{migration.ID}/" in url:
+            return f"[{migration.LABELS[file]}]({url})"
         if f"/{notebook_log.ID}/" in url:
             return f"[{notebook_log.LABELS[file]}]({url})"
         if f"/{debugger.ID}/" in url:

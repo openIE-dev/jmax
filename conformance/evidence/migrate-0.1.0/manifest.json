@@ -1,0 +1,45 @@
+{
+  "criteria": [
+    "S05"
+  ],
+  "evidence": {
+    "linux.json": "efcb5109cc469308cda657478b552bd5009d1b2800934b5c8ac4b5d783bfea4f",
+    "mac.json": "fe48a72a6c70181282725f544b6c5e6cfb9159f0288936ed77032a0fc9b63857",
+    "references.json": "3c3d05050f02c5588fd1022bb9cbaf4e06a177d7a08966cc4f7c068fcae6aca4"
+  },
+  "example": {
+    "Cargo.lock": "9930f3dc1d38292fd93a3f944b87d365c2aa14e7566158abeec161dc7d1aeb06",
+    "Cargo.toml": "734a0f89388cf6d969bd02544b34b0f208f241ab4c67b60cd70ddd9ae29119d7",
+    "README.md": "878fe87a6659db5eb99c2732a90902756fc3830197cc993c71793e7cde0cc4bc",
+    "cases/julia/deadline/Project.toml": "0e82ba65298fb2fe87b5c2ef3f0754a341d5ffa5eeed67c8f18c8820dd59fdc8",
+    "cases/julia/deadline/main.jl": "040b61336e251dbded140e2f1e079bbc19783ef05958fbca60a9fe67f89087bf",
+    "cases/julia/external/Project.toml": "a9fe4d7aa82c97cade4895d68676a818c6274985da028065652d9836ac76a892",
+    "cases/julia/external/main.jl": "496fc8d6a8c00b038721b9310a40940cd7075c5093d2d8da34666242c4f38121",
+    "cases/julia/reserve/Project.toml": "93c00417372871a4fa5dbbffcc32748c9850f17ba1b05aa142186317ace63231",
+    "cases/julia/reserve/main.jl": "31ff669d02fbccbd8ab96952ca9967c0d8d6612468becf29e733534d98131c02",
+    "cases/matlab/recover.m": "842294610aee5028e62a3d15b3cb7ad2338321684562f17dedcd6a6d566efb81",
+    "cases/matlab/regime.m": "e830c8db58aabdd16d7920e1f80d4937ecbac1034bb4319a7b049fabb7857b5b",
+    "cases/matlab/reject.m": "87f4c8855e80f83c3f815c462fbd09a62acfa117fa655b14455291a20be1ba3e",
+    "cases/matlab/transfer.m": "3b40a834e27fb62cdacbd9e064d1980ad9aa4c5b1793335a6ef4917c4d36fd95",
+    "cases/octave/ceiling.m": "92634b6130a128a89f8ecb5e32e1f419d20f5eda41ddf9b579445ee86c4fb4ed",
+    "cases/octave/energy.m": "48eed4117b44c3bcae5b640802eaf47ca06984b6357e57a9d04ae8faf68d276f",
+    "cases/octave/reject.m": "94173fe96512d8216c70c007f5e43a529325d00746c985adccb8bde2ecead709",
+    "cases/r/data.json": "6a9386bfbe2e72b13074d7e7d35227392ba503899d0a3b1ab66733092219b0de",
+    "cases/r/offset.R": "e12dbd2876a8ccfc56332036996fc97ed73a0e91d31c6b2d4db332b57a68aacc",
+    "cases/r/reject.R": "57a9a74b4d2761364eae38da6183d1be0b8e93160e4bcb478663e3f39dbbbc79",
+    "cases/r/slope.R": "745cc1f1ad224a90c4593f8ab2c38038bb42d6827ce51f0f3bdb42a092f63538",
+    "cases/wolfram/mixture.wl": "e1dfa12b83be17c830d6e517f1e79ab75e7a9e19e97c96951dfe153f106334f3",
+    "cases/wolfram/reject.wl": "5731784e517cd7d40d9ee84c7f9cdcca59aaff224d29718267f6b0b313f9579c",
+    "cases/wolfram/rms.wl": "5cc53eecd7deaf3bc8aa3c5ab1d76b674f5c0e405424c445002158cabfa955bd",
+    "reference.R": "ef3e97c8528f4b7f4a6721fe019f447d00a6903abd9abc8a728d56f4db02e21f",
+    "references.py": "27eee37b8f8f8c63b96eea90946f52000dbc46178b72f60d3cf4f401e4e71daa",
+    "refs.json": "3c3d05050f02c5588fd1022bb9cbaf4e06a177d7a08966cc4f7c068fcae6aca4",
+    "replay.py": "c109f099a5adce30afbefbf415a5bf5c3d9002a242a8cc489eb7c75a06d47474",
+    "src/main.rs": "4b1b83443913e410419bcc0d4fc35a6403febe5735ea2adb73e3fd80fc09e4fd"
+  },
+  "rust": {
+    "fw1": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "macpeer": "rustc 1.100.0 (0ef1bc386 2026-11-09)"
+  },
+  "tested": "2026-12-15"
+}
