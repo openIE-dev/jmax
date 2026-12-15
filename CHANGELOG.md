@@ -2,6 +2,23 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.11](https://github.com/openIE-dev/jmax/releases/tag/v0.1.11), 2026-12-14
+
+JMax now reads real and complex matrices from JSON. Save the following as `fit.json` and run `jmax linalg fit.json`.
+
+```json
+{"op":"lstsq","a":[[1,[0,1]]],"b":[[2]]}
+```
+
+The equation has many solutions. The minimum-norm solution is 1 and −i. The output includes the numerical rank, singular values, cutoff and one residual norm per right-hand side. Use `eigh` for Hermitian eigenpairs or `qr` for column-pivoted QR. These operations are available through the native CLI and Rust API.
+
+- Recheck older `rrqr` results for very small and very large inputs. Squaring entries could lose the pivot order and report the wrong rank. Invalid files and tolerance values now return a failure status.
+- A stalled Lean process could leave `reason --lean` waiting indefinitely. The CLI now returns an unverified result on timeout. Exit 2 also indicates a missing verifier. An explicit counterexample returns exit 1.
+
+[Examples and checks](https://openie-dev.github.io/jmax/reference/parity.html) · [Acceptance dashboard](https://openie-dev.github.io/jmax/reference/dashboard.html) · [Reproduce the comparisons](https://github.com/openIE-dev/jmax/tree/v0.1.11/examples/conformance)
+
+The macOS binaries and installer are Developer ID signed. Apple notarization remains unconfirmed. The Intel build was cross-compiled. Windows downloads are unsigned. Linux requires glibc 2.39 or newer. Verify SHA256SUMS before installation.
+
 ## [0.1.10](https://github.com/openIE-dev/jmax/releases/tag/v0.1.10), 2026-12-14
 
 **Recompute studies that used rank, singular values or a pseudoinverse on earlier releases.** In 0.1.9 the evaluator could give rank 2 for two proportional rows and return an all-zero pseudoinverse for a small, wide matrix. A script could also return the wrong singular values for small inputs.
