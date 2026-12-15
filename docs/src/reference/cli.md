@@ -4,6 +4,22 @@
 
 Use `jmax --help` to list commands and `jmax <command> --help` for their options.
 
+## Native MCP preview
+
+The [transport replay and binary hashes](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/mcp-limits-v1)
+identify the updated Linux and Apple silicon builds. Run `jmax mcp` for
+newline-delimited JSON-RPC over standard input and output. The original
+0.1.33 installers predate these limits.
+
+A request may contain up to 1 MiB before the line feed. The server
+discards any excess through the end of that record and returns −32001.
+Malformed JSON or UTF-8 returns −32700. Each direct tool process has
+120 seconds and 2 MiB each for standard output and standard error.
+The encoded response limit is 8 MiB. Larger replies return −32002.
+A request without an ID cannot launch a tool. Use a dedicated working
+environment with trusted inputs. The process retains the permissions of
+the user who launched it.
+
 ## Format a source file
 
 In [Studio](https://charlot-lang.dev/studio/), open a JMax file and choose **Format** or press **Alt + Shift + F**. On macOS, Alt is Option. Undo restores all spacing in one step. Formatting does not execute a script. If the parser reports an error, fix it in the original source and try again.

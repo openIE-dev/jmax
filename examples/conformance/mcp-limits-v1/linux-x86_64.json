@@ -1,0 +1,12 @@
+{
+  "accepted_bytes": 1048576,
+  "executable": "4ca96b68691d26824277ae7bd2a8321e67d7bcae240759fc854b706d398f223f",
+  "final_ping": true,
+  "oversize_error": -32001,
+  "polynomial_result": 117,
+  "records": 10,
+  "rejected_constant": true,
+  "replies": 7,
+  "tools": 92,
+  "utf8_error": -32700
+}
