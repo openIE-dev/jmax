@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JMax architecture</title>
+  <style>
+    * { box-sizing:border-box }
+    body { margin:0;background:#f4f8fa;color:#102941;font-family:system-ui,sans-serif }
+    main { width:min(1050px,94%); margin:5vh auto }
+    .eyebrow { text-transform:uppercase;color:#00677d;font:700 13px monospace;letter-spacing:.16em }
+    h1 { font:600 clamp(24px,4vw,40px) system-ui;letter-spacing:-.035em;margin:12px 0 }
+    svg { width:100%;height:auto;display:block }
+    .layer { font:600 18px system-ui;fill:#102941 }
+    .detail { font:15px system-ui;fill:#344e61 }
+    .tag { font:600 15px monospace;fill:#00677d }
+    .focus text { fill:#fff }
+    .focus .tag { fill:#ffc765 }
+    p {max-width:76ch;line-height:1.6}
+    ol {display:none}
+    @media(max-width:760px){svg{display:none}ol{display:block;padding-left:24px}li{margin:15px 0;line-height:1.5}}
+    @media print {svg{display:block}ol{display:none}}
+  </style>
+</head>
+<body><main class="frame">
+  <p class="eyebrow">JMax &nbsp; / &nbsp; Target architecture</p>
+  <h1>From measurements to engineering decisions</h1>
+  <p>Read from the base up. Each layer depends on the contracts below it. Execution and verification connect the same study to a native binary and a browser session.</p>
+  <svg viewBox="0 0 1000 442" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+    <title id="architecture-title">JMax scientific computing architecture</title>
+    <desc id="architecture-desc">Validated measurements support verified execution, the language, libraries, the workbench and engineering applications.</desc>
+    <path d="M32 386 V51 M25 59 L32 51 L39 59" stroke="#00677d" stroke-width="2" fill="none"/>
+    <g class="band">
+      <rect x="62" y="12" width="914" height="68" fill="#ffffff" stroke="#acc5ce"/>
+      <text x="88" y="52" class="tag">L6</text>
+      <text x="152" y="52" class="layer">ThermoEdge applications</text>
+      <text x="477" y="52" class="detail">Energy systems, wireless links and delivery plans</text>
+    </g>
+    <g class="band">
+      <rect x="62" y="82" width="914" height="68" fill="#e6f1f5" stroke="#acc5ce"/>
+      <text x="88" y="122" class="tag">L5</text>
+      <text x="152" y="122" class="layer">Scientific workbench</text>
+      <text x="477" y="122" class="detail">Studio, notebooks, figures and executable reports</text>
+    </g>
+    <g class="band">
+      <rect x="62" y="152" width="914" height="68" fill="#ffffff" stroke="#acc5ce"/>
+      <text x="88" y="192" class="tag">L4</text>
+      <text x="152" y="192" class="layer">Domain libraries</text>
+      <text x="477" y="192" class="detail">Statistics, simulation, signal processing and symbolic math</text>
+    </g>
+    <g class="band">
+      <rect x="62" y="222" width="914" height="68" fill="#e6f1f5" stroke="#acc5ce"/>
+      <text x="88" y="262" class="tag">L3</text>
+      <text x="152" y="262" class="layer">Language and packages</text>
+      <text x="477" y="262" class="detail">Arrays, types, dispatch and reproducible environments</text>
+    </g>
+    <g class="focus">
+      <rect x="62" y="292" width="914" height="68" fill="#102941" stroke="#acc5ce"/>
+      <text x="88" y="332" class="tag">L2</text>
+      <text x="152" y="332" class="layer">Execution and verification</text>
+      <text x="477" y="332" class="detail">Rust kernels, flowG graphs and Lean proof checks</text>
+    </g>
+    <g class="band">
+      <rect x="62" y="362" width="914" height="68" fill="#e6f1f5" stroke="#acc5ce"/>
+      <text x="88" y="402" class="tag">L1</text>
+      <text x="152" y="402" class="layer">Data and measurements</text>
+      <text x="477" y="402" class="detail">Units, uncertainty, provenance and instrument files</text>
+    </g>
+  </svg>
+  <ol reversed><li><strong>ThermoEdge applications</strong><br>Energy systems, wireless links and delivery plans</li><li><strong>Scientific workbench</strong><br>Studio, notebooks, figures and executable reports</li><li><strong>Domain libraries</strong><br>Statistics, simulation, signal processing and symbolic math</li><li><strong>Language and packages</strong><br>Arrays, types, dispatch and reproducible environments</li><li><strong>Execution and verification</strong><br>Rust kernels, flowG graphs and Lean proof checks</li><li><strong>Data and measurements</strong><br>Units, uncertainty, provenance and instrument files</li></ol>
+  <p>Each exported study should retain its inputs, units, assumptions, environment and uncertainty. Measured values, simulations, symbolic results and checked proofs must stay distinguishable.</p>
+</main></body></html>
