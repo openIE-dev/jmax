@@ -1,0 +1,623 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>The jmax command line - JMax</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="JMax — math-native programming language. 2,502 scientific computing functions on the flowG substrate.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-2459343d.css">
+        <link rel="stylesheet" href="../css/chrome-ae938929.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-a699d57e.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-a41ae0dc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">JMax</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/openIE-dev/jmax" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/openIE-dev/jmax/edit/main/docs/src/reference/cli.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <span class=fa-svg id="git-edit-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M421.7 220.3l-11.3 11.3-22.6 22.6-205 205c-6.6 6.6-14.8 11.5-23.8 14.1L30.8 511c-8.4 2.5-17.5 .2-23.7-6.1S-1.5 489.7 1 481.2L38.7 353.1c2.6-9 7.5-17.2 14.1-23.8l205-205 22.6-22.6 11.3-11.3 33.9 33.9 62.1 62.1 33.9 33.9zM96 353.9l-9.3 9.3c-.9 .9-1.6 2.1-2 3.4l-25.3 86 86-25.3c1.3-.4 2.5-1.1 3.4-2l9.3-9.3H112c-8.8 0-16-7.2-16-16V353.9zM453.3 19.3l39.4 39.4c25 25 25 65.5 0 90.5l-14.5 14.5-22.6 22.6-11.3 11.3-33.9-33.9-62.1-62.1L314.3 67.7l11.3-11.3 22.6-22.6 14.5-14.5c25-25 65.5-25 90.5 0z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="the-jmax-command-line"><a class="header" href="#the-jmax-command-line">The <code>jmax</code> command line</a></h1>
+<p>Use <code>jmax --help</code> to list commands and <code>jmax &lt;command&gt; --help</code> for their options.</p>
+<h2 id="studio-and-notebooks"><a class="header" href="#studio-and-notebooks">Studio and notebooks</a></h2>
+<p>Export a notebook from the <a href="https://charlot-lang.dev/notebook/">browser editor</a> and save it as <code>study.jmnb</code>. A Studio sweep project (<code>.jmx</code>) opens in <a href="https://charlot-lang.dev/studio/">Studio</a>. Choose a notebook export for the native runner.</p>
+<pre><code class="language-sh">jmax notebook study.jmnb --json
+jmax notebook study.jmnb --fresh --json
+jmax reason "(x + 1)^2 == x^2 + 2*x + 1"
+</code></pre>
+<p>The first command prints one JSON report per executed cell. The second disables reuse of earlier values during evaluation. The last command produces a symbolic reasoning packet. Add <code>--lean</code> to request a separate check using a locally installed Lean 4 executable. A symbolic simplification alone does not verify a proof.</p>
+<p>Use <code>jmax session</code> for a persistent workspace. To import a two-port Touchstone file and replay it, run</p>
+<pre><code class="language-sh">jmax touchstone filter.s2p --notebook &gt; filter.jmnb
+jmax notebook filter.jmnb --json
+</code></pre>
+<h2 id="command-reference"><a class="header" href="#command-reference">Command reference</a></h2>
+<h3 id="evaluate--run"><a class="header" href="#evaluate--run">Evaluate &amp; run</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmax run</code></td><td>Run a JMax source file</td></tr>
+<tr><td><code>jmax eval</code></td><td>Evaluate a single expression</td></tr>
+<tr><td><code>jmax plot</code></td><td>Run a file and export plots to SVG Plot expression(s) over [from, to] (with –from/–to), or render the plot statements in a source file</td></tr>
+<tr><td><code>jmax export</code></td><td>Export data/plots to various formats</td></tr>
+<tr><td><code>jmax emit</code></td><td>Emit the compiled flowG graph to a target IR (onnx</td></tr>
+<tr><td><code>jmax ingest</code></td><td>Ingest a foreign model format into a flowG ProgramGraph JSON (gguf</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="symbolic--verify"><a class="header" href="#symbolic--verify">Symbolic &amp; verify</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmax verify</code></td><td>Verify a symbolic identity <code>lhs == rhs</code> (CAS self-check + Lean proof)</td></tr>
+<tr><td><code>jmax dsolve</code></td><td>Solve an ODE symbolically: y’ = <code>&lt;expr&gt;</code> (first order), or a y’‘+b y’+c y=0</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="calculus--autodiff"><a class="header" href="#calculus--autodiff">Calculus &amp; autodiff</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmax grad</code></td><td>Gradient of an expression at a point, by reverse-mode autodiff. Point values bind to the variables in alphabetical order</td></tr>
+<tr><td><code>jmax hessian</code></td><td>Hessian of an expression at a point, via second-order AD</td></tr>
+<tr><td><code>jmax quad</code></td><td>Numerically integrate <code>&lt;expr&gt;</code>(var) over [from, to] (adaptive Gauss-Kronrod)</td></tr>
+<tr><td><code>jmax quad2</code></td><td>Double integral ∫∫ f(x,y) over a rectangle, by tensored adaptive Gauss-Kronrod (SciPy dblquad)</td></tr>
+<tr><td><code>jmax quad3</code></td><td>Triple integral ∫∫∫ f(x,y,z) over a box, by tensored adaptive Gauss-Kronrod (SciPy tplquad)</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="roots--nonlinear-systems"><a class="header" href="#roots--nonlinear-systems">Roots &amp; nonlinear systems</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmax root</code></td><td>Find a root of a single-variable expression near x0 (Newton + AD)</td></tr>
+<tr><td><code>jmax fsolve</code></td><td>Solve a general nonlinear system (each eqn = 0, ‘;’-separated) by damped Newton — SciPy’s fsolve. Handles sin/exp/etc; needs a square system</td></tr>
+<tr><td><code>jmax solve-system</code></td><td>Solve a polynomial system (each eqn = 0, ‘;’-separated) via Gröbner bases</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="optimization"><a class="header" href="#optimization">Optimization</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmax minimize</code></td><td>Minimize an expression from a starting point (gradient descent + AD). Start values bind to the variables in alphabetical order</td></tr>
+<tr><td><code>jmax lsq</code></td><td>Nonlinear least squares: minimize ½Σrᵢ² over arbitrary residual expressions (‘;’-separated) — SciPy least_squares / MATLAB lsqnonlin. Handles overdetermined systems</td></tr>
+<tr><td><code>jmax fit</code></td><td>Fit a model to (x, y) data by Levenberg-Marquardt (Jacobian via AD)</td></tr>
+<tr><td><code>jmax lp</code></td><td>Solve a linear program: maximize cᵀx s.t. Ax ≤ b, x ≥ 0. File: first row = objective c; each later row = “a₁ … aₙ b”</td></tr>
+<tr><td><code>jmax qp</code></td><td>Solve a QP: min ½xᵀGx + aᵀx s.t. Cx = d (or Cx ≤ d with –ineq). File has <code>G</code>/<code>a</code>/<code>C</code>/<code>d</code> section headers, each followed by number rows</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="odes-bvps-sdes"><a class="header" href="#odes-bvps-sdes">ODEs, BVPs, SDEs</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmax ode</code></td><td>Integrate dy/dt = <code>&lt;expr&gt;</code>(t, y) from t0 to tf (RK45, or –stiff)</td></tr>
+<tr><td><code>jmax bvp</code></td><td>Solve a two-point boundary value problem y’’=f(x,y,yp) with y(a),y(b) fixed, by shooting (RK45+Newton) — MATLAB bvp4c / SciPy solve_bvp</td></tr>
+<tr><td><code>jmax sde</code></td><td>Integrate a stochastic ODE dX = drift dt + diffusion dW over many paths</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="linear-algebra--factorization--solve"><a class="header" href="#linear-algebra--factorization--solve">Linear algebra — factorization &amp; solve</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmax linsolve</code></td><td>Solve A·x = b. A from matrix file, b from vector file</td></tr>
+<tr><td><code>jmax lusolve</code></td><td>Solve A·x = b by SPARSE DIRECT factorization: LU, or LDLᵀ/Cholesky with –spd. Exact, unlike the iterative solvers</td></tr>
+<tr><td><code>jmax svd</code></td><td>Singular values of a matrix (file: rows of numbers)</td></tr>
+<tr><td><code>jmax det</code></td><td>Determinant of a square matrix (file: rows of numbers)</td></tr>
+<tr><td><code>jmax rank</code></td><td>Numerical rank of a matrix file (via SVD)</td></tr>
+<tr><td><code>jmax rrqr</code></td><td>Rank-revealing column-pivoted QR (Businger–Golub): numerical rank + the R diagonal + column permutation</td></tr>
+<tr><td><code>jmax pinv</code></td><td>Moore-Penrose pseudoinverse of a matrix file</td></tr>
+<tr><td><code>jmax expm</code></td><td>Matrix exponential e^(A·t) — the state-transition matrix of ẋ=Ax (scaling-and-squaring + Padé). NOT the entrywise exp</td></tr>
+<tr><td><code>jmax sqrtm</code></td><td>Principal matrix square root √A (X·X = A), by the Denman–Beavers iteration</td></tr>
+<tr><td><code>jmax logm</code></td><td>Principal matrix logarithm log A (the inverse of expm), by inverse scaling-and-squaring</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="linear-algebra--eigenvalues"><a class="header" href="#linear-algebra--eigenvalues">Linear algebra — eigenvalues</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmax eig</code></td><td>Eigenvalues of a symmetric matrix (file: rows of numbers)</td></tr>
+<tr><td><code>jmax eigvals</code></td><td>All eigenvalues (real + complex) of a GENERAL square matrix, by Hessenberg + Francis QR — LAPACK dgeev-class</td></tr>
+<tr><td><code>jmax eigs</code></td><td>Extreme eigenvalues of a large SYMMETRIC SPARSE matrix by Lanczos (matvec-only, no factorization) — SciPy eigsh / ARPACK</td></tr>
+<tr><td><code>jmax geneig</code></td><td>Symmetric-definite generalized eigenvalues K x = λ M x (modal analysis; K symmetric, M SPD)</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="matrices--tensors--factorization"><a class="header" href="#matrices--tensors--factorization">Matrices &amp; tensors — factorization</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmax nmf</code></td><td>Non-negative matrix factorization A ≈ W H, W,H ≥ 0 (interpretable parts; topic models / unmixing). scikit-learn NMF</td></tr>
+<tr><td><code>jmax lowrank</code></td><td>Best rank-k approximation of a matrix by truncated SVD (Eckart–Young); –report shows energy + compression</td></tr>
+<tr><td><code>jmax einsum</code></td><td>Einstein summation over matrix operands (NumPy einsum): matmul “ij,jk-&gt;ik”, trace “ii-&gt;”, transpose “ij-&gt;ji”, etc</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="interpolation--spectral"><a class="header" href="#interpolation--spectral">Interpolation &amp; spectral</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmax interp</code></td><td>Interpolate (x, y) samples (spline/linear/pchip/nearest) and plot the curve</td></tr>
+<tr><td><code>jmax cheb</code></td><td>Chebyshev spectral methods: approximate</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="signal-processing"><a class="header" href="#signal-processing">Signal processing</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmax fft</code></td><td>Magnitude spectrum (FFT) of a real signal read from a file</td></tr>
+<tr><td><code>jmax spectrogram</code></td><td>STFT spectrogram of a real signal: per-frame magnitude spectra</td></tr>
+<tr><td><code>jmax biquad</code></td><td>Apply a biquad IIR filter to a signal</td></tr>
+<tr><td><code>jmax wavelet</code></td><td>Discrete wavelet transform: multiresolution energy decomposition or wavelet denoising (SciPy pywt / MATLAB Wavelet Toolbox)</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="statistics--data"><a class="header" href="#statistics--data">Statistics &amp; data</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmax stats</code></td><td>Summary statistics of a data sample read from a file</td></tr>
+<tr><td><code>jmax sample</code></td><td>Sample from a distribution, e.g. <code>sample normal 0 1 -n 5 --seed 42</code></td></tr>
+<tr><td><code>jmax ttest</code></td><td>Welch two-sample t-test on two data files</td></tr>
+<tr><td><code>jmax wilcoxon</code></td><td>Wilcoxon signed-rank test on two paired data files</td></tr>
+<tr><td><code>jmax anova</code></td><td>One-way ANOVA across groups — one data file per group</td></tr>
+<tr><td><code>jmax friedman</code></td><td>Friedman test from a matrix file (rows = blocks, columns = treatments)</td></tr>
+<tr><td><code>jmax levene</code></td><td>Levene’s test for equality of variances — one data file per group</td></tr>
+<tr><td><code>jmax df</code></td><td>Inspect a CSV dataframe (shape, head, describe), or group-by aggregate</td></tr>
+<tr><td><code>jmax forecast</code></td><td>Time-series forecasting: fit AR / ARIMA / Holt-Winters and forecast ahead</td></tr>
+<tr><td><code>jmax kalman</code></td><td>Kalman filter + RTS smoother: 1-D constant-velocity position tracking from noisy measurements</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="simulation--fem--cfd-2-d--3-d"><a class="header" href="#simulation--fem--cfd-2-d--3-d">Simulation — FEM / CFD (2-D &amp; 3-D)</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmax heat</code></td><td>Steady-state heat conduction (FEM) on a rectangle; writes a field SVG. Fix edge temperatures with –left/–right/–top/–bottom (omit = insulated)</td></tr>
+<tr><td><code>jmax stress</code></td><td>2-D cantilever (linear elasticity, FEM): clamped left edge, load on the right edge. Reports tip deflection + peak von Mises; writes a stress SVG</td></tr>
+<tr><td><code>jmax modal</code></td><td>Modal analysis (FEM): natural frequencies + mode shape of a left-clamped plate. Prints the lowest frequencies; plots the chosen mode</td></tr>
+<tr><td><code>jmax transient</code></td><td>Transient heat (FEM): a hot square cooling with cold edges, integrated implicitly (Crank–Nicolson). Prints the cooling curve; plots the final field</td></tr>
+<tr><td><code>jmax inverse</code></td><td>Inverse design (differentiable FEM): recover a hidden conductivity inclusion from observed field data via adjoint-gradient descent</td></tr>
+<tr><td><code>jmax heat3d</code></td><td>3-D steady heat in a solid box (tetrahedral FEM): hot x=0 face, cold x=length face. Plots the boundary surface temperature (isometric)</td></tr>
+<tr><td><code>jmax stress3d</code></td><td>3-D cantilever (solid tetrahedral FEM): clamped x=0 face, downward load on the end face. Reports tip deflection + peak von Mises; plots surface</td></tr>
+<tr><td><code>jmax modal3d</code></td><td>3-D modal analysis (tetrahedral FEM): natural frequencies + mode shape of a left-clamped solid. Prints frequencies; plots the deformed mode</td></tr>
+<tr><td><code>jmax stokes</code></td><td>Incompressible Stokes flow: a lid-driven cavity (top wall slides). Plots the speed field with velocity arrows showing the recirculating vortex</td></tr>
+<tr><td><code>jmax unsteady</code></td><td>Transient (time-stepped) incompressible Navier–Stokes: a lid-driven cavity spinning up from rest. Prints a kinetic-energy history and plots the final velocity field</td></tr>
+<tr><td><code>jmax stokes3d</code></td><td>3-D incompressible Stokes flow in a box “pipe”: top face slides in +x, other walls no-slip. Plots the boundary-surface speed field (isometric)</td></tr>
+<tr><td><code>jmax inverse-design</code></td><td>Multiple-excitation inverse design (differentiable FEM): recover a hidden conductivity inclusion using several boundary excitation patterns at once. Plots true vs recovered conductivity</td></tr>
+<tr><td><code>jmax advect</code></td><td>Scalar advection–diffusion boundary layer: solved with SUPG vs plain Galerkin to show SUPG removes the high-Péclet oscillations. Writes the SUPG field SVG plus a <code>-galerkin</code> companion</td></tr>
+<tr><td><code>jmax thermo</code></td><td>Thermo-mechanical coupling (multiphysics): steady heat across a clamped plate, then the thermal stress from constrained expansion. von Mises plot</td></tr>
+<tr><td><code>jmax topopt</code></td><td>Topology optimization (SIMP + Optimality Criteria): find the stiffest material layout of a cantilever for a given volume budget. Renders the optimized density field</td></tr>
+<tr><td><code>jmax topopt3d</code></td><td>3-D topology optimization (SIMP + OC on tetrahedra): the stiffest solid layout of a cantilever for a volume budget. Renders the optimized solid</td></tr>
+<tr><td><code>jmax energy</code></td><td>Energy receipts for sparse-Poisson solves: a 3-D Laplacian scaling study printing exact FLOPs and estimated joules for each ILU(0)-CG solve</td></tr>
+<tr><td><code>jmax bench</code></td><td>Benchmark the sparse FEM solver: a 3-D Poisson scaling study reporting DOFs, CG iterations, wall time, and throughput (rayon-parallel SpMV)</td></tr>
+<tr><td><code>jmax lbm</code></td><td>Lattice-Boltzmann CFD (D2Q9 BGK): lid-driven cavity or Poiseuille channel</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="machine-learning-for-operators"><a class="header" href="#machine-learning-for-operators">Machine learning for operators</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmax fno</code></td><td>Fourier Neural Operator demo: learn an operator (deriv/integrate/smooth)</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="visualization"><a class="header" href="#visualization">Visualization</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmax chart</code></td><td>Render a publication-quality chart (SVG) from data. kind: line</td></tr>
+<tr><td><code>jmax project</code></td><td>Project an n-D data matrix down to 2-D (PCA or random) for plotting. Emits <code>x y</code> rows — pipe into <code>jmax chart scatter</code></td></tr>
+<tr><td><code>jmax splom</code></td><td>SPLOM-of-projections: emit an interactive bundle with one linked, brushable scatter panel per projection of the same n-D rows</td></tr>
+<tr><td><code>jmax animate</code></td><td>Animate a transition between two datasets (state-transition tween). Writes <code>frame_NNN.svg</code> you can encode to GIF/MP4, or <code>--interactive</code> for an auto-playing WebGPU bundle</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="units"><a class="header" href="#units">Units</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>jmax convert</code></td><td>Convert a value between units, e.g. <code>convert 60 km/hour m/s</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>The sections below give worked examples for the most common commands.</p>
+<h2 id="evaluate--run-1"><a class="header" href="#evaluate--run-1">Evaluate &amp; Run</a></h2>
+<h3 id="jmax-eval-expr"><a class="header" href="#jmax-eval-expr"><code>jmax eval "&lt;expr&gt;"</code></a></h3>
+<p>Evaluate an expression — scalars, matrices, vectors, symbolic, or composed numeric functions.</p>
+<pre><code class="language-text">jmax eval "[[1,2],[3,4]] * [5,6]"   → [17, 39]
+</code></pre>
+<h3 id="jmax-run-filejmax"><a class="header" href="#jmax-run-filejmax"><code>jmax run file.jmax</code></a></h3>
+<p>Run a JMax program and print its result.</p>
+<pre><code class="language-text">jmax run fit_model.jmax
+</code></pre>
+<h3 id="jmax-plot-filejmax"><a class="header" href="#jmax-plot-filejmax"><code>jmax plot file.jmax</code></a></h3>
+<p>Run a program and open its plots as SVG.</p>
+<pre><code class="language-text">jmax plot dashboard.jmax
+</code></pre>
+<h3 id="jmax-emit-target-file"><a class="header" href="#jmax-emit-target-file"><code>jmax emit &lt;target&gt; file</code></a></h3>
+<p>Lower a function to ONNX, StableHLO, WGSL, Triton, or MLIR-linalg.</p>
+<pre><code class="language-text">jmax emit wgsl kernel.jmax
+</code></pre>
+<h2 id="symbolic--verification"><a class="header" href="#symbolic--verification">Symbolic &amp; Verification</a></h2>
+<h3 id="jmax-eval-expandx12"><a class="header" href="#jmax-eval-expandx12"><code>jmax eval "expand((x+1)^2)"</code></a></h3>
+<p>Computer-algebra: expand, simplify, differentiate, integrate, solve — exact, canonical.</p>
+<pre><code class="language-text">→ 1 + x^2 + 2*x
+</code></pre>
+<h3 id="jmax-eval-integratex2-x"><a class="header" href="#jmax-eval-integratex2-x"><code>jmax eval "integrate(x^2, x)"</code></a></h3>
+<p>Rule-based symbolic integration; the inverse of differentiation.</p>
+<pre><code class="language-text">→ x^3/3
+</code></pre>
+<h3 id="jmax-eval-solvex2-1-x"><a class="header" href="#jmax-eval-solvex2-1-x"><code>jmax eval "solve(x^2-1, x)"</code></a></h3>
+<p>Solve polynomial equations exactly.</p>
+<pre><code class="language-text">→ x = 1, x = -1
+</code></pre>
+<h3 id="jmax-verify-lhs--rhs"><a class="header" href="#jmax-verify-lhs--rhs"><code>jmax verify "&lt;lhs&gt; == &lt;rhs&gt;"</code></a></h3>
+<p>Prove an identity two ways: a sound CAS self-check, and an emitted Lean 4 theorem.</p>
+<pre><code class="language-text">jmax verify "(x+1)^2 == x^2 + 2*x + 1"
+</code></pre>
+<h2 id="autodiff"><a class="header" href="#autodiff">Autodiff</a></h2>
+<h3 id="jmax-grad-f-point"><a class="header" href="#jmax-grad-f-point"><code>jmax grad "&lt;f&gt;" &lt;point...&gt;</code></a></h3>
+<p>Gradient by reverse-mode automatic differentiation of the computation graph.</p>
+<pre><code class="language-text">jmax grad "x^2*y + sin(x)" 1.3 0.7
+</code></pre>
+<h3 id="jmax-hessian-f-point"><a class="header" href="#jmax-hessian-f-point"><code>jmax hessian "&lt;f&gt;" &lt;point...&gt;</code></a></h3>
+<p>Full Hessian via second-order (forward-over-reverse) AD.</p>
+<pre><code class="language-text">jmax hessian "x^2*y + sin(x)" 1.3 0.7
+</code></pre>
+<h2 id="optimization-1"><a class="header" href="#optimization-1">Optimization</a></h2>
+<h3 id="jmax-minimize-f-x0"><a class="header" href="#jmax-minimize-f-x0"><code>jmax minimize "&lt;f&gt;" &lt;x0...&gt;</code></a></h3>
+<p>Unconstrained minimization (gradient descent; –newton for the AD-Hessian Newton method).</p>
+<pre><code class="language-text">jmax minimize "(1-x)^2 + 100*(y-x^2)^2" -1.2 1 --newton
+</code></pre>
+<h3 id="jmax-root-f-x0"><a class="header" href="#jmax-root-f-x0"><code>jmax root "&lt;f&gt;" &lt;x0&gt;</code></a></h3>
+<p>Find a root by Newton’s method (derivative via AD).</p>
+<pre><code class="language-text">jmax root "cos(x) - x" 0.5   → 0.7390851
+</code></pre>
+<h3 id="jmax-fit-model-datacsv"><a class="header" href="#jmax-fit-model-datacsv"><code>jmax fit "&lt;model&gt;" data.csv</code></a></h3>
+<p>Levenberg-Marquardt curve fitting; Jacobian from AD.</p>
+<pre><code class="language-text">jmax fit "a*exp(b*x)" data.csv --p0 1,0
+</code></pre>
+<h3 id="jmax-lp-file--jmax-qp-file---ineq"><a class="header" href="#jmax-lp-file--jmax-qp-file---ineq"><code>jmax lp file</code> · <code>jmax qp file [--ineq]</code></a></h3>
+<p>Linear programs (two-phase simplex) and quadratic programs (KKT / active-set).</p>
+<pre><code class="language-text">jmax lp problem.txt   → max cᵀx s.t. Ax ≤ b
+</code></pre>
+<h2 id="differential-equations"><a class="header" href="#differential-equations">Differential Equations</a></h2>
+<h3 id="jmax-ode-dydt-y0"><a class="header" href="#jmax-ode-dydt-y0"><code>jmax ode "&lt;dy/dt&gt;" y0</code></a></h3>
+<p>Integrate an ODE — adaptive Dormand-Prince RK45, or –stiff for an implicit solver with an AD Jacobian.</p>
+<pre><code class="language-text">jmax ode "1000*(cos(t) - y)" 2 --tf 1 --stiff
+</code></pre>
+<h2 id="linear-algebra"><a class="header" href="#linear-algebra">Linear Algebra</a></h2>
+<h3 id="jmax-eig-file--jmax-svd-file"><a class="header" href="#jmax-eig-file--jmax-svd-file"><code>jmax eig file</code> · <code>jmax svd file</code></a></h3>
+<p>Eigenvalues (symmetric, Jacobi) and singular values.</p>
+<pre><code class="language-text">jmax eig sym.txt   → 3, 1
+</code></pre>
+<h3 id="jmax-det-file--jmax-rank-file"><a class="header" href="#jmax-det-file--jmax-rank-file"><code>jmax det file</code> · <code>jmax rank file</code></a></h3>
+<p>Determinant (LU) and numerical rank (SVD).</p>
+<pre><code class="language-text">jmax det m.txt   → 10
+</code></pre>
+<h3 id="jmax-linsolve-a-b--jmax-pinv-file"><a class="header" href="#jmax-linsolve-a-b--jmax-pinv-file"><code>jmax linsolve A b</code> · <code>jmax pinv file</code></a></h3>
+<p>Solve A·x = b, and the Moore-Penrose pseudoinverse.</p>
+<pre><code class="language-text">jmax linsolve A.txt b.txt   → x
+</code></pre>
+<h2 id="signal-processing-1"><a class="header" href="#signal-processing-1">Signal Processing</a></h2>
+<h3 id="jmax-fft-signaltxt"><a class="header" href="#jmax-fft-signaltxt"><code>jmax fft signal.txt</code></a></h3>
+<p>Magnitude spectrum via radix-2 FFT.</p>
+<pre><code class="language-text">jmax fft sig.txt   → spectral peak at bin k
+</code></pre>
+<h3 id="jmax-spectrogram-signal"><a class="header" href="#jmax-spectrogram-signal"><code>jmax spectrogram signal</code></a></h3>
+<p>Short-time Fourier transform — per-frame magnitude spectra.</p>
+<pre><code class="language-text">jmax spectrogram sig.txt --frame 16 --hop 8
+</code></pre>
+<h3 id="jmax-biquad-signal"><a class="header" href="#jmax-biquad-signal"><code>jmax biquad signal</code></a></h3>
+<p>Apply an IIR biquad (RBJ low/high-pass) filter.</p>
+<pre><code class="language-text">jmax biquad sig.txt --kind lowpass --fc 0.1
+</code></pre>
+<h2 id="statistics"><a class="header" href="#statistics">Statistics</a></h2>
+<h3 id="jmax-stats-file"><a class="header" href="#jmax-stats-file"><code>jmax stats file</code></a></h3>
+<p>Summary statistics — n, mean, std, min, median, max.</p>
+<pre><code class="language-text">jmax stats data.txt
+</code></pre>
+<h3 id="jmax-sample-dist-params"><a class="header" href="#jmax-sample-dist-params"><code>jmax sample &lt;dist&gt; &lt;params&gt;</code></a></h3>
+<p>Deterministic sampling from Normal / Uniform / Exponential.</p>
+<pre><code class="language-text">jmax sample normal 0 1 -n 5 --seed 42
+</code></pre>
+<h3 id="jmax-ttest-a-b--jmax-wilcoxon-a-b"><a class="header" href="#jmax-ttest-a-b--jmax-wilcoxon-a-b"><code>jmax ttest a b</code> · <code>jmax wilcoxon a b</code></a></h3>
+<p>Welch two-sample t-test; Wilcoxon signed-rank (paired, nonparametric).</p>
+<pre><code class="language-text">jmax ttest a.txt b.txt   → t, p
+</code></pre>
+<h3 id="jmax-anova-g1-g2---jmax-friedman-m"><a class="header" href="#jmax-anova-g1-g2---jmax-friedman-m"><code>jmax anova g1 g2 …</code> · <code>jmax friedman m</code></a></h3>
+<p>One-way ANOVA, Friedman repeated-measures, Levene, Mann-Whitney, KS.</p>
+<pre><code class="language-text">jmax anova g1.txt g2.txt g3.txt   → F, p
+</code></pre>
+<h2 id="dataframes"><a class="header" href="#dataframes">Dataframes</a></h2>
+<h3 id="jmax-df-filecsv"><a class="header" href="#jmax-df-filecsv"><code>jmax df file.csv</code></a></h3>
+<p>Inspect a CSV: shape, inferred types, head, per-column describe.</p>
+<pre><code class="language-text">jmax df cities.csv
+</code></pre>
+<h3 id="jmax-df-file---groupby-c---value-v"><a class="header" href="#jmax-df-file---groupby-c---value-v"><code>jmax df file --groupby c --value v</code></a></h3>
+<p>Group-by aggregation (mean / sum / count / min / max).</p>
+<pre><code class="language-text">jmax df sales.csv --groupby city --value revenue --agg sum
+</code></pre>
+<h3 id="jmax-df-file---to-parquet-out"><a class="header" href="#jmax-df-file---to-parquet-out"><code>jmax df file --to-parquet out</code></a></h3>
+<p>Read CSV or Parquet; write real Parquet (validated against Apache Arrow).</p>
+<pre><code class="language-text">jmax df data.csv --to-parquet data.parquet
+</code></pre>
+<h2 id="units-1"><a class="header" href="#units-1">Units</a></h2>
+<h3 id="jmax-convert-v-from-to"><a class="header" href="#jmax-convert-v-from-to"><code>jmax convert &lt;v&gt; &lt;from&gt; &lt;to&gt;</code></a></h3>
+<p>Dimensional unit conversion with compound units and metric prefixes.</p>
+<pre><code class="language-text">jmax convert 60 km/hour m/s   → 16.667 m/s
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../reference/builtins.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../reference/numerics.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../reference/builtins.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../reference/numerics.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-c2a407aa.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
