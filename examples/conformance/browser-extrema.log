@@ -1,0 +1,18 @@
+Web revision 9bb5b055d41a693b793c4e1332920b7a4aa10d5f
+web 117/117
+Extrema, invalid vector and recovery PASS 390
+Extrema, invalid vector and recovery PASS 1350
+live 117/117
+Extrema, invalid vector and recovery PASS 390
+Extrema, invalid vector and recovery PASS 1350
+PASS 2c861d91d607213c7e45ecc5756c29adfe6b86dcde77564b417fffd8e232da24 https://charlot-lang.dev/wasm/jmax_wasm_bg.wasm
+PASS 66fa8f22778fd4c9efa5d21836533a9f90b5c91bd2b858e4c23dd236ae1ca965 https://charlot-lang.dev/wasm/jmax_wasm_bg.wasm.d.ts
+52 of 52 matched
+PASS city 24 outputs, two paths, cost report and PDF/HTML replay 390
+PASS city 24 outputs, two paths, cost report and PDF/HTML replay 1350
+PASS marker replayed on production 390
+PASS marker replayed on production 1350
+PASS Liquid 11 mission exports and reserve checks 390
+PASS JMax 3 rollout, rollback and recovery reports 390
+PASS Liquid 11 mission exports and reserve checks 1350
+PASS JMax 3 rollout, rollback and recovery reports 1350

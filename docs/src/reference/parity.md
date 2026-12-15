@@ -62,7 +62,21 @@ The Rust simulator rejects inconsistent versions, units, ordering and incomplete
 
 Under the illustrative assumptions, a depot spare costs less but service misses eight reporting intervals during a replacement. On-site spares reduce that to two intervals if trained staff are already present. The direct path misses the fade allowance at two sites. The alternate receiver clears the modeled margin. Low-sun production still falls short. The report keeps the field decision on hold.
 
-The [reference calculation](https://github.com/openIE-dev/jmax/blob/main/examples/city/check.py) compares all 24 numeric results and 16 path margins. JMax 0.1.13 requires an explicit pairwise reduction for the vector minima in this study. The notebook uses that form. The comparison does not establish general one-argument vector support for `min`.
+The [reference calculation](https://github.com/openIE-dev/jmax/blob/main/examples/city/check.py) compares all 24 numeric results and 16 path margins. The downloadable study keeps its pairwise reduction so it also runs on the 0.1.13 CLI.
+
+### Worst and best link margins
+
+Run this example in [Studio](https://charlot-lang.dev/studio/) or [Notebook](https://charlot-lang.dev/notebook/). The city study has eight path losses in dB. With a 105 dB budget and a 10 dB reserve, two sites have negative margins.
+
+```text
+let loss = [82,84,86,90,91,94,96,99]
+let margins = 105.0 - 10.0 - loss
+[min(margins),max(margins)]
+```
+
+The result is `[-4, 13]` dB. The worst site needs another 4 dB to meet the reserve. With one vector or rectangular matrix, each function returns a single value across all elements. With two scalars, the functions compare the pair. Empty arrays, uneven rows, nonnumeric elements and nonfinite inputs are errors.
+
+The [production replay](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/browser-extrema.log) checks both widths and verifies that a failed calculation disables export until a valid result replaces it. The CLI in 0.1.13 accepts the two-scalar form only.
 
 ## Numerical checks
 
