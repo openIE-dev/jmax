@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a2a1f8a1.js";
+            window.path_to_searchindex_js = "../searchindex-80a08184.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-24baa1f1.js"></script>
+        <script src="../toc-17e36f9f.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -182,7 +182,7 @@
                     <main>
                         <h1 id="scientific-computing-coverage"><a class="header" href="#scientific-computing-coverage">Scientific computing coverage</a></h1>
 <p><a href="./blueprint.html">Completion blueprint</a> · <a href="./completion.html">Percentage tracker</a></p>
-<p>JMax 0.1.7 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.</p>
+<p>JMax 0.1.8 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.</p>
 <h2 id="numerical-checks"><a class="header" href="#numerical-checks">Numerical checks</a></h2>
 <div class="table-wrapper">
 <table>
@@ -194,13 +194,15 @@
 <tr><td>Julia 1.11.9 comparison of linear solves</td><td style="text-align: right">60 / 60</td><td style="text-align: right">100%</td></tr>
 <tr><td>R 4.5.2 summary statistics</td><td style="text-align: right">30 / 30</td><td style="text-align: right">100%</td></tr>
 <tr><td>GNU Octave 11.1.0 statistics, FFT magnitudes and solves</td><td style="text-align: right">39 / 39</td><td style="text-align: right">100%</td></tr>
-<tr><td>CLI and workspace regression groups</td><td style="text-align: right">4 / 4</td><td style="text-align: right">100%</td></tr>
+<tr><td>GNU Octave 11.1.0 vector and matrix selections</td><td style="text-align: right">19 / 19</td><td style="text-align: right">100%</td></tr>
+<tr><td>CLI and workspace regression groups</td><td style="text-align: right">8 / 8</td><td style="text-align: right">100%</td></tr>
 </tbody>
 </table>
 </div>
 <p>The Julia comparison uses a fixed random seed, real matrices of orders 2, 3, 5 and 8, three row rotations per order and five scales from 10⁻¹⁰⁰ to 10¹⁰⁰. It compares the entries against Julia, checks output dimensions and verifies both residuals. The largest error across those checks was 1.776 × 10⁻¹⁵ with a tolerance of 10⁻¹⁰. The sample does not establish accuracy on arbitrary ill-conditioned inputs.</p>
 <p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance">reproduction scripts</a> run directly against a JMax executable. R and Octave each supplied 30 reference values for the mean, median, sum, sample standard deviation and sample variance across six datasets. Octave supplied five FFT magnitude spectra and four linear solves. Relative and absolute tolerances were both 10⁻¹⁰. Maximum absolute error divided by the larger of one and the absolute reference value was 6.521 × 10⁻¹⁶ for R and 5.246 × 10⁻¹⁵ for Octave.</p>
-<p>The regression groups cover scaled inverse shape, rejection of singular and rectangular inverses, polynomial versus matrix solve dispatch, and numerical reductions. Script, workspace, session and notebook cases exercise the same Rust interpreter. The interactive evaluator also has a separate numerical backend.</p>
+<p>The <a href="./selection.html">selection checks</a> compare seven vector and twelve matrix results exactly. They express each case separately for GNU Octave and JMax, then check the values and nested shapes after converting Octave’s row and column vectors to JMax vectors when an axis was dropped. The representation of a zero-row matrix cannot establish its original width.</p>
+<p>Four regression groups cover scaled inverse shape, rejection of singular and rectangular inverses, polynomial versus matrix solve dispatch, and numerical reductions. Four more check vector ranges, matrix selection, invalid subscripts and recovery after editing a cached stride. Script, workspace, session and notebook cases exercise the same Rust interpreter. The interactive evaluator also has a separate numerical backend.</p>
 <h2 id="try-the-regression-cases"><a class="header" href="#try-the-regression-cases">Try the regression cases</a></h2>
 <p>Run each expression separately in the <a href="https://charlot-lang.dev/playground/">Playground</a>.</p>
 <div class="table-wrapper">
@@ -226,7 +228,7 @@
 <tr><th>Reference</th><th>Evidence needed for the next milestone</th><th>Status</th></tr>
 </thead>
 <tbody>
-<tr><td>GNU Octave</td><td>Compare indexing, slicing, broadcasting and sparse or complex systems</td><td>Open</td></tr>
+<tr><td>GNU Octave</td><td>Compare higher-rank indexing, broadcasting and sparse or complex systems</td><td>Open</td></tr>
 <tr><td>R</td><td>Reproduce a formula model with missing data, intervals and residuals</td><td>Open</td></tr>
 <tr><td>MATLAB</td><td>Compare an instrument file through complex transforms, matching and bandwidth reporting</td><td>Open</td></tr>
 <tr><td>MathWorks Simulink</td><td>Reproduce a feedback model with multiple sample rates and timed events</td><td>Open</td></tr>

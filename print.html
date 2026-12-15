@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a2a1f8a1.js";
+            window.path_to_searchindex_js = "searchindex-80a08184.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-24baa1f1.js"></script>
+        <script src="toc-17e36f9f.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -180,10 +180,10 @@
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
 <p><a href="#jmax-completion-blueprint">Completion blueprint</a> · <a href="#jmax-completion-tracker">Percentage tracker</a></p>
-<p>JMax is a mathematical programming language for scientific computing. Use <a href="https://charlot-lang.dev/studio/">Studio</a> to compare engineering designs or <a href="#install-jmax-017">install the native CLI</a> to run files and replay notebooks. Version 0.1.7 updates matrix error handling, polynomial solving and reductions. See <a href="#scientific-computing-coverage">scientific computing coverage</a>.</p>
+<p>JMax is a mathematical programming language for scientific computing. Use <a href="https://charlot-lang.dev/studio/">Studio</a> to compare engineering designs or <a href="#install-jmax-018">install the native CLI</a> to run files and replay notebooks. Version 0.1.8 adds <a href="#indexing-and-slicing">vector and matrix slicing</a> with checked subscripts. See <a href="#scientific-computing-coverage">scientific computing coverage</a>.</p>
 <h2 id="what-youll-find-here"><a class="header" href="#what-youll-find-here">What you’ll find here</a></h2>
 <ul>
-<li><strong><a href="#install-jmax-017">Install</a></strong>, get the <code>jmax</code> binary on your machine</li>
+<li><strong><a href="#install-jmax-018">Install</a></strong>, get the <code>jmax</code> binary on your machine</li>
 <li><strong><a href="#hello-jmax">Hello, JMax</a></strong>, first program in 30 seconds</li>
 <li><strong><a href="#tutorial">Tutorial</a></strong>, a 30-minute hands-on guided tour</li>
 <li><strong><a href="#reference">Reference</a></strong>, every feature, every flag, every API</li>
@@ -202,17 +202,17 @@
 <h2 id="license"><a class="header" href="#license">License</a></h2>
 <p>JMax binaries, documentation and examples are licensed under MIT OR Apache-2.0 (see <a href="https://github.com/openIE-dev/jmax/blob/main/COPYRIGHT">COPYRIGHT</a>).</p>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="install-jmax-017"><a class="header" href="#install-jmax-017">Install JMax 0.1.7</a></h1>
-<p><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.7">Download JMax for your platform</a>.
+<h1 id="install-jmax-018"><a class="header" href="#install-jmax-018">Install JMax 0.1.8</a></h1>
+<p><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.8">Download JMax for your platform</a>.
 The archive contains the native command line program. No Rust toolchain is required.
 For an interactive editor, open <a href="https://charlot-lang.dev/studio/">Studio</a>
 or the <a href="https://charlot-lang.dev/notebook/">Notebook</a> in a browser.</p>
 <h2 id="native-installers"><a class="header" href="#native-installers">Native installers</a></h2>
-<p>Choose one installation method per computer to avoid shadowing the executable on your path. Verify the matching SHA-256 checksum on the <a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.7">release page</a> before installation.</p>
+<p>Choose one installation method per computer to avoid shadowing the executable on your path. Verify the matching SHA-256 checksum on the <a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.8">release page</a> before installation.</p>
 <ul>
-<li><strong>macOS</strong> — The <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.7/jmax-0.1.7-universal-macos.pkg">universal package</a> installs both architectures at <code>/usr/local/bin/jmax</code>. It carries a Developer ID signature. Apple notarization is unconfirmed, so macOS may block installation.</li>
-<li><strong>Windows</strong> — The <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.7/jmax-0.1.7-x86_64-pc-windows-msvc.msi">x64 MSI</a> installs to <code>C:\Program Files\JMax</code>. Run <code>&amp; "$env:ProgramFiles\JMax\jmax.exe" --version</code> in PowerShell. The MSI is unsigned. The ZIP below is the portable option.</li>
-<li><strong>Debian and Ubuntu</strong> — Choose <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.7/jmax_0.1.7_amd64.deb">amd64</a> or <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.7/jmax_0.1.7_arm64.deb">arm64</a>. Run <code>sudo apt install ./jmax_0.1.7_amd64.deb</code> with your downloaded filename. The package manager checks the C library requirement.</li>
+<li><strong>macOS</strong> — The <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.8/jmax-0.1.8-universal-macos.pkg">universal package</a> installs both architectures at <code>/usr/local/bin/jmax</code>. It carries a Developer ID signature. Apple notarization is unconfirmed, so macOS may block installation.</li>
+<li><strong>Windows</strong> — The <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.8/jmax-0.1.8-x86_64-pc-windows-msvc.msi">x64 MSI</a> installs to <code>C:\Program Files\JMax</code>. Run <code>&amp; "$env:ProgramFiles\JMax\jmax.exe" --version</code> in PowerShell. The MSI is unsigned. The ZIP below is the portable option.</li>
+<li><strong>Debian and Ubuntu</strong> — Choose <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.8/jmax_0.1.8_amd64.deb">amd64</a> or <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.8/jmax_0.1.8_arm64.deb">arm64</a>. Run <code>sudo apt install ./jmax_0.1.8_amd64.deb</code> with your downloaded filename. The package manager checks the C library requirement.</li>
 </ul>
 <h2 id="macos-and-linux"><a class="header" href="#macos-and-linux">macOS and Linux</a></h2>
 <p>With Homebrew, install the release with <code>brew install openie-dev/jmax/jmax</code>.
@@ -235,7 +235,7 @@ For an existing installation run <code>brew update</code> and <code>brew upgrade
 Set <code>target</code> to another value from the table as needed.</p>
 <pre><code class="language-sh">(
   set -eu
-  version=0.1.7
+  version=0.1.8
   target=aarch64-apple-darwin
   name="jmax-$version-$target"
   base="https://github.com/openIE-dev/jmax/releases/download/v$version"
@@ -259,8 +259,8 @@ Set <code>target</code> to another value from the table as needed.</p>
 <p>Run these commands in PowerShell to download and verify the archive.
 The extracted folder contains <code>jmax.exe</code>.</p>
 <pre><code class="language-powershell">$ErrorActionPreference = 'Stop'
-$name = 'jmax-0.1.7-x86_64-pc-windows-msvc'
-$base = 'https://github.com/openIE-dev/jmax/releases/download/v0.1.7'
+$name = 'jmax-0.1.8-x86_64-pc-windows-msvc'
+$base = 'https://github.com/openIE-dev/jmax/releases/download/v0.1.8'
 Invoke-WebRequest "$base/$name.zip" -OutFile "$name.zip"
 Invoke-WebRequest "$base/$name.zip.sha256" -OutFile "$name.zip.sha256"
 $expected = (Get-Content "$name.zip.sha256" -Raw).Split(' ')[0]
@@ -272,7 +272,7 @@ Expand-Archive "$name.zip" -DestinationPath .
 </code></pre>
 <p>Add the extracted directory to your user <code>Path</code> to use <code>jmax</code> from any folder.</p>
 <h2 id="first-run"><a class="header" href="#first-run">First run</a></h2>
-<p><code>jmax --version</code> should print <code>jmax 0.1.7</code>. Run <code>jmax --help</code> to see the
+<p><code>jmax --version</code> should print <code>jmax 0.1.8</code>. Run <code>jmax --help</code> to see the
 available commands. <a href="#studio-and-notebooks">Replay a notebook</a>
 or <a href="#measuring-energy">check an energy receipt</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -360,20 +360,28 @@ jmax minimize "(1-x)^2 + 100*(y-x^2)^2" -1.2 1 --newton   # Rosenbrock → (1, 1
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="reference"><a class="header" href="#reference">Reference</a></h1>
-<p>The complete JMax surface, in three parts. Everything here also lives on the
-website — these pages mirror <a href="https://charlot-lang.dev">charlot-lang.dev</a>.</p>
+<p>Start with the <a href="#jmax-completion-tracker">acceptance tracker</a> for measured coverage and the <a href="#jmax-completion-blueprint">blueprint</a> for the remaining work.</p>
 <ul>
-<li><strong><a href="#built-in-functions">Built-in functions</a></strong> — 113 functions across 15 domains
+<li>
+<p><strong><a href="#indexing-and-slicing">Indexing and slicing</a></strong> — Extract windows, rows, columns and submatrices and handle out-of-range inputs.</p>
+</li>
+<li>
+<p><strong><a href="#built-in-functions">Built-in functions</a></strong> — 113 functions across 15 domains
 (linear algebra, statistics, signal processing, ML, symbolic math, calculus
 &amp; autodiff, optimization, ODEs, hypothesis tests, dataframes, units, and
 plotting). The same set is browsable at
-<a href="https://docs.charlot-lang.dev">docs.charlot-lang.dev</a>.</li>
-<li><strong><a href="#the-jmax-command-line">The <code>jmax</code> command line</a></strong> — one binary across the whole
+<a href="https://docs.charlot-lang.dev">docs.charlot-lang.dev</a>.</p>
+</li>
+<li>
+<p><strong><a href="#the-jmax-command-line">The <code>jmax</code> command line</a></strong> — one binary across the whole
 scientific-computing surface: <code>eval</code>, <code>run</code>, <code>plot</code>, <code>grad</code>, <code>minimize</code>,
 <code>ode</code>, <code>fit</code>, <code>verify</code>, and <code>emit</code> to ONNX / StableHLO / WGSL / MLIR.
-Mirrors <a href="https://api.charlot-lang.dev">api.charlot-lang.dev</a>.</li>
-<li><strong><a href="#library-crates">Library crates</a></strong> — embed JMax directly from Rust; pure
-Rust, no Python or C++ dependencies.</li>
+Mirrors <a href="https://api.charlot-lang.dev">api.charlot-lang.dev</a>.</p>
+</li>
+<li>
+<p><strong><a href="#library-crates">Library crates</a></strong> — embed JMax directly from Rust; pure
+Rust, no Python or C++ dependencies.</p>
+</li>
 </ul>
 <h2 id="try-it-without-installing"><a class="header" href="#try-it-without-installing">Try it without installing</a></h2>
 <p>Every built-in runs in the browser at
@@ -382,6 +390,59 @@ compiled to WebAssembly. Nothing leaves the page.</p>
 <h2 id="embedding-api"><a class="header" href="#embedding-api">Embedding API</a></h2>
 <p>For the Rust embedding API (types, traits, and per-crate items), see
 <a href="https://docs.rs/jmax">docs.rs/jmax</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="indexing-and-slicing"><a class="header" href="#indexing-and-slicing">Indexing and slicing</a></h1>
+<p>Use square brackets to extract a sample, a window or a rectangular region. JMax counts from zero. A negative index counts back from the end, so <code>x[-1]</code> reads the last sample. A range uses <code>start:stop:step</code> and excludes the stop. A scalar index removes one dimension. A range keeps that dimension even when it selects a single value.</p>
+<h2 id="work-with-a-signal"><a class="header" href="#work-with-a-signal">Work with a signal</a></h2>
+<p>Run this script in the <a href="https://charlot-lang.dev/playground/">Playground</a> or save it as <code>window.jm</code> and run <code>jmax run window.jm</code>.</p>
+<pre><code class="language-text">let x = [2.0,5.0,11.0,17.0,23.0]
+let stride = 2
+x[1::stride]
+</code></pre>
+<p>This selects the second and fourth samples and returns <code>[5.0,17.0]</code>. Try replacing the last line with one of these expressions.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Expression</th><th>Result</th><th>Interpretation</th></tr>
+</thead>
+<tbody>
+<tr><td><code>x[:3]</code></td><td><code>[2,5,11]</code></td><td>First three samples</td></tr>
+<tr><td><code>x[-2:]</code></td><td><code>[17,23]</code></td><td>Last two samples</td></tr>
+<tr><td><code>x[::-2]</code></td><td><code>[23,11,2]</code></td><td>Every other sample, starting at the last</td></tr>
+<tr><td><code>x[4:1:-1]</code></td><td><code>[23,17,11]</code></td><td>Descend until just before index one</td></tr>
+<tr><td><code>x[:-1:-1]</code></td><td><code>[]</code></td><td>Explicit stop at the last sample</td></tr>
+<tr><td><code>x[3:1]</code></td><td><code>[]</code></td><td>Empty forward window</td></tr>
+<tr><td><code>x[-99:99]</code></td><td><code>[2,5,11,17,23]</code></td><td>Clip endpoints to the available samples</td></tr>
+</tbody>
+</table>
+</div>
+<p>With a positive step, omitted bounds span the beginning through the end. With a negative step they span the last element through the first. Leaving the stop blank permits a reverse slice to include element zero.</p>
+<h2 id="preserve-rows-and-columns"><a class="header" href="#preserve-rows-and-columns">Preserve rows and columns</a></h2>
+<pre><code class="language-text">let A = [[2.0,3.0,5.0,7.0],[11.0,13.0,17.0,19.0],[23.0,29.0,31.0,37.0]]
+A[::2,1:]
+</code></pre>
+<p>The first axis chooses rows and the second chooses columns. A single subscript on a matrix selects rows. This example returns <code>[[3,5,7],[29,31,37]]</code>. The equivalent Octave expression uses one-based indices and includes the last selected index.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>JMax</th><th>GNU Octave</th><th>JMax value</th></tr>
+</thead>
+<tbody>
+<tr><td><code>A[1]</code> or <code>A[1,:]</code></td><td><code>A(2,:)</code></td><td><code>[11,13,17,19]</code></td></tr>
+<tr><td><code>A[:,2]</code></td><td><code>A(:,3)</code></td><td><code>[5,17,31]</code></td></tr>
+<tr><td><code>A[:,2:3]</code></td><td><code>A(:,3:3)</code></td><td><code>[[5],[17],[31]]</code></td></tr>
+<tr><td><code>A[1:2,:]</code></td><td><code>A(2:2,:)</code></td><td><code>[[11,13,17,19]]</code></td></tr>
+<tr><td><code>A[-1,-2]</code></td><td><code>A(end,end-1)</code></td><td><code>31</code></td></tr>
+<tr><td><code>A[::2,1:]</code></td><td><code>A(1:2:end,2:end)</code></td><td><code>[[3,5,7],[29,31,37]]</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>A JMax vector has no row or column orientation. Keep both axes as ranges for a two-dimensional result. Use <code>jmax run</code> for machine-readable nested arrays. The interactive evaluator formats numeric matrices for display.</p>
+<h2 id="diagnose-an-invalid-selection"><a class="header" href="#diagnose-an-invalid-selection">Diagnose an invalid selection</a></h2>
+<p>Scalar indices must lie inside their axis. Out-of-range indices, noninteger bounds, zero steps and extra axes produce errors. The CLI exits unsuccessfully. Correct the subscript and rerun the cell before exporting results.</p>
+<p>If a script used an out-of-range index on JMax 0.1.7 or earlier, rerun it. An older execution path could substitute zero. In the interactive numeric evaluator some negative or fractional indices could silently select the wrong element.</p>
+<h2 id="limits-of-the-checks"><a class="header" href="#limits-of-the-checks">Limits of the checks</a></h2>
+<p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance">reference suite</a> checks exact values and nested shapes after accounting for the distinct vector conventions. A zero-row result serializes as <code>[]</code> and carries no column count in that representation. A three-row result with no columns serializes as <code>[[],[],[]]</code>. Do not infer the missing column count from an empty JSON array. Higher ranks, logical masks, view aliasing and indexed assignment have separate <a href="#track-b">acceptance criteria</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="built-in-functions"><a class="header" href="#built-in-functions">Built-in functions</a></h1>
 <p>Every function below is built into the <code>jmax</code> binary — no packages to
@@ -1411,7 +1472,7 @@ jmax notebook filter.jmnb --json
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="scientific-computing-coverage"><a class="header" href="#scientific-computing-coverage">Scientific computing coverage</a></h1>
 <p><a href="#jmax-completion-blueprint">Completion blueprint</a> · <a href="#jmax-completion-tracker">Percentage tracker</a></p>
-<p>JMax 0.1.7 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.</p>
+<p>JMax 0.1.8 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.</p>
 <h2 id="numerical-checks"><a class="header" href="#numerical-checks">Numerical checks</a></h2>
 <div class="table-wrapper">
 <table>
@@ -1423,13 +1484,15 @@ jmax notebook filter.jmnb --json
 <tr><td>Julia 1.11.9 comparison of linear solves</td><td style="text-align: right">60 / 60</td><td style="text-align: right">100%</td></tr>
 <tr><td>R 4.5.2 summary statistics</td><td style="text-align: right">30 / 30</td><td style="text-align: right">100%</td></tr>
 <tr><td>GNU Octave 11.1.0 statistics, FFT magnitudes and solves</td><td style="text-align: right">39 / 39</td><td style="text-align: right">100%</td></tr>
-<tr><td>CLI and workspace regression groups</td><td style="text-align: right">4 / 4</td><td style="text-align: right">100%</td></tr>
+<tr><td>GNU Octave 11.1.0 vector and matrix selections</td><td style="text-align: right">19 / 19</td><td style="text-align: right">100%</td></tr>
+<tr><td>CLI and workspace regression groups</td><td style="text-align: right">8 / 8</td><td style="text-align: right">100%</td></tr>
 </tbody>
 </table>
 </div>
 <p>The Julia comparison uses a fixed random seed, real matrices of orders 2, 3, 5 and 8, three row rotations per order and five scales from 10⁻¹⁰⁰ to 10¹⁰⁰. It compares the entries against Julia, checks output dimensions and verifies both residuals. The largest error across those checks was 1.776 × 10⁻¹⁵ with a tolerance of 10⁻¹⁰. The sample does not establish accuracy on arbitrary ill-conditioned inputs.</p>
 <p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance">reproduction scripts</a> run directly against a JMax executable. R and Octave each supplied 30 reference values for the mean, median, sum, sample standard deviation and sample variance across six datasets. Octave supplied five FFT magnitude spectra and four linear solves. Relative and absolute tolerances were both 10⁻¹⁰. Maximum absolute error divided by the larger of one and the absolute reference value was 6.521 × 10⁻¹⁶ for R and 5.246 × 10⁻¹⁵ for Octave.</p>
-<p>The regression groups cover scaled inverse shape, rejection of singular and rectangular inverses, polynomial versus matrix solve dispatch, and numerical reductions. Script, workspace, session and notebook cases exercise the same Rust interpreter. The interactive evaluator also has a separate numerical backend.</p>
+<p>The <a href="#indexing-and-slicing">selection checks</a> compare seven vector and twelve matrix results exactly. They express each case separately for GNU Octave and JMax, then check the values and nested shapes after converting Octave’s row and column vectors to JMax vectors when an axis was dropped. The representation of a zero-row matrix cannot establish its original width.</p>
+<p>Four regression groups cover scaled inverse shape, rejection of singular and rectangular inverses, polynomial versus matrix solve dispatch, and numerical reductions. Four more check vector ranges, matrix selection, invalid subscripts and recovery after editing a cached stride. Script, workspace, session and notebook cases exercise the same Rust interpreter. The interactive evaluator also has a separate numerical backend.</p>
 <h2 id="try-the-regression-cases"><a class="header" href="#try-the-regression-cases">Try the regression cases</a></h2>
 <p>Run each expression separately in the <a href="https://charlot-lang.dev/playground/">Playground</a>.</p>
 <div class="table-wrapper">
@@ -1455,7 +1518,7 @@ jmax notebook filter.jmnb --json
 <tr><th>Reference</th><th>Evidence needed for the next milestone</th><th>Status</th></tr>
 </thead>
 <tbody>
-<tr><td>GNU Octave</td><td>Compare indexing, slicing, broadcasting and sparse or complex systems</td><td>Open</td></tr>
+<tr><td>GNU Octave</td><td>Compare higher-rank indexing, broadcasting and sparse or complex systems</td><td>Open</td></tr>
 <tr><td>R</td><td>Reproduce a formula model with missing data, intervals and residuals</td><td>Open</td></tr>
 <tr><td>MATLAB</td><td>Compare an instrument file through complex transforms, matching and bandwidth reporting</td><td>Open</td></tr>
 <tr><td>MathWorks Simulink</td><td>Reproduce a feedback model with multiple sample rates and timed events</td><td>Open</td></tr>

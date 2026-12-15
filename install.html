@@ -35,10 +35,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a2a1f8a1.js";
+            window.path_to_searchindex_js = "searchindex-80a08184.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-24baa1f1.js"></script>
+        <script src="toc-17e36f9f.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -180,17 +180,17 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="install-jmax-017"><a class="header" href="#install-jmax-017">Install JMax 0.1.7</a></h1>
-<p><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.7">Download JMax for your platform</a>.
+                        <h1 id="install-jmax-018"><a class="header" href="#install-jmax-018">Install JMax 0.1.8</a></h1>
+<p><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.8">Download JMax for your platform</a>.
 The archive contains the native command line program. No Rust toolchain is required.
 For an interactive editor, open <a href="https://charlot-lang.dev/studio/">Studio</a>
 or the <a href="https://charlot-lang.dev/notebook/">Notebook</a> in a browser.</p>
 <h2 id="native-installers"><a class="header" href="#native-installers">Native installers</a></h2>
-<p>Choose one installation method per computer to avoid shadowing the executable on your path. Verify the matching SHA-256 checksum on the <a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.7">release page</a> before installation.</p>
+<p>Choose one installation method per computer to avoid shadowing the executable on your path. Verify the matching SHA-256 checksum on the <a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.8">release page</a> before installation.</p>
 <ul>
-<li><strong>macOS</strong> — The <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.7/jmax-0.1.7-universal-macos.pkg">universal package</a> installs both architectures at <code>/usr/local/bin/jmax</code>. It carries a Developer ID signature. Apple notarization is unconfirmed, so macOS may block installation.</li>
-<li><strong>Windows</strong> — The <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.7/jmax-0.1.7-x86_64-pc-windows-msvc.msi">x64 MSI</a> installs to <code>C:\Program Files\JMax</code>. Run <code>&amp; "$env:ProgramFiles\JMax\jmax.exe" --version</code> in PowerShell. The MSI is unsigned. The ZIP below is the portable option.</li>
-<li><strong>Debian and Ubuntu</strong> — Choose <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.7/jmax_0.1.7_amd64.deb">amd64</a> or <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.7/jmax_0.1.7_arm64.deb">arm64</a>. Run <code>sudo apt install ./jmax_0.1.7_amd64.deb</code> with your downloaded filename. The package manager checks the C library requirement.</li>
+<li><strong>macOS</strong> — The <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.8/jmax-0.1.8-universal-macos.pkg">universal package</a> installs both architectures at <code>/usr/local/bin/jmax</code>. It carries a Developer ID signature. Apple notarization is unconfirmed, so macOS may block installation.</li>
+<li><strong>Windows</strong> — The <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.8/jmax-0.1.8-x86_64-pc-windows-msvc.msi">x64 MSI</a> installs to <code>C:\Program Files\JMax</code>. Run <code>&amp; "$env:ProgramFiles\JMax\jmax.exe" --version</code> in PowerShell. The MSI is unsigned. The ZIP below is the portable option.</li>
+<li><strong>Debian and Ubuntu</strong> — Choose <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.8/jmax_0.1.8_amd64.deb">amd64</a> or <a href="https://github.com/openIE-dev/jmax/releases/download/v0.1.8/jmax_0.1.8_arm64.deb">arm64</a>. Run <code>sudo apt install ./jmax_0.1.8_amd64.deb</code> with your downloaded filename. The package manager checks the C library requirement.</li>
 </ul>
 <h2 id="macos-and-linux"><a class="header" href="#macos-and-linux">macOS and Linux</a></h2>
 <p>With Homebrew, install the release with <code>brew install openie-dev/jmax/jmax</code>.
@@ -213,7 +213,7 @@ For an existing installation run <code>brew update</code> and <code>brew upgrade
 Set <code>target</code> to another value from the table as needed.</p>
 <pre><code class="language-sh">(
   set -eu
-  version=0.1.7
+  version=0.1.8
   target=aarch64-apple-darwin
   name="jmax-$version-$target"
   base="https://github.com/openIE-dev/jmax/releases/download/v$version"
@@ -237,8 +237,8 @@ Set <code>target</code> to another value from the table as needed.</p>
 <p>Run these commands in PowerShell to download and verify the archive.
 The extracted folder contains <code>jmax.exe</code>.</p>
 <pre><code class="language-powershell">$ErrorActionPreference = 'Stop'
-$name = 'jmax-0.1.7-x86_64-pc-windows-msvc'
-$base = 'https://github.com/openIE-dev/jmax/releases/download/v0.1.7'
+$name = 'jmax-0.1.8-x86_64-pc-windows-msvc'
+$base = 'https://github.com/openIE-dev/jmax/releases/download/v0.1.8'
 Invoke-WebRequest "$base/$name.zip" -OutFile "$name.zip"
 Invoke-WebRequest "$base/$name.zip.sha256" -OutFile "$name.zip.sha256"
 $expected = (Get-Content "$name.zip.sha256" -Raw).Split(' ')[0]
@@ -250,7 +250,7 @@ Expand-Archive "$name.zip" -DestinationPath .
 </code></pre>
 <p>Add the extracted directory to your user <code>Path</code> to use <code>jmax</code> from any folder.</p>
 <h2 id="first-run"><a class="header" href="#first-run">First run</a></h2>
-<p><code>jmax --version</code> should print <code>jmax 0.1.7</code>. Run <code>jmax --help</code> to see the
+<p><code>jmax --version</code> should print <code>jmax 0.1.8</code>. Run <code>jmax --help</code> to see the
 available commands. <a href="./reference/cli.html#studio-and-notebooks">Replay a notebook</a>
 or <a href="./reference/simulation.html#measuring-energy">check an energy receipt</a>.</p>
 
