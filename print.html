@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-70f7e61c.js";
+            window.path_to_searchindex_js = "searchindex-2c80329b.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-c119063d.js"></script>
+        <script src="toc-c2c0eb53.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -179,6 +179,7 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
+<p><a href="#find-a-transient-in-a-million-samples">Find one sharp transient in a million samples</a>. Jump to an exact row and export a figure for print.</p>
 <p><a href="#follow-a-port-through-a-frequency-sweep">Follow a port across frequency and power</a>. Inspect the reflection disk, rotate the sphere and recover the exported coordinates.</p>
 <p>Find when an exponential pulse has a finite integral. Inspect each tail and replay the derivation from a JSON file. <a href="#conditional-integration">Try conditional integration</a>.</p>
 <p>Solve real inequalities, preserve excluded points and inspect parameter values where a two-equation system changes rank. <a href="#real-algebra">Try real algebra</a>.</p>
@@ -1659,6 +1660,51 @@ seen
 </div>
 <p>Use a named, fixed-length vector with <code>live</code>. The <a href="https://github.com/openIE-dev/jmax/tree/v0.1.31/examples/arrays">replay files</a> contain both reference programs, captured values and the executable checks. The comparisons cover these specific behaviors. No MATLAB run is claimed.</p>
 <div style="break-before: page; page-break-before: always;"></div>
+<h1 id="find-a-transient-in-a-million-samples"><a class="header" href="#find-a-transient-in-a-million-samples">Find a transient in a million samples</a></h1>
+<p><a href="https://charlot-lang.dev/studio/?example=transient">Open the study in Studio</a>. The line shows ten oscillations and a sharp pulse. At full scale, several thousand samples may occupy one screen pixel. Use <strong>Max</strong> to select the pulse and read its original value.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Checkpoint</th><th>Expected result</th></tr>
+</thead>
+<tbody>
+<tr><td>First sample</td><td>0, amplitude 1</td></tr>
+<tr><td>Highest amplitude</td><td>3.996076344853946 at sample 501,237</td></tr>
+<tr><td>Lowest amplitude</td><td>Approximately −1 at sample 955,044</td></tr>
+<tr><td>Six presses of + at the peak</td><td>245 samples, from 501,115 through 501,359</td></tr>
+<tr><td>Pan right once from that view</td><td>Peak leaves the window. Visible maximum moves to 501,238.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="inspect-the-source"><a class="header" href="#inspect-the-source">Inspect the source</a></h2>
+<p>The example runs automatically. For an existing line chart, open <strong>Figures</strong> and choose <strong>Explore samples</strong>. Studio opens this view automatically for lines with at least 50,000 samples. Choose <strong>Standard chart</strong> to return to the original controls.</p>
+<ul>
+<li>Click or drag inside the graph to pick a nearby source sample. In a dense region, enter an exact offset in <strong>Sample</strong> and choose <strong>Go</strong>. Indices start at zero. If the offset lies outside the window, Studio moves the window to include it.</li>
+<li>With the graph focused, use the arrows for one sample, Page Up or Page Down for a tenth of the visible count and Home or End for the endpoints of the entire series.</li>
+<li><strong>+</strong> and <strong>−</strong> change the window by a factor of four around the selection. The side arrows move by half a window. <strong>Reset</strong> or the 0 key restores the full range.</li>
+<li><strong>Min</strong> and <strong>Max</strong> find the visible extrema of the chosen series. <strong>Table</strong> shows up to five neighboring source rows with column and row headers. Choose a row or use the arrow keys to move the selection. Repeated horizontal coordinates retain distinct sample numbers.</li>
+<li>The marker and table use the original numbers. To draw a large line, Studio partitions the current window in source order. It retains each group’s endpoints and both extrema of every coordinate before joining them in the original order. This preserves isolated extremes. It can still hide fine structure within a group. Zoom in before estimating pulse width or phase.</li>
+</ul>
+<h2 id="export-the-window"><a class="header" href="#export-the-window">Export the window</a></h2>
+<p>SVG, PNG and PDF redraw the visible range on a white background without the selection marker. The sample range in the footer is inclusive. The single-series PDF is 720 × 432 points. It uses vector lines and selectable text for the study. Labels outside the built-in font’s encoding trigger a raster fallback. PNG is 3,600 × 2,160 pixels, sufficient for 360 pixels per inch at a width of ten inches. Multiple series add space for the legend.</p>
+<p><a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-1350-full.svg">Full SVG</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-390-zoom.pdf">Peak detail in PDF</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-390-units.png">Two series with units in PNG</a></p>
+<h2 id="reproduce-the-checks"><a class="header" href="#reproduce-the-checks">Reproduce the checks</a></h2>
+<p><a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/million">Source and replay instructions</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-a9926c074714">Measured outputs</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/publication.json">Manifest</a></p>
+<p>The independent loop evaluates <code>cos(i/16000) + 3 exp(−|i−501237|)</code> at every index and compares it with the Rust kernel compiled to WebAssembly. The largest observed absolute error was 7.11 × 10⁻¹⁵ against a 2 × 10⁻¹³ limit. This is a synthetic signal. No instrument data or sensor accuracy is implied.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Chromium viewport</th><th style="text-align: right">Open to chart</th><th style="text-align: right">Six zoom events, range</th><th style="text-align: right">Used JS heap after resize</th></tr>
+</thead>
+<tbody>
+<tr><td>390 × 844</td><td style="text-align: right">1,622 ms</td><td style="text-align: right">16.5–34.4 ms</td><td style="text-align: right">39.9 MiB</td></tr>
+<tr><td>1350 × 944</td><td style="text-align: right">1,124 ms</td><td style="text-align: right">27.6–34.7 ms</td><td style="text-align: right">43.6 MiB</td></tr>
+</tbody>
+</table>
+</div>
+<p>Both runs used headless Chromium on a Mac15,14 with 256 GiB RAM. The narrower viewport simulates phone layout on that same computer. Each zoom time includes dispatch and two animation frames. The heap sample excludes other browser processes and is neither total memory nor peak usage. These are single observations. They are unsuitable for comparing hardware or setting a latency guarantee.</p>
+<p>The <a href="#track-m">tracker</a> credits this Studio line-chart workflow once. Native installers, other chart types and interactive 3D volume rendering have separate coverage.</p>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="follow-a-port-through-a-frequency-sweep"><a class="header" href="#follow-a-port-through-a-frequency-sweep">Follow a port through a frequency sweep</a></h1>
 <p><a href="https://charlot-lang.dev/studio/?example=smith-power">Open the study in Studio</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/smith">Download the script and reference values</a></p>
 <p>At 972 MHz the trace crosses the unit circle. Nominal net power is zero. With 100 mW incident and a reflection error bounded by 0.05, the actual net power could be anywhere from −10.25 to 9.75 mW. A single line on a Smith chart hides that sign change.</p>
@@ -1917,10 +1963,10 @@ python3 compare.py export measurements
 <p>The <a href="#scientific-computing-coverage">scientific coverage page</a> records numerical details and reproducible comparisons. The <a href="#jmax-completion-tracker">tracker</a> is the authoritative list of acceptance decisions.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="jmax-completion-tracker"><a class="header" href="#jmax-completion-tracker">JMax completion tracker</a></h1>
-<p><strong>68.3% verified</strong> · 82 of 120 criteria · 38 remaining · 2026-12-15</p>
+<p><strong>69.2% verified</strong> · 83 of 120 criteria · 37 remaining · 2026-12-15</p>
 <p><a href="reference/dashboard.html">Interactive dashboard</a> · <a href="#jmax-completion-blueprint">Blueprint</a> · <a href="reference/completion.csv">Download CSV</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/conformance">Scope and evidence</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance">Reproduce numerical comparisons</a></p>
 <p>Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.</p>
-<p>51 workflows passed on 0.1.31. 1 additional workflow passed in Studio. 30 retain earlier evidence and await a new run. Each workflow counts once.</p>
+<p>51 workflows passed on 0.1.31. 2 additional workflows passed in Studio. 30 retain earlier evidence and await a new run. Each workflow counts once.</p>
 <h2 id="release-history"><a class="header" href="#release-history">Release history</a></h2>
 <div class="table-wrapper">
 <table>
@@ -1965,6 +2011,7 @@ python3 compare.py export measurements
 <tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.30">0.1.30</a> · 51 verified on this release</td><td style="text-align: right">81/120</td><td style="text-align: right">67.5%</td><td><a href="#track-h">H03</a></td><td>—</td></tr>
 <tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.31">0.1.31</a> · 51 verified on this release</td><td style="text-align: right">81/120</td><td style="text-align: right">67.5%</td><td>—</td><td>—</td></tr>
 <tr><td><a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-bf502d9c9aee">studio-bf502d9c9aee</a> · Studio only</td><td style="text-align: right">82/120</td><td style="text-align: right">68.3%</td><td><a href="#track-m">M04</a></td><td>—</td></tr>
+<tr><td><a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-a9926c074714">studio-a9926c074714</a> · Studio only</td><td style="text-align: right">83/120</td><td style="text-align: right">69.2%</td><td><a href="#track-m">M05</a></td><td>—</td></tr>
 </tbody>
 </table>
 </div>
@@ -1977,7 +2024,7 @@ python3 compare.py export measurements
 </thead>
 <tbody>
 <tr><td>1 · Foundations</td><td style="text-align: right">16/25</td><td style="text-align: right">64%</td></tr>
-<tr><td>2 · Scientific workflows</td><td style="text-align: right">40/50</td><td style="text-align: right">80%</td></tr>
+<tr><td>2 · Scientific workflows</td><td style="text-align: right">41/50</td><td style="text-align: right">82%</td></tr>
 <tr><td>3 · Extension and scale</td><td style="text-align: right">21/30</td><td style="text-align: right">70%</td></tr>
 <tr><td>4 · Customer studies</td><td style="text-align: right">5/10</td><td style="text-align: right">50%</td></tr>
 <tr><td>5 · Independent acceptance</td><td style="text-align: right">0/5</td><td style="text-align: right">0%</td></tr>
@@ -2003,7 +2050,7 @@ python3 compare.py export measurements
 <tr><td><a href="#track-j">J · AI scientific assistant</a></td><td>MCP · JMax</td><td style="text-align: right">1/5</td><td style="text-align: right">20%</td></tr>
 <tr><td><a href="#track-k">K · Studio and debugging</a></td><td>MATLAB · Julia · RStudio</td><td style="text-align: right">2/5</td><td style="text-align: right">40%</td></tr>
 <tr><td><a href="#track-l">L · Notebooks and reports</a></td><td>Mathematica · Jupyter · Quarto</td><td style="text-align: right">4/5</td><td style="text-align: right">80%</td></tr>
-<tr><td><a href="#track-m">M · Visualization</a></td><td>Makie · MATLAB · ggplot2</td><td style="text-align: right">3/5</td><td style="text-align: right">60%</td></tr>
+<tr><td><a href="#track-m">M · Visualization</a></td><td>Makie · MATLAB · ggplot2</td><td style="text-align: right">4/5</td><td style="text-align: right">80%</td></tr>
 <tr><td><a href="#track-n">N · Signals and communications</a></td><td>MATLAB · Octave</td><td style="text-align: right">5/5</td><td style="text-align: right">100%</td></tr>
 <tr><td><a href="#track-o">O · RF networks and instruments</a></td><td>MATLAB RF Toolbox · ThermoEdge</td><td style="text-align: right">3/5</td><td style="text-align: right">60%</td></tr>
 <tr><td><a href="#track-p">P · Energy and harvesting</a></td><td>ThermoEdge · MATLAB</td><td style="text-align: right">5/5</td><td style="text-align: right">100%</td></tr>
@@ -2140,14 +2187,14 @@ python3 compare.py export measurements
 <li><strong>L05 · Open · 0%</strong> — Restore a collaborative project from history with conflict handling, permissions, provenance and a reproducible environment.</li>
 </ul>
 <p><a id="track-m"></a></p>
-<h3 id="m--visualization--60"><a class="header" href="#m--visualization--60">M · Visualization — 60%</a></h3>
+<h3 id="m--visualization--80"><a class="header" href="#m--visualization--80">M · Visualization — 80%</a></h3>
 <p>Phase 2 · Inputs from <a href="#track-b">B</a> · <a href="#workstreams">All workstreams</a></p>
 <ul>
 <li><strong>M01 · Verified · 100%</strong> — Render RF planes, rotate the sphere, move markers and export CSV and SVG on desktop and mobile. Verified on 0.1.31. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/live-170cf7c93381.txt#L47">Production tests</a></li>
 <li><strong>M02 · Verified · 100%</strong> — Create linked histograms, scatterplots, distributions and uncertainty bands from a typed table using composable layers and scales. Verified on 0.1.31. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/web-170cf7c93381.txt#L38">Candidate tests</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/live-170cf7c93381.txt#L38">Production tests</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/site-170cf7c93381.log#L1">Deployed files</a></li>
 <li><strong>M03 · Open · 0%</strong> — Explore 3D surfaces, volumes and vector fields with slicing, physical units, clipping, picking and deterministic camera export.</li>
 <li><strong>M04 · Verified · 100%</strong> — Compare high-dimensional Smith projections with reversible coordinates, uncertainty regions and linked frequency and power views. Verified on studio-bf502d9c9aee. Studio only. Synthetic sweep with signed bounds and reversible coordinates. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-offline.log">Offline replay</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-kernel.log">Rust and WebAssembly</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-browser.log">Linked views</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-site.log">Live files</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-390.csv">Phone CSV</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-1350.csv">Desktop CSV</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-390.json">Phone inverses</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-1350.json">Desktop inverses</a></li>
-<li><strong>M05 · Open · 0%</strong> — Verify publication-quality SVG, PNG, PDF and accessible data tables plus interactive navigation at a million samples.</li>
+<li><strong>M05 · Verified · 100%</strong> — Verify publication-quality SVG, PNG, PDF and accessible data tables plus interactive navigation at a million samples. Verified on studio-a9926c074714. Studio only. Million-sample line navigation, linked table and three figure formats. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-browser.log">Browser and export checks</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-site.log">Live files</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-390-measure.json">Phone measurements</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-1350-measure.json">Desktop measurements</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-1350-full.svg">Full SVG</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-390-zoom.pdf">Detail PDF</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-390-units.png">Multi-series PNG</a></li>
 </ul>
 <p><a id="track-n"></a></p>
 <h3 id="n--signals-and-communications--100"><a class="header" href="#n--signals-and-communications--100">N · Signals and communications — 100%</a></h3>
@@ -2269,6 +2316,8 @@ python3 compare.py export measurements
 </blockquote>
 <p><a href="#jmax-completion-blueprint">Completion blueprint</a> · <a href="#jmax-completion-tracker">Percentage tracker</a></p>
 <p>JMax targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.</p>
+<h2 id="million-sample-line-charts-in-studio"><a class="header" href="#million-sample-line-charts-in-studio">Million-sample line charts in Studio</a></h2>
+<p><a href="#find-a-transient-in-a-million-samples">Inspect the original samples</a> and compare the visible data with <a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-a9926c074714">the exported files</a>. The M05 checks cover keyboard and pointer navigation, a linked table, and SVG, PNG and PDF output in Chromium at two widths. The study uses synthetic data.</p>
 <h2 id="smith-projections-in-studio"><a class="header" href="#smith-projections-in-studio">Smith projections in Studio</a></h2>
 <p><a href="#follow-a-port-through-a-frequency-sweep">Inspect the study</a> and <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/smith">independent rational controls</a>. The same marker links ten projections, a Smith plane, a rotatable sphere and signed power bounds. Tests exercise synthetic data. Physical VNA calibration and a complete RF Toolbox comparison are separate acceptance criteria.</p>
 <h2 id="conditional-integration-1"><a class="header" href="#conditional-integration-1">Conditional integration</a></h2>
@@ -2486,7 +2535,7 @@ jmax scalar 'erfc(3)' --json
 jmax scalar 'lgamma(-3)' --json
 </code></pre>
 <p>The first gives approximately −3.5449077018. The second gives approximately 0.0000220905. The last must fail at the pole. <code>lgamma</code> is the real logarithm of the absolute value of gamma.</p>
-<h3 id="reproduce-the-checks"><a class="header" href="#reproduce-the-checks">Reproduce the checks</a></h3>
+<h3 id="reproduce-the-checks-1"><a class="header" href="#reproduce-the-checks-1">Reproduce the checks</a></h3>
 <p>Run <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/check-boundaries.py">check-boundaries.py</a> with Python 3.10 or newer and mpmath 1.3.0.</p>
 <pre><code class="language-sh">python3 check-boundaries.py /path/to/jmax
 </code></pre>
