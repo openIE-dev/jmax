@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4d54b2ed.js";
+            window.path_to_searchindex_js = "searchindex-18428680.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-3004ef0c.js"></script>
@@ -1624,7 +1624,15 @@ jmax notebook filter.jmnb --json
 <h2 id="city-weather-corridor"><a class="header" href="#city-weather-corridor">City weather corridor</a></h2>
 <p><a href="https://github.com/openIE-dev/jmax/tree/main/examples/city">Run the eight-site study</a>. Compare storage under a 12-hour outage, solar production with one and three equivalent hours of sun, two receiver locations, packet airtime, crew time and a three-year cost estimate.</p>
 <p>Under the illustrative assumptions, a depot spare costs less but service misses eight reporting intervals during a replacement. On-site spares reduce that to two intervals if trained staff are already present. The direct path misses the fade allowance at two sites. The alternate receiver clears the modeled margin. Low-sun production still falls short. The report keeps the field decision on hold.</p>
-<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/city/check.py">reference calculation</a> compares all 24 numeric results and 16 path margins. JMax 0.1.13 requires an explicit pairwise reduction for the vector minima in this study. The notebook uses that form. The comparison does not establish general one-argument vector support for <code>min</code>.</p>
+<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/city/check.py">reference calculation</a> compares all 24 numeric results and 16 path margins. The downloadable study keeps its pairwise reduction so it also runs on the 0.1.13 CLI.</p>
+<h3 id="worst-and-best-link-margins"><a class="header" href="#worst-and-best-link-margins">Worst and best link margins</a></h3>
+<p>Run this example in <a href="https://charlot-lang.dev/studio/">Studio</a> or <a href="https://charlot-lang.dev/notebook/">Notebook</a>. The city study has eight path losses in dB. With a 105 dB budget and a 10 dB reserve, two sites have negative margins.</p>
+<pre><code class="language-text">let loss = [82,84,86,90,91,94,96,99]
+let margins = 105.0 - 10.0 - loss
+[min(margins),max(margins)]
+</code></pre>
+<p>The result is <code>[-4, 13]</code> dB. The worst site needs another 4 dB to meet the reserve. With one vector or rectangular matrix, each function returns a single value across all elements. With two scalars, the functions compare the pair. Empty arrays, uneven rows, nonnumeric elements and nonfinite inputs are errors.</p>
+<p>The <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/browser-extrema.log">production replay</a> checks both widths and verifies that a failed calculation disables export until a valid result replaces it. The CLI in 0.1.13 accepts the two-scalar form only.</p>
 <h2 id="numerical-checks"><a class="header" href="#numerical-checks">Numerical checks</a></h2>
 <div class="table-wrapper">
 <table>
