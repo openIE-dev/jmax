@@ -1,0 +1,12 @@
+# Dense factors and a sparse matrix that needs a row exchange.
+let a = [[4.0,1.0],[1.0,3.0]]
+let lower = cholesky(a)
+let q = qr_q(a)
+let r = qr(a)
+let k = cond(a)
+let pivot = sparse([0,1,1],[1,0,1],[2.0,1.0,3.0],2,2)
+let lu = splu(pivot)
+let answer = spsolve(pivot,[4.0,7.0],"lu")
+let fragile = sparse([0,1],[0,1],[1.0,1e-12],2,2)
+let diagnostic = splu(fragile)
+diagnostic

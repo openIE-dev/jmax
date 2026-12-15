@@ -11,6 +11,7 @@ Choose a [native release](https://github.com/openIE-dev/jmax/releases) or open a
 
 | Example | Shows | Run |
 |---|---|---|
+| [`matrix/`](./matrix/) | sparse networks, dense factors and convergence | `jmax run examples/matrix/grid.jm` |
 | [`profiling/`](./profiling/) | compare per-cell graph costs, cache reuse and energy sources | [open Notebook](https://charlot-lang.dev/notebook/) |
 | [`interop/`](./interop/) | pass solar measurements through C, Rust and Python | [install the SDK](https://github.com/openIE-dev/jmax/releases/tag/sdk-v0.1.0) |
 | [`composition/`](./composition/) | compare user-defined types and execution costs with Julia | [install jmax-pkg 0.2.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0) |

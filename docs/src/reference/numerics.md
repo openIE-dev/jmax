@@ -86,12 +86,9 @@ robust for closely spaced or many roots.
 
 ## Matrix decompositions
 
-Use the native evaluator for these matrix decompositions. In JMax 0.1.16,
-`jmax eval 'qr([[4.0,1.0],[1.0,3.0]])'` returns R. The script interpreter
-and the browser kernel tested on 2026-12-15 reject `qr`, `chol` and
-`cholesky` as unknown functions. An unused binding can go unevaluated.
-Check the [worked example](https://github.com/openIE-dev/jmax/tree/main/examples/linear-algebra)
-to inspect factors directly.
+JMax 0.1.17 scripts and Studio support QR, Cholesky and condition numbers.
+See the [matrix guide](./matrix.md) for dense and sparse examples, including
+`qr_q(A)` for a full orthogonal factor.
 
 | Builtin | Result |
 |---|---|

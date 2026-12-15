@@ -8,14 +8,16 @@ for the factor outputs.
 
 ## Linear Algebra
 
+[Inspect matrix factors and sparse solves](./matrix.md) in Studio or JMax scripts from 0.1.17.
+
 | Signature | Description |
 |---|---|
 | `A * B` | Matrix multiply. Use * operator on matrices. |
 | `A \ b` | Solve linear system Ax = b. NxN via LU decomposition. |
 | `eig(A)` | Eigenvalues of a symmetric matrix via QR algorithm. |
 | `svd(A)` | Singular values. Scripts and WebAssembly use a one-sided Jacobi iteration. |
-| `qr(A)` | Upper factor R in native `jmax eval`. |
-| `cholesky(A)` | Lower factor in native `jmax eval`. A must be symmetric positive definite. |
+| `qr(A)` | Upper factor R. Use `qr_q(A)` for the full Q in scripts. |
+| `cholesky(A)` | Lower factor, also spelled `chol(A)`. A must be symmetric positive definite. |
 | `inv(A)` | Matrix inverse. Singular or rectangular inputs produce an error. |
 | `det(A)` | Determinant via LU decomposition. |
 | `trace(A)` | Sum of diagonal elements. |

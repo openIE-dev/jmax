@@ -1,0 +1,16 @@
+# Five-node grounded conductance network. Conductance in S, current in A.
+# Coordinates start at zero. Two elements contribute to entry (0, 0).
+let rows = [0,0,0,1,1,1,2,2,2,3,3,3,4,4]
+let cols = [0,0,1,0,1,2,1,2,3,2,3,4,3,4]
+let conductance = [1.0,3.0,-1.0,-1.0,5.0,-1.0,-1.0,4.0,-1.0,-1.0,4.0,-1.0,-1.0,3.0]
+let grid = sparse(rows,cols,conductance,5,5)
+let current = [1.0,0.0,2.0,0.0,1.0]
+# %% Inspect the row permutation, L, U and one-norm condition number.
+let factors = splu(grid)
+let direct = spsolve(grid,current,"ldlt")
+# %% Stop early, then check the repeated solve against the applied current.
+let limited = krylov(grid,current,"cg","jacobi",1e-10,0.0,1)
+let solved = krylov(grid,current,"cg","jacobi",1e-10,0.0,25)
+let volts = solved.x
+let recovered = spmv(grid,volts)
+solved

@@ -2,6 +2,10 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.17, 2026-12-15
+
+[Inspect sparse systems and dense factors](examples/matrix/) in Studio and scripts. The solver reports the recomputed residual and stopping reason. The browser now supports QR and Cholesky, including the `chol` alias, and checks the 2-norm condition number.
+
 ## Notebook and Studio profiling, 2026-12-15
 
 [Compare isolated runs](examples/profiling/), inspect exclusive graph costs, and export results with optional power estimates or user-supplied readings. The native runtime is unchanged.
