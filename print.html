@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2c80329b.js";
+            window.path_to_searchindex_js = "searchindex-fc5cf39c.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-c2c0eb53.js"></script>
+        <script src="toc-8d19f532.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -179,6 +179,7 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
+<p><a href="#explore-a-thermal-field-in-3d">Inspect temperature and velocity in 3D</a>. Compare a volume, a section and a surface at the same sample.</p>
 <p><a href="#find-a-transient-in-a-million-samples">Find one sharp transient in a million samples</a>. Jump to an exact row and export a figure for print.</p>
 <p><a href="#follow-a-port-through-a-frequency-sweep">Follow a port across frequency and power</a>. Inspect the reflection disk, rotate the sphere and recover the exported coordinates.</p>
 <p>Find when an exponential pulse has a finite integral. Inspect each tail and replay the derivation from a JSON file. <a href="#conditional-integration">Try conditional integration</a>.</p>
@@ -727,7 +728,9 @@ convolve(x,h)
 <tr><td><code>plot bar data</code></td><td>Bar chart.</td></tr>
 <tr><td><code>plot histogram data</code></td><td>Histogram with automatic binning.</td></tr>
 <tr><td><code>plot heatmap matrix</code></td><td>Heatmap with Viridis colormap.</td></tr>
-<tr><td><code>plot surface matrix</code></td><td>3D surface plot.</td></tr>
+<tr><td><code>plot surface matrix</code></td><td><a href="#explore-a-thermal-field-in-3d">3D height plot</a> with index coordinates.</td></tr>
+<tr><td><code>plot surface x,y,matrix</code></td><td>Height plot on ascending coordinate vectors.</td></tr>
+<tr><td><code>plot surface x,y,z,t</code></td><td>Rectilinear scalar volume with movable slices. Add <code>vx,vy,vz</code> for vectors.</td></tr>
 <tr><td><code>plot contour matrix</code></td><td>Contour plot with marching squares.</td></tr>
 <tr><td><code>plot boxplot data</code></td><td>Box-and-whisker plot.</td></tr>
 <tr><td><code>plot violin data</code></td><td>Violin plot with KDE.</td></tr>
@@ -1660,6 +1663,35 @@ seen
 </div>
 <p>Use a named, fixed-length vector with <code>live</code>. The <a href="https://github.com/openIE-dev/jmax/tree/v0.1.31/examples/arrays">replay files</a> contain both reference programs, captured values and the executable checks. The comparisons cover these specific behaviors. No MATLAB run is claimed.</p>
 <div style="break-before: page; page-break-before: always;"></div>
+<h1 id="explore-a-thermal-field-in-3d"><a class="header" href="#explore-a-thermal-field-in-3d">Explore a thermal field in 3D</a></h1>
+<p><a href="https://charlot-lang.dev/studio/?example=thermal">Open the thermal plume in Studio</a>. A 6 m × 4 m × 3 m enclosure contains 5,525 samples. Each has a temperature in kelvins and three velocity components in metres per second. This is a synthetic field for checking visualization and units. It has no measured boundary conditions or fluid solver.</p>
+<h2 id="follow-one-location-through-four-views"><a class="header" href="#follow-one-location-through-four-views">Follow one location through four views</a></h2>
+<ol>
+<li>In <strong>Volume</strong>, click the bright core. Studio integrates color and opacity through the box. A click selects the grid sample nearest the strongest contribution along that ray. The value below the plot comes from that sample.</li>
+<li>Choose <strong>Slice</strong>, select X, Y or Z and move the slider. The other two coordinates stay fixed. For an exact location use the zero-based index inputs. The labels beside the inputs give physical coordinates.</li>
+<li>Choose <strong>Surface</strong>. Height now represents the scalar value on the selected slice. Its range uses the entire field so the scale stays fixed as you change slices. The H arrow denotes height. To read physical distances in all three directions, return to Slice or Volume.</li>
+<li>Choose <strong>Vectors</strong>. Colors encode speed and arrows show the projected direction. A zero vector appears as a point. A nonzero vector pointing toward or away from the camera has a ring when the projected length is below one pixel. On larger grids the view draws a subset of arrows and always includes the selected sample.</li>
+<li>Expand <strong>Camera and clipping</strong>. Axis limits use physical coordinates and snap inward to the available samples. Restrict one axis to a single coordinate for a cross section. Selection is constrained to the visible interval.</li>
+</ol>
+<p>Drag to rotate or Shift-drag to pan. With the graph focused, the arrows orbit, Shift and arrows pan, + and − zoom, and Home resets. Reset restores the initial camera, clipping, view and selection.</p>
+<h2 id="plot-your-own-grid"><a class="header" href="#plot-your-own-grid">Plot your own grid</a></h2>
+<pre><code class="language-text">let x = qty([0,2,5],"m")
+let y = qty([0,3],"m")
+let z = qty([0,4],"m")
+let t = reshape(qty([290,294,300,287,291,297,302,306,312,299,303,309],"K"),[3,2,2])
+plot surface x,y,z,t, title="Temperature"
+plot surface x,y,to_matrix(t[:,:,1]), title="Upper slice"
+</code></pre>
+<p>The first axis varies fastest. Each axis needs at least two strictly increasing finite coordinates. The volume form takes a scalar array of shape <code>[nx,ny,nz]</code>. Add three matching arrays for the vector components. The spatial axes use the first axis’s display unit. The components similarly use the first component’s unit. Incompatible dimensions fail before rendering. Shape and index expressions must be dimensionless. The two-dimensional form maps rows to X and columns to Y. Without explicit axes, <code>plot surface matrix</code> uses row and column indices.</p>
+<p><a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/development/fields/grid.jm">Load the complete grid script</a> to include velocity. The coordinates are intentionally uneven. The second X coordinate, 2 m, lies 40% of the way across the 5 m span. At (5, 3, 4) m the data should read 309 K and (3, −5, 4) m/s.</p>
+<h2 id="replay-a-camera"><a class="header" href="#replay-a-camera">Replay a camera</a></h2>
+<p>Choose <strong>Save view</strong> for JSON and <strong>SVG</strong> for a fixed 960 × 680 export. Open the same script in a fresh Studio session and choose <strong>Load view</strong>. The JSON stores the orientation, zoom, pan, clip indices, selection, mode and slice axis. It includes a grid checksum to catch a changed dataset. Keep the source with it. The camera file contains no field samples.</p>
+<p>For a known result, open the complete grid script and load <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-390-camera.json">this camera</a>. Compare with the <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-1350-slice.svg">reference slice</a>. Y is fixed at 3 m, X is clipped to 0–2 m, and the marker is at (2, 3, 4) m. The expected temperature is 303 K. The velocity is (3, −2, 4) m/s.</p>
+<p>The SVG embeds rendered pixels for the scalar layers and preserves labels, marker and camera metadata. Mesh pixels use the frontmost triangle. Volume samples use trilinear interpolation and bounded ray integration. Opacity and color are visual aids. Use original data for calculations. Changing browser engines can change encoded image bytes.</p>
+<h2 id="evidence"><a class="header" href="#evidence">Evidence</a></h2>
+<p>The <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/fields">replay scripts</a> check 693 interpolated positions, all plume values, metre-to-centimetre equivalence and invalid field inputs. Two Chromium viewports, 390 and 1,350 pixels wide, exercise selection, clipping, all three slice axes and fresh-session recovery. The saved JSON and SVG matched byte for byte across those runs. The <a href="#track-m">ledger</a> also recalculates the projected position and depth of each visible sample in the saved slice.</p>
+<p><a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-2829d6157362">Download evidence</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/fields.json">Study manifest</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/development/fields/thermal.jm">Source for the plume</a></p>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="find-a-transient-in-a-million-samples"><a class="header" href="#find-a-transient-in-a-million-samples">Find a transient in a million samples</a></h1>
 <p><a href="https://charlot-lang.dev/studio/?example=transient">Open the study in Studio</a>. The line shows ten oscillations and a sharp pulse. At full scale, several thousand samples may occupy one screen pixel. Use <strong>Max</strong> to select the pulse and read its original value.</p>
 <div class="table-wrapper">
@@ -1963,10 +1995,10 @@ python3 compare.py export measurements
 <p>The <a href="#scientific-computing-coverage">scientific coverage page</a> records numerical details and reproducible comparisons. The <a href="#jmax-completion-tracker">tracker</a> is the authoritative list of acceptance decisions.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="jmax-completion-tracker"><a class="header" href="#jmax-completion-tracker">JMax completion tracker</a></h1>
-<p><strong>69.2% verified</strong> · 83 of 120 criteria · 37 remaining · 2026-12-15</p>
+<p><strong>70% verified</strong> · 84 of 120 criteria · 36 remaining · 2026-12-15</p>
 <p><a href="reference/dashboard.html">Interactive dashboard</a> · <a href="#jmax-completion-blueprint">Blueprint</a> · <a href="reference/completion.csv">Download CSV</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/conformance">Scope and evidence</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance">Reproduce numerical comparisons</a></p>
 <p>Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.</p>
-<p>51 workflows passed on 0.1.31. 2 additional workflows passed in Studio. 30 retain earlier evidence and await a new run. Each workflow counts once.</p>
+<p>51 workflows passed on 0.1.31. 3 additional workflows passed in Studio. 30 retain earlier evidence and await a new run. Each workflow counts once.</p>
 <h2 id="release-history"><a class="header" href="#release-history">Release history</a></h2>
 <div class="table-wrapper">
 <table>
@@ -2012,6 +2044,7 @@ python3 compare.py export measurements
 <tr><td><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.31">0.1.31</a> · 51 verified on this release</td><td style="text-align: right">81/120</td><td style="text-align: right">67.5%</td><td>—</td><td>—</td></tr>
 <tr><td><a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-bf502d9c9aee">studio-bf502d9c9aee</a> · Studio only</td><td style="text-align: right">82/120</td><td style="text-align: right">68.3%</td><td><a href="#track-m">M04</a></td><td>—</td></tr>
 <tr><td><a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-a9926c074714">studio-a9926c074714</a> · Studio only</td><td style="text-align: right">83/120</td><td style="text-align: right">69.2%</td><td><a href="#track-m">M05</a></td><td>—</td></tr>
+<tr><td><a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-2829d6157362">studio-2829d6157362</a> · Studio only</td><td style="text-align: right">84/120</td><td style="text-align: right">70%</td><td><a href="#track-m">M03</a></td><td>—</td></tr>
 </tbody>
 </table>
 </div>
@@ -2024,7 +2057,7 @@ python3 compare.py export measurements
 </thead>
 <tbody>
 <tr><td>1 · Foundations</td><td style="text-align: right">16/25</td><td style="text-align: right">64%</td></tr>
-<tr><td>2 · Scientific workflows</td><td style="text-align: right">41/50</td><td style="text-align: right">82%</td></tr>
+<tr><td>2 · Scientific workflows</td><td style="text-align: right">42/50</td><td style="text-align: right">84%</td></tr>
 <tr><td>3 · Extension and scale</td><td style="text-align: right">21/30</td><td style="text-align: right">70%</td></tr>
 <tr><td>4 · Customer studies</td><td style="text-align: right">5/10</td><td style="text-align: right">50%</td></tr>
 <tr><td>5 · Independent acceptance</td><td style="text-align: right">0/5</td><td style="text-align: right">0%</td></tr>
@@ -2050,7 +2083,7 @@ python3 compare.py export measurements
 <tr><td><a href="#track-j">J · AI scientific assistant</a></td><td>MCP · JMax</td><td style="text-align: right">1/5</td><td style="text-align: right">20%</td></tr>
 <tr><td><a href="#track-k">K · Studio and debugging</a></td><td>MATLAB · Julia · RStudio</td><td style="text-align: right">2/5</td><td style="text-align: right">40%</td></tr>
 <tr><td><a href="#track-l">L · Notebooks and reports</a></td><td>Mathematica · Jupyter · Quarto</td><td style="text-align: right">4/5</td><td style="text-align: right">80%</td></tr>
-<tr><td><a href="#track-m">M · Visualization</a></td><td>Makie · MATLAB · ggplot2</td><td style="text-align: right">4/5</td><td style="text-align: right">80%</td></tr>
+<tr><td><a href="#track-m">M · Visualization</a></td><td>Makie · MATLAB · ggplot2</td><td style="text-align: right">5/5</td><td style="text-align: right">100%</td></tr>
 <tr><td><a href="#track-n">N · Signals and communications</a></td><td>MATLAB · Octave</td><td style="text-align: right">5/5</td><td style="text-align: right">100%</td></tr>
 <tr><td><a href="#track-o">O · RF networks and instruments</a></td><td>MATLAB RF Toolbox · ThermoEdge</td><td style="text-align: right">3/5</td><td style="text-align: right">60%</td></tr>
 <tr><td><a href="#track-p">P · Energy and harvesting</a></td><td>ThermoEdge · MATLAB</td><td style="text-align: right">5/5</td><td style="text-align: right">100%</td></tr>
@@ -2187,12 +2220,12 @@ python3 compare.py export measurements
 <li><strong>L05 · Open · 0%</strong> — Restore a collaborative project from history with conflict handling, permissions, provenance and a reproducible environment.</li>
 </ul>
 <p><a id="track-m"></a></p>
-<h3 id="m--visualization--80"><a class="header" href="#m--visualization--80">M · Visualization — 80%</a></h3>
+<h3 id="m--visualization--100"><a class="header" href="#m--visualization--100">M · Visualization — 100%</a></h3>
 <p>Phase 2 · Inputs from <a href="#track-b">B</a> · <a href="#workstreams">All workstreams</a></p>
 <ul>
 <li><strong>M01 · Verified · 100%</strong> — Render RF planes, rotate the sphere, move markers and export CSV and SVG on desktop and mobile. Verified on 0.1.31. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/live-170cf7c93381.txt#L47">Production tests</a></li>
 <li><strong>M02 · Verified · 100%</strong> — Create linked histograms, scatterplots, distributions and uncertainty bands from a typed table using composable layers and scales. Verified on 0.1.31. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/web-170cf7c93381.txt#L38">Candidate tests</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/live-170cf7c93381.txt#L38">Production tests</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/site-170cf7c93381.log#L1">Deployed files</a></li>
-<li><strong>M03 · Open · 0%</strong> — Explore 3D surfaces, volumes and vector fields with slicing, physical units, clipping, picking and deterministic camera export.</li>
+<li><strong>M03 · Verified · 100%</strong> — Explore 3D surfaces, volumes and vector fields with slicing, physical units, clipping, picking and deterministic camera export. Verified on studio-2829d6157362. Studio only. Thermal volume, three slice axes, clipped picks and camera replay. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-kernel.log">Temperature and velocity</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-browser.log">Field replay</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-site.log">Studio files</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-390-results.json">Phone picks</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-1350-results.json">Desktop picks</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-390-camera.json">Saved camera</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-1350-slice.svg">Clipped slice</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-1350-volume.png">Volume</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-390-vectors.png">Vectors</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-2829d6157362/fields-1350-surface.png">Surface</a></li>
 <li><strong>M04 · Verified · 100%</strong> — Compare high-dimensional Smith projections with reversible coordinates, uncertainty regions and linked frequency and power views. Verified on studio-bf502d9c9aee. Studio only. Synthetic sweep with signed bounds and reversible coordinates. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-offline.log">Offline replay</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-kernel.log">Rust and WebAssembly</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-browser.log">Linked views</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-site.log">Live files</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-390.csv">Phone CSV</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-1350.csv">Desktop CSV</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-390.json">Phone inverses</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-bf502d9c9aee/smith-1350.json">Desktop inverses</a></li>
 <li><strong>M05 · Verified · 100%</strong> — Verify publication-quality SVG, PNG, PDF and accessible data tables plus interactive navigation at a million samples. Verified on studio-a9926c074714. Studio only. Million-sample line navigation, linked table and three figure formats. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-browser.log">Browser and export checks</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-site.log">Live files</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-390-measure.json">Phone measurements</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-1350-measure.json">Desktop measurements</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-1350-full.svg">Full SVG</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-390-zoom.pdf">Detail PDF</a> <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-a9926c074714/publication-390-units.png">Multi-series PNG</a></li>
 </ul>
@@ -2316,6 +2349,8 @@ python3 compare.py export measurements
 </blockquote>
 <p><a href="#jmax-completion-blueprint">Completion blueprint</a> · <a href="#jmax-completion-tracker">Percentage tracker</a></p>
 <p>JMax targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.</p>
+<h2 id="three-dimensional-fields-in-studio"><a class="header" href="#three-dimensional-fields-in-studio">Three-dimensional fields in Studio</a></h2>
+<p><a href="#explore-a-thermal-field-in-3d">Try the field study</a> or <a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/fields">replay the checks</a>. The kernel now preserves quantities through reshape, axis permutation, slicing and matrix conversion. The Studio measurement covers rectilinear grids with ascending axes. It does not establish accuracy for a physical simulation or support for unstructured meshes.</p>
 <h2 id="million-sample-line-charts-in-studio"><a class="header" href="#million-sample-line-charts-in-studio">Million-sample line charts in Studio</a></h2>
 <p><a href="#find-a-transient-in-a-million-samples">Inspect the original samples</a> and compare the visible data with <a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/studio-a9926c074714">the exported files</a>. The M05 checks cover keyboard and pointer navigation, a linked table, and SVG, PNG and PDF output in Chromium at two widths. The study uses synthetic data.</p>
 <h2 id="smith-projections-in-studio"><a class="header" href="#smith-projections-in-studio">Smith projections in Studio</a></h2>
