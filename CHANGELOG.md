@@ -2,6 +2,14 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.8](https://github.com/openIE-dev/jmax/releases/tag/v0.1.8), 2026-12-14
+
+JMax 0.1.8 adds checked vector and matrix selection in Rust, Studio, the Playground and the command line.
+
+- Take a window with `x[1:4]`, reverse a signal with `x[::-1]` or select a matrix column with `A[:,1]`.
+- Keep a two-dimensional result with `A[:,1:2]`. A single index removes an axis.
+- Invalid indices and zero steps now report errors. **Rerun older studies that may have used out-of-bounds indices.** Earlier scripts could substitute zero and the interactive numeric evaluator could silently select the wrong sample.
+
 ## [0.1.7](https://github.com/openIE-dev/jmax/releases/tag/v0.1.7), 2026-12-14
 
 - Reject singular inverses and preserve matrix shape across small and large scales. Recompute results from 0.1.6 if a matrix inverse returned scalar zero.

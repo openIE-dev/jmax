@@ -1,17 +1,17 @@
-# Install JMax 0.1.7
+# Install JMax 0.1.8
 
-[Download JMax for your platform](https://github.com/openIE-dev/jmax/releases/tag/v0.1.7).
+[Download JMax for your platform](https://github.com/openIE-dev/jmax/releases/tag/v0.1.8).
 The archive contains the native command line program. No Rust toolchain is required.
 For an interactive editor, open [Studio](https://charlot-lang.dev/studio/)
 or the [Notebook](https://charlot-lang.dev/notebook/) in a browser.
 
 ## Native installers
 
-Choose one installation method per computer to avoid shadowing the executable on your path. Verify the matching SHA-256 checksum on the [release page](https://github.com/openIE-dev/jmax/releases/tag/v0.1.7) before installation.
+Choose one installation method per computer to avoid shadowing the executable on your path. Verify the matching SHA-256 checksum on the [release page](https://github.com/openIE-dev/jmax/releases/tag/v0.1.8) before installation.
 
-- **macOS** — The [universal package](https://github.com/openIE-dev/jmax/releases/download/v0.1.7/jmax-0.1.7-universal-macos.pkg) installs both architectures at `/usr/local/bin/jmax`. It carries a Developer ID signature. Apple notarization is unconfirmed, so macOS may block installation.
-- **Windows** — The [x64 MSI](https://github.com/openIE-dev/jmax/releases/download/v0.1.7/jmax-0.1.7-x86_64-pc-windows-msvc.msi) installs to `C:\Program Files\JMax`. Run `& "$env:ProgramFiles\JMax\jmax.exe" --version` in PowerShell. The MSI is unsigned. The ZIP below is the portable option.
-- **Debian and Ubuntu** — Choose [amd64](https://github.com/openIE-dev/jmax/releases/download/v0.1.7/jmax_0.1.7_amd64.deb) or [arm64](https://github.com/openIE-dev/jmax/releases/download/v0.1.7/jmax_0.1.7_arm64.deb). Run `sudo apt install ./jmax_0.1.7_amd64.deb` with your downloaded filename. The package manager checks the C library requirement.
+- **macOS** — The [universal package](https://github.com/openIE-dev/jmax/releases/download/v0.1.8/jmax-0.1.8-universal-macos.pkg) installs both architectures at `/usr/local/bin/jmax`. It carries a Developer ID signature. Apple notarization is unconfirmed, so macOS may block installation.
+- **Windows** — The [x64 MSI](https://github.com/openIE-dev/jmax/releases/download/v0.1.8/jmax-0.1.8-x86_64-pc-windows-msvc.msi) installs to `C:\Program Files\JMax`. Run `& "$env:ProgramFiles\JMax\jmax.exe" --version` in PowerShell. The MSI is unsigned. The ZIP below is the portable option.
+- **Debian and Ubuntu** — Choose [amd64](https://github.com/openIE-dev/jmax/releases/download/v0.1.8/jmax_0.1.8_amd64.deb) or [arm64](https://github.com/openIE-dev/jmax/releases/download/v0.1.8/jmax_0.1.8_arm64.deb). Run `sudo apt install ./jmax_0.1.8_amd64.deb` with your downloaded filename. The package manager checks the C library requirement.
 
 ## macOS and Linux
 
@@ -33,7 +33,7 @@ Set `target` to another value from the table as needed.
 ```sh
 (
   set -eu
-  version=0.1.7
+  version=0.1.8
   target=aarch64-apple-darwin
   name="jmax-$version-$target"
   base="https://github.com/openIE-dev/jmax/releases/download/v$version"
@@ -62,8 +62,8 @@ The extracted folder contains `jmax.exe`.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$name = 'jmax-0.1.7-x86_64-pc-windows-msvc'
-$base = 'https://github.com/openIE-dev/jmax/releases/download/v0.1.7'
+$name = 'jmax-0.1.8-x86_64-pc-windows-msvc'
+$base = 'https://github.com/openIE-dev/jmax/releases/download/v0.1.8'
 Invoke-WebRequest "$base/$name.zip" -OutFile "$name.zip"
 Invoke-WebRequest "$base/$name.zip.sha256" -OutFile "$name.zip.sha256"
 $expected = (Get-Content "$name.zip.sha256" -Raw).Split(' ')[0]
@@ -78,6 +78,6 @@ Add the extracted directory to your user `Path` to use `jmax` from any folder.
 
 ## First run
 
-`jmax --version` should print `jmax 0.1.7`. Run `jmax --help` to see the
+`jmax --version` should print `jmax 0.1.8`. Run `jmax --help` to see the
 available commands. [Replay a notebook](./reference/cli.md#studio-and-notebooks)
 or [check an energy receipt](./reference/simulation.md#measuring-energy).

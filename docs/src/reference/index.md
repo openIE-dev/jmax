@@ -1,7 +1,8 @@
 # Reference
 
-The complete JMax surface, in three parts. Everything here also lives on the
-website — these pages mirror [charlot-lang.dev](https://charlot-lang.dev).
+Start with the [acceptance tracker](./completion.md) for measured coverage and the [blueprint](./blueprint.md) for the remaining work.
+
+- **[Indexing and slicing](./selection.md)** — Extract windows, rows, columns and submatrices and handle out-of-range inputs.
 
 - **[Built-in functions](./builtins.md)** — 113 functions across 15 domains
   (linear algebra, statistics, signal processing, ML, symbolic math, calculus

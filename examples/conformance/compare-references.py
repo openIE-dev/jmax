@@ -58,3 +58,57 @@ with tempfile.TemporaryDirectory() as temp:
         values[expression] = value if isinstance(value, list) else [value]
 check('R', output(['Rscript','--vanilla','-e',';'.join(r_commands)]).splitlines())
 check('Octave', output(['octave-cli','-qf','--eval','\n'.join(octave_commands)]).splitlines())
+
+# Independent selection fixtures. Supply the equivalent Octave expressions
+# explicitly, so a bug in index conversion cannot affect both sides.
+vector = [2., 5., 11., 17., 23.]
+matrix = [[2., 3., 5., 7.], [11., 13., 17., 19.], [23., 29., 31., 37.]]
+selections = [
+    (vector, '[:]', 'x(1:end)', 'vector'),
+    (vector, '[1:4:2]', 'x(2:2:4)', 'vector'),
+    (vector, '[::-2]', 'x(end:-2:1)', 'vector'),
+    (vector, '[:3]', 'x(1:3)', 'vector'),
+    (vector, '[-2:]', 'x(end-1:end)', 'vector'),
+    (vector, '[2:1]', 'x(3:2)', 'vector'),
+    (vector, '[-1]', 'x(end)', 'scalar'),
+    (matrix, '[1]', 'A(2,:)', 'vector'),
+    (matrix, '[:,2]', 'A(:,3)', 'vector'),
+    (matrix, '[1,:]', 'A(2,:)', 'vector'),
+    (matrix, '[-1,-2]', 'A(end,end-1)', 'scalar'),
+    (matrix, '[1:2,1:2]', 'A(2:2,2:2)', 'matrix'),
+    (matrix, '[::2,1:]', 'A(1:2:end,2:end)', 'matrix'),
+    (matrix, '[::-1,::-2]', 'A(end:-1:1,end:-2:1)', 'matrix'),
+    (matrix, '[1:,0:2]', 'A(2:end,1:2)', 'matrix'),
+    (matrix, '[1:2,:]', 'A(2:2,:)', 'matrix'),
+    (matrix, '[:,1:2]', 'A(:,2:2)', 'matrix'),
+    (matrix, '[:0,:]', 'A(1:0,:)', 'matrix'),
+    (matrix, '[:,0:0]', 'A(:,1:0)', 'matrix'),
+]
+commands = ['x = [2,5,11,17,23]; A = [2,3,5,7;11,13,17,19;23,29,31,37];']
+for _, _, expr, _ in selections:
+    commands.append(f'B = {expr}; printf("%d %d ",rows(B),columns(B)); '
+                    'printf("%.17g ",transpose(B)); printf("\\n");')
+records = output(['octave-cli','-qf','--eval','\n'.join(commands)]).splitlines()
+with tempfile.TemporaryDirectory() as temp:
+    study = pathlib.Path(temp)/'index.jm'
+    for case, line in zip(selections, records, strict=True):
+        data, suffix, expr, rank = case
+        r, c, *entries = line.split()
+        r, c = int(r), int(c)
+        flat = list(map(float, entries))
+        assert len(flat) == r*c
+        if rank == 'matrix':
+            expected = [flat[i*c:(i+1)*c] for i in range(r)]
+        elif rank == 'scalar':
+            assert (r,c) == (1,1)
+            expected = flat[0]
+        else:
+            assert 1 in (r,c) or not flat
+            expected = flat
+        source = json.dumps(data) + suffix
+        study.write_text(source + '\n')
+        actual = json.loads(output([binary,'run',study]))
+        assert actual == expected, (source, expr, expected, actual)
+        if data is vector:
+            assert json.loads(output([binary,'eval',source])) == expected
+print(f"PASS Octave selections {len(records)}/{len(selections)} exact values and nested shapes")

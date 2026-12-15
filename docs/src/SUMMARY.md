@@ -11,6 +11,7 @@
 # Reference
 
 - [Overview](./reference/index.md)
+  - [Indexing and slicing](./reference/selection.md)
   - [Built-in functions](./reference/builtins.md)
   - [The jmax command line](./reference/cli.md)
   - [Completion blueprint](./reference/blueprint.md)

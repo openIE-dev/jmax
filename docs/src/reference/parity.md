@@ -2,7 +2,7 @@
 
 [Completion blueprint](./blueprint.md) · [Percentage tracker](./completion.md)
 
-JMax 0.1.7 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
+JMax 0.1.8 targets reproducible scientific workflows in Rust. We track evidence for individual tasks. The percentages here count completed checks in a named set. They do not measure the fraction of a competing product implemented.
 
 ## Numerical checks
 
@@ -12,13 +12,16 @@ JMax 0.1.7 targets reproducible scientific workflows in Rust. We track evidence 
 | Julia 1.11.9 comparison of linear solves | 60 / 60 | 100% |
 | R 4.5.2 summary statistics | 30 / 30 | 100% |
 | GNU Octave 11.1.0 statistics, FFT magnitudes and solves | 39 / 39 | 100% |
-| CLI and workspace regression groups | 4 / 4 | 100% |
+| GNU Octave 11.1.0 vector and matrix selections | 19 / 19 | 100% |
+| CLI and workspace regression groups | 8 / 8 | 100% |
 
 The Julia comparison uses a fixed random seed, real matrices of orders 2, 3, 5 and 8, three row rotations per order and five scales from 10⁻¹⁰⁰ to 10¹⁰⁰. It compares the entries against Julia, checks output dimensions and verifies both residuals. The largest error across those checks was 1.776 × 10⁻¹⁵ with a tolerance of 10⁻¹⁰. The sample does not establish accuracy on arbitrary ill-conditioned inputs.
 
 The [reproduction scripts](https://github.com/openIE-dev/jmax/tree/main/examples/conformance) run directly against a JMax executable. R and Octave each supplied 30 reference values for the mean, median, sum, sample standard deviation and sample variance across six datasets. Octave supplied five FFT magnitude spectra and four linear solves. Relative and absolute tolerances were both 10⁻¹⁰. Maximum absolute error divided by the larger of one and the absolute reference value was 6.521 × 10⁻¹⁶ for R and 5.246 × 10⁻¹⁵ for Octave.
 
-The regression groups cover scaled inverse shape, rejection of singular and rectangular inverses, polynomial versus matrix solve dispatch, and numerical reductions. Script, workspace, session and notebook cases exercise the same Rust interpreter. The interactive evaluator also has a separate numerical backend.
+The [selection checks](./selection.md) compare seven vector and twelve matrix results exactly. They express each case separately for GNU Octave and JMax, then check the values and nested shapes after converting Octave's row and column vectors to JMax vectors when an axis was dropped. The representation of a zero-row matrix cannot establish its original width.
+
+Four regression groups cover scaled inverse shape, rejection of singular and rectangular inverses, polynomial versus matrix solve dispatch, and numerical reductions. Four more check vector ranges, matrix selection, invalid subscripts and recovery after editing a cached stride. Script, workspace, session and notebook cases exercise the same Rust interpreter. The interactive evaluator also has a separate numerical backend.
 
 ## Try the regression cases
 
@@ -40,7 +43,7 @@ If you previously used JMax 0.1.6 to invert a matrix, repeat the calculation. A 
 
 | Reference | Evidence needed for the next milestone | Status |
 |---|---|---|
-| GNU Octave | Compare indexing, slicing, broadcasting and sparse or complex systems | Open |
+| GNU Octave | Compare higher-rank indexing, broadcasting and sparse or complex systems | Open |
 | R | Reproduce a formula model with missing data, intervals and residuals | Open |
 | MATLAB | Compare an instrument file through complex transforms, matching and bandwidth reporting | Open |
 | MathWorks Simulink | Reproduce a feedback model with multiple sample rates and timed events | Open |

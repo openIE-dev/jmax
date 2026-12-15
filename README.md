@@ -25,7 +25,7 @@ Use [Studio](https://charlot-lang.dev/studio/) to explore designs in the browser
 
 ## Install
 
-Download [JMax 0.1.7](https://github.com/openIE-dev/jmax/releases/tag/v0.1.7) for macOS (Apple silicon or Intel), Linux (x86-64 or ARM64) or Windows (x86-64). The [installation guide](https://openie-dev.github.io/jmax/install.html) covers checksum verification and setup.
+Download [JMax 0.1.8](https://github.com/openIE-dev/jmax/releases/tag/v0.1.8) for macOS (Apple silicon or Intel), Linux (x86-64 or ARM64) or Windows (x86-64). The [installation guide](https://openie-dev.github.io/jmax/install.html) covers checksum verification and setup.
 
 ```sh
 brew install openie-dev/jmax/jmax

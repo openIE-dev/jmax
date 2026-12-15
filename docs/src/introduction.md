@@ -2,7 +2,7 @@
 
 [Completion blueprint](./reference/blueprint.md) · [Percentage tracker](./reference/completion.md)
 
-JMax is a mathematical programming language for scientific computing. Use [Studio](https://charlot-lang.dev/studio/) to compare engineering designs or [install the native CLI](./install.md) to run files and replay notebooks. Version 0.1.7 updates matrix error handling, polynomial solving and reductions. See [scientific computing coverage](./reference/parity.md).
+JMax is a mathematical programming language for scientific computing. Use [Studio](https://charlot-lang.dev/studio/) to compare engineering designs or [install the native CLI](./install.md) to run files and replay notebooks. Version 0.1.8 adds [vector and matrix slicing](./reference/selection.md) with checked subscripts. See [scientific computing coverage](./reference/parity.md).
 
 ## What you'll find here
 
