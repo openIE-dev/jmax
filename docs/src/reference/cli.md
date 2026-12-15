@@ -1,5 +1,7 @@
 # The `jmax` command line
 
+[Check integration, interpolation, special functions and roots](./parity.md#numerical-boundaries) with `quad`, `interp`, `scalar` and `root`. Use `--json` for machine-readable values and diagnostics.
+
 Use `jmax --help` to list commands and `jmax <command> --help` for their options.
 
 ## Studio and notebooks

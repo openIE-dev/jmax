@@ -247,6 +247,41 @@ class Coverage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "tolerance"):
             validate_replay(files, meta, "Q05")
 
+    def test_boundary_receipts(self):
+        from track import validate_boundaries
+        path = self.base / "evidence/0.1.14"
+        lines = (path / "boundary.log").read_text().splitlines()
+        binary = lines[0].split()[1]
+        validate_boundaries(lines, binary)
+        with self.assertRaisesRegex(ValueError, "payload"):
+            validate_boundaries(lines, "bad")
+        index = next(i for i, line in enumerate(lines) if line.startswith("CHECK "))
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            validate_boundaries(lines[:index] + lines[index+1:], binary)
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            validate_boundaries(lines + [lines[index]], binary)
+        item = json.loads(lines[index][6:])
+        item["value"] += 1
+        lines[index] = "CHECK " + json.dumps(item)
+        with self.assertRaisesRegex(ValueError, "tolerance"):
+            validate_boundaries(lines, binary)
+
+    def test_mesh_receipts(self):
+        from track import validate_mesh
+        path = self.base / "evidence/0.1.14"
+        from track import digest
+        meta = {"files": {p.name: digest(p) for p in path.glob("mesh-*")}}
+        for arch in ("x64", "arm", "apple"):
+            lines = (path / f"mesh-{arch}.log").read_text().splitlines()
+            binary = lines[0].split()[2]
+            validate_mesh(lines, meta, binary)
+            i = next(i for i, row in enumerate(lines) if row.startswith("GRID fresh wave 16 "))
+            with self.assertRaisesRegex(ValueError, "Incomplete"):
+                validate_mesh(lines[:i]+lines[i+1:], meta, binary)
+            lines[i] = lines[i].rsplit(" ",1)[0] + " 1.2"
+            with self.assertRaisesRegex(ValueError, "order"):
+                validate_mesh(lines, meta, binary)
+
     def test_scope_change(self):
         (self.base/'scope-v1.json').write_text("[]")
         with self.assertRaises(ValueError):score(self.base)

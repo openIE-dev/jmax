@@ -2,6 +2,22 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.14](https://github.com/openIE-dev/jmax/releases/tag/v0.1.14), 2026-12-15
+
+Check what happens at an endpoint, a discontinuity or a pole before trusting a numerical result.
+
+- Split a definite integral at known jumps with `jmax quad --breaks`. Gauss–Kronrod now reports failure when it cannot meet the requested tolerance. The CLI no longer silently switches rules.
+- Use `jmax root --bracket` to require a sign-changing interval and a small residual. Newton iteration remains available with a starting guess.
+- Evaluate special functions directly with `jmax scalar`. Gamma, log-gamma and digamma use the distance to the nearest integer near negative poles.
+- Interpolation identifies clamped queries. Add `--outside error` to reject them. Malformed sample rows now fail visibly.
+- Use `min(values)` and `max(values)` across a finite vector or rectangular matrix in native scripts, Studio and Notebook.
+
+[Compare grid refinement](https://openie-dev.github.io/jmax/reference/parity.html#mesh-convergence) for conduction, an electromagnetic wave and channel flow. The runtime now reuses captured loop results so referencing a finished computation does not consume the iteration budget again.
+
+The [worked examples](https://openie-dev.github.io/jmax/reference/parity.html#numerical-boundaries) include 69 comparisons and 45 cases that must be rejected. The CLI checks have finite coverage. They cannot detect every singularity or certify continuity. [Track the open work](https://openie-dev.github.io/jmax/reference/dashboard.html).
+
+The macOS binaries and installer are Developer ID signed. Apple notarization remains unconfirmed. The Intel build was cross-compiled and has not run on Intel hardware. Windows downloads are unsigned. Linux requires glibc 2.39 or newer.
+
 ## [0.1.13](https://github.com/openIE-dev/jmax/releases/tag/v0.1.13), 2026-12-14
 
 Two native commands fit statistical models from named JSON columns.

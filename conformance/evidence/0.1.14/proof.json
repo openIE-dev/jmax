@@ -1,0 +1,294 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "jmax": "jmax 0.1.14",
+  "binary_sha256": "1ec7ea12e0dfbe303ad68f5a0b7e0bc8d6fb6b51a55380ba6c875265f4acdb87",
+  "flags": [
+    "-DwarningAsError=true"
+  ],
+  "claims": [
+    {
+      "input": "x == x",
+      "input_sha256": "949d78287cab758a6d6f6cf8baf2cafb80399ce489cc94b58765da6c51c1c92f",
+      "theorem": "theorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 : R) : (v0 : R) = v0",
+      "source": "import Std\ntheorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 : R) : (v0 : R) = v0 := by first | rfl | grind\n#print axioms jmax_claim\n",
+      "source_sha256": "0ddd0e96c4e06743fbc4e0c1f5a20f377603054ac9f6eb034fd83e893c215ca9",
+      "bindings": {
+        "x": "v0"
+      },
+      "verdict": "verified",
+      "axioms": [],
+      "witness": null,
+      "cli_status": "verified",
+      "cli_exit": 0,
+      "lean_exit": 0,
+      "lean_output_sha256": "0d31bfba0a7d9a7ad58d5f8f5cc979d6e1dc6e94fa5d0770eaa7566cc39ced2e",
+      "lean_diagnostics": "'jmax_claim' does not depend on any axioms\n"
+    },
+    {
+      "input": "x+1 == 1+x",
+      "input_sha256": "a105e1a1fb1948504ef8f3432d967386b593367b36db22d8bbf67cf485f13750",
+      "theorem": "theorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 : R) : ((v0 + 1) : R) = (1 + v0)",
+      "source": "import Std\ntheorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 : R) : ((v0 + 1) : R) = (1 + v0) := by first | rfl | grind\n#print axioms jmax_claim\n",
+      "source_sha256": "9c6ee91fd7e7b2fd6eaec5bc0fde080c4fab2c47555a6255a6d6ed6a6ebef90e",
+      "bindings": {
+        "x": "v0"
+      },
+      "verdict": "verified",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "witness": null,
+      "cli_status": "verified",
+      "cli_exit": 0,
+      "lean_exit": 0,
+      "lean_output_sha256": "b16b943cce529f50b60298b7f63a937a8c56d35851f2bbed69518bda3140b5c1",
+      "lean_diagnostics": "'jmax_claim' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "input": "a*b == b*a",
+      "input_sha256": "e410d526d2a2ca8533a1f09cd5661369a69033463617c33e2d9985508e4a413f",
+      "theorem": "theorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 v1 : R) : ((v0 * v1) : R) = (v1 * v0)",
+      "source": "import Std\ntheorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 v1 : R) : ((v0 * v1) : R) = (v1 * v0) := by first | rfl | grind\n#print axioms jmax_claim\n",
+      "source_sha256": "f6b40d5add9446e1fa6b53d883d716b1151067ab606ce270e57cdc756945ff19",
+      "bindings": {
+        "a": "v0",
+        "b": "v1"
+      },
+      "verdict": "verified",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "witness": null,
+      "cli_status": "verified",
+      "cli_exit": 0,
+      "lean_exit": 0,
+      "lean_output_sha256": "b16b943cce529f50b60298b7f63a937a8c56d35851f2bbed69518bda3140b5c1",
+      "lean_diagnostics": "'jmax_claim' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "input": "x*(y+z) == x*y+x*z",
+      "input_sha256": "52bc90acc4b592c210ab1a3366e5d71b0abbe15129ba805addd0cb52bde93447",
+      "theorem": "theorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 v1 v2 : R) : ((v0 * (v1 + v2)) : R) = ((v0 * v1) + (v0 * v2))",
+      "source": "import Std\ntheorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 v1 v2 : R) : ((v0 * (v1 + v2)) : R) = ((v0 * v1) + (v0 * v2)) := by first | rfl | grind\n#print axioms jmax_claim\n",
+      "source_sha256": "7109e82f142f72a3cb0979670f6e9bad723b7958a48d80b19936f0e9f65beaa7",
+      "bindings": {
+        "x": "v0",
+        "y": "v1",
+        "z": "v2"
+      },
+      "verdict": "verified",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "witness": null,
+      "cli_status": "verified",
+      "cli_exit": 0,
+      "lean_exit": 0,
+      "lean_output_sha256": "b16b943cce529f50b60298b7f63a937a8c56d35851f2bbed69518bda3140b5c1",
+      "lean_diagnostics": "'jmax_claim' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "input": "(x+1)^2 == x^2+2*x+1",
+      "input_sha256": "1c7a2190b7597d4e2bc60e003b879188c7a2c7164cecd7ffa1671f7e65db873d",
+      "theorem": "theorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 : R) : (((v0 + 1) ^ 2) : R) = (((v0 ^ 2) + (2 * v0)) + 1)",
+      "source": "import Std\ntheorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 : R) : (((v0 + 1) ^ 2) : R) = (((v0 ^ 2) + (2 * v0)) + 1) := by first | rfl | grind\n#print axioms jmax_claim\n",
+      "source_sha256": "1975dd34e7ff9ea842734a29eb41454bfeb3c027b60553e87ade95e87dfe36c1",
+      "bindings": {
+        "x": "v0"
+      },
+      "verdict": "verified",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "witness": null,
+      "cli_status": "verified",
+      "cli_exit": 0,
+      "lean_exit": 0,
+      "lean_output_sha256": "b16b943cce529f50b60298b7f63a937a8c56d35851f2bbed69518bda3140b5c1",
+      "lean_diagnostics": "'jmax_claim' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "input": "(x-y)*(x+y) == x^2-y^2",
+      "input_sha256": "5b993f534fc09c9fd56639273d7f0584415ecd467e05f8f545dfc0b1f0555fdd",
+      "theorem": "theorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 v1 : R) : (((v0 - v1) * (v0 + v1)) : R) = ((v0 ^ 2) - (v1 ^ 2))",
+      "source": "import Std\ntheorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 v1 : R) : (((v0 - v1) * (v0 + v1)) : R) = ((v0 ^ 2) - (v1 ^ 2)) := by first | rfl | grind\n#print axioms jmax_claim\n",
+      "source_sha256": "fb7dc775427a9bf4fb806b1a1adbba847355a29b01f53e9d97cea58fa93b46d7",
+      "bindings": {
+        "x": "v0",
+        "y": "v1"
+      },
+      "verdict": "verified",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "witness": null,
+      "cli_status": "verified",
+      "cli_exit": 0,
+      "lean_exit": 0,
+      "lean_output_sha256": "b16b943cce529f50b60298b7f63a937a8c56d35851f2bbed69518bda3140b5c1",
+      "lean_diagnostics": "'jmax_claim' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "input": "x+1 == x+2",
+      "input_sha256": "1ec3951a0aba62b99974cab9aeb47cb047357d8194e023f7c0976e6870844216",
+      "theorem": "theorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 : R) : ((v0 + 1) : R) = (v0 + 2)",
+      "source": "import Std\ntheorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 : R) : ((v0 + 1) : R) = (v0 + 2) := by first | rfl | grind\n#print axioms jmax_claim\n",
+      "source_sha256": "a7f0e38410708e9d4cbb87179b52f7da8d16ccd06ed260eebcc03e0d58bc4d60",
+      "bindings": {
+        "x": "v0"
+      },
+      "verdict": "counterexample",
+      "axioms": null,
+      "witness": {
+        "assignment": {
+          "x": 0
+        },
+        "lhs": 1,
+        "rhs": 2
+      },
+      "cli_status": "not_run",
+      "cli_exit": 1,
+      "lean_exit": 1,
+      "lean_output_sha256": "8cb69440a519040d09b4cae81179250b90906cec9078f06f1386c1c114d6bab7",
+      "lean_diagnostics": "Claim.lean:2:111: error: `grind` failed"
+    },
+    {
+      "input": "a*b == a+b",
+      "input_sha256": "89da9e3ee7ca744793b44846125578b3a225e43016143ba586ad651fb3ddadc4",
+      "theorem": "theorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 v1 : R) : ((v0 * v1) : R) = (v0 + v1)",
+      "source": "import Std\ntheorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 v1 : R) : ((v0 * v1) : R) = (v0 + v1) := by first | rfl | grind\n#print axioms jmax_claim\n",
+      "source_sha256": "977347d931a066ec4972e007def4d885fc6775e6ecd0590d27db2e82e324bde9",
+      "bindings": {
+        "a": "v0",
+        "b": "v1"
+      },
+      "verdict": "counterexample",
+      "axioms": null,
+      "witness": {
+        "assignment": {
+          "a": 1,
+          "b": 1
+        },
+        "lhs": 1,
+        "rhs": 2
+      },
+      "cli_status": "not_run",
+      "cli_exit": 1,
+      "lean_exit": 1,
+      "lean_output_sha256": "9f3304db5bcfdf4ed752f93f482e760a5918234175bccdf0fc3e68ec6f5a1545",
+      "lean_diagnostics": "Claim.lean:2:116: error: `grind` failed"
+    },
+    {
+      "input": "x*(y+z) == x*y+z",
+      "input_sha256": "73b50c7fc8f24ab5ddbe1ca74a548f49c18b8be49cb19bde6fa63a3c502eecac",
+      "theorem": "theorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 v1 v2 : R) : ((v0 * (v1 + v2)) : R) = ((v0 * v1) + v2)",
+      "source": "import Std\ntheorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 v1 v2 : R) : ((v0 * (v1 + v2)) : R) = ((v0 * v1) + v2) := by first | rfl | grind\n#print axioms jmax_claim\n",
+      "source_sha256": "757d283159354a35cef87e0a989a001ca906dd20dc2513cc8dedd1a78f58cbb7",
+      "bindings": {
+        "x": "v0",
+        "y": "v1",
+        "z": "v2"
+      },
+      "verdict": "counterexample",
+      "axioms": null,
+      "witness": {
+        "assignment": {
+          "x": -1,
+          "y": -1,
+          "z": -1
+        },
+        "lhs": 2,
+        "rhs": 0
+      },
+      "cli_status": "not_run",
+      "cli_exit": 1,
+      "lean_exit": 1,
+      "lean_output_sha256": "5a0033d6e003bf21d0d2c1d5f0ac95ad3f366f5473c885c4115926775f2c8e45",
+      "lean_diagnostics": "Claim.lean:2:133: error: `grind` failed"
+    },
+    {
+      "input": "(x+1)^2 == x^2+1",
+      "input_sha256": "7c2f872e4fa0f6a3ede665570a806127acd9271634f42dd5d64df60e806c2b5e",
+      "theorem": "theorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 : R) : (((v0 + 1) ^ 2) : R) = ((v0 ^ 2) + 1)",
+      "source": "import Std\ntheorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 : R) : (((v0 + 1) ^ 2) : R) = ((v0 ^ 2) + 1) := by first | rfl | grind\n#print axioms jmax_claim\n",
+      "source_sha256": "c0699962fd81dbb41134b3c363297a067f801e3346973b57d51869297232ba53",
+      "bindings": {
+        "x": "v0"
+      },
+      "verdict": "counterexample",
+      "axioms": null,
+      "witness": {
+        "assignment": {
+          "x": 1
+        },
+        "lhs": 4,
+        "rhs": 2
+      },
+      "cli_status": "not_run",
+      "cli_exit": 1,
+      "lean_exit": 1,
+      "lean_output_sha256": "f25ce2cb74aac57212b103ded916a575720980dcd350b156761dbd68fc717a67",
+      "lean_diagnostics": "Claim.lean:2:123: error: `grind` failed"
+    },
+    {
+      "input": "(x-y)*(x+y) == x^2+y^2",
+      "input_sha256": "456b3d55071ef7800a67e7bf0bd1ce3b3bb7f28da89dd0a19ea0f50a70c21886",
+      "theorem": "theorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 v1 : R) : (((v0 - v1) * (v0 + v1)) : R) = ((v0 ^ 2) + (v1 ^ 2))",
+      "source": "import Std\ntheorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 v1 : R) : (((v0 - v1) * (v0 + v1)) : R) = ((v0 ^ 2) + (v1 ^ 2)) := by first | rfl | grind\n#print axioms jmax_claim\n",
+      "source_sha256": "1bf1477461bd8246b38968f0bde1dbfcf878cd17306df234bf0e50d51021dd80",
+      "bindings": {
+        "x": "v0",
+        "y": "v1"
+      },
+      "verdict": "counterexample",
+      "axioms": null,
+      "witness": {
+        "assignment": {
+          "x": 1,
+          "y": 1
+        },
+        "lhs": 0,
+        "rhs": 2
+      },
+      "cli_status": "not_run",
+      "cli_exit": 1,
+      "lean_exit": 1,
+      "lean_output_sha256": "bf8275a40e82fa765ff95c2d6c70b88c85f4eae61fc2455bdadec183f1d86308",
+      "lean_diagnostics": "Claim.lean:2:142: error: `grind` failed"
+    },
+    {
+      "input": "x^2 == x",
+      "input_sha256": "a8827669d066dafe962bc8ac31000356f274505b944f5279e757b59294c22f11",
+      "theorem": "theorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 : R) : ((v0 ^ 2) : R) = v0",
+      "source": "import Std\ntheorem jmax_claim {R : Type} [Lean.Grind.CommRing R] (v0 : R) : ((v0 ^ 2) : R) = v0 := by first | rfl | grind\n#print axioms jmax_claim\n",
+      "source_sha256": "1e5715a9749cec3037c326920d79efb7b27fc6ea7c82469a3084f687a1432070",
+      "bindings": {
+        "x": "v0"
+      },
+      "verdict": "counterexample",
+      "axioms": null,
+      "witness": {
+        "assignment": {
+          "x": -1
+        },
+        "lhs": 1,
+        "rhs": -1
+      },
+      "cli_status": "not_run",
+      "cli_exit": 1,
+      "lean_exit": 1,
+      "lean_output_sha256": "d6c25d1f67ef5b23bb5220a2e41d1ad9407acfa3367205685b98d4f1a8c8bd9e",
+      "lean_diagnostics": "Claim.lean:2:105: error: `grind` failed"
+    }
+  ]
+}

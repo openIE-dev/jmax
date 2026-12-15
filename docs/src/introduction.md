@@ -2,7 +2,7 @@
 
 [Interactive dashboard](./reference/dashboard.html) · [Completion blueprint](./reference/blueprint.md) · [Percentage tracker](./reference/completion.md)
 
-JMax is a mathematical programming language for scientific computing. Use [Studio](https://charlot-lang.dev/studio/) to compare engineering designs or [install the native CLI](./install.md) to run files and replay notebooks. Version 0.1.13 adds [formula-based regression with R comparisons](./reference/parity.md#regression-models). Try [typed methods, loops and streaming sums](./reference/iteration.md). See [scientific computing coverage](./reference/parity.md).
+JMax is a mathematical programming language for scientific computing. Use [Studio](https://charlot-lang.dev/studio/) to compare engineering designs or [install the native CLI](./install.md) to run files and replay notebooks. Version 0.1.14 adds [formula-based regression with R comparisons](./reference/parity.md#regression-models). Try [typed methods, loops and streaming sums](./reference/iteration.md). See [scientific computing coverage](./reference/parity.md).
 
 ## What you'll find here
 

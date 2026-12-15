@@ -139,6 +139,76 @@ def validate_solver(evidence, binary, key):
                         "Projection residual out of tolerance")
 
 
+def validate_boundaries(lines, binary):
+    """Recompute scaled errors and check the released binary and all control cases."""
+    from collections import Counter
+    from decimal import Decimal, localcontext
+    require(lines[0] == f"JMax {binary} mpmath 1.3.0 digits 80", "Boundary payload mismatch")
+    accepted, rejected, seen = Counter(), Counter(), set()
+    with localcontext() as ctx:
+        ctx.prec = 80
+        for line in lines:
+            if not line.startswith(("CHECK ", "REJECT ")):
+                continue
+            kind, payload = line.split(" ", 1)
+            item = json.loads(payload)
+            args = item["args"]
+            cmd = args[0]
+            case = (tuple(args), item.get("input"))
+            require(case not in seen, "Duplicate boundary case")
+            seen.add(case)
+            if kind == "REJECT":
+                require(item["status"] == 2 and item["error"] and "value" not in item,
+                        "Expected a diagnostic and no numerical result")
+                rejected[cmd] += 1
+                continue
+            expected, actual = Decimal(item["reference"]), Decimal(item["value"])
+            tol = 1e-10 if cmd == "quad" and "--tol" in args else 5e-12
+            require(actual.is_finite() and expected.is_finite() and item["tolerance"] == tol,
+                    "Invalid boundary measurement or tolerance")
+            error = float(abs(actual - expected) / max(1, abs(expected)))
+            require(error <= tol and abs(error - item["scaled"]) <= 1e-30,
+                    "Boundary result outside tolerance or inconsistent error")
+            accepted[cmd] += 1
+    require(accepted == dict(quad=8, interp=28, scalar=27, root=6)
+            and rejected == dict(quad=8, interp=14, scalar=17, root=6), "Incomplete boundary suite")
+
+
+def validate_mesh(lines, meta, binary):
+    import math
+    require(lines[0] == "JMax SHA256 " + binary, "Wrong mesh executable")
+    for label, name in (("Notebook", "convergence.jmnb"), ("Shared", "shared.jmnb"),
+                        ("Reference", "check.py"), ("Generator", "generate.py")):
+        require(label+" SHA256 "+meta["files"]["mesh-"+name] in lines, "Mesh input mismatch")
+    grids = {}
+    for line in lines:
+        if line.startswith("GRID "):
+            _, mode, problem, n, error, residual, order = line.split()
+            key = mode, problem, int(n)
+            require(key not in grids, "Duplicate grid")
+            grids[key] = float(error), float(residual), order
+    require(len(grids) == 24, "Incomplete refinement")
+    for mode in ("fresh", "incremental"):
+        for problem, limit in (("heat", 0.006), ("wave", 0.001), ("flow", 0.0002)):
+            prev = None
+            for size in (4, 8, 16, 32):
+                row = grids.get((mode, problem, size))
+                require(row is not None, "Missing grid")
+                error, residual, order = row
+                require(math.isfinite(error) and error > 0 and 0 <= residual < 1e-9,
+                        "Invalid mesh error or equation residual")
+                if prev is not None:
+                    rate = math.log2(prev / error)
+                    require(1.9 < rate < 2.2 and abs(rate - float(order)) < 1e-12, "Wrong mesh order")
+                else:
+                    require(order == "None", "No prior grid for first order")
+                prev = error
+            require(prev < limit, "Mesh error exceeds limit")
+        for check in ("12 grids, 24 endpoints, 9 orders and altered endpoint rejected",
+                      "15 shared cells, 12 matching fields and 9 recomputed orders"):
+            require(lines.count(f"PASS {mode} {check}") == 1, "Incomplete mesh checks")
+
+
 def validate_replay(evidence, meta, key):
     """Match the tested Linux executable to the downloaded archive and receipt."""
     rows = evidence["payload.log"]
@@ -147,6 +217,16 @@ def validate_replay(evidence, meta, key):
     require(len(binary) == 64 and rows[0] == binary + "  jmax"
             and rows[1].endswith("  " + archive)
             and rows[1] in evidence["download-revision.log"], "Wrong release payload")
+    if key == "D05":
+        validate_mesh(evidence["mesh-x64.log"], meta, binary)
+        arm = evidence["arm-payload.log"]
+        require(arm[1].endswith(f'  jmax-{meta["version"]}-aarch64-unknown-linux-gnu.tar.gz')
+                and arm[1] in evidence["download-revision.log"], "Wrong ARM archive")
+        validate_mesh(evidence["mesh-arm.log"], meta, arm[0].split()[0])
+        return
+    if key == "D03":
+        validate_boundaries(evidence["boundary.log"], binary)
+        return
     if key == "Q05":
         log = evidence["city.log"]
         require(log[0] == "JMax SHA256 " + binary and "Web revision " + meta["web"] in log,
@@ -320,7 +400,7 @@ def score(base=BASE, snapshot=None):
                         require(n is not None, f"{key} missing {line}")
                         positions.append(n)
                     links.append(f'{REPO}/blob/main/conformance/evidence/{meta["version"]}/{file}#L{min(positions)}')
-                if key in ("C03", "I05", "D02", "D04", "F02", "F03", "Q03", "Q04", "Q05"):
+                if key in ("C03", "I05", "D02", "D03", "D04", "D05", "F02", "F03", "Q03", "Q04", "Q05"):
                     validate_replay(evidence, meta, key)
                 if key == "I02":
                     require("proof.json" in required, "Missing Lean receipts")

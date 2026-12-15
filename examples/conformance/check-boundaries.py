@@ -9,6 +9,9 @@ counts = {}
 errors = {}
 negatives = 0
 
+def inputs(args):
+    return [("data.csv" if isinstance(a, pathlib.Path) else str(a)) for a in args]
+
 def run(*args, reject=False):
     global negatives
     result = subprocess.run([str(exe), *map(str, args), "--json"], capture_output=True, text=True, timeout=8)
@@ -18,6 +21,10 @@ def run(*args, reject=False):
     if reject:
         assert value.get("error") and set(value) == {"ok", "error"}, (args, value)
         negatives += 1
+        scenario = dict(args=inputs(args), error=value["error"], status=2)
+        if args[0]=="interp":
+            scenario["input"]=args[1].read_text()
+        print("REJECT", json.dumps(scenario, sort_keys=True))
     return value
 
 def check(ref, *args, tol=5e-12, **fields):
@@ -29,6 +36,8 @@ def check(ref, *args, tol=5e-12, **fields):
         assert abs(got["residual"]) <= 1e-12
     err = float(abs(mp.mpf(y)-ref) / max(1, abs(ref)))
     assert math.isfinite(y) and err <= tol, (args, y, ref, err, tol)
+    print("CHECK", json.dumps(dict(args=inputs(args), value=y, reference=str(ref), scaled=err,
+                                   tolerance=tol, fields=fields), sort_keys=True))
     counts[key] = counts.get(key, 0) + 1
     errors[key] = max(errors.get(key, 0), err)
 
@@ -74,5 +83,6 @@ for bad in [("1/x","--bracket",-1,1),("1/(x-0.31)","--bracket",0,1),
             ("sign(x-0.31)","--bracket",0,1),("x*x+1","--bracket",-1,1),
             ("x*x+1",0),("x","--bracket",1,-1)]:
     run("root", *bad, reject=True)
+assert counts=={"quad":8,"interp":28,"scalar":27,"root":6} and negatives==45
 print("PASS boundary comparisons", counts, "rejections", negatives)
 print("Maximum scaled errors", errors)
