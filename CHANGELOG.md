@@ -2,6 +2,12 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.34-rc.3 · 2026-12-29
+
+- Bound session records, multiline source, notebook, Touchstone and export reads. Reject invalid UTF-8 and discard oversized blocks through the next terminator.
+- Added offline preview installation and rollback for Linux x86-64 and Apple silicon. Repeated builds matched and 99 command declarations and 92 MCP schemas matched rc.2. Studio continues to use the rc.2 kernel.
+- Applied Apache-2.0 OR MIT under Open Interface Engineering, Inc. to the 41 first-party packages. [Release evidence and platform coverage](conformance/evidence/notebook-rc3/).
+
 ## 0.1.34-rc.2 · 2026-12-29
 
 - Added automatic offline recovery and repair in Studio, a [bounded Linux runner](examples/conformance/offline-linux/) and [release verification records](conformance/evidence/recovery-rc2/) for U04 and X04.

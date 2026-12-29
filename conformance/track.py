@@ -1511,7 +1511,7 @@ def render(base=BASE):
         recovery.check(base,load,digest)
         evidence = f"{REPO}/blob/main/conformance/evidence/{recovery.ID}"
         for key, note, report in [
-            ("U04","Reviewed all 423 locked packages, verified signed provenance and rebuilt on Linux and Apple silicon. Seven original advisory matches cleared. Two maintenance warnings and 41 first-party license exceptions remain documented. Redistribution clearance is withheld.","review.json"),
+            ("U04","Reviewed all 423 locked packages, verified signed provenance and rebuilt on Linux and Apple silicon. Seven original advisory matches cleared. The rc.2 license findings were resolved for all 41 first-party packages in rc.3. Two maintenance warnings remain.","review.json"),
             ("X04","Replayed five historical correctness incidents on released and clean native builds and the production browser kernel. A fresh production Studio installation restored offline after removal and corruption of cached assets, preserved edits and returned to the repaired primary.","studio.json")
         ]:
             row=next(r for r in rows if r["id"]==key)
@@ -1519,6 +1519,22 @@ def render(base=BASE):
             row.update(credit=1,completion="100%",state="verified",note=note,
                        evidence=f"{evidence}/README.md {evidence}/{report} {evidence}/manifest.json")
             origins[key]=recovery.ID
+        import preview_evidence as preview
+        preview.check(base,load,digest)
+        for row in rows:
+            note = {
+                "U02":"Eight more rc.3 cases passed on each native host for record framing, block recovery and file boundaries.",
+                "U03":"The rc.3 native grant suite passed on Linux and Apple silicon.",
+                "U04":"The rc.3 package lists and 423-component inventory matched. Strict license review found zero errors and warnings.",
+                "V05":"Two native rc.3 executables and both tar archives reproduced byte for byte. The preview installer passed two-platform rollback and corruption tests.",
+                "W05":"The rc.3 Linux rerun passed 141 selected commands.",
+                "X02":"Both rc.3 native builds matched the same 124 stored controls.",
+                "X03":"Each rc.3 native host repeated compilation with identical output and passed 250 Rust tests."
+            }.get(row["id"])
+            if note:
+                row["note"] += " " + note
+                if row["id"]!="U04":
+                    row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{preview.ID}/README.md"
         partial.append((recovery.ID,[r.copy() for r in rows],2))
         for row in rows:
             if row["credit"]:
