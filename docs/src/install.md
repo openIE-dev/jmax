@@ -103,7 +103,7 @@ Add `$HOME/.local/bin` to your shell's `PATH` if needed.
 Run these commands in PowerShell to download and verify the archive.
 The extracted folder contains `jmax.exe`.
 
-```powershell
+```plaintext
 $ErrorActionPreference = 'Stop'
 $name = 'jmax-0.1.33-x86_64-pc-windows-msvc'
 $base = 'https://github.com/openIE-dev/jmax/releases/download/v0.1.33'
