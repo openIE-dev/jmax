@@ -1,0 +1,24 @@
+{
+  "target": "aarch64-apple-darwin",
+  "steps": [
+    {
+      "version": "jmax 0.1.33",
+      "sha256": "592e46f0a17dc949582e31745781bbd6789ac7c7c63ab05dd4189424acb3dd01"
+    },
+    {
+      "version": "jmax 0.1.34-rc.5",
+      "sha256": "586af20c51a1c00b4ee2fd05f1e410ef4a85677e2a548336f4645e594aac1957",
+      "joules": 6.647500000000001
+    },
+    {
+      "version": "jmax 0.1.33",
+      "sha256": "592e46f0a17dc949582e31745781bbd6789ac7c7c63ab05dd4189424acb3dd01"
+    },
+    {
+      "version": "jmax 0.1.34-rc.5",
+      "sha256": "586af20c51a1c00b4ee2fd05f1e410ef4a85677e2a548336f4645e594aac1957",
+      "joules": 6.647500000000001
+    }
+  ],
+  "rejected": 5
+}

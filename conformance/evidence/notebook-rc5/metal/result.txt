@@ -1,0 +1,2 @@
+HARDWARE {"adapter": "Apple M3 Ultra", "api": "Metal", "backend": "gpu", "batches": 35, "device_type": "IntegratedGpu", "precision": "f32 + f64 reduction"}
+PASS neural CPU+GPU 1884 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite f2fe857f8369a1588fdcc2d6916d16610df863a04912aa78c221547254e5fd58

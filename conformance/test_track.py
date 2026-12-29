@@ -14,8 +14,9 @@ class Coverage(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name)/'conformance'
         shutil.copytree(BASE, self.base)
-        study = Path("examples/conformance/window-v1")
-        shutil.copytree(BASE.parent/study, self.base.parent/study)
+        for name in ("window-v1", "survival-v1"):
+            study = Path("examples/conformance") / name
+            shutil.copytree(BASE.parent/study, self.base.parent/study)
         self.results = self.base/'results.json'
         self.version = json.loads((self.base/'baseline.json').read_text())["version"]
 
@@ -1235,6 +1236,21 @@ class Coverage(unittest.TestCase):
                 check_references(self.base, load, digest)
         finally:
             path.write_bytes(old)
+
+    def test_native_preview_binds_fresh_references_and_cpu_gpu_results(self):
+        from preview_evidence import check, ID
+        from track import load, digest
+        check(self.base, load, digest)
+        for name in ("references/R.txt", "linux/guide.json", "mac/workspace.txt", "metal/comparison.json"):
+            with self.subTest(file=name):
+                path = self.base/"evidence"/ID/name
+                original = path.read_bytes()
+                try:
+                    path.write_bytes(original + b" ")
+                    with self.assertRaisesRegex(ValueError, "Native preview evidence"):
+                        check(self.base, load, digest)
+                finally:
+                    path.write_bytes(original)
 
     def test_inventory_requires_declarations_controls_and_exclusions(self):
         from inventory_evidence import check, ID, LABELS

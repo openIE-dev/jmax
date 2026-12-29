@@ -1523,13 +1523,13 @@ def render(base=BASE):
         preview.check(base,load,digest)
         for row in rows:
             note = {
-                "U02":"The rc.4 native readers rejected oversized spectral files and matrices on both platforms.",
-                "U03":"The rc.4 Unix file checks rejected symbolic links and nonregular inputs. Both native grant suites passed.",
-                "U04":"The rc.4 review covered 425 components. Both audit views and the legacy CLI lock had zero vulnerabilities or warnings. Strict license checks passed.",
-                "V05":"Both rc.4 binaries and archives reproduced byte for byte. Preview update, rollback and damage checks passed on Linux x86-64 and Apple silicon.",
-                "W05":"The rc.4 Linux and Mac builds each passed 141 selected guide commands, also replayed offline on Linux.",
-                "X02":"Both rc.4 native builds and the WebAssembly kernel matched 124 stored numerical controls.",
-                "X03":"The rc.4 builds passed 361 Rust tests each. A 65,536-column matrix returned rank 1 and singular value 256 under a 512 MiB Linux limit."
+                "U02":"The rc.5 native matrix, vector and sparse readers bound input and reject malformed and nonfinite values. Limits on downstream solver cost are incomplete.",
+                "U03":"Unix MCP now rejects multiply linked input snapshots. Native grant and transport tests passed on both systems.",
+                "U04":"The rc.5 review covered 425 components with no advisory or license findings. Cargo manifest warnings were resolved for both CLI workspaces.",
+                "V05":"Both rc.5 CPU executables and archives reproduced byte for byte using separate builds per platform. Update, rollback and damage checks passed.",
+                "W05":"Each rc.5 CPU preview passed 187 guide commands including 46 CLI reference commands. Linux repeated them in an isolated container. A separate Apple Metal build ran the GPU example.",
+                "X02":"Both rc.5 native targets and the rc.4 browser kernel matched 124 fresh Julia, Octave and R comparisons.",
+                "X03":"Both native targets passed 503 Rust tests across the selected crates. A separate Apple Metal build passed 1,884 CPU and GPU comparisons on two seeds."
             }.get(row["id"])
             if note:
                 row["note"] += " " + note

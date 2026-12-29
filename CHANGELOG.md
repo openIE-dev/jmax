@@ -2,6 +2,12 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.34-rc.5 · 2026-12-29
+
+- Reject malformed matrices, nonfinite values, overflowing sparse coordinates and multiply linked Unix MCP inputs. Check the input limits before running large studies.
+- Resolved Cargo manifest warnings, moved the direct image dependency behind GPU rendering and gave the Rust reference examples distinct names.
+- Replayed 187 CPU guide commands per platform, 124 fresh comparisons with Julia, R and Octave, and an Apple Metal study. [Signed release evidence](conformance/evidence/notebook-rc5/).
+
 ## 0.1.34-rc.4 · 2026-12-29
 
 - Corrected wide matrix condition numbers and reduced memory use for compact spectral computations. Added size limits to native spectral file input and stricter Unix MCP file checks.

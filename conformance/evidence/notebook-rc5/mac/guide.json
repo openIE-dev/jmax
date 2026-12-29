@@ -1,0 +1,194 @@
+{
+  "native": "586af20c51a1c00b4ee2fd05f1e410ef4a85677e2a548336f4645e594aac1957",
+  "guide": "c607ce3b8569c9e34f1558a6d5dc372fd55b64f085837d0dc2d8c4e34cb8ae04",
+  "blocks": 14,
+  "skipped": [
+    "jmax network input-719.json --backend gpu --out gpu.json"
+  ],
+  "cases": [
+    {
+      "command": "jmax mcp --allow-tool stats --read ./experiment/measurements.csv",
+      "exit": 0
+    },
+    {
+      "command": "jmax mcp --allow-tool export --read ./study.jm --save ./results.json",
+      "exit": 0
+    },
+    {
+      "command": "jmax fmt calibration.jm > clean.jm",
+      "exit": 0
+    },
+    {
+      "command": "jmax fmt --check clean.jm",
+      "exit": 0
+    },
+    {
+      "command": "jmax run clean.jm",
+      "exit": 0
+    },
+    {
+      "command": "jmax fmt --json calibration.jm > changes.json",
+      "exit": 0
+    },
+    {
+      "command": "jmax eval 'integrate(exp(a*x),x,0,oo)'",
+      "exit": 0
+    },
+    {
+      "command": "jmax eval 'integrate(x^2*exp(-abs(x-3)),x,-oo,oo)'",
+      "exit": 0
+    },
+    {
+      "command": "jmax eval --digits 80 'integrate(abs(t-b)^2*exp(a*abs(t-b)),t,-oo,oo)' > integral.json",
+      "exit": 0
+    },
+    {
+      "command": "jmax replay-integral integral.json --expect 'integrate(abs(t-b)^2*exp(a*abs(t-b)),t,-oo,oo)'",
+      "exit": 0
+    },
+    {
+      "command": "jmax eval 'reduce_real(x/x-1,x,eq)'",
+      "exit": 0
+    },
+    {
+      "command": "jmax eval 'reduce_real((x^2-1)/(x-1),x,ge,closed(-2,2))'",
+      "exit": 0
+    },
+    {
+      "command": "jmax eval 'reduce_real(x^2-2,x,lt)'",
+      "exit": 0
+    },
+    {
+      "command": "jmax eval 'refine_real(sqrt(x^2),x,negative)'",
+      "exit": 0
+    },
+    {
+      "command": "jmax eval 'solve_system(a*x+y-1,x+a*y-1,x,y,a)'",
+      "exit": 0
+    },
+    {
+      "command": "jmax eval --digits 40 'sin(1/3)'",
+      "exit": 0
+    },
+    {
+      "command": "jmax eval --digits 80 'sqrt(10^70+1)-10^35'",
+      "exit": 0
+    },
+    {
+      "command": "jmax eval --digits 80 '(-37/41)^57'",
+      "exit": 0
+    },
+    {
+      "command": "jmax eval --digits 40 'roots((x^2+1)^2,x)'",
+      "exit": 0
+    },
+    {
+      "command": "jmax eval --digits 40 'taylor(exp(-x)*cos(2*x),x,0,12)'",
+      "exit": 0
+    },
+    {
+      "command": "jmax eval --digits 80 'laplace(exp(-2*t)*sin(3*t),t,w)'",
+      "exit": 0
+    },
+    {
+      "command": "jmax eval --digits 40 'limit((1-cos(x))/x^2,x,0)'",
+      "exit": 0
+    },
+    {
+      "command": "jmax network input-719.json --out cpu.json",
+      "exit": 0
+    },
+    {
+      "command": "jmax forecast window.json --model seasonal --out predictions.json --plot power.svg",
+      "exit": 0
+    },
+    {
+      "command": "jmax infer deployment.json > results.json",
+      "exit": 0
+    },
+    {
+      "command": "jmax infer deployment.json --html > report.html",
+      "exit": 0
+    },
+    {
+      "command": "jmax infer paired.json",
+      "exit": 0
+    },
+    {
+      "command": "jmax query power.csv selected.csv --sql \"SELECT seq, station, mw AS power FROM power WHERE mw >= 8.25 AND station <> '003'\"",
+      "exit": 0
+    },
+    {
+      "command": "jmax transcode selected.csv sample.json",
+      "exit": 0
+    },
+    {
+      "command": "jmax dataset receiver.json sweep.mat",
+      "exit": 0
+    },
+    {
+      "command": "jmax dataset sweep.mat",
+      "exit": 0
+    },
+    {
+      "command": "jmax dataset sweep.mat power.nc --array power",
+      "exit": 0
+    },
+    {
+      "command": "jmax dataset power.nc results.h5",
+      "exit": 0
+    },
+    {
+      "command": "jmax dataset results.h5 study.rds",
+      "exit": 0
+    },
+    {
+      "command": "jmax dataset study.rds study.RData",
+      "exit": 0
+    },
+    {
+      "command": "jmax dataset study.RData power.jm --array power",
+      "exit": 0
+    },
+    {
+      "command": "jmax run power.jm",
+      "exit": 0
+    },
+    {
+      "command": "jmax transcode readings.json sample.parquet",
+      "exit": 0
+    },
+    {
+      "command": "jmax transcode sample.parquet sample.arrow",
+      "exit": 0
+    },
+    {
+      "command": "jmax transcode sample.arrow sample.csv",
+      "exit": 0
+    },
+    {
+      "command": "jmax transcode sample.csv recovered.json",
+      "exit": 0
+    },
+    {
+      "command": "jmax notebook study.jmnb --json",
+      "exit": 0
+    },
+    {
+      "command": "jmax notebook study.jmnb --fresh --json",
+      "exit": 0
+    },
+    {
+      "command": "jmax reason \"(x + 1)^2 == x^2 + 2*x + 1\"",
+      "exit": 0
+    },
+    {
+      "command": "jmax touchstone filter.s2p --notebook > filter.jmnb",
+      "exit": 0
+    },
+    {
+      "command": "jmax notebook filter.jmnb --json",
+      "exit": 0
+    }
+  ]
+}
