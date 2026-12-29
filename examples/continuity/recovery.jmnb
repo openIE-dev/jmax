@@ -1,0 +1,13 @@
+{
+  "schema": "jmax.notebook.v1",
+  "cells": [
+    {
+      "type": "md",
+      "source": "# Synthetic exercise · How long did recovery take?\n\n4 incidents followed for up to 6.0 seconds. The step plot shows the estimated fraction still offline. A flat stretch can include incidents we stopped observing. Follow-up must end independently of recovery time. Everyone starts at the same elapsed time zero.\n\nRead the five results as the last follow-up time, fraction still offline then, mean seconds offline up to that time, confirmed restorations and unresolved incidents. No time beyond the last observation is included."
+    },
+    {
+      "type": "code",
+      "source": "fn main():\n  let times = [2.0, 4.0, 6.0]\n  let exits = [2, 1, 1]\n  let events = [1, 1, 0]\n  let x = [0.0 for j in 0..7]\n  let y = [1.0 for j in 0..7]\n  let risk = 4.0\n  let remaining = 1.0\n  let previous = 0.0\n  let area = 0.0\n  for i in 0..3:\n    area = area + remaining*(times[i]-previous)\n    previous = times[i]\n    x[2*i+1] = previous\n    x[2*i+2] = previous\n    y[2*i+1] = remaining\n    remaining = remaining*((risk-events[i])/risk)\n    y[2*i+2] = remaining\n    risk = risk-exits[i]\n  plot line x, y, title=\"Service still offline\", xlabel=\"Elapsed seconds\", ylabel=\"Estimated fraction\"\n  [previous,remaining,area,sum(events),sum(exits)-sum(events)]"
+    }
+  ]
+}
