@@ -1,0 +1,42 @@
+{
+  "build": "4198d8842d2919ab8a44f913ac624725c98820e3712be270106a1284783a8d68",
+  "clean": {
+    "linux": "22fa296e86d932fb4e16f7962c019bb06044c2fe6582f51b86bbb335349cc7c5",
+    "mac": "eb7307df4b6a7b4f6e79f1eb8980b7cc9d95aa3223c8c75a5b57b1064eafdc71"
+  },
+  "criteria": [
+    "U04",
+    "X04"
+  ],
+  "records": {
+    "allowed_signers": "8189135ca36f075ba461b6f4bdae6f8537c35e8583f46a397ddaf2dfdffbb350",
+    "browser.json": "507a8086be6ed036697403bc8bedc4209ce5ed856cf1e09e46408666e570e38b",
+    "guides.json": "f9245d6cc5ccabcc611f66cc1bbe14bc0008ef3333555bbe86c81cb0a4afc82c",
+    "linux-clean.json": "4982d5a6bc76261a49ef8ce573faa19ff81d16f3290d65a3659320f08bc3e86a",
+    "linux-released.json": "0fb7121d58b140b9ad4984019b5701e0ef5e2ea8e3e0a14706dba980c14a16d2",
+    "linux.log": "de9a2ceef71bcaa2b5b05b2fd41e3217ea1ec96fb44a13cd451c6b1f212ecf3a",
+    "mac-clean.json": "479762b68961c31a4be0c759baecee61f39591d69687a9cb023747a5a67c1aa9",
+    "mac-released.json": "b267b1e7c228f372efbc0967a41f040c3abb10aa590397bfa321b9b6f6a39e16",
+    "mac.log": "4bdda6c74a401f76f277b8258a20c913b1b920638d8e6f0236b19d031103c06f",
+    "offline.log": "c9af70926d1364711c6348c25a10edf874b14b6263f0b2ce09a0c94ff26db94f",
+    "review.json": "19351292420cb8b7d928724e5904f509e09d3c9388ed99ca9c8d9c59d232d766",
+    "studio.json": "578c68db9e0b8b18ef8df1c8e7b1e0caeaa857a3f684f90b4e16455a769c15f3"
+  },
+  "sources": {
+    "offline-linux/README.md": "accd00d79ff14345e9419c7fc5ff794dbd5d69bd2b4e4b1a054bf0bab5848b23",
+    "offline-linux/controls.c": "19ff5b70c200de01c10c453e4a7f9d9d6e263ef478fc8e8fcba65f0c179f02a4",
+    "offline-linux/offline.py": "a0ee7e291005272d21ab5df9a52ca877e7bc696e3e1b5ad71bb6fb2813bff345",
+    "offline-linux/test_offline.py": "4a4d42923b5a9fcadd85fa16e4027ed69ac9fac6a81ac5d769c0f743322e779c",
+    "recovery-rc2/README.md": "f07257d100798831e08585e7cea48d111aceeb551211d941bbe1d9c1567c85e6",
+    "recovery-rc2/counted-fn.jm": "d6606befad59984749cd88e12cb724a9edb4fb462894dfb931ea250ed3bc9d15",
+    "recovery-rc2/function.jm": "d0b48118fcdf1db8c42010392dcc0b5ce4669914f6d293f921a486dd1021df7b",
+    "recovery-rc2/iterator-fn.jm": "6fb6af63a6438491af9bf4b9969e334212a3d64581f052e3189bd7f5123c95a1",
+    "recovery-rc2/range-fn.jm": "2f45a2e204e592156b2857c27cf592a3d3031b0fbaeaa3d70de3a8741c23c59b",
+    "recovery-rc2/ratio.jm": "d98cd9c5d4c9bab816eb0044ce53277c0ed2d6231e01bda38f20914c9a657ffa",
+    "recovery-rc2/regress.py": "3b7e8151a849077204f7b2f0e0cc4d17cd54117b38073da0fcf4a119407e5c93",
+    "recovery-rc2/replay.mjs": "6ae967e9743f64121275419986c1d77d3e50aed29105dbdef349fa3303142587",
+    "recovery-rc2/selection-fn.jm": "344ee00ae5e904e4b2711cab961ee1da5025ffef9a092adc280d60db09cade36",
+    "recovery-rc2/valid.jm": "22602b33e92b300d5a25aa530fad355beb81a4c970742bea3398556ef659ebe5"
+  },
+  "tested": "2026-12-29"
+}

@@ -1157,6 +1157,9 @@ def history(base, current, partial=()):
         if version.startswith(("batch-", "certify-", "migrate-")):
             timeline.append((version, rows, " · Rust companion"))
             continue
+        if version == "recovery-rc2":
+            timeline.append((version, rows, " · Build review and recovery"))
+            continue
         if version == "window-v1":
             timeline.append((version, rows, " · Radio runtime"))
             continue
@@ -1190,7 +1193,7 @@ def history(base, current, partial=()):
                     suffix = f" · [{tag}]({REPO}/releases/tag/{tag})"
         gains = "Baseline" if prior is None else links(ids - prior)
         losses = "—" if prior is None else links(prior - ids)
-        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith(("studio-", "batch-", "certify-", "migrate-", "performance-", "accelerators-", "inventory-", "window-", "notebook-history-"))
+        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith(("studio-", "batch-", "certify-", "migrate-", "performance-", "accelerators-", "inventory-", "window-", "recovery-", "notebook-history-"))
                 else f"{REPO}/releases/tag/v{version}")
         output.append(f"| [{version}]({link}){suffix} | {a}/{b} | {percent} | {gains} | {losses} |")
         prior = ids
@@ -1485,9 +1488,7 @@ def render(base=BASE):
         release = f"{REPO}/blob/main/conformance/evidence/notebook-rc2/README.md"
         sessions = f"{REPO}/tree/main/examples/conformance/sessions-v1"
         for key, note in {
-            "U04":"The updated lock cleared seven reported vulnerabilities. The SBOM covers 423 packages. Two maintenance warnings and 41 workspace license findings remain under review.",
             "X03":"Native builds on Linux and Apple silicon passed 248 Rust tests and 141 manual commands each. Complete independent release replay remains open.",
-            "X04":"Isolated CLI install, update, rollback, reinstallation and removal passed on Linux and Apple silicon. This does not establish production recovery or closure of all critical defects.",
             "W02":"An anonymized observer sheet, raw readings, reporting task and independent numerical checker are ready. First-time scientist participation is pending."
         }.items():
             row = next(r for r in rows if r["id"] == key)
@@ -1506,6 +1507,19 @@ def render(base=BASE):
                    evidence=f"{REPO}/blob/main/examples/conformance/{window.ID}/README.md {REPO}/blob/main/conformance/evidence/{window.ID}/linux.json {REPO}/blob/main/conformance/evidence/{window.ID}/mac.json")
         origins["W04"] = window.ID
         partial.append((window.ID, [r.copy() for r in rows], 1))
+        import recovery_evidence as recovery
+        recovery.check(base,load,digest)
+        evidence = f"{REPO}/blob/main/conformance/evidence/{recovery.ID}"
+        for key, note, report in [
+            ("U04","Reviewed all 423 locked packages, verified signed provenance and rebuilt on Linux and Apple silicon. Seven original advisory matches cleared. Two maintenance warnings and 41 first-party license exceptions remain documented. Redistribution clearance is withheld.","review.json"),
+            ("X04","Replayed five historical correctness incidents on released and clean native builds and the production browser kernel. A fresh production Studio installation restored offline after removal and corruption of cached assets, preserved edits and returned to the repaired primary.","studio.json")
+        ]:
+            row=next(r for r in rows if r["id"]==key)
+            require(row["state"]=="open" and not row["credit"],"Conflicting recovery evidence")
+            row.update(credit=1,completion="100%",state="verified",note=note,
+                       evidence=f"{evidence}/README.md {evidence}/{report} {evidence}/manifest.json")
+            origins[key]=recovery.ID
+        partial.append((recovery.ID,[r.copy() for r in rows],2))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
@@ -1516,14 +1530,14 @@ def render(base=BASE):
         notebooks = sum(v.startswith("notebook-history-") for v in origins.values())
         hardware = sum(v == devices.ID for v in origins.values())
         inventories = sum(v == inventory.ID for v in origins.values())
-        older = tally(rows)[0] - fresh - studio - companions - notebooks - hardware - inventories - 1
+        older = tally(rows)[0] - fresh - studio - companions - notebooks - hardware - inventories - 3
         coverage = (f"{fresh} workflow{'' if fresh == 1 else 's'} passed on {latest}. "
                     f'{studio} additional workflows passed in Studio. '
                     f'{notebooks} workflow passed in Notebook with offline replay. '
                     f'{companions} workflows passed with Rust companions. '
                     f'{hardware} workflow passed across CPU, Metal, WebGPU and CUDA. '
                     f'{inventories} criterion covers the versioned inventory. '
-                    f'One research workflow passed on two hosts with Lean. '
+                    f'One research workflow passed on two hosts with Lean. Two checks cover the build review and recovery. '
                     f'{older} retain earlier evidence and await a new run. Each workflow counts once.')
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(rows[0]), lineterminator="\n")

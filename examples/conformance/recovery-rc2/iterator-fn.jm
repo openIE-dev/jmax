@@ -1,0 +1,5 @@
+fn main() -> float:
+  let t = 0.0
+  for x in [1.0,2.0,3.0]:
+    t += x
+  t

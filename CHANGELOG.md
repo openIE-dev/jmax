@@ -4,6 +4,8 @@ All notable changes to this release surface are documented here. Format follows 
 
 ## 0.1.34-rc.2 · 2026-12-29
 
+- Added automatic offline recovery and repair in Studio, a [bounded Linux runner](examples/conformance/offline-linux/) and [release verification records](conformance/evidence/recovery-rc2/) for U04 and X04.
+
 - Updated the shared Rust notebook dependencies and preserved the browser API.
 - Published a [radio runtime proof and editable notebook](examples/conformance/window-v1/), a [one-port comparison](examples/conformance/rf-window-v1/) and two [moderated study kits](examples/conformance/sessions-v1/).
 - Added [signed replay evidence and the preview acceptance matrix](conformance/evidence/notebook-rc2/). The stable installers are unchanged.

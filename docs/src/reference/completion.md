@@ -1,12 +1,12 @@
 # JMax completion tracker
 
-**85.8% verified** · 103 of 120 criteria · 17 remaining · 2026-12-29
+**87.5% verified** · 105 of 120 criteria · 15 remaining · 2026-12-29
 
 [Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
 Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.
 
-2 workflows passed on 0.1.33. 12 additional workflows passed in Studio. 1 workflow passed in Notebook with offline replay. 3 workflows passed with Rust companions. 1 workflow passed across CPU, Metal, WebGPU and CUDA. 1 criterion covers the versioned inventory. One research workflow passed on two hosts with Lean. 82 retain earlier evidence and await a new run. Each workflow counts once.
+2 workflows passed on 0.1.33. 12 additional workflows passed in Studio. 1 workflow passed in Notebook with offline replay. 3 workflows passed with Rust companions. 1 workflow passed across CPU, Metal, WebGPU and CUDA. 1 criterion covers the versioned inventory. One research workflow passed on two hosts with Lean. Two checks cover the build review and recovery. 82 retain earlier evidence and await a new run. Each workflow counts once.
 
 ## Release history
 
@@ -66,6 +66,7 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [accelerators-0.1.0](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/accelerators-0.1.0) · Hardware replay | 101/120 | 84.2% | [T03](#track-t) | — |
 | [inventory-v1](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/inventory-v1) · Compatibility inventory | 102/120 | 85% | [X01](#track-x) | — |
 | [window-v1](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/window-v1) · Radio runtime | 103/120 | 85.8% | [W04](#track-w) | — |
+| [recovery-rc2](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/recovery-rc2) · Build review and recovery | 105/120 | 87.5% | [U04](#track-u), [X04](#track-x) | — |
 
 [Run the radio study](https://charlot-lang.dev/notebook/?example=window) · [Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · [Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · [Compatibility inventory](./inventory.html) · [Train a delivery model](./accelerators.html) · [Compare interactive performance](./parity.md#interactive-performance) · [Migrate a study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) · [Restore a shared notebook](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history) · [Debug a radio budget](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/debugger) · [Replay Studio recovery](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/studio-access) · [Replay the assistant benchmark](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/assistant) · [Open the Studio project study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/project-editor) · [Reproduce the formatting study](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format) · [Run the 0.1.32 recovery checks](https://github.com/openIE-dev/jmax/tree/v0.1.32/examples/conformance/development/exceptions) · [Iteration and method rules](./iteration.md) · [Review the original loop failures](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/loops)
 
@@ -73,11 +74,11 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 
 | Phase | Verified | Progress |
 |---|---:|---:|
-| 1 · Foundations | 19/25 | 76% |
+| 1 · Foundations | 20/25 | 80% |
 | 2 · Scientific workflows | 47/50 | 94% |
 | 3 · Extension and scale | 29/30 | 96.7% |
 | 4 · Customer studies | 7/10 | 70% |
-| 5 · Independent acceptance | 1/5 | 20% |
+| 5 · Independent acceptance | 2/5 | 40% |
 
 ## Workstreams
 
@@ -103,10 +104,10 @@ Each row below counts five equally weighted outcomes. Select a workstream to see
 | [R · Graphical modeling](#track-r) | MathWorks Simulink | 4/5 | 80% |
 | [S · Packages and interoperation](#track-s) | Julia Pkg · R · Python | 5/5 | 100% |
 | [T · Performance and scale](#track-t) | Julia · GPU computing | 5/5 | 100% |
-| [U · Reliability and security](#track-u) | All targets | 2/5 | 40% |
+| [U · Reliability and security](#track-u) | All targets | 3/5 | 60% |
 | [V · Distribution and releases](#track-v) | All targets | 2/5 | 40% |
 | [W · Human workflows](#track-w) | All targets | 2/5 | 40% |
-| [X · Independent acceptance](#track-x) | All targets | 1/5 | 20% |
+| [X · Independent acceptance](#track-x) | All targets | 2/5 | 40% |
 
 ## Acceptance criteria
 
@@ -353,14 +354,14 @@ Phase 3 · Inputs from [C](#track-c), [S](#track-s) · [All workstreams](#workst
 
 <a id="track-u"></a>
 
-### U · Reliability and security — 40%
+### U · Reliability and security — 60%
 
 Phase 1 · Inputs from None · [All workstreams](#workstreams)
 
 - **U01 · Verified · 100%** — Verify failed inverses produce diagnostics and failing CLI exit codes. Preserve matrix shape and recover in both browser sizes. Verified on 0.1.31. [native.txt](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/native.txt#L95) [Production tests](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/0.1.31/live-170cf7c93381.txt#L134)
 - **U02 · Active · 0%** — Enforce input size, recursion, allocation, compute and output limits with deterministic errors across CLI, browser and MCP. Eight evaluation limits exercised across the CLI, MCP and WebAssembly on Linux and Apple silicon. Session reuse also survives excessive source and token counts. Full recursion, intermediate memory and per-command input and output coverage remain open. [README.md](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/limits-v1/README.md) [limits.py](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/limits-v1/limits.py) [linux-x86_64-limits.json](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/limits-v1/linux-x86_64-limits.json) [macos-arm64-limits.json](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/limits-v1/macos-arm64-limits.json)
 - **U03 · Active · 0%** — Verify project isolation, explicit permissions, least privilege, offline execution and secret redaction for data and assistant tools. Native MCP grants, private staging, credential filters and Studio include consent exercised. Full confinement, persistence review and all tool paths remain open. [README.md](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/isolation-v1/README.md) [grants.py](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/isolation-v1/grants.py) [privacy.mjs](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/isolation-v1/privacy.mjs)
-- **U04 · Active · 0%** — Run dependency and license review, signed provenance, software bill of materials, clean builds and remediation checks. The updated lock cleared seven reported vulnerabilities. The SBOM covers 423 packages. Two maintenance warnings and 41 workspace license findings remain under review. [README.md](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/notebook-rc2/README.md)
+- **U04 · Verified · 100%** — Run dependency and license review, signed provenance, software bill of materials, clean builds and remediation checks. Verified on recovery-rc2. Reviewed all 423 locked packages, verified signed provenance and rebuilt on Linux and Apple silicon. Seven original advisory matches cleared. Two maintenance warnings and 41 first-party license exceptions remain documented. Redistribution clearance is withheld. [README.md](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/recovery-rc2/README.md) [review.json](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/recovery-rc2/review.json) [Proof manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/recovery-rc2/manifest.json)
 - **U05 · Verified · 100%** — Test corruption recovery, migration, backups and rollback without losing a project or reusing stale numerical results. Verified on studio-542f8c5e94e9. Studio only. Legacy migration, checksum damage, previous save, manual backup, project rollback and recalculation. [Editor manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project.json) [Compiler replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-kernel.log) [Candidate checks](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-candidate.log) [Live editor](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-live.log) [Study replay](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-replay.log) [Kernel regressions](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-regressions.log) [Storage faults](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-storage.log) [Deployed assets](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-542f8c5e94e9/project-site.log)
 
 <a id="track-v"></a>
@@ -389,12 +390,12 @@ Phase 4 · Inputs from [G](#track-g), [J](#track-j), [L](#track-l), [Q](#track-q
 
 <a id="track-x"></a>
 
-### X · Independent acceptance — 20%
+### X · Independent acceptance — 40%
 
 Phase 5 · Inputs from [W](#track-w), [T](#track-t), [V](#track-v) · [All workstreams](#workstreams)
 
 - **X01 · Verified · 100%** — Version the supported syntax, functions, toolboxes and workflows for each ecosystem. Record every exclusion and its reason. Verified on inventory-v1. Versioned scope covering 11 ecosystem profiles, 120 workflows, 99 commands, 92 MCP schemas, 17 WebAssembly declarations, syntax and 576 function names. The inventory distinguishes declared names, rejected calls and numerical evidence. X02 through X05 remain separate. [Inventory manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/manifest.json) [Scope and exclusions](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/catalog.json) [Inputs](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/controls.json) [Native results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/native.json) [Browser results](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/browser.json) [CLI and MCP](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/inventory-v1/interfaces.json)
 - **X02 · Active · 0%** — Run the declared common workload set against each reference product with versions, inputs, expected outputs, tolerances and raw results. Linux x86-64, Apple silicon and WebAssembly match 115 fixed numerical examples and a receiver energy study against GNU Octave, R and Julia. The study identifies formula equivalents. Full workload replay including MATLAB, Simulink and Mathematica remains open. Notebook rc.2 also passed the 124-case suite against stored R, Julia and Octave controls. [README.md](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/science-v1/README.md) [comparison.csv](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/science-v1/comparison.csv) [receiver.jmnb](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/science-v1/receiver.jmnb) [reference.txt](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/science-v1/reference.txt) [README.md](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/notebook-rc2/README.md)
 - **X03 · Active · 0%** — Reproduce the entire release on a second host and verify reference parity, accessibility, performance and all previously passing regressions. Native builds on Linux and Apple silicon passed 248 Rust tests and 141 manual commands each. Complete independent release replay remains open. [README.md](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/notebook-rc2/README.md)
-- **X04 · Active · 0%** — Resolve every documented critical defect and demonstrate production recovery and rollback on a clean installation. Isolated CLI install, update, rollback, reinstallation and removal passed on Linux and Apple silicon. This does not establish production recovery or closure of all critical defects. [README.md](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/notebook-rc2/README.md)
+- **X04 · Verified · 100%** — Resolve every documented critical defect and demonstrate production recovery and rollback on a clean installation. Verified on recovery-rc2. Replayed five historical correctness incidents on released and clean native builds and the production browser kernel. A fresh production Studio installation restored offline after removal and corruption of cached assets, preserved edits and returned to the repaired primary. [README.md](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/recovery-rc2/README.md) [studio.json](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/recovery-rc2/studio.json) [Proof manifest](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/recovery-rc2/manifest.json)
 - **X05 · Open · 0%** — Publish the final scope, evidence archive, remaining differences and independent acceptance report after every other criterion passes.

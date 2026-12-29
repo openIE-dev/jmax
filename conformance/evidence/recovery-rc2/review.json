@@ -1,0 +1,25 @@
+{
+  "packages": 423,
+  "local": 41,
+  "registry": 382,
+  "rejected_licenses": 41,
+  "missing": 30,
+  "unrecognized": 11,
+  "cleared": [
+    "RUSTSEC-2026-0204",
+    "RUSTSEC-2026-0414",
+    "RUSTSEC-2026-0433",
+    "RUSTSEC-2026-0435",
+    "RUSTSEC-2026-0649",
+    "RUSTSEC-2026-0650",
+    "RUSTSEC-2026-0659"
+  ],
+  "remaining": 0,
+  "maintenance": [
+    "chrono",
+    "paste"
+  ],
+  "database": "a55cc7fefab101e5223852f9110e3f61692a139b",
+  "inventory": "34b889c65dd545153a3e334fc9640b2d0cf8a3e355d66023cb3ffb6c633bdf5a",
+  "distribution_clearance": false
+}

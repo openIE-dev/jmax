@@ -1,0 +1,84 @@
+{
+  "mac": {
+    "engine": "eb7307df4b6a7b4f6e79f1eb8980b7cc9d95aa3223c8c75a5b57b1064eafdc71",
+    "commands": 99,
+    "tools": 92,
+    "changes": [
+      "mcp"
+    ],
+    "scoped": {
+      "options": [
+        "--allow-tool",
+        "--help",
+        "--lean-dir",
+        "--measure-energy",
+        "--read",
+        "--save"
+      ],
+      "summary": "Serve scoped tools over MCP stdio. Host file access requires local grants",
+      "usage": "jmax mcp [OPTIONS]"
+    },
+    "manual_count": 141,
+    "numerics": [
+      "native 124 of 124 []",
+      "browser 124 of 124 []",
+      "Octave 124 of 124 []",
+      "Julia 124 of 124 []",
+      "R 124 of 124 []"
+    ]
+  },
+  "linux": {
+    "engine": "22fa296e86d932fb4e16f7962c019bb06044c2fe6582f51b86bbb335349cc7c5",
+    "commands": 99,
+    "tools": 92,
+    "changes": [
+      "mcp"
+    ],
+    "scoped": {
+      "options": [
+        "--allow-tool",
+        "--help",
+        "--lean-dir",
+        "--measure-energy",
+        "--read",
+        "--save"
+      ],
+      "summary": "Serve scoped tools over MCP stdio. Host file access requires local grants",
+      "usage": "jmax mcp [OPTIONS]"
+    },
+    "manual_count": 141,
+    "numerics": [
+      "native 124 of 124 []",
+      "browser 124 of 124 []",
+      "Octave 124 of 124 []",
+      "Julia 124 of 124 []",
+      "R 124 of 124 []"
+    ]
+  },
+  "figures": [
+    {
+      "errors": [],
+      "panels": {
+        "descent": 1,
+        "dist": 2,
+        "flow": 1,
+        "playground": 1,
+        "spec": 1
+      },
+      "run": "manual",
+      "width": 390
+    },
+    {
+      "errors": [],
+      "panels": {
+        "descent": 1,
+        "dist": 2,
+        "flow": 1,
+        "playground": 1,
+        "spec": 1
+      },
+      "run": "manual",
+      "width": 1350
+    }
+  ]
+}

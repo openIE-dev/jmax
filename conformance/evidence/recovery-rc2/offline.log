@@ -1,0 +1,18 @@
+test_controls (__main__.Offline.test_controls) ... ok
+test_limits (__main__.Offline.test_limits) ... ok
+test_protocol (__main__.Offline.test_protocol) ... ok
+test_scoped (__main__.Offline.test_scoped) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.149s
+
+OK
+test_controls (__main__.Offline.test_controls) ... ok
+test_limits (__main__.Offline.test_limits) ... ok
+test_protocol (__main__.Offline.test_protocol) ... ok
+test_scoped (__main__.Offline.test_scoped) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.121s
+
+OK

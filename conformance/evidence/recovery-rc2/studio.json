@@ -1,0 +1,17 @@
+{
+  "site": "https://charlot-lang.dev/studio/",
+  "commit": "3eb9cdcb448959efc0e51424b5b1d8c8f012db73",
+  "snapshot": "14dd0c4ce9c92e6382270634edbb854084c0b375bf4146b6bcb965ff0a9af67e",
+  "rollback": "c84cb0e0dd38e953dfbb4f08592419466e9f442146830212802bf732cd5ea82f",
+  "worker": "6ab8022fafe88b3b2db84481f07e19b1f53e619c40b45a4afa21193c0ae09b85",
+  "candidate": [
+    "Access offline startup, local project, Rust execution and study PASS",
+    "Fresh install, missing asset, corrupt engine, offline rollback and repaired primary PASS",
+    "Access renderer crash, unsent edits, engine restart and removal PASS"
+  ],
+  "production": [
+    "Access offline startup, local project, Rust execution and study PASS",
+    "Fresh install, missing asset, corrupt engine, offline rollback and repaired primary PASS",
+    "Access renderer crash, unsent edits, engine restart and removal PASS"
+  ]
+}
