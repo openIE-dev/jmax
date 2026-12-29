@@ -1,5 +1,7 @@
 # JMax
 
+[Explore recovery time in Notebook](https://charlot-lang.dev/notebook/?example=recovery). The browser kernel and Apple silicon 0.1.34-rc.1 matched 124 selected results against R, Julia and GNU Octave. [See the inputs, reference versions and remaining limits](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/survival-v1).
+
 [Inspect the native range-sum preview](examples/conformance/development/range-sums/). On four Linux workloads the preview reduced warm edit times by a factor of 9.8 to 14.1 compared with 0.1.33. The released binaries remain at 0.1.33.
 
 [Search the compatibility inventory](https://openie-dev.github.io/jmax/reference/inventory.html) for supported forms, outstanding differences and reproducible inputs. **Recheck 0.1.33 calculations that used clamp.** The notebook and browser kernel returned 1 for `clamp(8,1,4)`. The corrected builds return 4. [Inspect the evidence](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/inventory-v1).

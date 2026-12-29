@@ -1,0 +1,17 @@
+{
+  "schema": "jmax.notebook.v1",
+  "cells": [
+    {
+      "type": "md",
+      "source": "How long did recovery take?\n\nRun all to follow four simulated outages. Two services returned. The other two were still offline when observation ended. In events, 1 means restored and 0 means follow-up ended. The curve uses the Kaplan–Meier estimate."
+    },
+    {
+      "type": "code",
+      "source": "fn main():\n  let times = [4,2,2,6]\n  let events = [1,0,1,0]\n  let atTwo = km_survival(times,events,2)\n  let atFour = km_survival(times,events,4)\n  let atSix = km_survival(times,events,6)\n  let seconds = [0,2,2,4,4,6]\n  let offline = [1,1,atTwo,atTwo,atFour,atSix]\n  plot line seconds, offline, title=\"Service still offline\", xlabel=\"Elapsed seconds\", ylabel=\"Estimated fraction\"\n  [atSix,km_rmst(times,events,6),km_quantile(times,events,0.5),km_stderr(times,events,4)]"
+    },
+    {
+      "type": "md",
+      "source": "Read the four results in order. At six seconds, an estimated 37.5% remain offline. Mean time offline through six seconds is 4.25 seconds. The median is 4 seconds. The last number is the standard error at four seconds.\n\nTry changing the second flag to 1 and run again. Keep the observation times fixed for this plot. Fitting assumes that follow-up ends independently of recovery. No estimate extends past an unresolved final observation."
+    }
+  ]
+}

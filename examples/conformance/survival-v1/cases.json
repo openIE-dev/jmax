@@ -1,0 +1,11 @@
+{
+ "km_curve":{"input":"km_curve([4,2,2,6],[1,0,1,0])","expected":[[2,4,1,1,0.75],[4,2,1,0,0.375],[6,1,0,1,0.375]]},
+ "km_survival":{"input":"km_survival([4,2,2,6],[1,0,1,0],4)","expected":0.375},
+ "km_rmst":{"input":"km_rmst([4,2,2,6],[1,0,1,0],6)","expected":4.25},
+ "km_quantile":{"input":"km_quantile([4,2,2,6],[1,0,1,0],0.5)","expected":4},
+ "km_stderr":{"input":"km_stderr([4,2,2,6],[1,0,1,0],4)","expected":0.28641098093474},
+ "km_before":{"input":"km_survival([4,2,2,6],[1,0,1,0],1)","expected":1},
+ "km_after":{"input":"km_rmst([2,4],[1,1],8)","expected":3},
+ "km_open":{"input":"km_survival([2,4],[0,0],4)","expected":1},
+ "km_zero":{"input":"km_survival([0,0,3],[1,1,1],0)","expected":0.3333333333333333}
+}
