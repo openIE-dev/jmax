@@ -1511,7 +1511,7 @@ def render(base=BASE):
         recovery.check(base,load,digest)
         evidence = f"{REPO}/blob/main/conformance/evidence/{recovery.ID}"
         for key, note, report in [
-            ("U04","Reviewed all 423 locked packages, verified signed provenance and rebuilt on Linux and Apple silicon. Seven original advisory matches cleared. The rc.2 license findings were resolved for all 41 first-party packages in rc.3. Two maintenance warnings remain.","review.json"),
+            ("U04","Reviewed all 423 locked packages, verified signed provenance and rebuilt on Linux and Apple silicon. Seven original advisory matches cleared. The rc.2 license findings were resolved for all 41 first-party packages in rc.3. Both maintenance warnings cleared in rc.4.","review.json"),
             ("X04","Replayed five historical correctness incidents on released and clean native builds and the production browser kernel. A fresh production Studio installation restored offline after removal and corruption of cached assets, preserved edits and returned to the repaired primary.","studio.json")
         ]:
             row=next(r for r in rows if r["id"]==key)
@@ -1523,13 +1523,13 @@ def render(base=BASE):
         preview.check(base,load,digest)
         for row in rows:
             note = {
-                "U02":"Eight more rc.3 cases passed on each native host for record framing, block recovery and file boundaries.",
-                "U03":"The rc.3 native grant suite passed on Linux and Apple silicon.",
-                "U04":"The rc.3 package lists and 423-component inventory matched. Strict license review found zero errors and warnings.",
-                "V05":"Two native rc.3 executables and both tar archives reproduced byte for byte. The preview installer passed two-platform rollback and corruption tests.",
-                "W05":"The rc.3 Linux rerun passed 141 selected commands.",
-                "X02":"Both rc.3 native builds matched the same 124 stored controls.",
-                "X03":"Each rc.3 native host repeated compilation with identical output and passed 250 Rust tests."
+                "U02":"The rc.4 native readers rejected oversized spectral files and matrices on both platforms.",
+                "U03":"The rc.4 Unix file checks rejected symbolic links and nonregular inputs. Both native grant suites passed.",
+                "U04":"The rc.4 review covered 425 components. Both audit views and the legacy CLI lock had zero vulnerabilities or warnings. Strict license checks passed.",
+                "V05":"Both rc.4 binaries and archives reproduced byte for byte. Preview update, rollback and damage checks passed on Linux x86-64 and Apple silicon.",
+                "W05":"The rc.4 Linux and Mac builds each passed 141 selected guide commands, also replayed offline on Linux.",
+                "X02":"Both rc.4 native builds and the WebAssembly kernel matched 124 stored numerical controls.",
+                "X03":"The rc.4 builds passed 361 Rust tests each. A 65,536-column matrix returned rank 1 and singular value 256 under a 512 MiB Linux limit."
             }.get(row["id"])
             if note:
                 row["note"] += " " + note

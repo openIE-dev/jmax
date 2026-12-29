@@ -1,10 +1,10 @@
 # Install JMax
 
-## Native preview 0.1.34-rc.3
+## Native preview 0.1.34-rc.4
 
-[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.3) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/notebook-rc3)
+[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.4) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/notebook-rc4)
 
-Use this preview to run notebooks locally on **Apple silicon macOS** or **Linux x86-64 with glibc 2.39 or newer**. It handles long or malformed session records without losing the next request. The macOS build is ad hoc signed and has no notarization. If your Mac declines to open it, keep your security settings and use [Studio](https://charlot-lang.dev/studio/). For other platforms use the stable packages below.
+Use this preview to run notebooks locally on **Apple silicon macOS** or **Linux x86-64 with glibc 2.39 or newer**. It uses less memory for wide matrices and fixes their condition numbers. The native spectral file readers accept up to 32 MiB and one million entries. The macOS build is ad hoc signed and has no notarization. If your Mac declines to open it, keep your security settings and use [Studio](https://charlot-lang.dev/studio/). For other platforms use the stable packages below.
 
 Download your platform's tar file, `install.py`, `SHA256SUMS` and `SHA256SUMS.sig` into a new directory. Use Python 3.11 or newer and OpenSSH. Obtain [allowed_signers](https://raw.githubusercontent.com/openIE-dev/jmax/9c1ecf8e98ce53c835d7900ef32e8d6781971a66/conformance/evidence/notebook-rc2/allowed_signers) from the prior trusted build. Check the key fingerprint independently. The release key fingerprint is `SHA256:VVQtmx9LQI9KW3UPXX6sLYg1t25b2b3B4dB7i86AAyE`.
 
@@ -12,14 +12,14 @@ Run each command only if the previous one succeeded. The two calculated hashes m
 
 ```sh
 ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s SHA256SUMS.sig < SHA256SUMS
-shasum -a 256 install.py jmax-0.1.34-rc.3-*.tar
+shasum -a 256 install.py jmax-0.1.34-rc.4-*.tar
 cat SHA256SUMS
 ```
 
 After comparing the two hashes, install in a separate preview directory. Your PATH and existing installation stay unchanged.
 
 ```sh
-python3 install.py install jmax-0.1.34-rc.3-*.tar
+python3 install.py install jmax-0.1.34-rc.4-*.tar
 ~/.local/share/jmax-preview/jmax --version
 ```
 

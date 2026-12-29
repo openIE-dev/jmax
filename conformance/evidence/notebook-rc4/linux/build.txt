@@ -1,0 +1,41 @@
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+binary: rustc
+commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a
+commit-date: 2026-11-09
+host: x86_64-unknown-linux-gnu
+release: 1.100.0
+LLVM version: 23.1.5
+warning: unused workspace dependency `aes-gcm`
+jmax 0.1.34-rc.4
+bce32ad1acae7ee9de0917ea39064979ade1d6588080dc811293eb6b37b4f208  jmax
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 71 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 82 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 104 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Second build
+bce32ad1acae7ee9de0917ea39064979ade1d6588080dc811293eb6b37b4f208  jmax
+928894ebc2ad58c1dce009e40cdcdee61a405fb05822495ee534041542fbbadc jmax-0.1.34-rc.4-aarch64-apple-darwin.tar
+f815e986886080cbe6acf6837019dca6342371f7bce250d91d6a98f3bb36c3ee jmax-0.1.34-rc.4-x86_64-unknown-linux-gnu.tar
+928894ebc2ad58c1dce009e40cdcdee61a405fb05822495ee534041542fbbadc jmax-0.1.34-rc.4-aarch64-apple-darwin.tar
+f815e986886080cbe6acf6837019dca6342371f7bce250d91d6a98f3bb36c3ee jmax-0.1.34-rc.4-x86_64-unknown-linux-gnu.tar
+99 92
+native 124 of 124 []
+browser 124 of 124 []
+Octave 124 of 124 []
+Julia 124 of 124 []
+R 124 of 124 []
+8 session and file boundary cases passed
+141 commands 141 passed

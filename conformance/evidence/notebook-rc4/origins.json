@@ -1,0 +1,56 @@
+{
+  "arrow-array": {
+    "archive": "617229e31cd7297c2f2f3a978cf065abbae894b879f8cadaf510dac6446e38c3",
+    "change": "Omit chrono calendar methods and timezone adapters. Debug renders physical values.",
+    "tree": "c9f4b2a8d84c9a7f28e19e302ebb99e5924310c2f18ad6bc150d01a4fcac2c63",
+    "version": "60.3.0"
+  },
+  "gemm": {
+    "archive": "aa0673db364b12263d103b68337a68fbecc541d6f6b61ba72fe438654709eacb",
+    "change": "Replace the paste dependency with pastey 0.2.4.",
+    "tree": "d1be60c156b3814e8a0f83bf84953d017a028c7530a5f57f2f6a5d55340fa5b9",
+    "version": "0.19.0"
+  },
+  "gemm-c32": {
+    "archive": "086936dbdcb99e37aad81d320f98f670e53c1e55a98bee70573e83f95beb128c",
+    "change": "Replace the paste dependency with pastey 0.2.4.",
+    "tree": "4696cb46231fe91070854092598403ec189299ca5a4648898c606049b476ebff",
+    "version": "0.19.0"
+  },
+  "gemm-c64": {
+    "archive": "20c8aeeeec425959bda4d9827664029ba1501a90a0d1e6228e48bef741db3a3f",
+    "change": "Replace the paste dependency with pastey 0.2.4.",
+    "tree": "347828905015a26d4a3cc57179d419d38c340bd155db38d9a081df3ec42f612e",
+    "version": "0.19.0"
+  },
+  "gemm-common": {
+    "archive": "88027625910cc9b1085aaaa1c4bc46bb3a36aad323452b33c25b5e4e7c8e2a3e",
+    "change": "Replace the paste dependency with pastey 0.2.4.",
+    "tree": "96fe1758ec153f7a97092726dcc84dd849c0a6afd16d5bc7269e48a199c41922",
+    "version": "0.19.0"
+  },
+  "gemm-f16": {
+    "archive": "e3df7a55202e6cd6739d82ae3399c8e0c7e1402859b30e4cb780e61525d9486e",
+    "change": "Replace the paste dependency with pastey 0.2.4.",
+    "tree": "eebe09ee8e0f6e7f5ee2e99b209155fdb2d04f42c93301b0d667df0c2e26ccee",
+    "version": "0.19.0"
+  },
+  "gemm-f32": {
+    "archive": "02e0b8c9da1fbec6e3e3ab2ce6bc259ef18eb5f6f0d3e4edf54b75f9fd41a81c",
+    "change": "Replace the paste dependency with pastey 0.2.4.",
+    "tree": "7eefed7d277b7fdc705e16e73914139304901f496cb0040d6d6feea084367e5b",
+    "version": "0.19.0"
+  },
+  "gemm-f64": {
+    "archive": "056131e8f2a521bfab322f804ccd652520c79700d81209e9d9275bbdecaadc6a",
+    "change": "Replace the paste dependency with pastey 0.2.4.",
+    "tree": "3cd240baf954d2f65f8342bb97fd84e73e523323e09b2772ec18cfaf089a2934",
+    "version": "0.19.0"
+  },
+  "pulp": {
+    "archive": "2e205bb30d5b916c55e584c22201771bcf2bad9aabd5d4127f38387140c38632",
+    "change": "Replace the paste dependency with pastey 0.2.4.",
+    "tree": "719b391b610c723cd1c382dd5c2b069b6b74eb607183455f063fb83db18603d1",
+    "version": "0.22.2"
+  }
+}

@@ -2,6 +2,12 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.34-rc.4 · 2026-12-29
+
+- Corrected wide matrix condition numbers and reduced memory use for compact spectral computations. Added size limits to native spectral file input and stricter Unix MCP file checks.
+- Replaced chrono and paste in the notebook and legacy CLI dependency graphs. Rust callers using Column::Date now receive time::Date. The JMax Arrow profile omits unused calendar and timezone APIs.
+- Replayed 141 selected guide commands and 124 saved numerical controls. [Signed evidence and platform coverage](conformance/evidence/notebook-rc4/).
+
 ## 0.1.34-rc.3 · 2026-12-29
 
 - Bound session records, multiline source, notebook, Touchstone and export reads. Reject invalid UTF-8 and discard oversized blocks through the next terminator.
