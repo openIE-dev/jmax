@@ -1,0 +1,29 @@
+{
+  "0.1.33": {
+    "solar_w": 304,
+    "restored_w": 304,
+    "sensitivity": 1,
+    "docs": {
+      "packages": "ac16495523e802722da00ebf6234c73b2109d700a29c8ac6f90c8d4f296bda3d",
+      "composition": "0c2351bfbd5bd37d55b9c76b19468ab8d2eba98249c82e301acb4e602cabdd20"
+    }
+  },
+  "0.1.34-rc.5": {
+    "solar_w": 304,
+    "restored_w": 304,
+    "sensitivity": 1,
+    "docs": {
+      "packages": "ac16495523e802722da00ebf6234c73b2109d700a29c8ac6f90c8d4f296bda3d",
+      "composition": "0c2351bfbd5bd37d55b9c76b19468ab8d2eba98249c82e301acb4e602cabdd20"
+    }
+  },
+  "sdk": {
+    "groups": [
+      192.0,
+      60.0,
+      6.0
+    ],
+    "prediction": 35.00304964529791,
+    "docs": "aab863c61431e6c6219c1d3c68f2699a58d22346143474d67795b02084f5b25a"
+  }
+}

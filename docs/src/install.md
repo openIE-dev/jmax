@@ -1,5 +1,7 @@
 # Install JMax
 
+[Restore a signed project](./reference/projects.md) using the examples matched to stable 0.1.33 or preview 0.1.34-rc.5.
+
 [Run the offline study kit](./qualification.md) to try 14 worked suites and analyze your own one-port RF data before installing JMax.
 
 ## Native preview 0.1.34-rc.5

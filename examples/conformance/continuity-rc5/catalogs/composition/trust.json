@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "publishers": {
+    "dual": [
+      "4cc7c1f7bbccc5f4bac608d0d1561174ec7165f28b6bcdfa2ef79ac4eaebe1cd"
+    ],
+    "grid": [
+      "4cc7c1f7bbccc5f4bac608d0d1561174ec7165f28b6bcdfa2ef79ac4eaebe1cd"
+    ]
+  },
+  "revoked_packages": [],
+  "revoked_keys": []
+}

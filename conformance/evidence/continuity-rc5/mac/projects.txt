@@ -1,0 +1,128 @@
+SIGNATURE inverter@1.0.0.jmx fdf36115954ca7c59c322e8b64406f3db4ab5a471a20cc64e3056b5f13ec53eb
+SIGNATURE inverter@1.1.0.jmx 8b075a16cccc9292305878115f5785ca3ea12339189a2f2590f8670b1fe95924
+SIGNATURE inverter@1.2.0.jmx af42b6f9211ee8d2d14a9b0370a3d84ad6180b9da68c8dc0ae46049c0c3d1fe5
+SIGNATURE inverter@1.3.0.jmx 0f93046d71af8a774646a211248ddfe3d73d756276b13a509e177591632a988e
+SIGNATURE panel@1.0.0.jmx c6bdd52800e20892421048515439ad1d9ce8f7f852446805f48546e09077e3fb
+SIGNATURE panel@1.1.0.jmx 317571d2444e6912a6f351c92a3167a6249ce1473667b15e391bfe566477cdf1
+SIGNATURE power@1.0.0.jmx 58c13eb87d32d3f3509dc2d78ece6db139533091f0fcaac82f6c5da61f8514a7
+SIGNATURE power@1.1.0.jmx 9327d0298c763ed354c9ea52dc37fa37a6a1bf0f1aa0778f039bcabd98918bc0
+SIGNATURE power@2.0.0.jmx 316bc98e8cfb7ca830cf616115d3d36ea46454a09572c6624f44e04332d29b24
+COMPANION jmax-pkg 0.2.0 6d258e2df60cde1801be1afd7618ece450cbf8565992d122202862289d2d525c
+ENGINE jmax 0.1.33 592e46f0a17dc949582e31745781bbd6789ac7c7c63ab05dd4189424acb3dd01
+PASS upgrade 288 to 304 W and idempotent resolution
+REJECT lock dependency conflict
+REJECT lock incompatible platform
+REJECT lock incompatible platform or runtime
+PASS conflict, unsupported target and runtime leave both locks intact
+REJECT run revoked package
+REJECT bundle revoked package
+REJECT rollback revoked package
+PASS revoked upgrade blocked, previous lock restored, revoked rollback blocked
+REJECT verify revoked publisher key
+REJECT run untrusted publisher
+REJECT lock invalid package signature
+REJECT publish destination already exists
+REJECT lock untrusted publisher
+PASS publisher scopes, key revocation, signature and immutable version
+REJECT run project changed
+REJECT verify lock metadata mismatch
+REJECT run runtime hash
+REJECT run package hash mismatch
+PASS edited source, lock, engine and stored package rejected before run
+PASS semver backtracking, shared transitive package and platform filtering
+REJECT restore bundle hash mismatch
+REJECT restore revoked package
+REJECT restore restore needs a new directory
+PASS deterministic bundle, rejected wrong digest, revoked dependency and existing destination
+RESTORED 304.0 c843e43f57240336a9e7ab3246ee11f0cdce22a04039be88f35388bebf25a6e2 1de43d3a80baf88da964c6fa516833856f10e20a38584a447131acc9f6c44e57
+SIGNATURE dual@1.0.0.jmx dec47d308c453d32527aaaf2b6bb8f0f65cbb652c7fbb11bbd2bb570bd63d583
+SIGNATURE grid@1.0.0.jmx a7cc682453e9b634736e34e879220b093e5a36f66989059142476abb30a634d1
+COMPANION jmax-pkg 0.2.0 6d258e2df60cde1801be1afd7618ece450cbf8565992d122202862289d2d525c
+ENGINE jmax 0.1.33 592e46f0a17dc949582e31745781bbd6789ac7c7c63ab05dd4189424acb3dd01
+PASS dd_slope grid__net$0 1.0 e1be2ab7f4bcbea9a612fab4455c2cbbf61094995bc60df2b0b2226e48a08ed9
+REJECT source destination already exists
+REJECT profile revoked package
+REJECT source revoked package
+PASS dd_value grid__net$0 295.0 1224c081d2e3284412e3eb5cf4c1164a8c499432d434d48d44aaddf9880ae9ca
+PASS df_slope grid__net$1 1.625 deb57fb974dc41e95477a8be74348454d5f1ede756aa8be9ab018d71623123b6
+PASS df_value grid__net$1 295.0 2d55b3f004519860753beda00300548e1a4fcb7d73d2e3296c9b2cf31d2f7893
+PASS fd_slope grid__net$2 -0.875 acbfe5b8e292eeba0470e9a6bea006b96670b7725bbc811f92fc50473185e65f
+PASS fd_value grid__net$2 295.0 26aeda58004681ab7cea9424c2c215660234360e865845bb9ce1533df6ffe145
+REJECT profile No matching method
+REJECT run No matching method
+REJECT profile Ambiguous method
+REJECT run Ambiguous method
+REJECT profile project changed
+PASS two signed packages, exact dispatch, both rejections, recovery
+julia version 1.13.5
+PASS Julia 1.13.5 dd_slope 1.0 Dual Dual
+PASS Julia 1.13.5 dd_value 295.0 Dual Dual
+PASS Julia 1.13.5 df_slope 1.625 Dual Float64
+PASS Julia 1.13.5 df_value 295.0 Dual Float64
+PASS Julia 1.13.5 fd_slope -0.875 Float64 Dual
+PASS Julia 1.13.5 fd_value 295.0 Float64 Dual
+PASS all six dispatch and allocation comparisons
+SIGNATURE inverter@1.0.0.jmx bc738e01a7e428b5ba4e2a572ec9e7b4fd8dcb38ae06132fd7087b719e46b8ed
+SIGNATURE inverter@1.1.0.jmx 59cc97c8b7eba544dffbba8d3f4209012c6133829b7a9b26464b68ad4636fc30
+SIGNATURE inverter@1.2.0.jmx 4358ca6dc319e32d781627e5f8fbe5e8c72e2227a006019149b49f15c8be2c29
+SIGNATURE inverter@1.3.0.jmx 491e02414e02c84fdd79f623f429dbd23e7339cbabc0cba7fd9eced35ea1528d
+SIGNATURE panel@1.0.0.jmx aacd8345d3b6a515bca08797b22a94f2fff3c62a4ec8864f78816cb13996de32
+SIGNATURE panel@1.1.0.jmx 9d638b33edca2cfa37b3a9c984040e84d27aa445113957901bf6413f5b789635
+SIGNATURE power@1.0.0.jmx 52b6ceab13e88cf335c4f08dbf97cad0ec8e5204f7f1e43b154b05dfedf87376
+SIGNATURE power@1.1.0.jmx 2b5a01095d20eee5035b719b8f48eb216a9ceafe6bcd9d9e852b0828ced680c7
+SIGNATURE power@2.0.0.jmx 3de57f67faf96ada26eec33294d9aed0bdd0ebdf5bd5cdad0470bf9ecd790c1d
+COMPANION jmax-pkg 0.2.0 6d258e2df60cde1801be1afd7618ece450cbf8565992d122202862289d2d525c
+ENGINE jmax 0.1.34-rc.5 586af20c51a1c00b4ee2fd05f1e410ef4a85677e2a548336f4645e594aac1957
+PASS upgrade 288 to 304 W and idempotent resolution
+REJECT lock dependency conflict
+REJECT lock incompatible platform
+REJECT lock incompatible platform or runtime
+PASS conflict, unsupported target and runtime leave both locks intact
+REJECT run revoked package
+REJECT bundle revoked package
+REJECT rollback revoked package
+PASS revoked upgrade blocked, previous lock restored, revoked rollback blocked
+REJECT verify revoked publisher key
+REJECT run untrusted publisher
+REJECT lock invalid package signature
+REJECT publish destination already exists
+REJECT lock untrusted publisher
+PASS publisher scopes, key revocation, signature and immutable version
+REJECT run project changed
+REJECT verify lock metadata mismatch
+REJECT run runtime hash
+REJECT run package hash mismatch
+PASS edited source, lock, engine and stored package rejected before run
+PASS semver backtracking, shared transitive package and platform filtering
+REJECT restore bundle hash mismatch
+REJECT restore revoked package
+REJECT restore restore needs a new directory
+PASS deterministic bundle, rejected wrong digest, revoked dependency and existing destination
+RESTORED 304.0 bb16711125aabecd04fd0cdcc6dfe96c0fec04a1dd651f0ba42e45d695b6be3f 2dd3715197d7a5b08482c6e7327022f5abaca93f442a69857586854ad71de97e
+SIGNATURE dual@1.0.0.jmx 94a66998aec6939b540d2765ba79449b0cb814fba39ef9b252067759b75c93b1
+SIGNATURE grid@1.0.0.jmx 32cfe6bfdc017ea8eb2ffc29ddabe6cbcef9e35de2b8eb8640732f3d19a54a4e
+COMPANION jmax-pkg 0.2.0 6d258e2df60cde1801be1afd7618ece450cbf8565992d122202862289d2d525c
+ENGINE jmax 0.1.34-rc.5 586af20c51a1c00b4ee2fd05f1e410ef4a85677e2a548336f4645e594aac1957
+PASS dd_slope grid__net$0 1.0 e1be2ab7f4bcbea9a612fab4455c2cbbf61094995bc60df2b0b2226e48a08ed9
+REJECT source destination already exists
+REJECT profile revoked package
+REJECT source revoked package
+PASS dd_value grid__net$0 295.0 1224c081d2e3284412e3eb5cf4c1164a8c499432d434d48d44aaddf9880ae9ca
+PASS df_slope grid__net$1 1.625 deb57fb974dc41e95477a8be74348454d5f1ede756aa8be9ab018d71623123b6
+PASS df_value grid__net$1 295.0 2d55b3f004519860753beda00300548e1a4fcb7d73d2e3296c9b2cf31d2f7893
+PASS fd_slope grid__net$2 -0.875 acbfe5b8e292eeba0470e9a6bea006b96670b7725bbc811f92fc50473185e65f
+PASS fd_value grid__net$2 295.0 26aeda58004681ab7cea9424c2c215660234360e865845bb9ce1533df6ffe145
+REJECT profile No matching method
+REJECT run No matching method
+REJECT profile Ambiguous method
+REJECT run Ambiguous method
+REJECT profile project changed
+PASS two signed packages, exact dispatch, both rejections, recovery
+julia version 1.13.5
+PASS Julia 1.13.5 dd_slope 1.0 Dual Dual
+PASS Julia 1.13.5 dd_value 295.0 Dual Dual
+PASS Julia 1.13.5 df_slope 1.625 Dual Float64
+PASS Julia 1.13.5 df_value 295.0 Dual Float64
+PASS Julia 1.13.5 fd_slope -0.875 Float64 Dual
+PASS Julia 1.13.5 fd_value 295.0 Float64 Dual
+PASS all six dispatch and allocation comparisons

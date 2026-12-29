@@ -51,6 +51,16 @@ class Coverage(unittest.TestCase):
                     cell['repeat']['reused'] = 0
                 check_runs(runs, data['kernel'])
 
+    def test_project_replay_rejects_modified_permission_matrix(self):
+        import project_replay
+        from track import load, digest
+        path = self.base / "evidence" / project_replay.ID / "linux/permissions.json"
+        matrix = load(path)
+        matrix["denied_pairs"] -= 1
+        path.write_text(json.dumps(matrix))
+        with self.assertRaisesRegex(ValueError, "linux/permissions.json"):
+            project_replay.check(self.base, load, digest)
+
     def test_kit_rejects_modified_study_results(self):
         import qualification_evidence as kit
         from track import load, digest

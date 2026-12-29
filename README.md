@@ -1,5 +1,7 @@
 # JMax
 
+[Restore a signed project offline](https://openie-dev.github.io/jmax/reference/projects.html) with separate stable and preview examples, or run a bounded calculation in the optional Linux container. [See the interface comparison](conformance/evidence/continuity-rc5/).
+
 [Run the offline study kit](https://openie-dev.github.io/jmax/qualification.html) on Linux x86-64 or Apple silicon. Replay 14 example suites, check migrations and find matching bands in a one-port Touchstone file. [Review the signed reports](conformance/evidence/qualification-rc5/).
 
 [Try the native 0.1.34-rc.5 preview](https://openie-dev.github.io/jmax/install.html) on Apple silicon or Linux x86-64. This CPU preview rejects malformed matrix and vector inputs and adds stricter Unix MCP file checks. [Check reproducible builds, licenses and rollback](conformance/evidence/notebook-rc5/). Stable downloads remain at 0.1.33.

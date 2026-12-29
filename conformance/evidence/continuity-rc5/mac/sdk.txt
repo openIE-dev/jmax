@@ -1,0 +1,5 @@
+PASS C product 22 28 49 64, atomic buffers, stale handles, 4096 cycles, 0 live handles
+PASS Rust C input, broadcast 73 96, group 192 60 6, owned errors, thread transfer, 0 live handles
+BRIDGE_DATA {"machine": "arm64", "product": [22.0, 28.0, 49.0, 64.0], "sums": [73.0, 96.0], "table": [{"type": "text", "name": "\u7ad9\u70b9", "values": ["\u5317", "Sud", ""]}, {"type": "float", "name": "sum_double_W", "values": [192.0, 60.0, 6.0]}], "predictions": {"ridge": [35.00304964529791, 105.11523601422743, 167.0561135144231, 34.29822629141858, 104.41041266034809, 166.35129016054373, 29.47950492196151, 103.70558930646875, 165.64646680666442], "logistic": [0.06818535440807919, 0.41157951444293767, 0.878820739845144, 0.06265536429792094, 0.3898513334066443, 0.8688481322290997, 0.1479672425116611, 0.36855176863751216, 0.8581872510861598], "kmeans": [1.0, 2.0, 3.0, 1.0, 2.0, 3.0, 1.0, 2.0, 3.0]}}
+PASS Python 128 threaded copies, nullable UTF-8, 3 models, errors, GC, 0 live handles
+PASS Python to C 192 60 6, 0 live handles

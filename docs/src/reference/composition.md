@@ -1,12 +1,14 @@
 # Compose two packages and measure dispatch
 
+[Download the signed project examples](./projects.md) for stable 0.1.33 and preview 0.1.34-rc.5. Choose the **composition** directory under your exact runtime version. The original catalog accepts stable releases only. The preview examples use separate sample keys and an exact version pin.
+
 How much does the power delivered by a solar installation change when both the panel output and inverter efficiency vary? A dual number stores a value and its derivative. One pass through the calculation gives the net power and its sensitivity to a normalized input.
 
 This simulated study uses two local packages. The first defines a dual number, multiplication and addition. The second uses those operations in three overloads of the same function. JMax calls them through named functions. Julia defines a Number subtype and overloads arithmetic operators.
 
 ## Run the study
 
-Install [jmax-pkg 0.2.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0) and [JMax 0.1.16](https://github.com/openIE-dev/jmax/releases/tag/v0.1.16) for the same platform. Compare the SHA-256 of each archive with its release checksums. Put both executables on your PATH. Start in the companion archive's example directory or the [repository study](https://github.com/openIE-dev/jmax/tree/main/examples/composition).
+Install [jmax-pkg 0.2.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0) and [stable JMax 0.1.33](../install.md) for the same platform. Compare the SHA-256 of each archive with its release checksums. Put both executables on your PATH. Start in the composition directory for your version.
 
 ```sh
 engine="$(command -v jmax)"

@@ -1,0 +1,10 @@
+jmax-pkg-0.2.0-linux-x86_64.tar.gz: OK
+jmax-sdk-0.1.0-linux-x86_64.tar.gz: OK
+PASS reject modified projects
+PASS offline projects
+PASS input and batch limits
+PASS nesting, compute and array limits
+PASS below aggregate output limit
+PASS aggregate output limit
+PASS eval only, redaction and recovery
+PASS CLI recovery

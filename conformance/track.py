@@ -1556,6 +1556,20 @@ def render(base=BASE):
                 row["note"] = (row["note"] + " " + notes[row["id"]]).strip()
                 row["evidence"] = (row["evidence"] +
                     f" {REPO}/blob/main/conformance/evidence/{kit.ID}/README.md").strip()
+        import project_replay
+        project_replay.check(base, load, digest)
+        progress = {
+            "U02": "The optional Linux runner passed input, compute, nesting, batch and aggregate output limits.",
+            "U03": "All 92 single-tool grants rejected the 8,372 out-of-scope calls on each CPU target. Browser persistence and other data paths remain open.",
+            "V05": "Both systems reproduced the project bundle. All 99 command usages and 92 MCP input schemas were retained. Four permission options were added.",
+            "W05": "Package, dispatch and SDK instructions passed on both systems and in a clean Linux container. Seven indexed CLI examples and 12 boundary commands passed on both releases.",
+            "X02": "Stable and preview matched six Julia dispatch cases, 69 mpmath controls and the NumPy and SciPy notebook references.",
+            "X03": "Both releases passed coordinate checks for nine plotted samples on each CPU target."
+        }
+        for row in rows:
+            if row["id"] in progress:
+                row["note"] += " " + progress[row["id"]]
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{project_replay.ID}/README.md"
         partial.append((recovery.ID,[r.copy() for r in rows],2))
         for row in rows:
             if row["credit"]:

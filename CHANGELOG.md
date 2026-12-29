@@ -4,6 +4,8 @@ All notable changes to this release surface are documented here. Format follows 
 
 ## 0.1.34-rc.5 · 2026-12-29
 
+- Published [portable solar and typed dispatch projects](https://openie-dev.github.io/jmax/reference/projects.html) for both versions and an optional offline Linux runner. Fixed the plotting example so both versions render nine samples.
+
 - Added a separate [offline study kit](https://openie-dev.github.io/jmax/qualification.html) with signed checksums for Linux x86-64 and Apple silicon. The kit combines the existing CPU preview with the Rust migration tool, one-port bandwidth analysis, stricter trace validation and a 241-point Octave controller reference.
 
 - Reject malformed matrices, nonfinite values, overflowing sparse coordinates and multiply linked Unix MCP inputs. Check the input limits before running large studies.

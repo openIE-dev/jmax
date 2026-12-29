@@ -1,6 +1,8 @@
 # Signed packages and offline projects
 
-[Download jmax-pkg 0.2.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0) alongside the [JMax 0.1.16 runtime](../install.md). Choose the package archive matching your CPU and operating system. Check its SHA-256 against the release checksums, extract it and put the executable on your PATH. The current installers ship the runtime separately.
+[Download the signed project examples](./projects.md) for stable 0.1.33 and preview 0.1.34-rc.5. Choose the **packages** directory under your exact runtime version. The original catalog accepts stable releases only. The preview examples use separate sample keys and an exact version pin.
+
+[Download jmax-pkg 0.2.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0) alongside the [stable JMax 0.1.33](../install.md). Choose the package archive matching your CPU and operating system. Check its SHA-256 against the release checksums, extract it and put the executable on your PATH. The current installers ship the runtime separately.
 
 | System | Companion archive | Tested runtime |
 |---|---|---|

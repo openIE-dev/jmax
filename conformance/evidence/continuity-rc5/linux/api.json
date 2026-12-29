@@ -1,0 +1,47 @@
+{
+  "commands": {
+    "added": [],
+    "after": 99,
+    "before": 99,
+    "changed": {
+      "mcp": [
+        {
+          "flags": [
+            "--help",
+            "--measure-energy"
+          ],
+          "usage": "jmax mcp [OPTIONS]"
+        },
+        {
+          "flags": [
+            "--allow-tool",
+            "--help",
+            "--lean-dir",
+            "--measure-energy",
+            "--read",
+            "--save"
+          ],
+          "usage": "jmax mcp [OPTIONS]"
+        }
+      ]
+    },
+    "removed": []
+  },
+  "schemas": {
+    "added": [],
+    "after": 92,
+    "before": 92,
+    "changed": {},
+    "removed": []
+  },
+  "versions": {
+    "0.1.33": {
+      "binary": "ada240ef90d914d466034fdb2f30aa14dbb2f95dcc9ae4b454170566dcd709b6",
+      "inventory": "b9185a9a371a6a180b6f4019dc403faf188b3f414f4c933fd132a7a37bfb33cd"
+    },
+    "0.1.34-rc.5": {
+      "binary": "55f1a667a2b1edcfade54e58a5ba6be59899c01debab56553587e8436a998510",
+      "inventory": "ac055baceec0070c4a84cb1e8366e2ba61ae754c5a6288cf05834a6341a283e7"
+    }
+  }
+}
