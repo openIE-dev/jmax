@@ -14,6 +14,8 @@ class Coverage(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name)/'conformance'
         shutil.copytree(BASE, self.base)
+        study = Path("examples/conformance/window-v1")
+        shutil.copytree(BASE.parent/study, self.base.parent/study)
         self.results = self.base/'results.json'
         self.version = json.loads((self.base/'baseline.json').read_text())["version"]
 
@@ -506,7 +508,7 @@ class Coverage(unittest.TestCase):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["A03", "A05", "B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "Q02", "S05", "T03", "T04", "T05", "U05", "X01"])
+                          if int(r["credit"]) != b["credit"]], ["A03", "A05", "B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "Q02", "S05", "T03", "T04", "T05", "U05", "W04", "X01"])
         assignment = next(r for r in rows if r["id"] == "B05")
         self.assertEqual(assignment["note"], "Verified on 0.1.31.")
         self.assertIn("mutation-native.json", assignment["evidence"])
@@ -520,7 +522,7 @@ class Coverage(unittest.TestCase):
     def test_partial_release_cannot_double_count(self):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
-        verified.update(("A03", "A05", "C05", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "Q02", "S05", "T03", "T04", "T05", "U05", "X01"))
+        verified.update(("A03", "A05", "C05", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "Q02", "S05", "T03", "T04", "T05", "U05", "W04", "X01"))
         for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
@@ -1147,6 +1149,19 @@ class Coverage(unittest.TestCase):
         from inventory_evidence import ID as inventory_id
         measured = next(line for line in lines if line.startswith(f"| [{inventory_id}]("))
         self.assertIn("Compatibility inventory | 102/120 | 85% | [X01](#track-x) | — |", measured)
+
+        self.assertIn("Radio runtime | 103/120 | 85.8% | [W04](#track-w) | — |", "\n".join(lines))
+
+    def test_radio_study_requires_both_replays_and_exact_inputs(self):
+        from window_evidence import check
+        from track import load, digest
+        check(self.base, load, digest)
+        for path in (self.base/"evidence/window-v1/linux.json", self.base.parent/"examples/conformance/window-v1/window.jmnb"):
+            old=path.read_bytes()
+            path.write_bytes(old+b" ")
+            with self.assertRaisesRegex(ValueError,"radio study"):
+                check(self.base, load, digest)
+            path.write_bytes(old)
 
     def test_partial_engineer_require_intact_recovery_evidence(self):
         from inventory_evidence import check_engineer

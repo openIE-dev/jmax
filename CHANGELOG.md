@@ -2,6 +2,12 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.34-rc.2 · 2026-12-29
+
+- Updated the shared Rust notebook dependencies and preserved the browser API.
+- Published a [radio runtime proof and editable notebook](examples/conformance/window-v1/), a [one-port comparison](examples/conformance/rf-window-v1/) and two [moderated study kits](examples/conformance/sessions-v1/).
+- Added [signed replay evidence and the preview acceptance matrix](conformance/evidence/notebook-rc2/). The stable installers are unchanged.
+
 ## 0.1.33, 2026-12-15
 
 - Set explicit permissions on Linux packages. [Review package reconstruction, rollback and command compatibility](examples/conformance/0.1.33/).

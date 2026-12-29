@@ -1,10 +1,10 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import json,sys
+import json,os,sys
 path=Path(__file__).resolve().parent.parent/"docs/src/reference/dashboard.html"
 url=sys.argv[1] if len(sys.argv)>1 else path.as_uri()
 with sync_playwright() as tool:
- browser=tool.chromium.launch()
+ browser=tool.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
  for width in (390,1280):
   page=browser.new_page(viewport={"width":width,"height":860})
   errors=[]
@@ -330,6 +330,10 @@ with sync_playwright() as tool:
     assert set(article.locator(".proof a").all_inner_texts())==({"Dispatch and timing samples","Julia and package checks"} if key=="S03" else {"Cross-language results","Ownership and platform checks"} if key=="S04" else {"Package locks and bundles","Platform and signature checks"})
     assert article.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
     check()
+  page.fill("#query","W04")
+  assert page.locator("#W04").is_visible()
+  assert page.locator("#W04 .proof a").first.get_attribute("href").endswith("/window-v1/README.md")
+  check()
   page.fill("#query","GNU Octave")
   assert page.locator("#B02").is_visible()
   page.fill('#query','Julia')

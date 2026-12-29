@@ -1157,6 +1157,9 @@ def history(base, current, partial=()):
         if version.startswith(("batch-", "certify-", "migrate-")):
             timeline.append((version, rows, " · Rust companion"))
             continue
+        if version == "window-v1":
+            timeline.append((version, rows, " · Radio runtime"))
+            continue
         if version.startswith("inventory-"):
             timeline.append((version, rows, " · Compatibility inventory"))
             continue
@@ -1187,7 +1190,7 @@ def history(base, current, partial=()):
                     suffix = f" · [{tag}]({REPO}/releases/tag/{tag})"
         gains = "Baseline" if prior is None else links(ids - prior)
         losses = "—" if prior is None else links(prior - ids)
-        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith(("studio-", "batch-", "certify-", "migrate-", "performance-", "accelerators-", "inventory-", "notebook-history-"))
+        link = (f"{REPO}/tree/main/conformance/evidence/{version}" if version.startswith(("studio-", "batch-", "certify-", "migrate-", "performance-", "accelerators-", "inventory-", "window-", "notebook-history-"))
                 else f"{REPO}/releases/tag/v{version}")
         output.append(f"| [{version}]({link}){suffix} | {a}/{b} | {percent} | {gains} | {losses} |")
         prior = ids
@@ -1479,6 +1482,30 @@ def render(base=BASE):
         row.update(state="active",
                    note="Linux x86-64, Apple silicon and WebAssembly match 115 fixed numerical examples and a receiver energy study against GNU Octave, R and Julia. The study identifies formula equivalents. Full workload replay including MATLAB, Simulink and Mathematica remains open.",
                    evidence=f"{study}/README.md {study}/comparison.csv {study}/receiver.jmnb {study}/reference.txt")
+        release = f"{REPO}/blob/main/conformance/evidence/notebook-rc2/README.md"
+        sessions = f"{REPO}/tree/main/examples/conformance/sessions-v1"
+        for key, note in {
+            "U04":"The updated lock cleared seven reported vulnerabilities. The SBOM covers 423 packages. Two maintenance warnings and 41 workspace license findings remain under review.",
+            "X03":"Native builds on Linux and Apple silicon passed 248 Rust tests and 141 manual commands each. Complete independent release replay remains open.",
+            "X04":"Isolated CLI install, update, rollback, reinstallation and removal passed on Linux and Apple silicon. This does not establish production recovery or closure of all critical defects.",
+            "W02":"An anonymized observer sheet, raw readings, reporting task and independent numerical checker are ready. First-time scientist participation is pending."
+        }.items():
+            row = next(r for r in rows if r["id"] == key)
+            require(row["state"] == "open" and not row["credit"], "Conflicting preview evidence")
+            row.update(state="active", note=note, evidence=sessions+"/README.md" if key=="W02" else release)
+        row = next(r for r in rows if r["id"] == "X02")
+        row["note"] += " Notebook rc.2 also passed the 124-case suite against stored R, Julia and Octave controls."
+        row["evidence"] += " " + release
+        import window_evidence as window
+        record = window.check(base, load, digest)
+        date = max(date, record["tested"])
+        row = next(r for r in rows if r["id"] == "W04")
+        require(row["state"] == "open" and not row["credit"], "Conflicting research study")
+        row.update(credit=1, completion="100%", state="verified",
+                   note="Published a symbolic radio runtime study with independent Lean verification on Apple silicon and Linux, exact controls at 32 corners and a rejected longer transmission. The design inputs are synthetic.",
+                   evidence=f"{REPO}/blob/main/examples/conformance/{window.ID}/README.md {REPO}/blob/main/conformance/evidence/{window.ID}/linux.json {REPO}/blob/main/conformance/evidence/{window.ID}/mac.json")
+        origins["W04"] = window.ID
+        partial.append((window.ID, [r.copy() for r in rows], 1))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
@@ -1489,13 +1516,14 @@ def render(base=BASE):
         notebooks = sum(v.startswith("notebook-history-") for v in origins.values())
         hardware = sum(v == devices.ID for v in origins.values())
         inventories = sum(v == inventory.ID for v in origins.values())
-        older = tally(rows)[0] - fresh - studio - companions - notebooks - hardware - inventories
+        older = tally(rows)[0] - fresh - studio - companions - notebooks - hardware - inventories - 1
         coverage = (f"{fresh} workflow{'' if fresh == 1 else 's'} passed on {latest}. "
                     f'{studio} additional workflows passed in Studio. '
                     f'{notebooks} workflow passed in Notebook with offline replay. '
                     f'{companions} workflows passed with Rust companions. '
                     f'{hardware} workflow passed across CPU, Metal, WebGPU and CUDA. '
                     f'{inventories} criterion covers the versioned inventory. '
+                    f'One research workflow passed on two hosts with Lean. '
                     f'{older} retain earlier evidence and await a new run. Each workflow counts once.')
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(rows[0]), lineterminator="\n")
@@ -1513,6 +1541,7 @@ def render(base=BASE):
         "A library check earns credit only for the library behavior it names.", "",
         coverage, "",
         *history(base, (meta["version"], baseline), partial), "",
+        "[Run the radio study](https://charlot-lang.dev/notebook/?example=window) · "
         "[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · "
         "[Run parallel notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/parallel) · "
         "[Compatibility inventory](./inventory.html) · "

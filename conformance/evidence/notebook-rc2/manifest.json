@@ -1,0 +1,45 @@
+{
+  "base": "f0c6f1493a9e300e953ac4ab3f4aab0dd2c4e925",
+  "date": "2026-12-29",
+  "materials": {
+    "crates/jmax-stat/src/survival.rs": "d57bdc55db534cdf46619775f89321e09901f32674839b1edafa61b440e076cf",
+    "notebook/Cargo.lock": "f6d4ea8467d3589d95bef1797dde25e054f245cf52abb33dd774857b20b16718",
+    "notebook/deny.toml": "5e4d7741907e8bd29eeb78a2d3a1250cf153cf607e259292d9586afc91d62d06",
+    "notebook/inventory.py": "8ad6a4949c0480c2339a641587e01e80c8676429ea27ac2059e36104692bd785",
+    "notebook/kernel.patch": "7719cfd481baaa58f62eb1d9051676fa662cba132d1b4e2c1a772a5d55d37708",
+    "notebook/prepare.py": "a9523062d256c97e6276ba94b9e8333092372da5202be33be790203e17d5629f",
+    "notebook/rc2/inventory.cdx.json": "34b889c65dd545153a3e334fc9640b2d0cf8a3e355d66023cb3ffb6c633bdf5a",
+    "notebook/rc2/review.json": "ea5faddc9a65865cfda68c527ccb7738554e4e47e9b760315719c404a39ab95e",
+    "notebook/rc2/rustsec.json": "de6bbf7921a000184e9a174efdd78ac515d5daad33672afe6f4a34869dcfd8c3"
+  },
+  "name": "JMax Notebook 0.1.34-rc.2",
+  "outputs": {
+    "linux-x86_64": "3cdbaa08c263739f89c146323bdff8d967d45be565f670fd37a0c054345beb13",
+    "macos-arm64": "3ae3925e6b1770a3a3bfe44c3212ff9ac84575ffb6e7695d38dba7e778bdd86a",
+    "wasm32": "9d2d00e6641f63ae956d8a736260e038f98f06debacb081e866de39893cc9707",
+    "web-loader-before-rewrite": "c274035534ff63a1e546c9b5b136b1eed1868bc67539515e988b1c605a2de0ef"
+  },
+  "profile": "native opt-level 2, codegen-units 16, lto off. WebAssembly release, wasm-bindgen 0.2.114",
+  "replays": {
+    "linux/browser.json": "8b1bc158a43e80dd68338279c4987a8a7f1d431f672bba2ae6b1cdd3961eae8a",
+    "linux/engineer.json": "4d1c68075749ce15774b635a34f0f6a1fd76c91b1b4b6de5bd632283d90e8580",
+    "linux/grants.json": "f4d3fb04dbbfb278186e3f3b84d8d1fbb71f25f036e8b552d6c7d74e376600e5",
+    "linux/integrals.json": "9742ff02fd4bfed114c66c5545997e9c07cd098d16bf449dc1009a8e665f60d3",
+    "linux/limits.json": "18d4cbd57e4f0a3b20172bbe07d4fa283d715add90e46c284b52174a34afe4f6",
+    "linux/manual.json": "553c7791dadb41b808c4be88b6d82fbe370ab0abe66425fdf6208699cf49e533",
+    "linux/mcp.json": "81a86c7668962dd1ed29018fcf63d9d117aa5205925d41d322119fccf85e37a4",
+    "linux/migration.json": "797317d73cec0d8dd2c80bc9086fddde1d49d31cbf94b91514f6263ad825ebae",
+    "linux/native.json": "470189352125518bef7966fffd8efa4ba9d15cbb56c4cb2af913644455f0ffd2",
+    "linux/rollback.json": "895d30dbcfbe5ea103ec2568fc4f42d1b0eb2e098eb78536fadbf0617f15b67f",
+    "mac/browser.json": "8b1bc158a43e80dd68338279c4987a8a7f1d431f672bba2ae6b1cdd3961eae8a",
+    "mac/engineer.json": "2076b33faa5a5ba0014ae0f39ba5a8225b7e5ce5a1b723a12a3d71973ed9ad24",
+    "mac/grants.json": "8cdf43af990091e78333e7df56d7280e4875e28a0c57343a2250615cba9f13e4",
+    "mac/integrals.json": "333cdc6f5d32418dfac3cafdbf37d33e7d58666bf5fdee3f732debcfd3fe5b64",
+    "mac/limits.json": "55c83751a387f0c7022cf405f4ec2fd0018d8f5fce6844591a593448a3a69c23",
+    "mac/manual.json": "c67732efa1480be81fbcdb418212edddb32a2cb846343a09aa17419dc4e6241f",
+    "mac/mcp.json": "6206bc112e3287206075ea5cd03b6ab0ef7da87339d9e628ffdcc9be584d1d55",
+    "mac/migration.json": "b4966254ac17481e447e5e8bdea432f9652acf7a47b10b933ba6e260416e0d5f",
+    "mac/native.json": "470189352125518bef7966fffd8efa4ba9d15cbb56c4cb2af913644455f0ffd2",
+    "mac/rollback.json": "8c101188c72173bd7c95cdac685d78dc2fff85584ba5ebb4050cf6f0d310ee44"
+  }
+}
