@@ -1,0 +1,7 @@
+{
+  "schema": "jmax.notebook.v1",
+  "cells": [
+    {"type":"md","source":"# Paired delivery under interruption\nSynthetic schedule with 12 tasks. Each binary vector has one entry per due task. Unknown outcomes receive zero credit. Discordant pairs exclude unknowns. The final two columns are conservative lower and upper bounds on the improvement fraction."},
+    {"type":"code","source":"let n = 12.0\nlet x = [1,1,0,0,1,0,0,1,0,1,1,1]\nlet y = [1,1,1,0,1,1,0,0,1,1,1,1]\nlet k = [1,1,1,1,1,1,0,1,1,1,1,1]\nlet paired = sum(k)\nlet wins = sum((1-x).*y.*k)\nlet losses = sum(x.*(1-y).*k)\nlet delta = wins-losses\nlet missing = n-paired\n[sum(x)/n,sum(y)/n,paired,wins,losses,(delta-missing)/n,(delta+missing)/n]"}
+  ]
+}
