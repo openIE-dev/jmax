@@ -1,0 +1,7 @@
+{
+  "schema": "jmax.notebook.v1",
+  "cells": [
+    {"type":"md","source":"Observer control only. Exclude 07 (invalid) and 08 (missing). The sample is small and synthetic."},
+    {"type":"code","source":"let a = [5.0,6.0,8.0,7.0,4.0]\nlet b = [3.0,4.0,5.0,4.0,4.0]\n[5.0,mean(a),std(a),5.0,mean(b),std(b),100.0*(mean(b)-mean(a))/mean(a)]"}
+  ]
+}

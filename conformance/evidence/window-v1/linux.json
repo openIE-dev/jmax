@@ -1,0 +1,751 @@
+{
+  "derivation": "i*t*v + p*t",
+  "limit_seconds": "9000/311",
+  "minimum_joules": "121/2500",
+  "next_tick_joules": "-19/250",
+  "unsafe_rejected": true,
+  "vertices": [
+    {
+      "inputs": [
+        "4.8",
+        "0.18",
+        "0.05",
+        "28.5",
+        "36.0"
+      ],
+      "exact": "9951/1000",
+      "observed": 9.951
+    },
+    {
+      "inputs": [
+        "4.8",
+        "0.18",
+        "0.05",
+        "28.5",
+        "39.0"
+      ],
+      "exact": "12951/1000",
+      "observed": 12.951
+    },
+    {
+      "inputs": [
+        "4.8",
+        "0.18",
+        "0.05",
+        "28.9",
+        "36.0"
+      ],
+      "exact": "47927/5000",
+      "observed": 9.5854
+    },
+    {
+      "inputs": [
+        "4.8",
+        "0.18",
+        "0.05",
+        "28.9",
+        "39.0"
+      ],
+      "exact": "62927/5000",
+      "observed": 12.5854
+    },
+    {
+      "inputs": [
+        "4.8",
+        "0.18",
+        "0.1",
+        "28.5",
+        "36.0"
+      ],
+      "exact": "4263/500",
+      "observed": 8.526
+    },
+    {
+      "inputs": [
+        "4.8",
+        "0.18",
+        "0.1",
+        "28.5",
+        "39.0"
+      ],
+      "exact": "5763/500",
+      "observed": 11.526
+    },
+    {
+      "inputs": [
+        "4.8",
+        "0.18",
+        "0.1",
+        "28.9",
+        "36.0"
+      ],
+      "exact": "20351/2500",
+      "observed": 8.140400000000003
+    },
+    {
+      "inputs": [
+        "4.8",
+        "0.18",
+        "0.1",
+        "28.9",
+        "39.0"
+      ],
+      "exact": "27851/2500",
+      "observed": 11.140400000000003
+    },
+    {
+      "inputs": [
+        "4.8",
+        "0.22",
+        "0.05",
+        "28.5",
+        "36.0"
+      ],
+      "exact": "4479/1000",
+      "observed": 4.478999999999996
+    },
+    {
+      "inputs": [
+        "4.8",
+        "0.22",
+        "0.05",
+        "28.5",
+        "39.0"
+      ],
+      "exact": "7479/1000",
+      "observed": 7.478999999999996
+    },
+    {
+      "inputs": [
+        "4.8",
+        "0.22",
+        "0.05",
+        "28.9",
+        "36.0"
+      ],
+      "exact": "20183/5000",
+      "observed": 4.0366
+    },
+    {
+      "inputs": [
+        "4.8",
+        "0.22",
+        "0.05",
+        "28.9",
+        "39.0"
+      ],
+      "exact": "35183/5000",
+      "observed": 7.0366
+    },
+    {
+      "inputs": [
+        "4.8",
+        "0.22",
+        "0.1",
+        "28.5",
+        "36.0"
+      ],
+      "exact": "1527/500",
+      "observed": 3.053999999999995
+    },
+    {
+      "inputs": [
+        "4.8",
+        "0.22",
+        "0.1",
+        "28.5",
+        "39.0"
+      ],
+      "exact": "3027/500",
+      "observed": 6.053999999999995
+    },
+    {
+      "inputs": [
+        "4.8",
+        "0.22",
+        "0.1",
+        "28.9",
+        "36.0"
+      ],
+      "exact": "6479/2500",
+      "observed": 2.5915999999999997
+    },
+    {
+      "inputs": [
+        "4.8",
+        "0.22",
+        "0.1",
+        "28.9",
+        "39.0"
+      ],
+      "exact": "13979/2500",
+      "observed": 5.5916
+    },
+    {
+      "inputs": [
+        "5.2",
+        "0.18",
+        "0.05",
+        "28.5",
+        "36.0"
+      ],
+      "exact": "7899/1000",
+      "observed": 7.899000000000001
+    },
+    {
+      "inputs": [
+        "5.2",
+        "0.18",
+        "0.05",
+        "28.5",
+        "39.0"
+      ],
+      "exact": "10899/1000",
+      "observed": 10.899000000000001
+    },
+    {
+      "inputs": [
+        "5.2",
+        "0.18",
+        "0.05",
+        "28.9",
+        "36.0"
+      ],
+      "exact": "37523/5000",
+      "observed": 7.5046000000000035
+    },
+    {
+      "inputs": [
+        "5.2",
+        "0.18",
+        "0.05",
+        "28.9",
+        "39.0"
+      ],
+      "exact": "52523/5000",
+      "observed": 10.504600000000003
+    },
+    {
+      "inputs": [
+        "5.2",
+        "0.18",
+        "0.1",
+        "28.5",
+        "36.0"
+      ],
+      "exact": "3237/500",
+      "observed": 6.474
+    },
+    {
+      "inputs": [
+        "5.2",
+        "0.18",
+        "0.1",
+        "28.5",
+        "39.0"
+      ],
+      "exact": "4737/500",
+      "observed": 9.474
+    },
+    {
+      "inputs": [
+        "5.2",
+        "0.18",
+        "0.1",
+        "28.9",
+        "36.0"
+      ],
+      "exact": "15149/2500",
+      "observed": 6.0596
+    },
+    {
+      "inputs": [
+        "5.2",
+        "0.18",
+        "0.1",
+        "28.9",
+        "39.0"
+      ],
+      "exact": "22649/2500",
+      "observed": 9.0596
+    },
+    {
+      "inputs": [
+        "5.2",
+        "0.22",
+        "0.05",
+        "28.5",
+        "36.0"
+      ],
+      "exact": "1971/1000",
+      "observed": 1.9709999999999965
+    },
+    {
+      "inputs": [
+        "5.2",
+        "0.22",
+        "0.05",
+        "28.5",
+        "39.0"
+      ],
+      "exact": "4971/1000",
+      "observed": 4.9709999999999965
+    },
+    {
+      "inputs": [
+        "5.2",
+        "0.22",
+        "0.05",
+        "28.9",
+        "36.0"
+      ],
+      "exact": "7467/5000",
+      "observed": 1.493399999999994
+    },
+    {
+      "inputs": [
+        "5.2",
+        "0.22",
+        "0.05",
+        "28.9",
+        "39.0"
+      ],
+      "exact": "22467/5000",
+      "observed": 4.493399999999994
+    },
+    {
+      "inputs": [
+        "5.2",
+        "0.22",
+        "0.1",
+        "28.5",
+        "36.0"
+      ],
+      "exact": "273/500",
+      "observed": 0.5459999999999923
+    },
+    {
+      "inputs": [
+        "5.2",
+        "0.22",
+        "0.1",
+        "28.5",
+        "39.0"
+      ],
+      "exact": "1773/500",
+      "observed": 3.5459999999999923
+    },
+    {
+      "inputs": [
+        "5.2",
+        "0.22",
+        "0.1",
+        "28.9",
+        "36.0"
+      ],
+      "exact": "121/2500",
+      "observed": 0.04839999999999378
+    },
+    {
+      "inputs": [
+        "5.2",
+        "0.22",
+        "0.1",
+        "28.9",
+        "39.0"
+      ],
+      "exact": "7621/2500",
+      "observed": 3.048399999999994
+    }
+  ],
+  "version": "jmax 0.1.34-rc.2",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "certificate": {
+    "book": "e88840ae1200b7f67896a6c158229ebdc1b5c69cae3f8bc79e4abde414024013",
+    "cells": [
+      {
+        "annotation": "#@input V 4.8 5.2 Bench supply tolerance S1",
+        "assumptions": [
+          {
+            "annotation": "#@input V 4.8 5.2 Bench supply tolerance S1",
+            "cell": 2
+          }
+        ],
+        "bound": null,
+        "cell": 2,
+        "dependencies": [],
+        "dimension_and_scale": [
+          2,
+          1,
+          -3,
+          -1,
+          0,
+          0
+        ],
+        "fingerprint": "52073898d60b6b26cceff9d7389b897a8818a8a7b622d9bf8c7e4ce0081b47f8",
+        "interval": [
+          "24/5",
+          "26/5"
+        ],
+        "lean_sha256": "2001302e5d84b007cd0c526cddbe21d7a0d63289d04e18086a66f4962cbce5bd",
+        "name": "supply",
+        "nominal": "5",
+        "observed": 5.0,
+        "source_sha256": "cf151d5d36855f1c9a113e1c3f003aced0a5b9d4a5c5b839d1b39fcd4e1e0648",
+        "theorem": "p2",
+        "unit": "V"
+      },
+      {
+        "annotation": "#@input A 0.18 0.22 Radio current envelope R1",
+        "assumptions": [
+          {
+            "annotation": "#@input A 0.18 0.22 Radio current envelope R1",
+            "cell": 3
+          }
+        ],
+        "bound": null,
+        "cell": 3,
+        "dependencies": [],
+        "dimension_and_scale": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "fingerprint": "89aefc26b0f0a64825ae87bade56f095474e0d186737307a471fd8badc4fa886",
+        "interval": [
+          "9/50",
+          "11/50"
+        ],
+        "lean_sha256": "35844eced9137944b35b1dcfb55c3253fc4fa48d9116f158d6f59e52dcb29bce",
+        "name": "radio",
+        "nominal": "1/5",
+        "observed": 0.2,
+        "source_sha256": "07c109e4191b37685f4929679c699630b3988d0efcae1f25bca255c00e837671",
+        "theorem": "p3",
+        "unit": "A"
+      },
+      {
+        "annotation": "#@bound W 0.86 1.15",
+        "assumptions": [
+          {
+            "annotation": "#@input V 4.8 5.2 Bench supply tolerance S1",
+            "cell": 2
+          },
+          {
+            "annotation": "#@input A 0.18 0.22 Radio current envelope R1",
+            "cell": 3
+          }
+        ],
+        "bound": [
+          "43/50",
+          "23/20"
+        ],
+        "cell": 4,
+        "dependencies": [
+          {
+            "cell": 2,
+            "fingerprint": "52073898d60b6b26cceff9d7389b897a8818a8a7b622d9bf8c7e4ce0081b47f8",
+            "name": "supply"
+          },
+          {
+            "cell": 3,
+            "fingerprint": "89aefc26b0f0a64825ae87bade56f095474e0d186737307a471fd8badc4fa886",
+            "name": "radio"
+          }
+        ],
+        "dimension_and_scale": [
+          2,
+          1,
+          -3,
+          0,
+          0,
+          0
+        ],
+        "fingerprint": "a3a879a64b5d0825e15d017ccd593addaf82175600f0cb4a362db037f2f95c4c",
+        "interval": [
+          "108/125",
+          "143/125"
+        ],
+        "lean_sha256": "af2da4f51d2dd293a7ff80cd07eecc9ad69d65d539108657ea10f5e9cc5714ed",
+        "name": "power",
+        "nominal": "1",
+        "observed": 1.0,
+        "source_sha256": "f7564d0f15d380575e0aee8ec89050be9b32b7589df0e2a2b1b41c54cf2721dd",
+        "theorem": "p4",
+        "unit": "W"
+      },
+      {
+        "annotation": "#@input W 0.05 0.1 Auxiliary load L1",
+        "assumptions": [
+          {
+            "annotation": "#@input W 0.05 0.1 Auxiliary load L1",
+            "cell": 5
+          }
+        ],
+        "bound": null,
+        "cell": 5,
+        "dependencies": [],
+        "dimension_and_scale": [
+          2,
+          1,
+          -3,
+          0,
+          0,
+          0
+        ],
+        "fingerprint": "023be5df1d93863c3ed83b55e8c8b737c7cdc1377edfb7b44e284f47aec16ada",
+        "interval": [
+          "1/20",
+          "1/10"
+        ],
+        "lean_sha256": "0bc27a79caaaf483f165750a80c786d429bb9c130d24a98b2282370f50371b22",
+        "name": "standby",
+        "nominal": "3/40",
+        "observed": 0.075,
+        "source_sha256": "0c1d050497bfa9282829658aa89423113deb39c07d1fa5e2f241b425c56d6d93",
+        "theorem": "p5",
+        "unit": "W"
+      },
+      {
+        "annotation": "#@derive W",
+        "assumptions": [
+          {
+            "annotation": "#@input V 4.8 5.2 Bench supply tolerance S1",
+            "cell": 2
+          },
+          {
+            "annotation": "#@input A 0.18 0.22 Radio current envelope R1",
+            "cell": 3
+          },
+          {
+            "annotation": "#@input W 0.05 0.1 Auxiliary load L1",
+            "cell": 5
+          }
+        ],
+        "bound": null,
+        "cell": 6,
+        "dependencies": [
+          {
+            "cell": 4,
+            "fingerprint": "a3a879a64b5d0825e15d017ccd593addaf82175600f0cb4a362db037f2f95c4c",
+            "name": "power"
+          },
+          {
+            "cell": 5,
+            "fingerprint": "023be5df1d93863c3ed83b55e8c8b737c7cdc1377edfb7b44e284f47aec16ada",
+            "name": "standby"
+          }
+        ],
+        "dimension_and_scale": [
+          2,
+          1,
+          -3,
+          0,
+          0,
+          0
+        ],
+        "fingerprint": "869dacfade0cb587f9ca35fb16af73702aa28db35b93552784a2213da32ffeed",
+        "interval": [
+          "457/500",
+          "311/250"
+        ],
+        "lean_sha256": "804a8787f0bb7a98e2025f8120d4e1eb33eb2ef9a9656b64b2b3d49c7b78c425",
+        "name": "draw",
+        "nominal": "43/40",
+        "observed": 1.075,
+        "source_sha256": "033e82befecd4154c11d2071f44b4b9c5f0c90778f8578a30b1622c4351d6e1d",
+        "theorem": "p6",
+        "unit": "W"
+      },
+      {
+        "annotation": "#@input s 28.5 28.9 Shorter transmission window T2",
+        "assumptions": [
+          {
+            "annotation": "#@input s 28.5 28.9 Shorter transmission window T2",
+            "cell": 7
+          }
+        ],
+        "bound": null,
+        "cell": 7,
+        "dependencies": [],
+        "dimension_and_scale": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "fingerprint": "6d693c43051f13f9607d62577ef0605df101a808e84d307674bfe57eae61eea1",
+        "interval": [
+          "57/2",
+          "289/10"
+        ],
+        "lean_sha256": "b0c4767f5522d50288f80cbca4ea76c177bd04e69d202c368d82c83cf34cf624",
+        "name": "duration",
+        "nominal": "287/10",
+        "observed": 28.7,
+        "source_sha256": "c287d960617eca1414140a444e993e9a4fc97aa073a51495d8dbf24ea8b53c09",
+        "theorem": "p7",
+        "unit": "s"
+      },
+      {
+        "annotation": "#@bound J 26.0 36.0",
+        "assumptions": [
+          {
+            "annotation": "#@input V 4.8 5.2 Bench supply tolerance S1",
+            "cell": 2
+          },
+          {
+            "annotation": "#@input A 0.18 0.22 Radio current envelope R1",
+            "cell": 3
+          },
+          {
+            "annotation": "#@input W 0.05 0.1 Auxiliary load L1",
+            "cell": 5
+          },
+          {
+            "annotation": "#@input s 28.5 28.9 Shorter transmission window T2",
+            "cell": 7
+          }
+        ],
+        "bound": [
+          "26",
+          "36"
+        ],
+        "cell": 8,
+        "dependencies": [
+          {
+            "cell": 6,
+            "fingerprint": "869dacfade0cb587f9ca35fb16af73702aa28db35b93552784a2213da32ffeed",
+            "name": "draw"
+          },
+          {
+            "cell": 7,
+            "fingerprint": "6d693c43051f13f9607d62577ef0605df101a808e84d307674bfe57eae61eea1",
+            "name": "duration"
+          }
+        ],
+        "dimension_and_scale": [
+          2,
+          1,
+          -2,
+          0,
+          0,
+          0
+        ],
+        "fingerprint": "ebffafefbc26c47396aa43f0d052ed77ce10d94ec4db582366f18319e8693f31",
+        "interval": [
+          "26049/1000",
+          "89879/2500"
+        ],
+        "lean_sha256": "2eb4d51c8e65f966ebc6fbb42f51c1b59c960d8bea4d630c5f7072bb601ea998",
+        "name": "energy",
+        "nominal": "12341/400",
+        "observed": 30.8525,
+        "source_sha256": "f7c54cd544c333543a873a2cd5ed0eaa8c3b2f596326dfab1c0ad67866135051",
+        "theorem": "p8",
+        "unit": "J"
+      },
+      {
+        "annotation": "#@input J 36.0 39.0 Energy budget B1",
+        "assumptions": [
+          {
+            "annotation": "#@input J 36.0 39.0 Energy budget B1",
+            "cell": 9
+          }
+        ],
+        "bound": null,
+        "cell": 9,
+        "dependencies": [],
+        "dimension_and_scale": [
+          2,
+          1,
+          -2,
+          0,
+          0,
+          0
+        ],
+        "fingerprint": "fdf3a3a2f8a083c42f6beb77c88d9c55182d8f0ffa5eb58b6d02bee8ac397726",
+        "interval": [
+          "36",
+          "39"
+        ],
+        "lean_sha256": "fe4e3043a49bd1e85fcec550e7f2f9630113a0462c0f789fe4039f2f451e7695",
+        "name": "budget",
+        "nominal": "75/2",
+        "observed": 37.5,
+        "source_sha256": "379c62ea5ec8eaaf8d24d9ac888a4fc4ce8c2fda0452fb33d6c8afa199dad376",
+        "theorem": "p9",
+        "unit": "J"
+      },
+      {
+        "annotation": "#@bound J 0.0 13.0",
+        "assumptions": [
+          {
+            "annotation": "#@input V 4.8 5.2 Bench supply tolerance S1",
+            "cell": 2
+          },
+          {
+            "annotation": "#@input A 0.18 0.22 Radio current envelope R1",
+            "cell": 3
+          },
+          {
+            "annotation": "#@input W 0.05 0.1 Auxiliary load L1",
+            "cell": 5
+          },
+          {
+            "annotation": "#@input s 28.5 28.9 Shorter transmission window T2",
+            "cell": 7
+          },
+          {
+            "annotation": "#@input J 36.0 39.0 Energy budget B1",
+            "cell": 9
+          }
+        ],
+        "bound": [
+          "0",
+          "13"
+        ],
+        "cell": 10,
+        "dependencies": [
+          {
+            "cell": 9,
+            "fingerprint": "fdf3a3a2f8a083c42f6beb77c88d9c55182d8f0ffa5eb58b6d02bee8ac397726",
+            "name": "budget"
+          },
+          {
+            "cell": 8,
+            "fingerprint": "ebffafefbc26c47396aa43f0d052ed77ce10d94ec4db582366f18319e8693f31",
+            "name": "energy"
+          }
+        ],
+        "dimension_and_scale": [
+          2,
+          1,
+          -2,
+          0,
+          0,
+          0
+        ],
+        "fingerprint": "25ee73e18e1561f3a8289bb16c001603dcd7e2d68468be1ee2b693d3f2c62bb7",
+        "interval": [
+          "121/2500",
+          "12951/1000"
+        ],
+        "lean_sha256": "ebe7e27a0e8fc90319d94a03f972eb274328a47795c23134d3a9226e000e8cd7",
+        "name": "reserve",
+        "nominal": "2659/400",
+        "observed": 6.647500000000001,
+        "source_sha256": "55520da865176fdc24ea456689d757bf6e774a1239d17bb8d83ca5ef867862cd",
+        "theorem": "p10",
+        "unit": "J"
+      }
+    ],
+    "status": "verified",
+    "theorems": 16
+  }
+}
