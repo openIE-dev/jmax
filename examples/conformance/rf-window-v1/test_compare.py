@@ -29,3 +29,16 @@ class Pairs(unittest.TestCase):
         self.y.write_text(self.header+self.raw*2)
         with self.assertRaises(ValueError):
             compare(self.x,self.y)
+
+    def test_mixed_sources_and_duplicate_columns(self):
+        self.y.write_text(self.header+self.raw.replace(",t,cal",", m ,cal",1))
+        with self.assertRaises(ValueError):
+            compare(self.x,self.y)
+        self.y.write_text(self.header.replace("value","value,value")+self.raw)
+        with self.assertRaises(ValueError):
+            compare(self.x,self.y)
+
+    def test_standardized_residuals(self):
+        p,s = compare(self.x,self.y)
+        self.assertEqual(p["standardized_residual"],-1)
+        self.assertAlmostEqual(s["standardized_residual"],2)

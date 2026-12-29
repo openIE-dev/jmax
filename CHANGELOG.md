@@ -4,6 +4,8 @@ All notable changes to this release surface are documented here. Format follows 
 
 ## 0.1.34-rc.5 · 2026-12-29
 
+- Added a separate [offline study kit](https://openie-dev.github.io/jmax/qualification.html) with signed checksums for Linux x86-64 and Apple silicon. The kit combines the existing CPU preview with the Rust migration tool, one-port bandwidth analysis, stricter trace validation and a 241-point Octave controller reference.
+
 - Reject malformed matrices, nonfinite values, overflowing sparse coordinates and multiply linked Unix MCP inputs. Check the input limits before running large studies.
 - Resolved Cargo manifest warnings, moved the direct image dependency behind GPU rendering and gave the Rust reference examples distinct names.
 - Replayed 187 CPU guide commands per platform, 124 fresh comparisons with Julia, R and Octave, and an Apple Metal study. [Signed release evidence](conformance/evidence/notebook-rc5/).

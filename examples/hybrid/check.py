@@ -78,24 +78,36 @@ def validate(name, traces, transitions, coarse=None):
     return f'PASS {name} {len(samples)} samples {len(events)} events max error {peak:.6g}'
 
 
-def compare_simulink(path, traces, transitions):
-    samples, events = sampled()
-    expected = {t: (x, u) for t, x, u in samples}
-    expected.update({row[0]: row[-2:] for row in events})
-    source = list(csv.reader(io.StringIO(path.read_text(encoding='utf-8-sig'))))
-    if not source or source[0] != ['time_s', 'voltage_V', 'action_V_per_s'] or len(source)!=242:
-        raise ValueError('Expected Simulink output on the 241-point 10 ms grid')
+def compare_grid(path, traces, transitions):
+    """Validate every 10 ms row, including points between logged scope samples."""
+    validate("sampled", traces, transitions)
+    scope = list(csv.reader(io.StringIO(traces)))[1:]
+    events = list(csv.reader(io.StringIO(transitions)))[1:]
+    source = list(csv.reader(io.StringIO(path.read_text(encoding="utf-8-sig"))))
+    if not source or source[0] != ["time_s", "voltage_V", "action_V_per_s"] or len(source) != 242:
+        raise ValueError("Expected a 241-point 10 ms grid")
+    worst = 0.0
     for k, row in enumerate(source[1:]):
-        if len(row)!=3 or not all(math.isfinite(float(v)) for v in row) or abs(float(row[0])-k/100)>1e-10:
-            raise ValueError(f'Missing or invalid Simulink time point {k}')
-    worst = 0.
-    for text, ref in [(traces,samples),(transitions,events)]:
-        for output, point in zip(list(csv.reader(io.StringIO(text)))[1:], ref):
-            row = source[1+int(point[0]*100)]
-            worst = max(worst, *(abs(float(a)-float(b)) for a,b in zip(output[-2:], row[-2:])))
+        if len(row) != 3 or not all(math.isfinite(float(v)) for v in row) or abs(float(row[0])-k/100) > 1e-10:
+            raise ValueError(f"Missing or invalid time point {k}")
+        # On this plant all 200 ms action ticks coincide with a 50 ms scope sample.
+        # The output between them is affine, including the 370 ms command step.
+        time, voltage, slope = map(float, scope[k//5])
+        diff = max(abs(float(row[1]) - (voltage+(k/100-time)*slope)), abs(float(row[2])-slope))
+        if diff > 1e-8:
+            raise ValueError(f"Mismatch at {k*10} ms, maximum absolute difference {diff:.6g}")
+        worst = max(worst, diff)
+    for event in events:
+        row = source[1+round(float(event[0])*100)]
+        worst = max(worst, *(abs(float(a)-float(b)) for a,b in zip(event[-2:],row[-2:])))
     if worst > 1e-8:
-        raise ValueError(f'Simulink mismatch {worst}')
-    print(f'Compared {len(expected)} distinct times with input CSV. Max absolute difference {worst:.6g}')
+        raise ValueError(f"Transition mismatch {worst}")
+    return dict(times=241, samples=len(scope), events=len(events), max_abs_error=worst)
+
+
+def compare_simulink(path, traces, transitions):
+    result = compare_grid(path, traces, transitions)
+    print(f"Compared all 241 times and 22 events. Maximum difference {result['max_abs_error']:.6g}")
 
 
 if __name__ == '__main__':
@@ -103,11 +115,17 @@ if __name__ == '__main__':
     ap.add_argument('case', choices=['hybrid','sampled'])
     ap.add_argument('scopes', type=Path)
     ap.add_argument('events', type=Path)
-    ap.add_argument('--simulink', type=Path)
+    refs = ap.add_mutually_exclusive_group()
+    refs.add_argument('--simulink', type=Path)
+    refs.add_argument('--grid', type=Path, help="independent 10 ms reference CSV")
     args = ap.parse_args()
     values = args.scopes.read_text()
     events = args.events.read_text()
     print(validate(args.case, values, events))
+    if args.grid:
+        if args.case != "sampled":
+            ap.error("--grid needs the sampled model")
+        print(compare_grid(args.grid,values,events))
     if args.simulink:
         if args.case != 'sampled':
             ap.error('--simulink needs the sampled model')

@@ -1,0 +1,2 @@
+GNU Octave (aarch64-apple-darwin27.0.0) version 11.3.0
+{'times': 241, 'samples': 49, 'events': 22, 'max_abs_error': 4.218847493575595e-15}

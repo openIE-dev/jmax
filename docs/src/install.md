@@ -1,5 +1,7 @@
 # Install JMax
 
+[Run the offline study kit](./qualification.md) to try 14 worked suites and analyze your own one-port RF data before installing JMax.
+
 ## Native preview 0.1.34-rc.5
 
 [Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.5) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/notebook-rc5)

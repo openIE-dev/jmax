@@ -7,16 +7,22 @@ def require(ok, why):
         raise ValueError(why)
 
 def read(path):
-    with Path(path).open(newline="") as stream:
-        rows = list(csv.DictReader(stream))
+    with Path(path).open(newline="",encoding="utf-8-sig") as stream:
+        reader = csv.DictReader(stream, strict=True)
+        require(reader.fieldnames and len(set(reader.fieldnames)) == len(reader.fieldnames),
+                "Missing or repeated column name")
+        rows = list(reader)
     require(rows and all(None not in row and None not in row.values() for row in rows),"Incomplete CSV")
     return rows
 
 def compare(model, measurements):
+    schema = set("quantity reference_plane frequency_hz rbw_hz value standard_uncertainty source_id calibration_id".split())
     # Values are linear |S11| or spectral power in dBm at the same resolution.
     def index(rows, measured):
         points = {}
+        require(set(rows[0]) == schema, "Use the trace template columns")
         for row in rows:
+            row = {k:v.strip() for k,v in row.items()}
             kind = row["quantity"]
             hz = float(row["frequency_hz"])
             width = float(row["rbw_hz"])
@@ -32,6 +38,8 @@ def compare(model, measurements):
         return points
     x,y = index(read(model),False),index(read(measurements),True)
     require(x.keys()==y.keys(),"Frequency, quantity, bandwidth or plane mismatch")
+    require({p[2] for p in x.values()}.isdisjoint(p[2] for p in y.values()),
+            "Model and trace source sets must be disjoint")
     output = []
     for key in sorted(x):
         a,u,model_id,_ = x[key]
@@ -39,7 +47,10 @@ def compare(model, measurements):
         require(model_id!=trace_id,"Use separate model and measurement sources")
         sigma = math.hypot(u,v)
         require(math.isfinite(sigma) and sigma>0 and math.isfinite(b-a),"Invalid joint uncertainty")
+        score = (b-a)/sigma
+        require(math.isfinite(score), "Nonfinite normalized residual")
         output.append(dict(point=key,residual=b-a,combined_standard_uncertainty=sigma,
+                           standardized_residual=score,
                            model=model_id,trace=trace_id,calibration=cal))
     return output
 

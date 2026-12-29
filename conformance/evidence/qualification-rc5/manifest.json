@@ -1,0 +1,12 @@
+{
+  "tag": "qualification-0.1.34-rc.5",
+  "files": {
+    "README.md": "57d064aba41a2d99963ea1ada76656e4abf6e8ac75c590a92d4d9eb89b335c2d",
+    "SHA256SUMS": "57c2d3395794d78c601f85b0d3e0649cbd3d0d23f9f4b9e405f11a8c0c867f80",
+    "SHA256SUMS.sig": "61ac2f8b8280ba0fb48b29444ece41ace202dd8173d73e31cc8ae50c330ec1ee",
+    "allowed_signers": "8189135ca36f075ba461b6f4bdae6f8537c35e8583f46a397ddaf2dfdffbb350",
+    "linux/results.json": "171bc0e7c2c94e923bb834c50c62904fae2eedd62830979c4578b392db3599f1",
+    "mac/results.json": "79cb2e31348f5fa7bf21be2a823bb3ee7b9cc718f38b3d343653bc3473518920",
+    "octave.txt": "9eab381eb9e601b39ea658fc7c8cbdaadaba020d2a6d30db86bf658ead6bc353"
+  }
+}

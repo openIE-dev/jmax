@@ -51,6 +51,16 @@ class Coverage(unittest.TestCase):
                     cell['repeat']['reused'] = 0
                 check_runs(runs, data['kernel'])
 
+    def test_kit_rejects_modified_study_results(self):
+        import qualification_evidence as kit
+        from track import load, digest
+        path = self.base / "evidence" / kit.ID / "mac/results.json"
+        data = load(path)
+        data["rehearsals"]["participants"] = 1
+        path.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "mac/results.json"):
+            kit.check(self.base, load, digest)
+
     def test_multirate_reference_import(self):
         # These are synthetic parser fixtures. They cannot certify an external run.
         import contextlib
@@ -68,7 +78,7 @@ class Coverage(unittest.TestCase):
         path.write_text(''.join(lines))
         with contextlib.redirect_stdout(io.StringIO()):
             compare_simulink(path, trace, transitions)
-        for idx, replacement in [(0, 'time,voltage,control\n'), (241, ''), (24, '0.24,0,0\n'),
+        for idx, replacement in [(0, 'time,voltage,control\n'), (241, ''), (24, '0.24,0,0\n'), (2, '0.01,5,1\n'),
                                  (38, '0.37,100,0\n'), (65, '0.64,0,nan\n'), (81, '0.8,2,1\n')]:
             changed = lines.copy()
             changed[idx] = replacement

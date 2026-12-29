@@ -1535,6 +1535,27 @@ def render(base=BASE):
                 row["note"] += " " + note
                 if row["id"]!="U04":
                     row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{preview.ID}/README.md"
+        import qualification_evidence as kit
+        kit.check(base, load, digest)
+        notes = {
+            "H05": "The offline rc.5 kit repeated the 38 derivations on Linux and Apple silicon.",
+            "O04": "The kit imports one-port files and checks bandwidth across three resistance settings. RF Toolbox comparison remains open.",
+            "O05": "The trace checker rejects inconsistent calibration and reference metadata. Only synthetic controls have run.",
+            "R02": "GNU Octave 11.3.0 agreed at all 241 grid points within 4.22e-15.",
+            "U02": "The kit tested MCP request limits and recovery on both CPU platforms.",
+            "U03": "The Linux kit also ran offline with a read-only filesystem and an unprivileged account.",
+            "V05": "Linux and macOS each rebuilt both study archives with identical checksums.",
+            "W02": "The offline scientist control passed on both platforms. No participant data.",
+            "W03": "The offline engineering control passed on both platforms. No participant data.",
+            "W05": "The extracted kit passed 14 suites, 11 translations and five expected rejections on each CPU platform.",
+            "X02": "The two-clock controller now includes a 241-point independent Octave comparison.",
+            "X03": "A second Apple silicon host reproduced both kit executables and passed 506 Rust tests including doctests."
+        }
+        for row in rows:
+            if row["id"] in notes:
+                row["note"] = (row["note"] + " " + notes[row["id"]]).strip()
+                row["evidence"] = (row["evidence"] +
+                    f" {REPO}/blob/main/conformance/evidence/{kit.ID}/README.md").strip()
         partial.append((recovery.ID,[r.copy() for r in rows],2))
         for row in rows:
             if row["credit"]:

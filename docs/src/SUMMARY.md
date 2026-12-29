@@ -5,6 +5,7 @@
 # Getting Started
 
 - [Install](./install.md)
+- [Offline study kit](./qualification.md)
 - [Hello, JMax](./hello.md)
 - [Tutorial](./tutorial/index.md)
 
