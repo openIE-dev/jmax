@@ -1,0 +1,329 @@
+{
+  "binary": "c1ea998d538e6ae484732f069d90664d19c86ab38a3c9f88e910bd48dd173153",
+  "cases": [
+    {
+      "command": "jmax run matrix.jm",
+      "block": "cacdb4e7cd4146b33610ff4a635e22eb45cbd5c260ad48e5d27178b5f43a4a6d",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "[[7.0, 10.0], [15.0, 22.0]]"
+      ],
+      "output": "12ac08a710a070ecc7a637dd523b3b70083b5c27efb1bc58e9e3b16015e28130"
+    },
+    {
+      "command": "jmax eval \"[[1,2],[3,4]] * [5,6]\"",
+      "block": "2a1c8c0f3a7ab1b4edb4bacff9d08bebda6d2ab720168bffb0768b11ffa3bd18",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "17.000000",
+        "39.000000"
+      ],
+      "output": "e9cba4b35e88aba12c07ff363f8c08aaa0aa4060508d793a090540e53248c774"
+    },
+    {
+      "command": "jmax run fit_model.jmax",
+      "block": "dbf5a4725770a285a6cc23f75f905ea9ff1cc7445f17cd83c40ca705b6f4f40a",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "42.0"
+      ],
+      "output": "cf777833c3e74099ae778d494aa172086c6c7ccc81b2219020e13aded18335cb"
+    },
+    {
+      "command": "jmax plot dashboard.jmax",
+      "block": "e657818de6926fc0a808f04fcdc369c366506cc99edc2ff94216234bb6db8b16",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "plot_0.svg"
+      ],
+      "output": "cc00f0e7180edc9e10ce1fe01c1587e70c9d5e9c582551f17a3c1d8a8063eb23"
+    },
+    {
+      "command": "jmax emit wgsl kernel.jmax",
+      "block": "48c5b89df2dc215fd1de23ec17d0c4a3ed84bdeaedeb2bb86d15090b6083a202",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "kernel.wgsl"
+      ],
+      "output": "4c35a9dc21827f9276b7c01723dbcbad4e2149d024b7417f83a2f543def28c6a"
+    },
+    {
+      "command": "jmax eval \"expand((x+1)^2)\"",
+      "block": "17f6b0f21fcdeebcff8ebd81357b5663745c642d237944c45553a23a8670981a",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "1 + x^2 + 2*x"
+      ],
+      "output": "0a901baff3eaebea256d1e73fa1351eb31bd4e6a4077d0765383872adfb50bcb"
+    },
+    {
+      "command": "jmax eval \"integrate(x^2, x)\"",
+      "block": "3f5d1ed34ac3987e34e7f6c9b7595a12c328c9099b228824b3ac2b91ba90a78b",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "1/3*x^3"
+      ],
+      "output": "c4ad3bbee43ce18ab4af518baf2a20a6fbc11c823c09e2dcfc67e780658e694b"
+    },
+    {
+      "command": "jmax eval \"solve(x^2-1, x)\"",
+      "block": "ff7353cfbaeb0a273946fb16ba4385c087f1ed9ae8fbb0fd593ee4a688a33fec",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "x = 1",
+        "x = -1"
+      ],
+      "output": "53a133c22d51cc734a02e3a4ffca80872cf23a712cd527cb649efd190d543c61"
+    },
+    {
+      "command": "jmax verify \"(x+1)^2 == x^2 + 2*x + 1\"",
+      "block": "68ec3c73af72326aff67d7078e96d8a1b64ec67a9b60fff1178c6f5dd2a67f2e",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "CAS residual = \"0\"",
+        "Lean \"verified\""
+      ],
+      "output": "411c34b1a2d244548f91c2c8a18d9d4b3254391863da47221f264b84df0407b1"
+    },
+    {
+      "command": "jmax grad \"x^2*y + sin(x)\" 1.3 0.7",
+      "block": "14dcff5cb8f111afed9b4e56a87ac5bb6682a3cdf5b143c903027d112b833633",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "2.087498",
+        "1.69"
+      ],
+      "output": "8c14a64fd36db3a7201b61e283abdd388e27f55422fbb80c0117ec94f2280a70"
+    },
+    {
+      "command": "jmax hessian \"x^2*y + sin(x)\" 1.3 0.7",
+      "block": "70ffd3b909116a0a5ec843e03708d862515900db966b4836312754997a8b5be7",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "0.4364",
+        "2.6000"
+      ],
+      "output": "8ca1a3a33e94235d894a6cc73eb44f8cab94f220715ba57ce4ee68f12b569c10"
+    },
+    {
+      "command": "jmax minimize \"(1-x)^2 + 100*(y-x^2)^2\" -1.2 1 --newton",
+      "block": "d1f26e812c3621ff6666cf0fec3be46d74255f7206fd95858d779720be4bad67",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "x = 0.99999",
+        "y = 0.99999"
+      ],
+      "output": "03daa63fc770449ab5c24397d8f70fca2926c9f830f4a66bbb4f29d2da2fab6c"
+    },
+    {
+      "command": "jmax root \"cos(x) - x\" 0.5",
+      "block": "2948d1cde5098db58bc432ab7e6b3f0c5f3b0f6cf68f0fa30b9ae299e145ea1f",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "0.7390851"
+      ],
+      "output": "8c8141629665bb16994a3f0be0b7e6de07eb7a2afee4734acb9a5c9852f73346"
+    },
+    {
+      "command": "jmax fit \"a*exp(b*x)\" data.csv --p0 1,0",
+      "block": "a80742f8946add9b82b7c93a8606382d274c11364df036e87fa82ce35ce7f2e3",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "converged",
+        "a = ",
+        "b = "
+      ],
+      "output": "77bd9a55478e26bae9f423defbe6f6e0ef3f167bd8323850919b4d1ff9fb9530"
+    },
+    {
+      "command": "jmax lp problem.txt",
+      "block": "e1f95a35f48eb66cd8a4ef52da1a05220c672f8f3918332800d40f6c05118935",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "objective = 10.000000"
+      ],
+      "output": "2b081258751574e16efc81abac9a4a336071ee90edfbc253cae9622101cf7038"
+    },
+    {
+      "command": "jmax ode \"1000*(cos(t) - y)\" 2 --tf 1 --stiff",
+      "block": "2e275154654435cae54b490b32794d51770ce0ce045b2d73e19127ef4455c65b",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "backward-euler",
+        "200 steps"
+      ],
+      "output": "bdcb2bc464d59de5cc80b4687b5408a562ce25cf6697b01ad0dcf00dd5f97375"
+    },
+    {
+      "command": "jmax eig sym.txt",
+      "block": "26e804a1500fd81fec8b19254ad0bf0ddfb3bf6b1670f05d783faf0e0be673bc",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "3.00000000",
+        "1.00000000"
+      ],
+      "output": "9c62c2ab6e966771020600ad3e01574af361b2f81ad8cd2a09c8556af636b86f"
+    },
+    {
+      "command": "jmax det m.txt",
+      "block": "5bbb10ec3e6cb1ecf724762b9772b57c67e6d96f9d968a7014ed29d676193bc0",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "det = 10"
+      ],
+      "output": "c1f0c0b62bf3dda0c62f7d82863697bdb072855d6b390e17734f7c3feb773a5a"
+    },
+    {
+      "command": "jmax linsolve A.txt b.txt",
+      "block": "b74efc69a41863afa0e71fdecd053d47a645f28820d240d4e9a0e994e61e698a",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "1.00000000",
+        "3.00000000"
+      ],
+      "output": "1861956767fc6404afeee4b4ec1f812338381135f586410f7a2c612506cae3af"
+    },
+    {
+      "command": "jmax fft sig.txt",
+      "block": "88aa83d5a94d25fb660f71465c29b2b6522269476555a9b7598c350cf6a96145",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "64 bins",
+        "32.000000"
+      ],
+      "output": "5e8c28af01a500554b2bc892399d751f297a1ea1e88d46a4ef6276421fe91d5e"
+    },
+    {
+      "command": "jmax spectrogram sig.txt --frame 16 --hop 8",
+      "block": "0c28d1f5b1a92995e25ffe19bd26d0431efead6d251e547b73a11b16a94dfdd0",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "7 frames",
+        "9 bins",
+        "peak bin   2"
+      ],
+      "output": "db1ffaea3db85444b074f99131c6a7dbc05ed67dd989916dca88b0a5387f4492"
+    },
+    {
+      "command": "jmax biquad sig.txt --kind lowpass --fc 0.1",
+      "block": "120138259da365bda367635181bba54f73b6d32ea0e5902e1dbbb56c500bdec0",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "lowpass biquad",
+        "0.047696"
+      ],
+      "output": "c3efb91d7a886e9f0b6e94347ef3570bf955f386e333953076f580a99f01339c"
+    },
+    {
+      "command": "jmax stats data.txt",
+      "block": "1c89bebe4c18f53d145ddcec611ff94d291853054474d9dcf9b36d69550533ea",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "4.4",
+        "3.209361"
+      ],
+      "output": "5cecf0195722c3bdaf619e9f9f3b68cddc4cfd08d68b375374994977311176a0"
+    },
+    {
+      "command": "jmax sample normal 0 1 -n 5 --seed 42",
+      "block": "5e93d2fec3e5bee4d59cde6010b75d9131aa12fd7bf593cc85f8716fb9fd4f64",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "seed 42",
+        "0.414720"
+      ],
+      "output": "e59c0d601e166dc88b33f16ef70c7b06779d028e9426fca33946398b5be12dd3"
+    },
+    {
+      "command": "jmax ttest a.txt b.txt",
+      "block": "ea7e7628798ab38469a91e8968721f054a5c0e99b700ecc6fe80f45b2d019f77",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "-0.4927",
+        "0.635485"
+      ],
+      "output": "c0c7759c873d816b77365c0d2eec22de509fa61299ea93b5cdf092deb41f6b09"
+    },
+    {
+      "command": "jmax anova g1.txt g2.txt g3.txt",
+      "block": "9f014a49ce71836fec7ac40af2176c831f2fe681ab0036dff4c768c6265c8b39",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "3 groups",
+        "7.400000",
+        "9.400000"
+      ],
+      "output": "cce6ddda9e08442b7893a15a2635527d31f75d16b4a9078032e445932e08bc12"
+    },
+    {
+      "command": "jmax df cities.csv",
+      "block": "d04d160f27b135ad41c4815847f05ba288d51d7d491b0e523a75e4bca14b78b6",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "2 rows",
+        "2 columns",
+        "NY",
+        "LA"
+      ],
+      "output": "eee4787849e4be51f25547ae5a71476a116d4808f30425c85865b06bff1564e3"
+    },
+    {
+      "command": "jmax df sales.csv --groupby city --value revenue --agg sum",
+      "block": "42cb3ff8963f8fb89be4529cebb1b3693e9037c959aedfbeb0a2afe970e4c89c",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "NY",
+        "210"
+      ],
+      "output": "9c0b888cc186d1cc0922783c56e13fb8923a9f4f5e2ba5968e957e70e668f6c2"
+    },
+    {
+      "command": "jmax df data.csv --to-parquet data.parquet",
+      "block": "345ef1f81f0ade3ee4fa7e406e61ac6497a305dab804b769a849fb827053dde7",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "data.parquet"
+      ],
+      "output": "734756ccccdee672dfee29ba8a78635fc48f3709a52ab8a7b3e1f190b672aa6f"
+    },
+    {
+      "command": "jmax convert 60 km/hour m/s",
+      "block": "12b275c388563e3d0a03720aa5d9cb8cc1931f7167764a51866f6c32f2d6aed8",
+      "exit": 0,
+      "success": true,
+      "expected": [
+        "16.666666"
+      ],
+      "output": "53710682a8d9f11a1963278ef1fa33b3bb6b058c8889157cc9d72565df7e1c5c"
+    }
+  ]
+}

@@ -1,0 +1,1128 @@
+{
+  "binary": "c1ea998d538e6ae484732f069d90664d19c86ab38a3c9f88e910bd48dd173153",
+  "results": {
+    "advect": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 427,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "animate": {
+      "exit": 0,
+      "inputs": [
+        "x",
+        "y"
+      ],
+      "output_bytes": 61,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "anova": {
+      "exit": 0,
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "output_bytes": 171,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "bench": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 699,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "biquad": {
+      "exit": 0,
+      "inputs": [
+        "a"
+      ],
+      "output_bytes": 211,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "bvp": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 444,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "chart": {
+      "exit": 0,
+      "inputs": [
+        "x"
+      ],
+      "output_bytes": 39,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "cheb": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 100,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "convert": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 38,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "dataset": {
+      "exit": 0,
+      "inputs": [
+        "receiver.json"
+      ],
+      "output_bytes": 28,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "det": {
+      "exit": 0,
+      "inputs": [
+        "m"
+      ],
+      "output_bytes": 10,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "df": {
+      "exit": 0,
+      "inputs": [
+        "sales.csv"
+      ],
+      "output_bytes": 111,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "dsolve": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 46,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "eig": {
+      "exit": 0,
+      "inputs": [
+        "m"
+      ],
+      "output_bytes": 70,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "eigs": {
+      "exit": 0,
+      "inputs": [
+        "matrix.dat"
+      ],
+      "output_bytes": 203,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "eigvals": {
+      "exit": 0,
+      "inputs": [
+        "A.dat"
+      ],
+      "output_bytes": 122,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "einsum": {
+      "exit": 0,
+      "inputs": [
+        "A.dat",
+        "B.dat"
+      ],
+      "output_bytes": 134,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "emit": {
+      "exit": 0,
+      "inputs": [
+        "kernel.jmax"
+      ],
+      "output_bytes": 42,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "energy": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 695,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "eval": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 2,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "expm": {
+      "exit": 0,
+      "inputs": [
+        "A.dat"
+      ],
+      "output_bytes": 172,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "export": {
+      "exit": 0,
+      "inputs": [
+        "kernel.jmax"
+      ],
+      "output_bytes": 33,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "fft": {
+      "exit": 0,
+      "inputs": [
+        "a"
+      ],
+      "output_bytes": 269,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "fit": {
+      "exit": 0,
+      "inputs": [
+        "fit.csv"
+      ],
+      "output_bytes": 109,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "fmt": {
+      "exit": 0,
+      "inputs": [
+        "calibration.jm"
+      ],
+      "output_bytes": 20,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "fno": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 176,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "forecast": {
+      "exit": 0,
+      "inputs": [
+        "series.dat"
+      ],
+      "output_bytes": 315,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "friedman": {
+      "exit": 0,
+      "inputs": [
+        "t"
+      ],
+      "output_bytes": 131,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "fsolve": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 156,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "geneig": {
+      "exit": 0,
+      "inputs": [
+        "K.dat",
+        "M.dat"
+      ],
+      "output_bytes": 127,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "glm": {
+      "exit": 0,
+      "inputs": [
+        "glm-example.json"
+      ],
+      "output_bytes": 1112,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "grad": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 90,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "heat": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 258,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "heat3d": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 271,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "hessian": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 99,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "infer": {
+      "exit": 0,
+      "inputs": [
+        "deployment.json"
+      ],
+      "output_bytes": 4345,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "ingest": {
+      "exit": 0,
+      "inputs": [
+        "model.onnx"
+      ],
+      "output_bytes": 31,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "interp": {
+      "exit": 0,
+      "inputs": [
+        "data.dat"
+      ],
+      "output_bytes": 110,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "inverse": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 370,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "inverse-design": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 423,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "kalman": {
+      "exit": 0,
+      "inputs": [
+        "track.dat"
+      ],
+      "output_bytes": 642,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "lbm": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 165,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "learn": {
+      "exit": 0,
+      "inputs": [
+        "ridge.json"
+      ],
+      "output_bytes": 5099,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "levene": {
+      "exit": 0,
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "output_bytes": 127,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "linalg": {
+      "exit": 0,
+      "inputs": [
+        "lin"
+      ],
+      "output_bytes": 203,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "linsolve": {
+      "exit": 0,
+      "inputs": [
+        "m",
+        "rhs"
+      ],
+      "output_bytes": 44,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "lm": {
+      "exit": 0,
+      "inputs": [
+        "lm-example.json"
+      ],
+      "output_bytes": 1153,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "logm": {
+      "exit": 0,
+      "inputs": [
+        "A.dat"
+      ],
+      "output_bytes": 189,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "lowrank": {
+      "exit": 0,
+      "inputs": [
+        "counts.dat"
+      ],
+      "output_bytes": 1060,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "lp": {
+      "exit": 0,
+      "inputs": [
+        "lp.txt"
+      ],
+      "output_bytes": 104,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "lsq": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 198,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "lusolve": {
+      "exit": 0,
+      "inputs": [
+        "A.dat",
+        "b.vec"
+      ],
+      "output_bytes": 176,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "mcp": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 290,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "minimize": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 142,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "modal": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 472,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "modal3d": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 417,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "network": {
+      "exit": 0,
+      "inputs": [
+        "input-719.json"
+      ],
+      "output_bytes": 5645,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "nmf": {
+      "exit": 0,
+      "inputs": [
+        "counts.dat"
+      ],
+      "output_bytes": 839,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "notebook": {
+      "exit": 0,
+      "inputs": [
+        "study.jmnb"
+      ],
+      "output_bytes": 8923,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "ode": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 282,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "pinv": {
+      "exit": 0,
+      "inputs": [
+        "m"
+      ],
+      "output_bytes": 128,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "plot": {
+      "exit": 0,
+      "inputs": [
+        "signal.jmax"
+      ],
+      "output_bytes": 37,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "project": {
+      "exit": 0,
+      "inputs": [
+        "t"
+      ],
+      "output_bytes": 99,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "qp": {
+      "exit": 0,
+      "inputs": [
+        "qp.txt"
+      ],
+      "output_bytes": 78,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "quad": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 132,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "quad2": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 78,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "quad3": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 76,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "query": {
+      "exit": 0,
+      "inputs": [
+        "power.csv",
+        "power.schema.json"
+      ],
+      "output_bytes": 34,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "rank": {
+      "exit": 0,
+      "inputs": [
+        "m"
+      ],
+      "output_bytes": 17,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "reason": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 725,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "repl": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 97,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "replay-integral": {
+      "exit": 0,
+      "inputs": [
+        "integral.json"
+      ],
+      "output_bytes": 142,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "root": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 25,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "rrqr": {
+      "exit": 0,
+      "inputs": [
+        "A.dat"
+      ],
+      "output_bytes": 203,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "run": {
+      "exit": 0,
+      "inputs": [
+        "hello.jmax"
+      ],
+      "output_bytes": 6,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "sample": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 104,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "scalar": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 33,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "sde": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 157,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "session": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 17,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "solve-system": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 148,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "spectrogram": {
+      "exit": 0,
+      "inputs": [
+        "signal.dat"
+      ],
+      "output_bytes": 5167,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "splom": {
+      "exit": 0,
+      "inputs": [
+        "t"
+      ],
+      "output_bytes": 163,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "sqrtm": {
+      "exit": 0,
+      "inputs": [
+        "A.dat"
+      ],
+      "output_bytes": 191,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "stats": {
+      "exit": 0,
+      "inputs": [
+        "a"
+      ],
+      "output_bytes": 98,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "stokes": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 288,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "stokes3d": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 310,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "stress": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 285,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "stress3d": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 302,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "svd": {
+      "exit": 0,
+      "inputs": [
+        "m"
+      ],
+      "output_bytes": 76,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "thermo": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 225,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "topopt": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 330,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "topopt3d": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 325,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "touchstone": {
+      "exit": 0,
+      "inputs": [
+        "filter.s2p"
+      ],
+      "output_bytes": 1906,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "transcode": {
+      "exit": 0,
+      "inputs": [
+        "selected.csv",
+        "selected.schema.json"
+      ],
+      "output_bytes": 28,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "transient": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 336,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "ttest": {
+      "exit": 0,
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "output_bytes": 163,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "unsteady": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 464,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "verify": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 35,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "wavelet": {
+      "exit": 0,
+      "inputs": [
+        "signal.dat"
+      ],
+      "output_bytes": 241,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    },
+    "wilcoxon": {
+      "exit": 0,
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "output_bytes": 114,
+      "refused": {
+        "--depth": "error: call depth budget exceeded",
+        "--output-bytes": "error: output budget exceeded",
+        "--work": "error: execution work budget exceeded"
+      }
+    }
+  }
+}

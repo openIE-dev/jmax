@@ -1,0 +1,13 @@
+{
+  "default_denied": 6,
+  "export_json": true,
+  "native": "c1ea998d538e6ae484732f069d90664d19c86ab38a3c9f88e910bd48dd173153",
+  "private_markers": 3,
+  "recovery": true,
+  "scoped_denied": 5,
+  "startup_denied": 3,
+  "tools": [
+    "export",
+    "stats"
+  ]
+}

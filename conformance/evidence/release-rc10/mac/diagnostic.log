@@ -1,0 +1,11 @@
+absolute sample
+read Some("DIE_0_CPU Energy") 3997495397
+read Some("DIE_1_CPU Energy") 4101530392
+delta sample
+absolute sample
+read Some("DIE_0_CPU Energy") 3997495397
+read Some("DIE_1_CPU Energy") 4101530392
+delta sample
+read Some("DIE_0_CPU Energy") 0
+read Some("DIE_1_CPU Energy") 0
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 30 filtered out; finished in 5.34s

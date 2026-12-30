@@ -1602,6 +1602,8 @@ def render(base=BASE):
                     "X02":"A second Linux host passed 69 high-precision boundary comparisons and 45 expected rejections."
                 }[row["id"]]
         partial.append((delivery_replay.ID,[r.copy() for r in rows],1))
+        import job_replay
+        date = max(date, job_replay.check(base, load, digest))
         import meter_replay
         date = max(date, meter_replay.check(base, load, digest))
         import stream_replay
@@ -1616,10 +1618,16 @@ def render(base=BASE):
             "W05": "rc.9 ran the installer examples and 177 commands from 52 guides. The historical SDK and package examples passed on Linux and macOS. The full catalog still needs clean replay.",
             "X03": "rc.9 passed all 2,855 Linux workspace tests. One Apple energy counter test failed. Full independent parity, performance, accessibility and regression replay remains open."
         }
+        updates.update({
+            "U02": "rc.10 shares native work across threads and MCP children. All 100 isolated jobs rejected separate work, depth and output violations. Direct, embedded, accelerated and browser limits still need full coverage.",
+            "U03": "rc.10 checked direct argument filtering on 99 commands, private input recovery and the 92-tool grant matrix. Direct OS access, data paths and the browser require further review.",
+            "W05": "rc.10 replayed the introduction, 30 text examples and the mixed CPU and Metal guide. Clean replay of every tutorial and migration remains open.",
+            "X03": "Two Apple hosts reproduced the CPU binary and measured process energy. Both failed the device-wide CPU counter test. Linux notebook startup and the independent platform matrix remain open."
+        })
         for row in rows:
             if row["id"] in updates:
                 row["note"] += " " + updates[row["id"]]
-                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{native_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{stream_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{meter_replay.ID}/README.md"
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{native_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{stream_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{meter_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{job_replay.ID}/README.md"
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()

@@ -1,0 +1,12 @@
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+binary: rustc
+commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a
+commit-date: 2026-11-09
+host: x86_64-unknown-linux-gnu
+release: 1.100.0
+LLVM version: 23.1.5
+jmax 0.1.34-rc.10
+c1ea998d538e6ae484732f069d90664d19c86ab38a3c9f88e910bd48dd173153
+I64(42)
+PASS four solver preflights and fresh evaluation
+PASS 460 synthetic markers withheld and 92 session recovery checks

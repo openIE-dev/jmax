@@ -1,0 +1,18 @@
+{
+  "block": "2652751ebba53ebf9bf8f249d74e93f1570d3fc452bf88c1355cc086e597d5ad",
+  "input": "6aee43615e3b89be3af225de6d7e0564f46d717ba8a5242044c3398c56c61ab7",
+  "runs": {
+    "cpu": {
+      "binary": "572563fa3936cb2cece7c72ff0f4a68647f406482a948a815a3d87708f002a4a",
+      "output": "32b2502f7f94bb2216fc8f08dd3164fd1ca9ed64ca0c4ef8927cbd22e567f5e0",
+      "command": "jmax network input-719.json --out cpu.json",
+      "exit": 0
+    },
+    "gpu": {
+      "binary": "b791f54987b9b9995926294f4ba1f0c68ec40413e12a0801fcbc9474c114d9dc",
+      "output": "eee97e564dd2434701b018a439a51910444768685d4c32faaab28f70f125e99e",
+      "command": "jmax network input-719.json --backend gpu --out gpu.json",
+      "exit": 0
+    }
+  }
+}

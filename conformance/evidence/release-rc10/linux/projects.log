@@ -1,0 +1,51 @@
+jmax-pkg-0.2.0-linux-x86_64.tar.gz: OK
+jmax-sdk-0.1.0-linux-x86_64.tar.gz: OK
+jmax-pkg-0.2.0-linux-x86_64.tar.gz: OK
+jmax-sdk-0.1.0-linux-x86_64.tar.gz: OK
+PASS C product 22 28 49 64, atomic buffers, stale handles, 4096 cycles, 0 live handles
+PASS Rust C input, broadcast 73 96, group 192 60 6, owned errors, thread transfer, 0 live handles
+PASS Python 128 threaded copies, nullable UTF-8, 3 models, errors, GC, 0 live handles
+PASS Python to C 192 60 6, 0 live handles
+jmax-pkg-0.2.0-linux-x86_64.tar.gz: OK
+jmax-sdk-0.1.0-linux-x86_64.tar.gz: OK
+PASS upgrade 288 to 304 W and idempotent resolution
+REJECT lock dependency conflict
+REJECT lock incompatible platform
+REJECT lock incompatible platform or runtime
+PASS conflict, unsupported target and runtime leave both locks intact
+REJECT run revoked package
+REJECT bundle revoked package
+REJECT rollback revoked package
+PASS revoked upgrade blocked, previous lock restored, revoked rollback blocked
+REJECT verify revoked publisher key
+REJECT run untrusted publisher
+REJECT lock invalid package signature
+REJECT publish destination already exists
+REJECT lock untrusted publisher
+PASS publisher scopes, key revocation, signature and immutable version
+REJECT run project changed
+REJECT verify lock metadata mismatch
+REJECT run runtime hash
+REJECT run package hash mismatch
+PASS edited source, lock, engine and stored package rejected before run
+PASS semver backtracking, shared transitive package and platform filtering
+REJECT restore bundle hash mismatch
+REJECT restore revoked package
+REJECT restore restore needs a new directory
+PASS deterministic bundle, rejected wrong digest, revoked dependency and existing destination
+PASS dd_slope grid__net$0 1.0 e1be2ab7f4bcbea9a612fab4455c2cbbf61094995bc60df2b0b2226e48a08ed9
+REJECT source destination already exists
+REJECT profile revoked package
+REJECT source revoked package
+PASS dd_value grid__net$0 295.0 1224c081d2e3284412e3eb5cf4c1164a8c499432d434d48d44aaddf9880ae9ca
+PASS df_slope grid__net$1 1.625 deb57fb974dc41e95477a8be74348454d5f1ede756aa8be9ab018d71623123b6
+PASS df_value grid__net$1 295.0 2d55b3f004519860753beda00300548e1a4fcb7d73d2e3296c9b2cf31d2f7893
+PASS fd_slope grid__net$2 -0.875 acbfe5b8e292eeba0470e9a6bea006b96670b7725bbc811f92fc50473185e65f
+PASS fd_value grid__net$2 295.0 26aeda58004681ab7cea9424c2c215660234360e865845bb9ce1533df6ffe145
+REJECT profile No matching method
+REJECT run No matching method
+REJECT profile Ambiguous method
+REJECT run Ambiguous method
+REJECT profile project changed
+PASS two signed packages, exact dispatch, both rejections, recovery
+PASS pinned projects and SDK

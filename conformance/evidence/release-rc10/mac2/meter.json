@@ -1,0 +1,22 @@
+{
+  "binary": "572563fa3936cb2cece7c72ff0f4a68647f406482a948a815a3d87708f002a4a",
+  "thresholds": {
+    "eval 6*7": {
+      "WORK": 1112,
+      "DEPTH": 21
+    },
+    "run work.jm": {
+      "WORK": 5662,
+      "DEPTH": 32
+    },
+    "eval sum(k*2.0 for k in 1..=10000)": {
+      "WORK": 50879,
+      "DEPTH": 32
+    }
+  },
+  "repeats": 3,
+  "invalid_options": 15,
+  "escaped": 6,
+  "streams": 3,
+  "output_boundary": 8
+}

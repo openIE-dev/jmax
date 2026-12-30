@@ -1,0 +1,4 @@
+  ▸ sparse-Poisson energy receipts — 3-D Laplacian, ILU(0)-preconditioned CG
+    macos-process counters available. Each row identifies its energy source.
+       n     unknowns          nnz   iters         FLOPs          energy     pJ/FLOP
+      16         4096        27136      20     3.3 MFLOP         49.0 mJ     14808.9  (measured)

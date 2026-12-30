@@ -1,0 +1,66 @@
+[
+  {
+    "page": "examples/seasonal/README.md",
+    "block": "bb7afba4b42204e9e1707c77512f605ace3f1798f1ab0008d8993b7830482c0b",
+    "version": "0.1.27",
+    "driver": "55c270f6219219260b5e66d014238ad7717ce023dc6e06b04598fafef2947e5b",
+    "output": "bca05dba0f1daef4166801f34f456a10308fdf712dc473fb913ae9ed21510e59",
+    "artifact": "563c143262ccf5b2a6a9e4068fa6a04d28b58f0fd9ce5c428c656992fd1be18c"
+  },
+  {
+    "page": "examples/seasonal_028/README.md",
+    "block": "bb7afba4b42204e9e1707c77512f605ace3f1798f1ab0008d8993b7830482c0b",
+    "version": "0.1.28",
+    "driver": "13563f239614b0e6ed1176a58186a225ccc743c465c64deee82618f314f228a3",
+    "output": "59267393c42e65489e5fb47981fe0f6a6d07af61318c08512893be28add566dc",
+    "artifact": "563c143262ccf5b2a6a9e4068fa6a04d28b58f0fd9ce5c428c656992fd1be18c"
+  },
+  {
+    "page": "examples/seasonal_029/README.md",
+    "block": "bb7afba4b42204e9e1707c77512f605ace3f1798f1ab0008d8993b7830482c0b",
+    "version": "0.1.29",
+    "driver": "aaf80ef8418d1dc195d8d9deb3a6689ef090eb969eb372edb9445025feee31b5",
+    "output": "526a03f5887cbad7557f38b992e461e00d21a78e08d642310c1044a977046b58",
+    "artifact": "563c143262ccf5b2a6a9e4068fa6a04d28b58f0fd9ce5c428c656992fd1be18c"
+  },
+  {
+    "page": "examples/seasonal_030/README.md",
+    "block": "bb7afba4b42204e9e1707c77512f605ace3f1798f1ab0008d8993b7830482c0b",
+    "version": "0.1.30",
+    "driver": "c1a7b80f6d6efdf1f62e94270a9d3f97ff3ce0466429ad2c803bfaa762b716ce",
+    "output": "f194242c5c9dd5f2fc6e34bfd95060b06b87151471ce18cb27058ebbf6383a50",
+    "artifact": "563c143262ccf5b2a6a9e4068fa6a04d28b58f0fd9ce5c428c656992fd1be18c"
+  },
+  {
+    "page": "examples/seasonal_031/README.md",
+    "block": "bb7afba4b42204e9e1707c77512f605ace3f1798f1ab0008d8993b7830482c0b",
+    "version": "0.1.31",
+    "driver": "2ed82853bad219b548775a9d0261cabfc5aef875884dbe0baf797da1fb18e36c",
+    "output": "579168bfd20e5775ccc569ced1a4f3cb9181f4855113832b4bbbe90dac84cc1d",
+    "artifact": "563c143262ccf5b2a6a9e4068fa6a04d28b58f0fd9ce5c428c656992fd1be18c"
+  },
+  {
+    "page": "examples/precision/README.md",
+    "block": "d53c9518b799b6cc8c2d9e294881e2e179fdeec36be6067958e0b04268e5056c",
+    "version": "0.1.29",
+    "driver": "2a035f37707f4e44de56cf676c81cc200aa0eb015a542acc075aa41ce853f968",
+    "output": "28dc9a46dd422c038da39483636dbdaf7b82a8f24ce53db5021aad18c1bc9374",
+    "artifact": "5c3d1cb8fbf1f999e149e1cada47283c8a709f0046daafc78c76da942a3cb1b4"
+  },
+  {
+    "page": "examples/precision_030/README.md",
+    "block": "d53c9518b799b6cc8c2d9e294881e2e179fdeec36be6067958e0b04268e5056c",
+    "version": "0.1.30",
+    "driver": "262abc8a2de39611c9d827f191b70f73f8765bb20a558e5ce2fdff9116a5ab0b",
+    "output": "44066f593fe9493a59aa6ad184a24ee8fd8002ea73f4572cf961b25a32f7ce95",
+    "artifact": "ccbaec47cb1f961079c9a9e959fcab52031902bff5289707df5a28ef40dd66f6"
+  },
+  {
+    "page": "examples/precision_031/README.md",
+    "block": "d53c9518b799b6cc8c2d9e294881e2e179fdeec36be6067958e0b04268e5056c",
+    "version": "0.1.31",
+    "driver": "56d233a92569209c32ea27fb93789082b3727edee514bc3ab380bede79da6a8d",
+    "output": "9362e75836c0515a29d024e60a39d4a9238ae7cbfdbc3124e67400f5f4504365",
+    "artifact": "8c0bff03f89e243ecc706b432d6df83124c0297036aebfcf83036ae4689c28ca"
+  }
+]
