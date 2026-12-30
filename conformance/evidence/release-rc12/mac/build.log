@@ -1,0 +1,41 @@
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+binary: rustc
+commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a
+commit-date: 2026-11-09
+host: aarch64-apple-darwin
+release: 1.100.0
+LLVM version: 23.1.5
+fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f
+jmax 0.1.34-rc.12
+I64(42)
+{"joules":475.92865249767783,"mean_watts":154.6539967308776,"method":"trapezoidal integration","samples":13,"scope":"whole-device","seconds":3.077377,"source":"apple-smc-pstr"}
+{"joules":114.615352,"mean_watts":56.61403495586115,"microjoules":114615352,"scope":"system-cpu","seconds":2.024504208,"source":"apple-clpc"}
+  ▸ sparse-Poisson energy receipts — 3-D Laplacian, ILU(0)-preconditioned CG
+    macos-process counters available. Each row identifies its energy source.
+       n     unknowns          nnz   iters         FLOPs          energy     pJ/FLOP
+      16         4096        27136      20     3.3 MFLOP         72.3 mJ     21863.0  (measured)
+{"cpu_uj":4845767,"idle_us":203809,"marginal_uj":4843545,"measured":true,"repetitions":67,"source":"macos-process","work_us":1204162}
+{"joules":116.091083,"mean_watts":57.75641289703742,"microjoules":116091083,"scope":"system-cpu","seconds":2.010012,"source":"apple-clpc"}
+  ▸ sparse-Poisson energy receipts — 3-D Laplacian, ILU(0)-preconditioned CG
+    macos-process counters available. Each row identifies its energy source.
+       n     unknowns          nnz   iters         FLOPs          energy     pJ/FLOP
+      16         4096        27136      20     3.3 MFLOP         74.7 mJ     22581.0  (measured)
+{"cpu_uj":4630741,"idle_us":209213,"marginal_uj":4629279,"measured":true,"repetitions":62,"source":"macos-process","work_us":1213419}
+{"joules":120.436203,"mean_watts":59.62532884016935,"microjoules":120436203,"scope":"system-cpu","seconds":2.01988325,"source":"apple-clpc"}
+  ▸ sparse-Poisson energy receipts — 3-D Laplacian, ILU(0)-preconditioned CG
+    macos-process counters available. Each row identifies its energy source.
+       n     unknowns          nnz   iters         FLOPs          energy     pJ/FLOP
+{"cpu_uj":4245291,"idle_us":204930,"marginal_uj":4243949,"measured":true,"repetitions":71,"source":"macos-process","work_us":1205386}
+      16         4096        27136      20     3.3 MFLOP         59.8 mJ     18077.3  (measured)
+{"joules":118.78034,"mean_watts":59.12618512332076,"microjoules":118780340,"scope":"system-cpu","seconds":2.008929542,"source":"apple-clpc"}
+  ▸ sparse-Poisson energy receipts — 3-D Laplacian, ILU(0)-preconditioned CG
+    macos-process counters available. Each row identifies its energy source.
+       n     unknowns          nnz   iters         FLOPs          energy     pJ/FLOP
+      16         4096        27136      20     3.3 MFLOP         54.3 mJ     16421.1  (measured)
+{"cpu_uj":3534218,"idle_us":208449,"marginal_uj":3529351,"measured":true,"repetitions":65,"source":"macos-process","work_us":1212071}
+{"joules":118.039739,"mean_watts":58.738414577237926,"microjoules":118039739,"scope":"system-cpu","seconds":2.009583334,"source":"apple-clpc"}
+  ▸ sparse-Poisson energy receipts — 3-D Laplacian, ILU(0)-preconditioned CG
+    macos-process counters available. Each row identifies its energy source.
+       n     unknowns          nnz   iters         FLOPs          energy     pJ/FLOP
+      16         4096        27136      20     3.3 MFLOP         61.9 mJ     18728.7  (measured)
+{"cpu_uj":4091775,"idle_us":203879,"marginal_uj":4087249,"measured":true,"repetitions":66,"source":"macos-process","work_us":1218922}

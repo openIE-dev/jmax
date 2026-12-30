@@ -1,0 +1,36 @@
+{"joules":122.083771,"mean_watts":60.5085442817803,"microjoules":122083771,"scope":"system-cpu","seconds":2.017628625,"source":"apple-clpc"}
+[ioreport] GPU Energy         raw=64437768976    unit=nJ    -> 64437768 uJ
+[ioreport] CPU Energy         raw=122083771712   unit=nJ    -> 122083771 uJ
+{"joules":128.123541,"mean_watts":63.44007756488834,"microjoules":128123541,"scope":"system-cpu","seconds":2.019599375,"source":"apple-clpc"}
+[ioreport] GPU Energy         raw=68600155712    unit=nJ    -> 68600155 uJ
+[ioreport] CPU Energy         raw=128123541056   unit=nJ    -> 128123541 uJ
+{"joules":124.473276,"mean_watts":61.698767426441115,"microjoules":124473276,"scope":"system-cpu","seconds":2.017435375,"source":"apple-clpc"}
+[ioreport] GPU Energy         raw=71050070496    unit=nJ    -> 71050070 uJ
+[ioreport] CPU Energy         raw=124473276288   unit=nJ    -> 124473276 uJ
+{"joules":130.08582,"mean_watts":64.64279132258548,"microjoules":130085820,"scope":"system-cpu","seconds":2.012379375,"source":"apple-clpc"}
+[ioreport] GPU Energy         raw=61634922080    unit=nJ    -> 61634922 uJ
+[ioreport] CPU Energy         raw=130085820032   unit=nJ    -> 130085820 uJ
+{"joules":127.02809,"mean_watts":62.97933470353333,"microjoules":127028090,"scope":"system-cpu","seconds":2.0169805,"source":"apple-clpc"}
+[ioreport] GPU Energy         raw=54804855168    unit=nJ    -> 54804855 uJ
+[ioreport] CPU Energy         raw=127028090240   unit=nJ    -> 127028090 uJ
+{"joules":121.260918,"mean_watts":59.94723167824088,"microjoules":121260918,"scope":"system-cpu","seconds":2.022794291,"source":"apple-clpc"}
+[ioreport] GPU Energy         raw=57330663888    unit=nJ    -> 57330663 uJ
+[ioreport] CPU Energy         raw=121260918976   unit=nJ    -> 121260918 uJ
+{"joules":129.116478,"mean_watts":63.98984783283801,"microjoules":129116478,"scope":"system-cpu","seconds":2.017765042,"source":"apple-clpc"}
+[ioreport] GPU Energy         raw=47727075768    unit=nJ    -> 47727075 uJ
+[ioreport] CPU Energy         raw=129116478400   unit=nJ    -> 129116478 uJ
+{"joules":128.326545,"mean_watts":63.58747598232827,"microjoules":128326545,"scope":"system-cpu","seconds":2.018110375,"source":"apple-clpc"}
+[ioreport] GPU Energy         raw=38753543504    unit=nJ    -> 38753543 uJ
+[ioreport] CPU Energy         raw=128326545472   unit=nJ    -> 128326545 uJ
+{"joules":133.13656,"mean_watts":65.92913683953932,"microjoules":133136560,"scope":"system-cpu","seconds":2.019388792,"source":"apple-clpc"}
+[ioreport] GPU Energy         raw=40763100398    unit=nJ    -> 40763100 uJ
+[ioreport] CPU Energy         raw=133136560512   unit=nJ    -> 133136560 uJ
+{"joules":144.073612,"mean_watts":71.65896173084857,"microjoules":144073612,"scope":"system-cpu","seconds":2.010545625,"source":"apple-clpc"}
+[ioreport] GPU Energy         raw=55355546032    unit=nJ    -> 55355546 uJ
+[ioreport] CPU Energy         raw=144073612352   unit=nJ    -> 144073612 uJ
+{"joules":149.818237,"mean_watts":74.44180386037587,"microjoules":149818237,"scope":"system-cpu","seconds":2.012555167,"source":"apple-clpc"}
+[ioreport] GPU Energy         raw=49779050624    unit=nJ    -> 49779050 uJ
+[ioreport] CPU Energy         raw=149818237888   unit=nJ    -> 149818237 uJ
+{"joules":133.452987,"mean_watts":66.12233917511116,"microjoules":133452987,"scope":"system-cpu","seconds":2.018273834,"source":"apple-clpc"}
+[ioreport] GPU Energy         raw=39388679964    unit=nJ    -> 39388679 uJ
+[ioreport] CPU Energy         raw=133452987968   unit=nJ    -> 133452987 uJ

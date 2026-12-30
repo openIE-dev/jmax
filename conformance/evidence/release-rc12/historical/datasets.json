@@ -1,0 +1,74 @@
+[
+  {
+    "doc": "examples/datasets/README.md",
+    "digest": "40c397235889f086c0d9ddaf30d23d7733b498bf62e964abd52d15412b67c600",
+    "version": "0.1.23",
+    "binary": "bd89f688173a0ec72320c9f09433f44c29de6d85cd823af7dc0a81776d9ccbec",
+    "artifact": "05d24b6c824bb64e27405333f0712412d92328402783d2e80ceb1fc552313162",
+    "pairs": 45
+  },
+  {
+    "doc": "examples/datasets_024/README.md",
+    "digest": "40c397235889f086c0d9ddaf30d23d7733b498bf62e964abd52d15412b67c600",
+    "version": "0.1.24",
+    "binary": "e9da54a6e50af3f400dc868929250624a743f3372e65b76174c772c1fde8ed80",
+    "artifact": "4ef2d552215274ca0e9ba01a11422337a4a2db561b49f2518ca8c878c112f1a4",
+    "pairs": 45
+  },
+  {
+    "doc": "examples/datasets_025/README.md",
+    "digest": "40c397235889f086c0d9ddaf30d23d7733b498bf62e964abd52d15412b67c600",
+    "version": "0.1.25",
+    "binary": "9d42d01210ee011e870e0d356e23aeaa0aea91a059755957d2120131c5d2a728",
+    "artifact": "4a2919ba6d55d45b16708f943731fe46f251db974f9cf6d9faeeb91dd58f73cc",
+    "pairs": 45
+  },
+  {
+    "doc": "examples/datasets_026/README.md",
+    "digest": "40c397235889f086c0d9ddaf30d23d7733b498bf62e964abd52d15412b67c600",
+    "version": "0.1.26",
+    "binary": "69c357173d2ce8e55f7b1ceeeddd9ecc16064317c44c88bb1de83ded3f70f38f",
+    "artifact": "d2c3fe74511c54aeb17d8e98f6e23b9ac16ca698e1dcb10390c3d8af14e5adfc",
+    "pairs": 45
+  },
+  {
+    "doc": "examples/datasets_027/README.md",
+    "digest": "40c397235889f086c0d9ddaf30d23d7733b498bf62e964abd52d15412b67c600",
+    "version": "0.1.27",
+    "binary": "bbf6a840f780b7231a23e2ffaee9a86a36b79004071f5579b156b92db425a9d6",
+    "artifact": "5b1fff1c0c4df6631022c32fbb2aa6ac51d1a7f834571c5e5bc116f0a0da9375",
+    "pairs": 45
+  },
+  {
+    "doc": "examples/datasets_028/README.md",
+    "digest": "40c397235889f086c0d9ddaf30d23d7733b498bf62e964abd52d15412b67c600",
+    "version": "0.1.28",
+    "binary": "b78c2df4f77e9111666a6929b35537fcd3751649f36d077a0e7d09115a49e78c",
+    "artifact": "e9fb30d85ca9ef3b08ea2a5928fc2d8e645d2c80972ce19d491288319d725e15",
+    "pairs": 45
+  },
+  {
+    "doc": "examples/datasets_029/README.md",
+    "digest": "40c397235889f086c0d9ddaf30d23d7733b498bf62e964abd52d15412b67c600",
+    "version": "0.1.29",
+    "binary": "2b4721ab06633d9f0e0f0f90b96edea7d954414c7fb112885f6d5f89fb46c97b",
+    "artifact": "0c5c1664d3e7f1f0437484bf63fd191299c835a02092dcf3f69068e72593673c",
+    "pairs": 45
+  },
+  {
+    "doc": "examples/datasets_030/README.md",
+    "digest": "40c397235889f086c0d9ddaf30d23d7733b498bf62e964abd52d15412b67c600",
+    "version": "0.1.30",
+    "binary": "493932a85eb8119b95521cbdf06df462de03f908d4f5104396052e059f39e27a",
+    "artifact": "76251c8081b5c0eef3599c432f507b2d10199e9576a77e0907504cc51e4109c8",
+    "pairs": 45
+  },
+  {
+    "doc": "examples/datasets_031/README.md",
+    "digest": "40c397235889f086c0d9ddaf30d23d7733b498bf62e964abd52d15412b67c600",
+    "version": "0.1.31",
+    "binary": "3e7eb19cfc9bd017f4bb670aa06d295519bbd76af6778532634d9b719d263807",
+    "artifact": "5d2ef76d91a72d3b725d7d23b74f7b85a511e0eb50c468c10d71d1a74a2a6d99",
+    "pairs": 45
+  }
+]

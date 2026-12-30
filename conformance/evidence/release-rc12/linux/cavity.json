@@ -1,0 +1,1 @@
+{"binary": "1f7ed80e0772785f1f79d1d00502ef64d16539395cdf1ec6ad6e900f8d91d366", "args": ["stokes", "--n", "48", "--reynolds", "200", "--out", "cavity-re200.svg"], "seconds": 52.935180121974554, "workers": 1, "iterations": 18, "converged": true, "svg": true}

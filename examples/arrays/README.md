@@ -13,7 +13,7 @@ For a historical replay on 0.1.18, use `verify.py`. For 0.1.19, use `verify_019.
 
 ```sh
 julia --startup-file=no reference.jl > rerun.csv
-diff -u reference.csv rerun.csv
+python3 compare_reference.py reference.csv rerun.csv
 ```
 
 Each reference row after the version contains the name, shape and linear values separated by semicolons. An empty shape denotes rank zero. An empty value list denotes a zero-length array. The verifier requires exact shape, rank, order and element equality for these fixtures. It checks 47 fresh and repeated scripts yielding 53 arrays and 19 rejected inputs. The comparisons span scalars through six axes and a rank-16 boundary case.
@@ -28,7 +28,7 @@ Open [Repair readings](https://charlot-lang.dev/studio/?example=repair) or run `
 python3 verify_writes_031.py "$(command -v jmax)" --save updates.json
 julia --startup-file=no updates.jl > rerun.txt
 octave-cli -qf --no-history updates.m >> rerun.txt
-diff -u updates.txt rerun.txt
+python3 compare_reference.py updates.txt rerun.txt
 ```
 
 The Python verifier compares both fresh and ordinary notebooks with the captured values in `updates.txt`. It exercises nine studies, twelve rejected assignments and three function writes on 0.1.31. The last three commands independently recreate the captured values with Julia 1.11.9 and GNU Octave 11.1.0. Compare both the values visited and the final stored vector.

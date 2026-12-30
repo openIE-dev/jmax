@@ -118,8 +118,8 @@ function criterion(r){
   const proofs=el('div','','proof');
   for(const url of r.evidence.split(' ')){
    const file=url.split('/').pop().split('#')[0];
-   const proof=el('a',labels[file]||file);
-   proof.title=file;
+   const proof=el('a',labels[url]||labels[file]||file);
+   proof.title=labels[url]||file;
    proof.href=url;proofs.append(proof)
   }
   body.append(proofs)

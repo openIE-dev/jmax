@@ -1,0 +1,66 @@
+[
+  {
+    "doc": "examples/streaming/README.md",
+    "digest": "290320cb468f46d89df82204b6a695861babcbe17796fe06514c56be556e4e09",
+    "binary": "e9da54a6e50af3f400dc868929250624a743f3372e65b76174c772c1fde8ed80",
+    "version": "0.1.24",
+    "artifact": "5d382cb764b91e50505961d40f72db9c47ffd414ec4741f8e6e809c3a4d8c003",
+    "driver": "a6f092d5faaba09c222b90b4077a88b61dfef65dc4a2e8ce69eb6efc0dfede1f"
+  },
+  {
+    "doc": "examples/streaming_025/README.md",
+    "digest": "290320cb468f46d89df82204b6a695861babcbe17796fe06514c56be556e4e09",
+    "binary": "9d42d01210ee011e870e0d356e23aeaa0aea91a059755957d2120131c5d2a728",
+    "version": "0.1.25",
+    "artifact": "0b3abcbf7fe3c4e09e4452812195226fbc9aefa241c6a89fcadd2c9465bf111e",
+    "driver": "cd155eaaa32f41a7c69314ef73137fdbd742fc21febdd0f254649fe51a664f4d"
+  },
+  {
+    "doc": "examples/streaming_026/README.md",
+    "digest": "290320cb468f46d89df82204b6a695861babcbe17796fe06514c56be556e4e09",
+    "binary": "69c357173d2ce8e55f7b1ceeeddd9ecc16064317c44c88bb1de83ded3f70f38f",
+    "version": "0.1.26",
+    "artifact": "bbc8ecb14547e21fa037ae4b3fa0ab0963414d5829e661938f9c2cdc86edb6c4",
+    "driver": "a7f2420dc568bea7161ddcd27d467c127fc7ab363815c52db6aaa38908320e69"
+  },
+  {
+    "doc": "examples/streaming_027/README.md",
+    "digest": "290320cb468f46d89df82204b6a695861babcbe17796fe06514c56be556e4e09",
+    "binary": "bbf6a840f780b7231a23e2ffaee9a86a36b79004071f5579b156b92db425a9d6",
+    "version": "0.1.27",
+    "artifact": "3a317a6630a38c3b4e6464b28240c6dd86fd3e59c36642ca65ec91066a88a0d9",
+    "driver": "24ece5edaee79d1c251439a28df5e856ca4009dd0f4a6d48743760ba7adec3fc"
+  },
+  {
+    "doc": "examples/streaming_028/README.md",
+    "digest": "290320cb468f46d89df82204b6a695861babcbe17796fe06514c56be556e4e09",
+    "binary": "b78c2df4f77e9111666a6929b35537fcd3751649f36d077a0e7d09115a49e78c",
+    "version": "0.1.28",
+    "artifact": "c108a11e2ae7cbafd6f358699ecf7936ab5bb4f745cdb14db931acd96a86ab42",
+    "driver": "9bbef726d7c5b3697148ec8d97c47d62ee142230e4e46deda1f55bd08e9af28d"
+  },
+  {
+    "doc": "examples/streaming_029/README.md",
+    "digest": "290320cb468f46d89df82204b6a695861babcbe17796fe06514c56be556e4e09",
+    "binary": "2b4721ab06633d9f0e0f0f90b96edea7d954414c7fb112885f6d5f89fb46c97b",
+    "version": "0.1.29",
+    "artifact": "dcd37da9ac566591787a0b08bdc90e22aee884728384d74eb7d63bb4e00ad1a8",
+    "driver": "ad77aaac71a269eaa5a3204ebd610540b0962b7307a89c456065f987e5f02970"
+  },
+  {
+    "doc": "examples/streaming_030/README.md",
+    "digest": "290320cb468f46d89df82204b6a695861babcbe17796fe06514c56be556e4e09",
+    "binary": "493932a85eb8119b95521cbdf06df462de03f908d4f5104396052e059f39e27a",
+    "version": "0.1.30",
+    "artifact": "20c692ea27907c352dbe6bdf96cd9a342457970f5ffb42103157a72f7f1f61ad",
+    "driver": "22f040e76798a1d02c0f6e3b346a6af33a6aff18ef3e88cb417f97a88ab7d081"
+  },
+  {
+    "doc": "examples/streaming_031/README.md",
+    "digest": "290320cb468f46d89df82204b6a695861babcbe17796fe06514c56be556e4e09",
+    "binary": "3e7eb19cfc9bd017f4bb670aa06d295519bbd76af6778532634d9b719d263807",
+    "version": "0.1.31",
+    "artifact": "20d8496ab106b916421fb5baa183831ba93d8370cd67d1de9d5d3fa9a8e24ccc",
+    "driver": "1f30b257b1bcc4b200d1b6fea08f5bf723643a051f5bf42f117a0dbddd2e54dd"
+  }
+]

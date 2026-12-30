@@ -1602,6 +1602,8 @@ def render(base=BASE):
                     "X02":"A second Linux host passed 69 high-precision boundary comparisons and 45 expected rejections."
                 }[row["id"]]
         partial.append((delivery_replay.ID,[r.copy() for r in rows],1))
+        import cpu_replay
+        date = max(date, cpu_replay.check(base, load, digest))
         import typed_replay
         date = max(date, typed_replay.check(base, load, digest))
         import job_replay
@@ -1621,15 +1623,15 @@ def render(base=BASE):
             "X03": "rc.9 passed all 2,855 Linux workspace tests. One Apple energy counter test failed. Full independent parity, performance, accessibility and regression replay remains open."
         }
         updates.update({
-            "U02": "rc.11 adds live Rust heap limits. All 100 isolated cases refused separate work, depth, heap and output overruns on Linux and macOS. Implicit work, foreign code, embedded, browser and GPU paths still need coverage.",
-            "U03": "rc.11 refused 297 sensitive marker cases and 8,372 ungranted tool pairs per platform. The broker remains opt-in. Direct execution, embedded callers and browser data flows need further review.",
-            "W05": "rc.11 replayed 141 manual cases, 46 guide cases and 177 commands on both platforms. Another 31 historical guides ran with pinned versions. Of 438 catalog entries, 189 still need classification or replay.",
-            "X03": "Two Linux hosts reproduced rc.11. Linux passed 2,857 workspace tests. Mac passed 2,869 with one raw CPU counter failure. Whole-device sampling worked independently. The full platform matrix and earlier startup baseline remain open."
+            "U02": "rc.12 limits total file and stdin bytes in isolated jobs. Direct startup refused 600 work, depth and heap overruns per host. All 100 isolated cases also refused excess output and file input. Implicit work, foreign code, embedded, browser and GPU paths remain open.",
+            "U03": "rc.12 refused 697 sensitive marker cases and 8,372 ungranted tool pairs per host. Isolation is opt-in. Direct, embedded and browser data flows still need independent checks.",
+            "W05": "rc.12 replayed 141 manual cases, 46 CLI guide cases and 177 commands. Forty historical guides used pinned versions. Of 438 blocks, 161 await review. Some entries still require complete clean replay.",
+            "X03": "Two Linux hosts reproduced rc.12 and passed 2,859 workspace tests each. Mac passed 2,872 including the raw CPU test. The second host missed performance budgets even in a same-binary control. Broader platform, parity and accessibility checks remain open."
         })
         for row in rows:
             if row["id"] in updates:
                 row["note"] += " " + updates[row["id"]]
-                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{native_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{stream_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{meter_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{job_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{typed_replay.ID}/README.md"
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{native_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{stream_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{meter_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{job_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{typed_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{cpu_replay.ID}/README.md"
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
@@ -1703,7 +1705,16 @@ def render(base=BASE):
 
     labels.update(study_labels)
 
+    for row in rows:
+        for url in row["evidence"].split():
+            if "/evidence/release-rc" in url and url.endswith("/README.md"):
+                number = url.split("/")[-2].removeprefix("release-rc")
+                if number.isdigit():
+                    labels[url] = f"Native rc.{number} report"
+
     def proof_link(url):
+        if url in labels:
+            return f"[{labels[url]}]({url})"
         file = url.rsplit("/", 1)[-1].split("#", 1)[0]
         if "/limits-v1/" in url or "/isolation-v1/" in url or "/manual-v1/" in url or "/engineer-v1/" in url:
             return f"[{file}]({url})"

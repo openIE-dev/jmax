@@ -1,0 +1,232 @@
+jmax 0.1.34-rc.12
+  [0.0500000000000016, 1.9899999999999998, 0.9973053289009771]
+  n      = 5
+  mean   = 3
+  std    = 1.5811388300841898
+  min    = 1
+  median = 3
+  max    = 5
+  Welch two-sample t-test
+    mean A = 3.000000  (n=5)
+    mean B = 5.000000  (n=5)
+    t = -2.0000   df = 8.00   p = 0.080516
+    fail to reject H₀ at α=0.05
+  one-way ANOVA (3 groups)
+    group 1: n=5, mean=3.000000
+    group 2: n=5, mean=5.000000
+    group 3: n=5, mean=7.000000
+    F = 8.0000   df = (2, 12)   p = 0.006196
+    reject H₀ (group means differ) at α=0.05
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.174s
+
+OK
+{
+  "blocks": 220,
+  "passed": true,
+  "protocol": "jmax-interactive-v1",
+  "regressions": [],
+  "replies": 5500,
+  "workloads": {
+    "delivery": {
+      "medians": {
+        "baseline": {
+          "cold_ns": 4879912,
+          "peak_kib": 11104,
+          "tail_ns": 3257135,
+          "warm_ns": 3062688
+        },
+        "candidate": {
+          "cold_ns": 4380948,
+          "peak_kib": 11104,
+          "tail_ns": 3380819,
+          "warm_ns": 2306679
+        },
+        "julia": {
+          "cold_ns": 327641445,
+          "peak_kib": 244240,
+          "tail_ns": 222300,
+          "warm_ns": 184108
+        },
+        "octave": {
+          "cold_ns": 49373272,
+          "peak_kib": 55896,
+          "tail_ns": 58050,
+          "warm_ns": 39886
+        },
+        "r": {
+          "cold_ns": 121793146,
+          "peak_kib": 66408,
+          "tail_ns": 186633,
+          "warm_ns": 176974
+        }
+      },
+      "paired_ratios": {
+        "cold_ns": 1.0511579200931422,
+        "peak_kib": 0.9924242424242424,
+        "tail_ns": 1.0623697810837816,
+        "warm_ns": 1.0522768222727892
+      }
+    },
+    "harvest": {
+      "medians": {
+        "baseline": {
+          "cold_ns": 2470769,
+          "peak_kib": 11120,
+          "tail_ns": 518119,
+          "warm_ns": 509784
+        },
+        "candidate": {
+          "cold_ns": 2728336,
+          "peak_kib": 10960,
+          "tail_ns": 540150,
+          "warm_ns": 531474
+        },
+        "julia": {
+          "cold_ns": 411441014,
+          "peak_kib": 250644,
+          "tail_ns": 207061,
+          "warm_ns": 152828
+        },
+        "octave": {
+          "cold_ns": 61576754,
+          "peak_kib": 55788,
+          "tail_ns": 65404,
+          "warm_ns": 56266
+        },
+        "r": {
+          "cold_ns": 125939783,
+          "peak_kib": 64460,
+          "tail_ns": 47600,
+          "warm_ns": 42761
+        }
+      },
+      "paired_ratios": {
+        "cold_ns": 1.071321097320466,
+        "peak_kib": 0.9837954627295643,
+        "tail_ns": 1.0506879881677385,
+        "warm_ns": 1.0425474318534909
+      }
+    },
+    "projection": {
+      "medians": {
+        "baseline": {
+          "cold_ns": 4378254,
+          "peak_kib": 11164,
+          "tail_ns": 2361352,
+          "warm_ns": 2140946
+        },
+        "candidate": {
+          "cold_ns": 4644266,
+          "peak_kib": 11076,
+          "tail_ns": 2542836,
+          "warm_ns": 2497119
+        },
+        "julia": {
+          "cold_ns": 404025621,
+          "peak_kib": 247672,
+          "tail_ns": 366643,
+          "warm_ns": 350412
+        },
+        "octave": {
+          "cold_ns": 58974747,
+          "peak_kib": 55840,
+          "tail_ns": 152067,
+          "warm_ns": 117572
+        },
+        "r": {
+          "cold_ns": 132595590,
+          "peak_kib": 66504,
+          "tail_ns": 145464,
+          "warm_ns": 132651
+        }
+      },
+      "paired_ratios": {
+        "cold_ns": 1.0603092735206021,
+        "peak_kib": 0.9906843425295593,
+        "tail_ns": 1.0593964829318754,
+        "warm_ns": 1.068173330989196
+      }
+    },
+    "variance": {
+      "medians": {
+        "baseline": {
+          "cold_ns": 8122189,
+          "peak_kib": 11060,
+          "tail_ns": 6529069,
+          "warm_ns": 6220004
+        },
+        "candidate": {
+          "cold_ns": 8874771,
+          "peak_kib": 11124,
+          "tail_ns": 6747371,
+          "warm_ns": 6567681
+        },
+        "julia": {
+          "cold_ns": 359366396,
+          "peak_kib": 243808,
+          "tail_ns": 286521,
+          "warm_ns": 248600
+        },
+        "octave": {
+          "cold_ns": 56224650,
+          "peak_kib": 55988,
+          "tail_ns": 79781,
+          "warm_ns": 76324
+        },
+        "r": {
+          "cold_ns": 120722824,
+          "peak_kib": 68852,
+          "tail_ns": 121530,
+          "warm_ns": 116300
+        }
+      },
+      "paired_ratios": {
+        "cold_ns": 1.0454510252829723,
+        "peak_kib": 0.9985865724381625,
+        "tail_ns": 1.0623626387663236,
+        "warm_ns": 1.0660559691133027
+      }
+    }
+  }
+}
+{
+  "incorrect_result": {
+    "error": [
+      "ValueError: wrong answer for baseline harvest 0"
+    ],
+    "exit": 1,
+    "regressions": null
+  },
+  "missing_octave": {
+    "error": [
+      "ValueError: incomplete run"
+    ],
+    "exit": 1,
+    "regressions": null
+  },
+  "slow_delivery": {
+    "error": [],
+    "exit": 1,
+    "regressions": [
+      [
+        "delivery",
+        "warm_ns"
+      ],
+      [
+        "delivery",
+        "tail_ns"
+      ]
+    ]
+  },
+  "unmodified": {
+    "error": [],
+    "exit": 0,
+    "regressions": []
+  }
+}
+{"bounds":["0","oo"],"branches":[{"coordinate":"center + distance","distance":"coordinate - center","jacobian":1,"region":"at_or_above_center","reverse_bounds":false,"side":"right","weight":["1"]}],"center":"0","condition":{"bound":"0","relation":"lt","variable":"a"},"digits":40,"input":"integrate(exp(a*x),x,0,oo)","kind":"integral","method":"exponential_moments_v1","otherwise":"divergent","parameter":"a","rate":["0","1"],"schema":"jmax.precision.v1","status":"conditional","steps":[{"input":{"coordinate":"center + distance","distance":"coordinate - center","jacobian":1,"region":"at_or_above_center","reverse_bounds":false,"side":"right","weight":["1"]},"output":{"bounds":["0","oo"],"rate":["0","1"],"weight":["1"]},"rule":"substitute"},{"input":{"highest_nonzero_degree":0,"rate":["0","1"],"require_each_tail":true},"output":{"bound":"0","relation":"lt","variable":"a"},"rule":"tail_convergence"},{"input":{"lower":"0","rate_negative":true,"upper":"oo"},"output":{"factor":"1","negative_rate_power":1,"order":0},"rule":"exponential_limit"},{"input":["1"],"output":[{"factor":"1","negative_rate_power":1}],"rule":"sum_moments"}],"terms":[{"factor":"1","negative_rate_power":1}],"variable":"x"}
+{"bounds":["-oo","oo"],"branches":[{"coordinate":"center - distance","distance":"center - coordinate","jacobian":-1,"region":"below_center","reverse_bounds":true,"side":"left","weight":["9","-6","1"]},{"coordinate":"center + distance","distance":"coordinate - center","jacobian":1,"region":"at_or_above_center","reverse_bounds":false,"side":"right","weight":["9","6","1"]}],"center":"3","condition":{"always":true},"decimal":"2.200000000000000000000000000000000000000e1","digits":40,"exact":"22","input":"integrate(x^2*exp(-abs(x-3)),x,-oo,oo)","kind":"integral","method":"exponential_moments_v1","parameter":null,"rate":["-1"],"schema":"jmax.precision.v1","status":"finite","steps":[{"input":{"coordinate":"center - distance","distance":"center - coordinate","jacobian":-1,"region":"below_center","reverse_bounds":true,"side":"left","weight":["9","-6","1"]},"output":{"bounds":["0","oo"],"rate":["-1"],"weight":["9","-6","1"]},"rule":"substitute"},{"input":{"coordinate":"center + distance","distance":"coordinate - center","jacobian":1,"region":"at_or_above_center","reverse_bounds":false,"side":"right","weight":["9","6","1"]},"output":{"bounds":["0","oo"],"rate":["-1"],"weight":["9","6","1"]},"rule":"substitute"},{"input":{"highest_nonzero_degree":2,"rate":["-1"],"require_each_tail":true},"output":{"always":true},"rule":"tail_convergence"},{"input":{"lower":"0","rate_negative":true,"upper":"oo"},"output":{"factor":"1","negative_rate_power":1,"order":0},"rule":"exponential_limit"},{"input":{"multiplier":1,"previous_factor":"1","previous_order":0},"output":{"factor":"1","negative_rate_power":2,"order":1},"rule":"integration_by_parts"},{"input":{"multiplier":2,"previous_factor":"1","previous_order":1},"output":{"factor":"2","negative_rate_power":3,"order":2},"rule":"integration_by_parts"},{"input":["18","0","2"],"output":[{"factor":"18","negative_rate_power":1},{"factor":"4","negative_rate_power":3}],"rule":"sum_moments"}],"terms":[{"factor":"18","negative_rate_power":1},{"factor":"4","negative_rate_power":3}],"variable":"x"}
+{"input":"integrate(abs(t-b)^2*exp(a*abs(t-b)),t,-oo,oo)","matched":true,"schema":"jmax.integral-replay.v1","status":"conditional","steps":7}
+PASS statistics, historical performance gate and integral replay

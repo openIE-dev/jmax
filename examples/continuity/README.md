@@ -1,6 +1,6 @@
 # Paired service continuity in JMax
 
-Open [paired.jmnb](paired.jmnb) in JMax Notebook or run the following.
+Open [paired.jmnb](paired.jmnb) in JMax Notebook or run the following from this directory with Julia and GNU Octave on your path. The included [tasks.csv](tasks.csv) contains the same 12 synthetic tasks. Both notebooks should report 11 comparisons, three improvements and one regression.
 
 ```sh
 jmax notebook paired.jmnb --fresh --json

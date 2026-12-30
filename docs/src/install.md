@@ -10,15 +10,17 @@ The [signed recovery download](https://github.com/openIE-dev/jmax/releases/tag/r
 
 From the extracted folder, run `python3 -B activate.py status` to check the selected binary or `python3 -B activate.py rollback` to restore 0.1.33 without a network connection. This changes only the preview slot. [Compare the tested platforms and interfaces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md).
 
-## Native preview 0.1.34-rc.11
+## Native preview 0.1.34-rc.12
 
-[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.11) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc11)
+[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.12) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc12)
 
 Use this preview to run notebooks locally on **Apple silicon macOS** or **Linux x86-64 with glibc 2.39 or newer**. These CPU builds reject missing cells, invalid numbers and out-of-range sparse indices. The shared numerical readers accept regular files of up to 32 MiB with at most one million values or sparse triples. GPU execution requires a separate build. For energy measurements, the preview prefers Apple’s process CPU counter. Stable builds use IOReport. Check the source label before comparing results. The macOS build is ad hoc signed and has no notarization. If your Mac declines to open it, keep your security settings and use [Studio](https://charlot-lang.dev/studio/). For other platforms use the stable packages below.
 
 For a five-second reading of **whole-Mac energy**, run `jmax energy --device-seconds 5` using the installed preview. JMax samples system input power four times per second and integrates over elapsed time. The result includes other running apps. Use `jmax energy --max-n 16` for the separate solver study. Check whether the row says measured or estimated. No whole-device value is substituted for a missing CPU reading.
 
-The isolated runner now accepts `--heap-bytes` for live Rust allocations in each engine process. For example, `jmax --isolate --heap-bytes 16777216 -- eval "6*7"` sets a 16 MiB allowance. This excludes mapped files, external libraries and other processes. Direct commands retain your filesystem permissions.
+For CPU energy across all processes, run `jmax energy --cpu-seconds 5`. The tested M3 Ultra on macOS 27 uses the AppleCLPC aggregate across both dies. Check the source in the result. The command refuses unsupported or stalled readings. The solver study uses a different counter for the current process. Set `JMAX_ENERGY_DIAGNOSTICS=1` to include the actual measurement duration, repetitions and energy deltas on standard error.
+
+The isolated runner accepts `--heap-bytes` for live Rust allocations in each engine process. For example, `jmax --isolate --heap-bytes 16777216 -- eval "6*7"` sets a 16 MiB allowance. This excludes mapped files, external libraries and other processes. Direct commands retain your filesystem permissions. Use `--input-bytes N` before the separator to limit the combined size of granted files and standard input. For interactive sessions, the balance decreases with each record. The maximum is 8 MiB per job. Individual file and record limits still apply.
 
 Download your platform's tar file, `install.py`, `SHA256SUMS` and `SHA256SUMS.sig` into a new directory. Use Python 3.11 or newer and OpenSSH. Obtain [allowed_signers](https://raw.githubusercontent.com/openIE-dev/jmax/9c1ecf8e98ce53c835d7900ef32e8d6781971a66/conformance/evidence/notebook-rc2/allowed_signers) from the prior trusted build. Check the key fingerprint independently. The release key fingerprint is `SHA256:VVQtmx9LQI9KW3UPXX6sLYg1t25b2b3B4dB7i86AAyE`.
 
@@ -26,7 +28,7 @@ Run each command only if the previous one succeeded. The two calculated hashes m
 
 ```sh
 ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s SHA256SUMS.sig < SHA256SUMS
-for file in install.py jmax-0.1.34-rc.11-*.tar; do
+for file in install.py jmax-0.1.34-rc.12-*.tar; do
   grep -Fx "$(shasum -a 256 "$file")" SHA256SUMS || exit 1
 done
 ```
@@ -34,7 +36,7 @@ done
 If signature verification and both checksum checks succeed, install in a separate preview directory. Your PATH and existing installation stay unchanged.
 
 ```sh
-python3 install.py install jmax-0.1.34-rc.11-*.tar
+python3 install.py install jmax-0.1.34-rc.12-*.tar
 ~/.local/share/jmax-preview/jmax --version
 ```
 
@@ -203,3 +205,7 @@ Add the extracted directory to your user `Path` to use `jmax` from any folder.
 `jmax --version` should print `jmax 0.1.33`. Run `jmax --help` to see the
 available commands. [Replay a notebook](./reference/cli.md#studio-and-notebooks)
 or [check an energy receipt](./reference/simulation.md#measuring-energy).
+
+## Slow Linux simulation on the rc.12 preview
+
+On a busy Linux machine, try `RAYON_NUM_THREADS=1 jmax stokes --n 48 --reynolds 200 --out cavity-re200.svg` if the [finite-Reynolds cavity example](./reference/simulation.md) runs slowly. The command keeps the same grid and physics. In the rc.12 check it converged in 18 Picard iterations. Runtime depends on the machine and competing work.

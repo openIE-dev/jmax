@@ -1,0 +1,58 @@
+[
+  {
+    "doc": "examples/inference/README.md",
+    "digest": "50bd1e62c731a6f83781ea641292740e660e6a4159a3a6ce1ad1f0e55c01c193",
+    "binary": "9d42d01210ee011e870e0d356e23aeaa0aea91a059755957d2120131c5d2a728",
+    "version": "0.1.25",
+    "artifact": "da3d06b38c59d929c34969b639d9f7e4f96e1ed3b20d5a42a35f84c56d50e73c",
+    "driver": "4de1972924be437ea92738761389832bb57b984d0610b19de8c6e36061d0117c"
+  },
+  {
+    "doc": "examples/inference_026/README.md",
+    "digest": "50bd1e62c731a6f83781ea641292740e660e6a4159a3a6ce1ad1f0e55c01c193",
+    "binary": "69c357173d2ce8e55f7b1ceeeddd9ecc16064317c44c88bb1de83ded3f70f38f",
+    "version": "0.1.26",
+    "artifact": "52c8741611f115467f28d3ef39e80e111f56b8d674ca80efeb68ecdc86ad1152",
+    "driver": "043a2280cf60c219ae5325117130ebd6c863a7142358d3fac040a0773bd7c093"
+  },
+  {
+    "doc": "examples/inference_027/README.md",
+    "digest": "50bd1e62c731a6f83781ea641292740e660e6a4159a3a6ce1ad1f0e55c01c193",
+    "binary": "bbf6a840f780b7231a23e2ffaee9a86a36b79004071f5579b156b92db425a9d6",
+    "version": "0.1.27",
+    "artifact": "bdd695d7afee37a92e1b74ba963db2560bab8e7d5b8feaac038e700cf766f1f0",
+    "driver": "65399b225543240cc56d25263262e1840e19f75f44c657f1b8f6d0b4322872ef"
+  },
+  {
+    "doc": "examples/inference_028/README.md",
+    "digest": "50bd1e62c731a6f83781ea641292740e660e6a4159a3a6ce1ad1f0e55c01c193",
+    "binary": "b78c2df4f77e9111666a6929b35537fcd3751649f36d077a0e7d09115a49e78c",
+    "version": "0.1.28",
+    "artifact": "ce6bd8bc0204d1f6a7e8c1488b544856b7d67fbea6db5bd89100b2dbff212fbd",
+    "driver": "4999c33aef9863264fc2fb75f4b7a48cfc6859e558b2ed5c79d067b30a6734a6"
+  },
+  {
+    "doc": "examples/inference_029/README.md",
+    "digest": "50bd1e62c731a6f83781ea641292740e660e6a4159a3a6ce1ad1f0e55c01c193",
+    "binary": "2b4721ab06633d9f0e0f0f90b96edea7d954414c7fb112885f6d5f89fb46c97b",
+    "version": "0.1.29",
+    "artifact": "83e7d78a51fdad8125bdabfb5a195604a9ce417c60ec230dd5ef66320d59f9e5",
+    "driver": "01d290b19a92425a0352568d98c68fd1f955bd0069defe639057cb4d88170e29"
+  },
+  {
+    "doc": "examples/inference_030/README.md",
+    "digest": "50bd1e62c731a6f83781ea641292740e660e6a4159a3a6ce1ad1f0e55c01c193",
+    "binary": "493932a85eb8119b95521cbdf06df462de03f908d4f5104396052e059f39e27a",
+    "version": "0.1.30",
+    "artifact": "4401d028c12e50269f2d842a66cf93cfcea593340a07c19f67045c08fa5ed809",
+    "driver": "f125fe1e779b09b74f7778d6dac5ad3af31944d568d17ab2ed9abf2232c0fa75"
+  },
+  {
+    "doc": "examples/inference_031/README.md",
+    "digest": "50bd1e62c731a6f83781ea641292740e660e6a4159a3a6ce1ad1f0e55c01c193",
+    "binary": "3e7eb19cfc9bd017f4bb670aa06d295519bbd76af6778532634d9b719d263807",
+    "version": "0.1.31",
+    "artifact": "43e0f48ad568bb1843f2d8d40ede0790a139688f4efe0346f84892890b6e4ab8",
+    "driver": "5261b8c8582a26cdbb5be41965607fa909fdc14c75771f9a6533bc3d95609a0c"
+  }
+]

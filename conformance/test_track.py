@@ -14,11 +14,23 @@ class Coverage(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name)/'conformance'
         shutil.copytree(BASE, self.base)
-        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5", "release-rc6", "release-rc7", "release-rc8", "release-rc9", "release-rc10", "release-rc11"):
+        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5", "release-rc6", "release-rc7", "release-rc8", "release-rc9", "release-rc10", "release-rc11", "release-rc12"):
             study = Path("examples/conformance") / name
             shutil.copytree(BASE.parent/study, self.base.parent/study)
         self.results = self.base/'results.json'
         self.version = json.loads((self.base/'baseline.json').read_text())["version"]
+
+    def test_reject_changed_cpu_receipt_or_driver(self):
+        import cpu_replay
+        from track import digest, load
+        cpu_replay.check(self.base, load, digest)
+        for f in (self.base/"evidence/release-rc12/mac/payload.json",
+                  self.base.parent/"examples/conformance/release-rc12/payload.py"):
+            original = f.read_bytes()
+            f.write_bytes(original + b"x")
+            with self.assertRaisesRegex(ValueError, "CPU replay"):
+                cpu_replay.check(self.base, load, digest)
+            f.write_bytes(original)
 
     def test_reject_changed_typed_receipt_or_driver(self):
         import typed_replay

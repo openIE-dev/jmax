@@ -1,0 +1,61 @@
+fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f
+{"joules":52.244726,"mean_watts":25.886692172380908,"microjoules":52244726,"scope":"system-cpu","seconds":2.018207875,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=52244726168    unit=nJ    -> 52244726 uJ
+{"joules":80.372718,"mean_watts":39.65424039380649,"microjoules":80372718,"scope":"system-cpu","seconds":2.026837917,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=80372718976    unit=nJ    -> 80372718 uJ
+{"joules":66.809756,"mean_watts":33.09295961420416,"microjoules":66809756,"scope":"system-cpu","seconds":2.018851042,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=66809756416    unit=nJ    -> 66809756 uJ
+{"joules":40.067718,"mean_watts":19.746935610888148,"microjoules":40067718,"scope":"system-cpu","seconds":2.029060042,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=40067718936    unit=nJ    -> 40067718 uJ
+{"joules":48.280863,"mean_watts":23.783610451818333,"microjoules":48280863,"scope":"system-cpu","seconds":2.030005625,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=48280863176    unit=nJ    -> 48280863 uJ
+{"joules":65.109609,"mean_watts":32.07704959692149,"microjoules":65109609,"scope":"system-cpu","seconds":2.029787958,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=65109609628    unit=nJ    -> 65109609 uJ
+{"joules":65.790948,"mean_watts":32.49764461043792,"microjoules":65790948,"scope":"system-cpu","seconds":2.024483583,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=65790948032    unit=nJ    -> 65790948 uJ
+{"joules":41.793624,"mean_watts":20.58787337792044,"microjoules":41793624,"scope":"system-cpu","seconds":2.030011708,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=41793624360    unit=nJ    -> 41793624 uJ
+{"joules":27.518245,"mean_watts":13.636524181627834,"microjoules":27518245,"scope":"system-cpu","seconds":2.017980875,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=27518245858    unit=nJ    -> 27518245 uJ
+{"joules":35.848308,"mean_watts":17.681935059701523,"microjoules":35848308,"scope":"system-cpu","seconds":2.027397334,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=35848308048    unit=nJ    -> 35848308 uJ
+{"joules":70.004779,"mean_watts":34.511221481965975,"microjoules":70004779,"scope":"system-cpu","seconds":2.02846425,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=70004779488    unit=nJ    -> 70004779 uJ
+{"joules":49.605198,"mean_watts":24.518877279134667,"microjoules":49605198,"scope":"system-cpu","seconds":2.023143125,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=49605198496    unit=nJ    -> 49605198 uJ
+{"joules":40.346568,"mean_watts":19.884505884533027,"microjoules":40346568,"scope":"system-cpu","seconds":2.029045541,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=40346568856    unit=nJ    -> 40346568 uJ
+{"joules":44.343314,"mean_watts":21.941969831180316,"microjoules":44343314,"scope":"system-cpu","seconds":2.020935875,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=44343314684    unit=nJ    -> 44343314 uJ
+{"joules":72.306939,"mean_watts":35.657497475833225,"microjoules":72306939,"scope":"system-cpu","seconds":2.027818667,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=72306939952    unit=nJ    -> 72306939 uJ
+{"joules":56.12416,"mean_watts":27.75048540899049,"microjoules":56124160,"scope":"system-cpu","seconds":2.022456875,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=56124160760    unit=nJ    -> 56124160 uJ
+{"joules":49.715387,"mean_watts":24.544425329388105,"microjoules":49715387,"scope":"system-cpu","seconds":2.025526625,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=49715387068    unit=nJ    -> 49715387 uJ
+{"joules":57.90281,"mean_watts":28.717079603587283,"microjoules":57902810,"scope":"system-cpu","seconds":2.016319584,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=57902810336    unit=nJ    -> 57902810 uJ
+{"joules":35.756863,"mean_watts":17.642889373242618,"microjoules":35756863,"scope":"system-cpu","seconds":2.026701083,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=35756863352    unit=nJ    -> 35756863 uJ
+{"joules":45.014681,"mean_watts":22.29705971694198,"microjoules":45014681,"scope":"system-cpu","seconds":2.01886175,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=45014681416    unit=nJ    -> 45014681 uJ
+{"joules":55.746811,"mean_watts":27.47699715635454,"microjoules":55746811,"scope":"system-cpu","seconds":2.028853833,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=55746811568    unit=nJ    -> 55746811 uJ
+{"joules":66.580541,"mean_watts":32.7860672275052,"microjoules":66580541,"scope":"system-cpu","seconds":2.030757167,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=66580541580    unit=nJ    -> 66580541 uJ
+{"joules":52.632779,"mean_watts":25.967538343945144,"microjoules":52632779,"scope":"system-cpu","seconds":2.02686825,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=52632779104    unit=nJ    -> 52632779 uJ
+{"joules":32.308426,"mean_watts":15.985043286894792,"microjoules":32308426,"scope":"system-cpu","seconds":2.021166,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=32308426744    unit=nJ    -> 32308426 uJ
+{"joules":36.900349,"mean_watts":18.286194957624872,"microjoules":36900349,"scope":"system-cpu","seconds":2.017934791,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=36900349300    unit=nJ    -> 36900349 uJ
+{"joules":70.750396,"mean_watts":35.23584902606418,"microjoules":70750396,"scope":"system-cpu","seconds":2.0079095,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=70750396352    unit=nJ    -> 70750396 uJ
+{"joules":52.149151,"mean_watts":25.830410317670925,"microjoules":52149151,"scope":"system-cpu","seconds":2.01890525,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=52149151360    unit=nJ    -> 52149151 uJ
+{"joules":52.577111,"mean_watts":25.91255248257256,"microjoules":52577111,"scope":"system-cpu","seconds":2.029020917,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=52577111136    unit=nJ    -> 52577111 uJ
+{"joules":47.523655,"mean_watts":23.461438966196305,"microjoules":47523655,"scope":"system-cpu","seconds":2.025607,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=47523655640    unit=nJ    -> 47523655 uJ
+{"joules":55.969588,"mean_watts":27.600637970487515,"microjoules":55969588,"scope":"system-cpu","seconds":2.02783675,"source":"apple-clpc"}
+[ioreport] CPU Energy         raw=55969588416    unit=nJ    -> 55969588 uJ

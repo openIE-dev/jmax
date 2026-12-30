@@ -1,0 +1,496 @@
+{
+  "target": "Darwin-arm64",
+  "version": "0.1.34-rc.12",
+  "binary": "fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f",
+  "results": [
+    {
+      "study": "matrix/verify.py",
+      "source_sha256": "b790730cef78e9ba18b87030cd388db81b388633f82b665bdba91daa2f9761c5",
+      "previous": "0.1.17",
+      "exit": 0,
+      "output": "PASS 14 matrix studies against Julia and reconstruction checks, 12 rejections fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f"
+    },
+    {
+      "study": "arrays/verify_031.py",
+      "source_sha256": "3b36880639709f46768a19216e0e882377d13b9eb4e8eaf4103bf842dd6ddd82",
+      "previous": "0.1.31",
+      "exit": 0,
+      "output": "PASS 47 array scripts against Julia, 19 rejections fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f"
+    },
+    {
+      "study": "arrays/verify_writes_031.py",
+      "source_sha256": "6b07d0cd557a2a99f8d41613b9197c73c4c331ab180de42421aed7d31375b44c",
+      "previous": "0.1.31",
+      "exit": 0,
+      "output": "PASS 9 mutation studies, 12 invalid writes, 3 function updates fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f"
+    },
+    {
+      "study": "stations/verify_stations_031.py",
+      "source_sha256": "b7abeca77ef9220385734a259deca1f99c04f9d061c14d0e737ffa3440bbe290",
+      "previous": "0.1.31",
+      "exit": 0,
+      "output": "PASS station telemetry against R, 12 invalid inputs fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f"
+    },
+    {
+      "study": "datasets_031/verify_datasets.py",
+      "source_sha256": "b11cb54857d81dc39020a6d8164ef821e51154529ca28f8144912006a8d5a464",
+      "previous": "0.1.31",
+      "exit": 0,
+      "output": "PASS 5 dataset formats, JMax script, 11 rejections and MCP isolation fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f"
+    },
+    {
+      "study": "domains_031/verify_domains.py",
+      "source_sha256": "7a058800d7079b07eb08a8c8b98ef01a42dcc391650308d587a996ef4a1da6fa",
+      "previous": "0.1.31",
+      "exit": 0,
+      "output": "PASS domains 30 controls, 16 rejections and recovery fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f"
+    },
+    {
+      "study": "exchange_031/verify_exchange.py",
+      "source_sha256": "27ac51169a3b6689f3be76e42f7cf5fc1b8b7f0ba2dc4106cb47598ffb34cf49",
+      "previous": "0.1.31",
+      "exit": 0,
+      "output": "PASS 3 typed round trips, 21 rejections, recovery and MCP isolation fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f"
+    },
+    {
+      "study": "inference_031/verify_inference.py",
+      "source_sha256": "5261b8c8582a26cdbb5be41965607fa909fdc14c75771f9a6533bc3d95609a0c",
+      "previous": "0.1.31",
+      "exit": 0,
+      "output": "PASS 20 R controls, 98304 draws, 12 rejections and MCP isolation fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f"
+    },
+    {
+      "study": "models_031/verify_models.py",
+      "source_sha256": "bf7de9ce0ec1e8c344360866d9b1fa28de11e911329d8a671185e0b735412beb",
+      "previous": "0.1.31",
+      "exit": 0,
+      "output": "PASS 19 R controls, 172 values, HTML tables, 24 rejections and recovery fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f"
+    },
+    {
+      "study": "neural_031/verify_network.py",
+      "source_sha256": "c2d1c734aa95d9d83215953183a1fa3ed4b766192cf50c2ba0385d457b29e402",
+      "previous": "0.1.31",
+      "exit": 0,
+      "output": "PASS neural CPU 642 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f"
+    },
+    {
+      "study": "precision_031/verify_precision.py",
+      "source_sha256": "56d233a92569209c32ea27fb93789082b3727edee514bc3ab380bede79da6a8d",
+      "previous": "0.1.31",
+      "exit": 0,
+      "output": "PASS precision 27 controls at 40 and 80 digits, 27 rejections, recovery and legacy division fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f"
+    },
+    {
+      "study": "seasonal_031/verify_seasonal.py",
+      "source_sha256": "2ed82853bad219b548775a9d0261cabfc5aef875884dbe0baf797da1fb18e36c",
+      "previous": "0.1.31",
+      "exit": 0,
+      "output": "PASS 3 seasonal windows, 103 R values, SVG, 16 rejections and 3 legacy models fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f"
+    },
+    {
+      "study": "streaming_031/verify_query.py",
+      "source_sha256": "1f30b257b1bcc4b200d1b6fea08f5bf723643a051f5bf42f117a0dbddd2e54dd",
+      "previous": "0.1.31",
+      "exit": 0,
+      "output": "PASS 5 query cases, 11 rejections, metadata and MCP isolation fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f"
+    },
+    {
+      "study": "integrals/verify_integrals.py",
+      "source_sha256": "63e655a7792b8d461349826bd32d510fd54e15e7abd8483df7146200a592da8e",
+      "previous": "0.1.31",
+      "exit": 0,
+      "output": "PASS integrals 38 replays, 12 unsupported inputs and 9 altered records fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f"
+    }
+  ],
+  "migration": {
+    "accepted": {
+      "julia/deadline": {
+        "control": "241864224/244140625",
+        "reference": "julia",
+        "stdout": "0.990675861504",
+        "target": {
+          "artifact": "let v_shared = 0.003\nlet v_timely = 0.98\nlet v_delivery = (((1.0 - v_shared) * (71232.0 + (6528.0 * v_timely))) / 78125.0)\nv_delivery\n",
+          "command": "run"
+        }
+      },
+      "julia/reserve": {
+        "control": "53/25",
+        "reference": "julia",
+        "stdout": "2.120000000000001",
+        "target": {
+          "artifact": "let v_harvest = sum([4.2, 8.1, 3.8])\nlet v_attempts = 6.0\nlet v_draw = ((0.32 + (3.0 * 0.51)) + (4.0 * 0.12))\nlet v_reserve = (v_harvest - (v_attempts * v_draw))\nv_reserve\n",
+          "command": "run"
+        }
+      },
+      "matlab/recover.m": {
+        "control": "77408/78125",
+        "reference": "octave",
+        "stdout": "0.9908224000000001",
+        "target": {
+          "artifact": "let v_p = 0.8\nlet v_r = 0.2\nlet v_miss = (((1.0 - v_p) ^ 4.0) + ((4.0 * v_p) * ((1.0 - v_p) ^ 3.0)))\nlet v_decoded = (((1.0 - v_r) * 0.995328) + (v_r * (1.0 - v_miss)))\nv_decoded\n",
+          "command": "run"
+        }
+      },
+      "matlab/regime.m": {
+        "control": "77208/78125",
+        "reference": "octave",
+        "stdout": "0.9882624",
+        "target": {
+          "artifact": "let v_p = 0.8\nlet v_r = 0.2\nlet v_lost = (1.0 - v_p)\nlet v_miss = (((v_lost ^ 7.0) + ((7.0 * v_p) * (v_lost ^ 6.0))) + ((21.0 * (v_p ^ 2.0)) * (v_lost ^ 5.0)))\nlet v_decoded = (((1.0 - v_r) * (1.0 - v_miss)) + (v_r * (1.0 - (v_lost ^ 2.0))))\nv_decoded\n",
+          "command": "run"
+        }
+      },
+      "matlab/transfer.m": {
+        "control": "1054241/1084736",
+        "reference": "octave",
+        "stdout": "0.9718871688595193",
+        "target": {
+          "artifact": "let v_shared = (3000.0 / 1000000.0)\nlet v_required = ((((0.99 * 78125.0) / (1.0 - v_shared)) - 71232.0) / 6528.0)\nv_required\n",
+          "command": "run"
+        }
+      },
+      "octave/ceiling.m": {
+        "control": "111/736",
+        "reference": "octave",
+        "stdout": "0.1508152173913042",
+        "target": {
+          "artifact": "let v_p = 0.8\nlet v_independent = (77760.0 / 78125.0)\nlet v_burst = (1.0 - ((1.0 - v_p) ^ 2.0))\nlet v_limit = ((v_independent - 0.99) / (v_independent - v_burst))\nv_limit\n",
+          "command": "run"
+        }
+      },
+      "octave/energy.m": {
+        "control": "68125/31104",
+        "reference": "octave",
+        "stdout": "2.1902327674897117",
+        "target": {
+          "artifact": "let v_wake = 0.32\nlet v_tx = sum([0.51, 0.63, 0.72])\nlet v_cost = ((v_wake + v_tx) / 0.995328)\nv_cost\n",
+          "command": "run"
+        }
+      },
+      "r/offset.R": {
+        "control": "[0.1875, 0.625, 0.625]",
+        "reference": "r",
+        "stdout": "{\"coefficients\":[0.18750000000000067,0.625,0.6249999999999998],\"columns\":[\"(Intercept)\",\"frames\",\"cold\"],\"condition\":8.500667546870192,\"critical\":2.570581835636279,\"df\":5,\"factors\":{},\"fitted\":[0.8125000000000007,1.4375000000000007,2.062500000000001,2.687500000000001,1.4375000000000004,2.0625000000000004,2.687500000000001,3.312500000000001],\"formula\":\"draw ~ frames + cold\",\"level\":0.95,\"omitted_rows\":[],\"predictions\":[{\"confidence\":[0.4993133437693968,1.1256866562306045],\"mean\":0.8125000000000007,\"prediction\":[0.2606100883607947,1.3643899116392066],\"se\":0.12183492931011196},{\"confidence\":[1.1992006859949838,1.6757993140050176],\"mean\":1.4375000000000007,\"prediction\":[0.9243887489213619,1.9506112510786395],\"se\":0.0927024810886957},{\"confidence\":[1.824200685994984,2.300799314005018],\"mean\":2.062500000000001,\"prediction\":[1.5493887489213622,2.5756112510786395],\"se\":0.09270248108869575},{\"confidence\":[2.374313343769397,3.000686656230605],\"mean\":2.687500000000001,\"prediction\":[2.135610088360795,3.239389911639207],\"se\":0.12183492931011201},{\"confidence\":[1.1243133437693966,1.7506866562306043],\"mean\":1.4375000000000004,\"prediction\":[0.8856100883607945,1.9893899116392064],\"se\":0.12183492931011192},{\"confidence\":[1.8242006859949838,2.300799314005017],\"mean\":2.0625000000000004,\"prediction\":[1.5493887489213618,2.575611251078639],\"se\":0.09270248108869568},{\"confidence\":[2.4492006859949838,2.925799314005018],\"mean\":2.687500000000001,\"prediction\":[2.1743887489213622,3.2006112510786395],\"se\":0.09270248108869575},{\"confidence\":[2.999313343769397,3.625686656230605],\"mean\":3.312500000000001,\"prediction\":[2.760610088360795,3.864389911639207],\"se\":0.12183492931011206}],\"residuals\":[0.18749999999999933,0.062499999999999334,-0.06250000000000089,-0.1875000000000009,-0.18750000000000044,-0.06250000000000044,0.06249999999999911,0.1874999999999991],\"schema\":\"jmax.lm.v1\",\"sigma\":0.17677669529663678,\"standard_errors\":[0.1653594569415368,0.055901699437494734,0.12499999999999992],\"used_rows\":[1,2,3,4,5,6,7,8]}",
+        "target": {
+          "artifact": "{\"data\":{\"cold\":[0,0,0,0,1,1,1,1],\"draw\":[1.0,1.5,2.0,2.5,1.25,2.0,2.75,3.5],\"frames\":[1,2,3,4,1,2,3,4]},\"formula\":\"draw ~ frames + cold\"}\n",
+          "command": "lm"
+        }
+      },
+      "r/slope.R": {
+        "control": "[0.5, 0.5, 0, 0.25]",
+        "reference": "r",
+        "stdout": "{\"coefficients\":[0.5000000000000003,0.5,-4.718447854656915e-16,0.24999999999999992],\"columns\":[\"(Intercept)\",\"frames\",\"cold\",\"frames:cold\"],\"condition\":19.553414455606326,\"critical\":2.7764451051977517,\"df\":4,\"factors\":{},\"fitted\":[1.0000000000000004,1.5000000000000004,2.0000000000000004,2.5000000000000004,1.25,1.9999999999999998,2.75,3.4999999999999996],\"formula\":\"draw ~ frames * cold\",\"level\":0.95,\"omitted_rows\":[],\"predictions\":[{\"confidence\":[0.9999999999999992,1.0000000000000016],\"mean\":1.0000000000000004,\"prediction\":[0.9999999999999986,1.0000000000000022],\"se\":4.256659361141679e-16},{\"confidence\":[1.4999999999999998,1.500000000000001],\"mean\":1.5000000000000004,\"prediction\":[1.499999999999999,1.500000000000002],\"se\":2.786637675724875e-16},{\"confidence\":[1.9999999999999998,2.0000000000000013],\"mean\":2.0000000000000004,\"prediction\":[1.999999999999999,2.000000000000002],\"se\":2.7866376757248763e-16},{\"confidence\":[2.499999999999999,2.5000000000000018],\"mean\":2.5000000000000004,\"prediction\":[2.4999999999999987,2.500000000000002],\"se\":4.256659361141682e-16},{\"confidence\":[1.249999999999999,1.250000000000001],\"mean\":1.25,\"prediction\":[1.2499999999999982,1.2500000000000018],\"se\":4.256659361141685e-16},{\"confidence\":[1.9999999999999991,2.0000000000000004],\"mean\":1.9999999999999998,\"prediction\":[1.9999999999999982,2.0000000000000013],\"se\":2.7866376757248773e-16},{\"confidence\":[2.749999999999999,2.750000000000001],\"mean\":2.75,\"prediction\":[2.7499999999999982,2.7500000000000018],\"se\":2.786637675724875e-16},{\"confidence\":[3.4999999999999982,3.500000000000001],\"mean\":3.4999999999999996,\"prediction\":[3.499999999999998,3.5000000000000013],\"se\":4.2566593611416818e-16}],\"residuals\":[-4.440892098500626e-16,-4.440892098500626e-16,-4.440892098500626e-16,-4.440892098500626e-16,0.0,2.220446049250313e-16,0.0,4.440892098500626e-16],\"schema\":\"jmax.lm.v1\",\"sigma\":5.087681048627601e-16,\"standard_errors\":[6.23111127158283e-16,2.275280134513744e-16,8.812122068928313e-16,3.21773202442742e-16],\"used_rows\":[1,2,3,4,5,6,7,8]}",
+        "target": {
+          "artifact": "{\"data\":{\"cold\":[0,0,0,0,1,1,1,1],\"draw\":[1.0,1.5,2.0,2.5,1.25,2.0,2.75,3.5],\"frames\":[1,2,3,4,1,2,3,4]},\"formula\":\"draw ~ frames * cold\"}\n",
+          "command": "lm"
+        }
+      },
+      "wolfram/mixture.wl": {
+        "control": "15276/15625",
+        "reference": "arithmetic only",
+        "stdout": "0.977664",
+        "target": {
+          "artifact": "mean([0.995328, (1.0 - ((1.0 - 0.8) ^ 2.0))])\n",
+          "command": "run"
+        }
+      },
+      "wolfram/rms.wl": {
+        "control": "0.007615773105863909",
+        "reference": "arithmetic only",
+        "stdout": "0.007615773105863915",
+        "target": {
+          "artifact": "sqrt(mean([((0.98 - 0.99) ^ 2.0), ((0.994 - 0.99) ^ 2.0)]))\n",
+          "command": "run"
+        }
+      }
+    },
+    "jmax_sha256": "fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f",
+    "machine": "arm64",
+    "os": "Darwin",
+    "python": "3.15.3",
+    "rejected": {
+      "julia/external": {
+        "dialect": "julia",
+        "format": "jmax-migrate/1",
+        "unsupported": [
+          {
+            "byte_column": 1,
+            "file": "Project.toml",
+            "line": 2,
+            "reason": "only a named, dependency-free Julia project is supported"
+          },
+          {
+            "byte_column": 7,
+            "file": "main.jl",
+            "line": 1,
+            "reason": "expected '='"
+          }
+        ]
+      },
+      "matlab/reject.m": {
+        "dialect": "matlab",
+        "format": "jmax-migrate/1",
+        "unsupported": [
+          {
+            "byte_column": 8,
+            "file": "reject.m",
+            "line": 1,
+            "reason": "expected a simple identifier"
+          },
+          {
+            "byte_column": 9,
+            "file": "reject.m",
+            "line": 2,
+            "reason": "unsupported call eig"
+          }
+        ]
+      },
+      "octave/reject.m": {
+        "dialect": "octave",
+        "format": "jmax-migrate/1",
+        "unsupported": [
+          {
+            "byte_column": 6,
+            "file": "reject.m",
+            "line": 1,
+            "reason": "unsupported operator, index, or extra statement"
+          },
+          {
+            "byte_column": 5,
+            "file": "reject.m",
+            "line": 2,
+            "reason": "unsupported call fft"
+          }
+        ]
+      },
+      "r/reject.R": {
+        "dialect": "r",
+        "format": "jmax-migrate/1",
+        "unsupported": [
+          {
+            "byte_column": 8,
+            "file": "reject.R",
+            "line": 1,
+            "reason": "expected a data column, found log"
+          }
+        ]
+      },
+      "wolfram/reject.wl": {
+        "dialect": "wolfram",
+        "format": "jmax-migrate/1",
+        "unsupported": [
+          {
+            "byte_column": 1,
+            "file": "reject.wl",
+            "line": 1,
+            "reason": "unsupported call Piecewise"
+          }
+        ]
+      }
+    },
+    "runtime": "jmax 0.1.34-rc.12",
+    "tolerance": 1e-11,
+    "tool_sha256": "ca07e23e47339a77c1c2f2161a8d4dab64d24ca2ff1f5a9441cec54266414c45"
+  },
+  "radio": {
+    "reference_ohms": 50.0,
+    "return_loss_db": 10,
+    "samples": 11,
+    "largest_step_hz": 1000000.0,
+    "scenarios": [
+      {
+        "ohms": 14.5,
+        "min_gamma": 0.005025125628140709,
+        "minimum_at_hz": 100000000.0,
+        "bands": [
+          {
+            "low_hz": 97227286.88997048,
+            "high_hz": 102772713.11002952,
+            "left_limited": false,
+            "right_limited": false,
+            "observed_span_hz": 5545426.220059037,
+            "bandwidth_hz": 5545426.220059037
+          }
+        ]
+      },
+      {
+        "ohms": 15.0,
+        "min_gamma": 0.0,
+        "minimum_at_hz": 100000000.0,
+        "bands": [
+          {
+            "low_hz": 97213502.09910269,
+            "high_hz": 102786497.90089731,
+            "left_limited": false,
+            "right_limited": false,
+            "observed_span_hz": 5572995.801794618,
+            "bandwidth_hz": 5572995.801794618
+          }
+        ]
+      },
+      {
+        "ohms": 15.5,
+        "min_gamma": 0.004975124378109459,
+        "minimum_at_hz": 100000000.0,
+        "bands": [
+          {
+            "low_hz": 97200422.73546542,
+            "high_hz": 102799577.26453458,
+            "left_limited": false,
+            "right_limited": false,
+            "observed_span_hz": 5599154.529069155,
+            "bandwidth_hz": 5599154.529069155
+          }
+        ]
+      }
+    ],
+    "common_observed_hz": [
+      [
+        97227286.88997048,
+        102772713.11002952
+      ]
+    ],
+    "frequency_hz": [
+      95000000.0,
+      96000000.0,
+      97000000.0,
+      98000000.0,
+      99000000.0,
+      100000000.0,
+      101000000.0,
+      102000000.0,
+      103000000.0,
+      104000000.0,
+      105000000.0
+    ],
+    "magnitudes": [
+      [
+        0.5164109281009639,
+        0.4345194792266467,
+        0.3402578011126884,
+        0.23453223507158774,
+        0.11983926977905984,
+        0.005025125628140709,
+        0.11983926977905984,
+        0.23453223507158774,
+        0.3402578011126884,
+        0.4345194792266467,
+        0.5164109281009639
+      ],
+      [
+        0.5144957554275266,
+        0.4327310675847713,
+        0.3387194682727416,
+        0.23337295247532414,
+        0.11914522061843064,
+        0.0,
+        0.11914522061843064,
+        0.23337295247532414,
+        0.3387194682727416,
+        0.4327310675847713,
+        0.5144957554275266
+      ],
+      [
+        0.5126277162000774,
+        0.43100225539108944,
+        0.33725888571584933,
+        0.2323250834195552,
+        0.11866368386521121,
+        0.004975124378109459,
+        0.11866368386521121,
+        0.2323250834195552,
+        0.33725888571584933,
+        0.43100225539108944,
+        0.5126277162000774
+      ]
+    ],
+    "interpretation": "Linear interpolation between samples. Common spans cover only the tested resistances. A series resistor dissipates power."
+  },
+  "policy": {
+    "grants": {
+      "default_denied": 6,
+      "export_json": true,
+      "native": "fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f",
+      "private_markers": 3,
+      "recovery": true,
+      "scoped_denied": 5,
+      "startup_denied": 3,
+      "tools": [
+        "export",
+        "stats"
+      ]
+    },
+    "transport": {
+      "accepted_bytes": 1048576,
+      "executable": "fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f",
+      "final_ping": true,
+      "oversize_error": -32001,
+      "polynomial_result": 117,
+      "records": 10,
+      "rejected_constant": true,
+      "replies": 7,
+      "tools": 92,
+      "utf8_error": -32700
+    }
+  },
+  "rehearsals": {
+    "scientist": {
+      "raw": "5adb5a85a9a58ace3d9fa878bde7b09fae567ade3610167bb40d82fb9d111090",
+      "engine": "fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f",
+      "book": "5529227e2569d0e749445017a1601278fc0ac08edf68db87b01f75c0e5c26456",
+      "expected": [
+        5,
+        6.0,
+        1.5811388300841898,
+        5,
+        4.0,
+        0.7071067811865476,
+        -33.333333333333336
+      ],
+      "observed": [
+        5.0,
+        6.0,
+        1.5811388300841898,
+        5.0,
+        4.0,
+        0.7071067811865476,
+        -33.333333333333336
+      ]
+    },
+    "engineer": {
+      "engine": "fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f",
+      "notebook": "8555fef9645fb7205c0d03ea13599fead1e763528a30b815b1a59c06a5628e71",
+      "observed": [
+        0.40000000000000024,
+        0.20000000000000032,
+        2.0000000000000004,
+        0.76,
+        0.9423999999999999,
+        1.3279999999999998,
+        0.14,
+        0.1728,
+        0.1842105263157895,
+        0.18336162988115454,
+        8376.888888888887
+      ],
+      "reference": [
+        0.39999999999999997,
+        0.20000000000000034,
+        2.0,
+        0.76,
+        0.9424,
+        1.328,
+        0.14,
+        0.1728,
+        0.18421052631578946,
+        0.1833616298811545,
+        8376.888888888889
+      ]
+    },
+    "participants": 0
+  },
+  "controller": {
+    "scope": "PASS sampled 49 samples 22 events max error 1.77636e-15",
+    "octave": "PASS sampled 49 samples 22 events max error 1.77636e-15\n{'times': 241, 'samples': 49, 'events': 22, 'max_abs_error': 4.218847493575595e-15}"
+  }
+}

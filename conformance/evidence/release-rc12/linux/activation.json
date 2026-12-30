@@ -1,0 +1,24 @@
+{
+  "target": "x86_64-unknown-linux-gnu",
+  "steps": [
+    {
+      "version": "jmax 0.1.33",
+      "sha256": "ada240ef90d914d466034fdb2f30aa14dbb2f95dcc9ae4b454170566dcd709b6"
+    },
+    {
+      "version": "jmax 0.1.34-rc.12",
+      "sha256": "1f7ed80e0772785f1f79d1d00502ef64d16539395cdf1ec6ad6e900f8d91d366",
+      "joules": 6.647500000000001
+    },
+    {
+      "version": "jmax 0.1.33",
+      "sha256": "ada240ef90d914d466034fdb2f30aa14dbb2f95dcc9ae4b454170566dcd709b6"
+    },
+    {
+      "version": "jmax 0.1.34-rc.12",
+      "sha256": "1f7ed80e0772785f1f79d1d00502ef64d16539395cdf1ec6ad6e900f8d91d366",
+      "joules": 6.647500000000001
+    }
+  ],
+  "rejected": 5
+}

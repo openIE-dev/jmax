@@ -330,6 +330,17 @@ with sync_playwright() as tool:
     assert set(article.locator(".proof a").all_inner_texts())==({"Dispatch and timing samples","Julia and package checks"} if key=="S03" else {"Cross-language results","Ownership and platform checks"} if key=="S04" else {"Package locks and bundles","Platform and signature checks"})
     assert article.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
     check()
+  search=page.get_by_role("searchbox", name="Find a workflow")
+  for key in ("U02","U03","W05","X03"):
+   search.fill(key)
+   search.press("Enter")
+   assert search.evaluate("el => el === document.activeElement")
+   article=page.locator("#"+key)
+   assert article.is_visible()
+   for n in range(6,13):
+    report=article.get_by_role("link",name=f"Native rc.{n} report",exact=True)
+    assert report.get_attribute("href").endswith(f"/release-rc{n}/README.md")
+   check()
   page.fill("#query","W04")
   assert page.locator("#W04").is_visible()
   assert page.locator("#W04 .proof a").first.get_attribute("href").endswith("/window-v1/README.md")

@@ -1,0 +1,7 @@
+jmax-0.1.31-x86_64-unknown-linux-gnu.tar.gz: OK
+  {order: "column-major", ndims: 3, shape: [3, 4, 2], values: [2.0, 2.0, 16.0, 3.0, 3.0, 18.0, 4.0, 4.0, 24.0, 5.0, 5.0, 30.0, 1.0, 1.5, 10.0, 2.0, 2.0, 12.0, 3.0, 2.5, 14.0, 4.0, 3.0, 16.0]}
+PASS 47 array scripts against Julia, 19 rejections 3e7eb19cfc9bd017f4bb670aa06d295519bbd76af6778532634d9b719d263807
+PASS 9 mutation studies, 12 invalid writes, 3 function updates 3e7eb19cfc9bd017f4bb670aa06d295519bbd76af6778532634d9b719d263807
+70d4edac4495f8569d3a10821a8d1470593edb502d4ef87898b3742d5d7955b3  report.json
+eb389d5321775046aa5968e853253c9e6787503026aac0fcb57d8ba858cfd455  updates.json
+PASS arrays
