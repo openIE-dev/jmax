@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-355cb9ed.js";
+            window.path_to_searchindex_js = "searchindex-68fbede2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a6c50a8c.js"></script>
@@ -186,22 +186,29 @@
 <h2 id="install-once-and-recover-offline"><a class="header" href="#install-once-and-recover-offline">Install once and recover offline</a></h2>
 <p>The <a href="https://github.com/openIE-dev/jmax/releases/tag/recovery-0.1.34-rc.5">signed recovery download</a> includes the CPU preview and the previous stable executable. Choose Linux x86-64 or Apple silicon. Follow the signature check on the download page before extracting. Python 3.11 or newer is required. The Apple binaries have ad hoc signatures and lack notarization.</p>
 <p>From the extracted folder, run <code>python3 -B activate.py status</code> to check the selected binary or <code>python3 -B activate.py rollback</code> to restore 0.1.33 without a network connection. This changes only the preview slot. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md">Compare the tested platforms and interfaces</a>.</p>
-<h2 id="native-preview-0134-rc5"><a class="header" href="#native-preview-0134-rc5">Native preview 0.1.34-rc.5</a></h2>
-<p><a href="https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.5">Download the preview</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/notebook-rc5">Review the release checks</a></p>
+<h2 id="native-preview-0134-rc6"><a class="header" href="#native-preview-0134-rc6">Native preview 0.1.34-rc.6</a></h2>
+<p><a href="https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.6">Download the preview</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc6">Review the release checks</a></p>
 <p>Use this preview to run notebooks locally on <strong>Apple silicon macOS</strong> or <strong>Linux x86-64 with glibc 2.39 or newer</strong>. These CPU builds reject missing cells, invalid numbers and out-of-range sparse indices. The shared numerical readers accept regular files of up to 32 MiB with at most one million values or sparse triples. GPU execution requires a separate build. The macOS build is ad hoc signed and has no notarization. If your Mac declines to open it, keep your security settings and use <a href="https://charlot-lang.dev/studio/">Studio</a>. For other platforms use the stable packages below.</p>
 <p>Download your platform’s tar file, <code>install.py</code>, <code>SHA256SUMS</code> and <code>SHA256SUMS.sig</code> into a new directory. Use Python 3.11 or newer and OpenSSH. Obtain <a href="https://raw.githubusercontent.com/openIE-dev/jmax/9c1ecf8e98ce53c835d7900ef32e8d6781971a66/conformance/evidence/notebook-rc2/allowed_signers">allowed_signers</a> from the prior trusted build. Check the key fingerprint independently. The release key fingerprint is <code>SHA256:VVQtmx9LQI9KW3UPXX6sLYg1t25b2b3B4dB7i86AAyE</code>.</p>
 <p>Run each command only if the previous one succeeded. The two calculated hashes must exactly match their entries in the signed list. This directory should contain exactly one preview archive.</p>
 <pre><code class="language-sh">ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s SHA256SUMS.sig &lt; SHA256SUMS
-shasum -a 256 install.py jmax-0.1.34-rc.5-*.tar
-cat SHA256SUMS
+for file in install.py jmax-0.1.34-rc.6-*.tar; do
+  grep -Fx "$(shasum -a 256 "$file")" SHA256SUMS || exit 1
+done
 </code></pre>
-<p>After comparing the two hashes, install in a separate preview directory. Your PATH and existing installation stay unchanged.</p>
-<pre><code class="language-sh">python3 install.py install jmax-0.1.34-rc.5-*.tar
+<p>If signature verification and both checksum checks succeed, install in a separate preview directory. Your PATH and existing installation stay unchanged.</p>
+<pre><code class="language-sh">python3 install.py install jmax-0.1.34-rc.6-*.tar
 ~/.local/share/jmax-preview/jmax --version
 </code></pre>
 <p>For offline rollback, save the matching <a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.33">0.1.33 tar.gz</a> in advance. The script verifies the archive and switches the preview command atomically. Reinstall the preview to switch back. Review 0.1.33 calculations involving <a href="./reference/parity.html">clamp</a> before relying on them.</p>
 <pre><code class="language-sh">python3 install.py rollback jmax-0.1.33-*.tar.gz
 </code></pre>
+<h3 id="run-a-single-job-offline-on-linux"><a class="header" href="#run-a-single-job-offline-on-linux">Run a single job offline on Linux</a></h3>
+<p>Download the optional <code>offline.py</code> from the same preview. Verify its digest against the signed list before use. This launcher needs Python 3.11+, Bubblewrap at <code>/usr/bin/bwrap</code>, the Ubuntu x86-64 library layout and permission to use unprivileged namespaces. It stops if isolation is unavailable.</p>
+<pre><code class="language-sh">grep -Fx "$(shasum -a 256 offline.py)" SHA256SUMS || exit 1
+python3 offline.py --engine "$HOME/.local/share/jmax-preview/jmax" eval '6*7'
+</code></pre>
+<p>Expect <code>I64(42)</code>. Add <code>--input samples.csv</code> before the command to make a regular file in the current directory available read-only. A tool called through MCP also needs its own grant. File exports in the temporary directory disappear at exit. Save the process output locally to retain results. Avoid credentials in all files and commands. The wrapper is optional and applies only to jobs started through it.</p>
 <h2 id="stable-0133"><a class="header" href="#stable-0133">Stable 0.1.33</a></h2>
 <p><a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.33">Download JMax for your platform</a>.
 The archive contains the native command line program. No Rust toolchain is required.
