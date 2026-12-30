@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-c322d15c.js";
+            window.path_to_searchindex_js = "searchindex-bb9daeee.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a6c50a8c.js"></script>
@@ -186,18 +186,18 @@
 <h2 id="install-once-and-recover-offline"><a class="header" href="#install-once-and-recover-offline">Install once and recover offline</a></h2>
 <p>The <a href="https://github.com/openIE-dev/jmax/releases/tag/recovery-0.1.34-rc.5">signed recovery download</a> includes the CPU preview and the previous stable executable. Choose Linux x86-64 or Apple silicon. Follow the signature check on the download page before extracting. Python 3.11 or newer is required. The Apple binaries have ad hoc signatures and lack notarization.</p>
 <p>From the extracted folder, run <code>python3 -B activate.py status</code> to check the selected binary or <code>python3 -B activate.py rollback</code> to restore 0.1.33 without a network connection. This changes only the preview slot. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md">Compare the tested platforms and interfaces</a>.</p>
-<h2 id="native-preview-0134-rc9"><a class="header" href="#native-preview-0134-rc9">Native preview 0.1.34-rc.9</a></h2>
-<p><a href="https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.9">Download the preview</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc9">Review the release checks</a></p>
-<p>Use this preview to run notebooks locally on <strong>Apple silicon macOS</strong> or <strong>Linux x86-64 with glibc 2.39 or newer</strong>. These CPU builds reject missing cells, invalid numbers and out-of-range sparse indices. The shared numerical readers accept regular files of up to 32 MiB with at most one million values or sparse triples. GPU execution requires a separate build. The macOS build is ad hoc signed and has no notarization. If your Mac declines to open it, keep your security settings and use <a href="https://charlot-lang.dev/studio/">Studio</a>. For other platforms use the stable packages below.</p>
+<h2 id="native-preview-0134-rc10"><a class="header" href="#native-preview-0134-rc10">Native preview 0.1.34-rc.10</a></h2>
+<p><a href="https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.10">Download the preview</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc10">Review the release checks</a></p>
+<p>Use this preview to run notebooks locally on <strong>Apple silicon macOS</strong> or <strong>Linux x86-64 with glibc 2.39 or newer</strong>. These CPU builds reject missing cells, invalid numbers and out-of-range sparse indices. The shared numerical readers accept regular files of up to 32 MiB with at most one million values or sparse triples. GPU execution requires a separate build. For energy measurements, the preview prefers Apple’s process CPU counter. Stable builds use IOReport. Check the source label before comparing results. The macOS build is ad hoc signed and has no notarization. If your Mac declines to open it, keep your security settings and use <a href="https://charlot-lang.dev/studio/">Studio</a>. For other platforms use the stable packages below.</p>
 <p>Download your platform’s tar file, <code>install.py</code>, <code>SHA256SUMS</code> and <code>SHA256SUMS.sig</code> into a new directory. Use Python 3.11 or newer and OpenSSH. Obtain <a href="https://raw.githubusercontent.com/openIE-dev/jmax/9c1ecf8e98ce53c835d7900ef32e8d6781971a66/conformance/evidence/notebook-rc2/allowed_signers">allowed_signers</a> from the prior trusted build. Check the key fingerprint independently. The release key fingerprint is <code>SHA256:VVQtmx9LQI9KW3UPXX6sLYg1t25b2b3B4dB7i86AAyE</code>.</p>
 <p>Run each command only if the previous one succeeded. The two calculated hashes must exactly match their entries in the signed list. This directory should contain exactly one preview archive.</p>
 <pre><code class="language-sh">ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s SHA256SUMS.sig &lt; SHA256SUMS
-for file in install.py jmax-0.1.34-rc.9-*.tar; do
+for file in install.py jmax-0.1.34-rc.10-*.tar; do
   grep -Fx "$(shasum -a 256 "$file")" SHA256SUMS || exit 1
 done
 </code></pre>
 <p>If signature verification and both checksum checks succeed, install in a separate preview directory. Your PATH and existing installation stay unchanged.</p>
-<pre><code class="language-sh">python3 install.py install jmax-0.1.34-rc.9-*.tar
+<pre><code class="language-sh">python3 install.py install jmax-0.1.34-rc.10-*.tar
 ~/.local/share/jmax-preview/jmax --version
 </code></pre>
 <p>For offline rollback, save the matching <a href="https://github.com/openIE-dev/jmax/releases/tag/v0.1.33">0.1.33 tar.gz</a> in advance. The script verifies the archive and switches the preview command atomically. Reinstall the preview to switch back. Review 0.1.33 calculations involving <a href="./reference/parity.html">clamp</a> before relying on them.</p>
@@ -222,8 +222,8 @@ printf '252+123\n' &gt; example.jm
 <pre><code class="language-sh">~/.local/share/jmax-preview/jmax --isolate --work 10000 --depth 64 --output-bytes 1024 -- eval '6*7'
 </code></pre>
 <p>Expect <code>I64(42)</code>. Change <code>--work 10000</code> to <code>--work 100</code> to see a refusal. The next invocation gets a fresh budget.</p>
-<p>A unit of work counts a metered function entry or loop step. Some numeric operations reserve several units up front. The default limits are 64 billion units and 256 metered calls per thread. A session keeps its counters across requests. Each tool process has its own counters. These units do not measure elapsed time or cover every dependency, hardware operation or generated instruction. Direct native clients can lower the work and depth ceilings with <code>JMAX_WORK_LIMIT</code> and <code>JMAX_DEPTH_LIMIT</code>. Use the broker flags for isolated jobs.</p>
-<p>On one M3 Ultra, the hardware energy test recorded GPU activity while both CPU counters stayed at zero. Avoid relying on energy totals for CPU comparisons on machines showing that behavior.</p>
+<p>A unit of work counts a metered function entry or loop step. Some numeric operations reserve several units up front. All worker threads in a native job draw from one pool of 64 billion units by default. Each thread may nest 256 metered calls. Sessions keep the remaining balance between requests. Each MCP tool receives up to half the remaining work so the server can keep responding. The tool returns unused units on normal exit. A lost receipt costs the full reservation. These units do not measure elapsed time or cover every dependency, hardware operation or generated instruction. Direct native clients can lower the work and depth ceilings with <code>JMAX_WORK_LIMIT</code> and <code>JMAX_DEPTH_LIMIT</code>. Use the broker flags for isolated jobs.</p>
+<p>On Apple silicon, the preview uses the kernel’s process CPU energy counter when available. Run <code>jmax energy --max-n 16</code> and look for <code>macos-process</code> and <code>(measured)</code>. This covers the current process. It excludes GPU consumption and whole-machine power. Two M3 Ultra hosts reported frozen device-wide CPU counters. The preview rejects GPU-only readings for CPU solves.</p>
 <h3 id="keep-an-isolated-session-open"><a class="header" href="#keep-an-isolated-session-open">Keep an isolated session open</a></h3>
 <p>For a plain text REPL, use <code>jmax --isolate --stream --</code>. Its standard error stream stays private. Choose the JSON session for structured diagnostics.</p>
 <p>For a calculation with several steps, start one session and enter these three lines in order. The second answer uses the value from the first line. The third clears the workspace.</p>
