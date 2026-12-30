@@ -1560,7 +1560,7 @@ def render(base=BASE):
         project_replay.check(base, load, digest)
         progress = {
             "U02": "The optional Linux runner passed input, compute, nesting, batch and aggregate output limits.",
-            "U03": "All 92 single-tool grants rejected the 8,372 out-of-scope calls on each CPU target. Browser persistence and other data paths remain open.",
+            "U03": "All 92 single-tool grants rejected the 8,372 out-of-scope calls on each CPU target. Other data paths still need review.",
             "V05": "Both systems reproduced the project bundle. All 99 command usages and 92 MCP input schemas were retained. Four permission options were added.",
             "W05": "Package, dispatch and SDK instructions passed on both systems and in a clean Linux container. Seven indexed CLI examples and 12 boundary commands passed on both releases.",
             "X02": "Stable and preview matched six Julia dispatch cases, 69 mpmath controls and the NumPy and SciPy notebook references.",
@@ -1570,6 +1570,18 @@ def render(base=BASE):
             if row["id"] in progress:
                 row["note"] += " " + progress[row["id"]]
                 row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{project_replay.ID}/README.md"
+        import browser_replay
+        browser_replay.check(base, digest)
+        progress = {
+            "U02": "Web workers now cap linear memory at 256 MiB per instance and reject reports above 48 Mi characters before JSON parsing. Playground cancellation and recovery passed.",
+            "U03": "Temporary Studio and Notebook avoided persistent project storage and passed tab separation and reload tests at both Chromium widths. These modes share the site origin.",
+            "W05": "One offline Linux replay ran the manual, CLI, study controls, migration, project and SDK examples. Complete tutorial coverage remains open.",
+            "X03": "The clean Linux replay verified six release inputs and exercised stable, preview and rollback under resource limits."
+        }
+        for row in rows:
+            if row["id"] in progress:
+                row["note"] += " " + progress[row["id"]]
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{browser_replay.ID}/README.md"
         partial.append((recovery.ID,[r.copy() for r in rows],2))
         for row in rows:
             if row["credit"]:

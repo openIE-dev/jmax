@@ -8,6 +8,12 @@ Try a signal design, replay a controller or check a migration without changing y
 
 Use Python 3.11 or newer. Linux needs glibc 2.39 or newer. The Mac binaries are ad hoc signed and lack notarization. If macOS blocks the preview, keep your security settings and try [Studio](https://charlot-lang.dev/studio/) for browser notebooks.
 
+## Try a project without saving it in the browser
+
+Open [Temporary Studio](https://charlot-lang.dev/temporary/studio/) or [Temporary Notebook](https://charlot-lang.dev/temporary/notebook/). Each tab starts fresh. Download any work you want to keep before reloading or closing the tab. Downloads stay on your device. These pages share the normal site origin, so use a separate browser profile if you need a separate security boundary.
+
+[Replay the Linux workflows offline](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/browser-rc5/README.md) to check installation, rollback, guides, migrations and permissions with the published files.
+
 ## Verify and open the kit
 
 Place one downloaded archive in an empty directory and open a terminal there. Run the block below with OpenSSH, curl and shasum available. It checks the signed checksum list with a previously published key before extracting the matching archive.

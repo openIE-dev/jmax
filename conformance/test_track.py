@@ -14,11 +14,23 @@ class Coverage(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name)/'conformance'
         shutil.copytree(BASE, self.base)
-        for name in ("window-v1", "survival-v1"):
+        for name in ("window-v1", "survival-v1", "browser-rc5"):
             study = Path("examples/conformance") / name
             shutil.copytree(BASE.parent/study, self.base.parent/study)
         self.results = self.base/'results.json'
         self.version = json.loads((self.base/'baseline.json').read_text())["version"]
+
+    def test_reject_changed_browser_receipt_or_driver(self):
+        import browser_replay
+        from track import digest
+        browser_replay.check(self.base, digest)
+        for f in (self.base/"evidence/browser-rc5/browser.log",
+                  self.base.parent/"examples/conformance/browser-rc5/replay.sh"):
+            original = f.read_bytes()
+            f.write_bytes(original + b"x")
+            with self.assertRaisesRegex(ValueError, "Browser replay"):
+                browser_replay.check(self.base, digest)
+            f.write_bytes(original)
 
     def change(self, **changes):
         self.results.write_text(json.dumps({**json.loads(self.results.read_text()), **changes}))

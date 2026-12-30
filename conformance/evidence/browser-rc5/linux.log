@@ -1,0 +1,215 @@
+jmax-0.1.33-x86_64-unknown-linux-gnu.tar.gz: OK
+jmax-0.1.34-rc.5-x86_64-unknown-linux-gnu.tar: OK
+jmax-pkg-0.2.0-linux-x86_64.tar.gz: OK
+jmax-sdk-0.1.0-linux-x86_64.tar.gz: OK
+jmax-study-kit-0.1.34-rc.5-linux-x86_64.tar: OK
+projects.zip: OK
+{
+  "target": "x86_64-unknown-linux-gnu",
+  "steps": [
+    {
+      "version": "jmax 0.1.33",
+      "sha256": "ada240ef90d914d466034fdb2f30aa14dbb2f95dcc9ae4b454170566dcd709b6"
+    },
+    {
+      "version": "jmax 0.1.34-rc.5",
+      "sha256": "55f1a667a2b1edcfade54e58a5ba6be59899c01debab56553587e8436a998510",
+      "joules": 6.647500000000001
+    },
+    {
+      "version": "jmax 0.1.33",
+      "sha256": "ada240ef90d914d466034fdb2f30aa14dbb2f95dcc9ae4b454170566dcd709b6"
+    },
+    {
+      "version": "jmax 0.1.34-rc.5",
+      "sha256": "55f1a667a2b1edcfade54e58a5ba6be59899c01debab56553587e8436a998510",
+      "joules": 6.647500000000001
+    }
+  ],
+  "rejected": 5
+}
+141 commands 141 passed
+PASS CLI reference matched archived output
+PASS matrix/verify.py
+PASS arrays/verify_031.py
+PASS arrays/verify_writes_031.py
+PASS stations/verify_stations_031.py
+PASS datasets_031/verify_datasets.py
+PASS domains_031/verify_domains.py
+PASS exchange_031/verify_exchange.py
+PASS inference_031/verify_inference.py
+PASS models_031/verify_models.py
+PASS neural_031/verify_network.py
+PASS precision_031/verify_precision.py
+PASS seasonal_031/verify_seasonal.py
+PASS streaming_031/verify_query.py
+PASS integrals/verify_integrals.py
+PASS migration across five dialects
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+OK
+PASS Touchstone import and three tolerance settings
+PASS control loop at 241 time points
+PASS both study controls. No participants.
+PASS MCP permissions, input limits and recovery
+{
+  "runtime": "55f1a667a2b1edcfade54e58a5ba6be59899c01debab56553587e8436a998510",
+  "tools": [
+    "advect",
+    "animate",
+    "anova",
+    "bench",
+    "biquad",
+    "bvp",
+    "chart",
+    "cheb",
+    "convert",
+    "det",
+    "df",
+    "dsolve",
+    "eig",
+    "eigs",
+    "eigvals",
+    "einsum",
+    "emit",
+    "energy",
+    "eval",
+    "expm",
+    "export",
+    "fft",
+    "fit",
+    "fmt",
+    "fno",
+    "forecast",
+    "friedman",
+    "fsolve",
+    "geneig",
+    "glm",
+    "grad",
+    "heat",
+    "heat3d",
+    "hessian",
+    "ingest",
+    "interp",
+    "inverse",
+    "inverse-design",
+    "kalman",
+    "lbm",
+    "learn",
+    "levene",
+    "linalg",
+    "linsolve",
+    "lm",
+    "logm",
+    "lowrank",
+    "lp",
+    "lsq",
+    "lusolve",
+    "minimize",
+    "modal",
+    "modal3d",
+    "nmf",
+    "notebook",
+    "ode",
+    "pinv",
+    "plot",
+    "project",
+    "qp",
+    "quad",
+    "quad2",
+    "quad3",
+    "rank",
+    "reason",
+    "replay-integral",
+    "root",
+    "rrqr",
+    "run",
+    "sample",
+    "scalar",
+    "sde",
+    "solve-system",
+    "spectrogram",
+    "splom",
+    "sqrtm",
+    "stats",
+    "stokes",
+    "stokes3d",
+    "stress",
+    "stress3d",
+    "svd",
+    "thermo",
+    "topopt",
+    "topopt3d",
+    "touchstone",
+    "transient",
+    "ttest",
+    "unsteady",
+    "verify",
+    "wavelet",
+    "wilcoxon"
+  ],
+  "denied_pairs": 8372,
+  "withheld": 184,
+  "pings": 92,
+  "file_recovery": true
+}
+{
+  "0.1.33": {
+    "solar_w": 304,
+    "restored_w": 304,
+    "sensitivity": 1,
+    "docs": {
+      "packages": "ac16495523e802722da00ebf6234c73b2109d700a29c8ac6f90c8d4f296bda3d",
+      "composition": "0c2351bfbd5bd37d55b9c76b19468ab8d2eba98249c82e301acb4e602cabdd20"
+    }
+  },
+  "0.1.34-rc.5": {
+    "solar_w": 304,
+    "restored_w": 304,
+    "sensitivity": 1,
+    "docs": {
+      "packages": "ac16495523e802722da00ebf6234c73b2109d700a29c8ac6f90c8d4f296bda3d",
+      "composition": "0c2351bfbd5bd37d55b9c76b19468ab8d2eba98249c82e301acb4e602cabdd20"
+    }
+  },
+  "sdk": {
+    "groups": [
+      192.0,
+      60.0,
+      6.0
+    ],
+    "prediction": 35.00304964529791,
+    "docs": "aab863c61431e6c6219c1d3c68f2699a58d22346143474d67795b02084f5b25a"
+  }
+}
+PASS indexed examples, plotting coordinates and numerical guide on stable and preview
+{
+  "accepted_bytes": 1048576,
+  "executable": "55f1a667a2b1edcfade54e58a5ba6be59899c01debab56553587e8436a998510",
+  "final_ping": true,
+  "oversize_error": -32001,
+  "polynomial_result": 117,
+  "records": 10,
+  "rejected_constant": true,
+  "replies": 7,
+  "tools": 92,
+  "utf8_error": -32700
+}
+{
+  "default_denied": 6,
+  "export_json": true,
+  "native": "55f1a667a2b1edcfade54e58a5ba6be59899c01debab56553587e8436a998510",
+  "private_markers": 3,
+  "recovery": true,
+  "scoped_denied": 5,
+  "startup_denied": 3,
+  "tools": [
+    "export",
+    "stats"
+  ]
+}
+8 session and file boundary cases passed
+{"executable": "55f1a667a2b1edcfade54e58a5ba6be59899c01debab56553587e8436a998510", "platform": "x86_64", "columns": 65536, "rank": 1, "sigma": 256.0, "rejections": 4, "address_space_mib": 512}
+PASS clean Linux CPU workflow replay
