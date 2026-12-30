@@ -1,0 +1,14 @@
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+binary: rustc
+commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a
+commit-date: 2026-11-09
+host: aarch64-apple-darwin
+release: 1.100.0
+LLVM version: 23.1.5
+jmax 0.1.34-rc.9
+020f6ccd237e32e370bcf935ba1ece996bd6bc0f578774d1618d7027a74dfbb5
+I64(42)
+PASS four solver preflights and fresh evaluation
+PASS 460 synthetic markers withheld and 92 session recovery checks
+478
+PASS

@@ -10,9 +10,9 @@ The [signed recovery download](https://github.com/openIE-dev/jmax/releases/tag/r
 
 From the extracted folder, run `python3 -B activate.py status` to check the selected binary or `python3 -B activate.py rollback` to restore 0.1.33 without a network connection. This changes only the preview slot. [Compare the tested platforms and interfaces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md).
 
-## Native preview 0.1.34-rc.8
+## Native preview 0.1.34-rc.9
 
-[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.8) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc8)
+[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.9) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc9)
 
 Use this preview to run notebooks locally on **Apple silicon macOS** or **Linux x86-64 with glibc 2.39 or newer**. These CPU builds reject missing cells, invalid numbers and out-of-range sparse indices. The shared numerical readers accept regular files of up to 32 MiB with at most one million values or sparse triples. GPU execution requires a separate build. The macOS build is ad hoc signed and has no notarization. If your Mac declines to open it, keep your security settings and use [Studio](https://charlot-lang.dev/studio/). For other platforms use the stable packages below.
 
@@ -22,7 +22,7 @@ Run each command only if the previous one succeeded. The two calculated hashes m
 
 ```sh
 ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s SHA256SUMS.sig < SHA256SUMS
-for file in install.py jmax-0.1.34-rc.8-*.tar; do
+for file in install.py jmax-0.1.34-rc.9-*.tar; do
   grep -Fx "$(shasum -a 256 "$file")" SHA256SUMS || exit 1
 done
 ```
@@ -30,7 +30,7 @@ done
 If signature verification and both checksum checks succeed, install in a separate preview directory. Your PATH and existing installation stay unchanged.
 
 ```sh
-python3 install.py install jmax-0.1.34-rc.8-*.tar
+python3 install.py install jmax-0.1.34-rc.9-*.tar
 ~/.local/share/jmax-preview/jmax --version
 ```
 
@@ -58,7 +58,23 @@ Expect `I64(42)` followed by `375`. Run the example in a new folder. The file st
 - Batch mode reads REPL, session or MCP input through the end of standard input. MCP also needs explicit tool and file grants. For proof commands only, `--lean-root DIR` grants access to a trusted Lean installation.
 - After launch a batch job has 45 seconds and 8 MiB of combined output. Direct native runs retain your normal access to files and networks. They have a 1 GiB Rust allocation budget, up to four Rayon workers, 300 CPU seconds, 256 open descriptors and a 128 MiB per-file limit. The operating system can stop a process at a hard limit. The allocation budget excludes memory managed outside the Rust allocator.
 
+### Choose a smaller calculation budget
+
+Use a private job to put a ceiling on a calculation. This example allows 10,000 units of work, 64 nested calls and 1,024 bytes of output.
+
+```sh
+~/.local/share/jmax-preview/jmax --isolate --work 10000 --depth 64 --output-bytes 1024 -- eval '6*7'
+```
+
+Expect `I64(42)`. Change `--work 10000` to `--work 100` to see a refusal. The next invocation gets a fresh budget.
+
+A unit of work counts a metered function entry or loop step. Some numeric operations reserve several units up front. The default limits are 64 billion units and 256 metered calls per thread. A session keeps its counters across requests. Each tool process has its own counters. These units do not measure elapsed time or cover every dependency, hardware operation or generated instruction. Direct native clients can lower the work and depth ceilings with `JMAX_WORK_LIMIT` and `JMAX_DEPTH_LIMIT`. Use the broker flags for isolated jobs.
+
+On one M3 Ultra, the hardware energy test recorded GPU activity while both CPU counters stayed at zero. Avoid relying on energy totals for CPU comparisons on machines showing that behavior.
+
 ### Keep an isolated session open
+
+For a plain text REPL, use `jmax --isolate --stream --`. Its standard error stream stays private. Choose the JSON session for structured diagnostics.
 
 For a calculation with several steps, start one session and enter these three lines in order. The second answer uses the value from the first line. The third clears the workspace.
 
@@ -80,7 +96,7 @@ For an MCP client that only needs statistics on a selected local file, use the f
 ~/.local/share/jmax-preview/jmax --isolate --stream --input sensor.csv -- mcp --allow-tool stats --read sensor.csv
 ```
 
-Streaming accepts JSON sessions and MCP. It returns replies as you work. Each connection lasts up to 15 minutes and accepts up to 4,096 input lines. Allow up to 1,500,000 bytes per line including the newline, 8 MiB of input and 8 MiB of output in total. A limit violation or a sensitive marker detected by the broker ends the connection. The filter recognizes common patterns and can miss sensitive data. Use only the information you mean to share. Child diagnostics stay private.
+Streaming accepts the text REPL, JSON sessions and MCP. It returns replies as you work. Each connection lasts up to 15 minutes and accepts up to 4,096 input lines. Allow up to 1,500,000 bytes per line including the newline, 8 MiB of input and 8 MiB of output in total. A limit violation or a sensitive marker detected by the broker ends the connection. The filter recognizes common patterns and can miss sensitive data. Use only the information you mean to share. Child diagnostics stay private.
 
 ## Stable 0.1.33
 

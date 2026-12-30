@@ -1,0 +1,207 @@
+{
+  "flowg-emit-mlir-linalg": {
+    "entries": 57,
+    "files": 3,
+    "loops": 3
+  },
+  "flowg-emit-onnx": {
+    "entries": 61,
+    "files": 4,
+    "loops": 9
+  },
+  "flowg-emit-stablehlo": {
+    "entries": 36,
+    "files": 3,
+    "loops": 3
+  },
+  "flowg-emit-triton": {
+    "entries": 50,
+    "files": 3,
+    "loops": 4
+  },
+  "flowg-emit-wgsl": {
+    "entries": 52,
+    "files": 3,
+    "loops": 6
+  },
+  "flowg-ingest-fx": {
+    "entries": 32,
+    "files": 5,
+    "loops": 4
+  },
+  "flowg-ingest-gguf": {
+    "entries": 185,
+    "files": 9,
+    "loops": 130
+  },
+  "jmax-cli": {
+    "entries": 394,
+    "files": 61,
+    "loops": 316
+  },
+  "jmax-convex": {
+    "entries": 23,
+    "files": 1,
+    "loops": 40
+  },
+  "jmax-dsp": {
+    "entries": 98,
+    "files": 4,
+    "loops": 40
+  },
+  "jmax-fem": {
+    "entries": 411,
+    "files": 22,
+    "loops": 381
+  },
+  "jmax-flowg": {
+    "entries": 250,
+    "files": 21,
+    "loops": 196
+  },
+  "jmax-fno": {
+    "entries": 21,
+    "files": 1,
+    "loops": 17
+  },
+  "jmax-frame": {
+    "entries": 172,
+    "files": 4,
+    "loops": 67
+  },
+  "jmax-grobner": {
+    "entries": 90,
+    "files": 1,
+    "loops": 43
+  },
+  "jmax-interp": {
+    "entries": 76,
+    "files": 3,
+    "loops": 56
+  },
+  "jmax-lang": {
+    "entries": 109,
+    "files": 6,
+    "loops": 54
+  },
+  "jmax-lbm": {
+    "entries": 43,
+    "files": 1,
+    "loops": 31
+  },
+  "jmax-linalg": {
+    "entries": 189,
+    "files": 10,
+    "loops": 221
+  },
+  "jmax-ode": {
+    "entries": 86,
+    "files": 5,
+    "loops": 76
+  },
+  "jmax-optim": {
+    "entries": 77,
+    "files": 5,
+    "loops": 59
+  },
+  "jmax-poly": {
+    "entries": 56,
+    "files": 1,
+    "loops": 25
+  },
+  "jmax-project": {
+    "entries": 22,
+    "files": 3,
+    "loops": 42
+  },
+  "jmax-quad": {
+    "entries": 28,
+    "files": 1,
+    "loops": 11
+  },
+  "jmax-sparse": {
+    "entries": 114,
+    "files": 7,
+    "loops": 135
+  },
+  "jmax-sparse-gpu": {
+    "entries": 5,
+    "files": 1,
+    "loops": 4
+  },
+  "jmax-special": {
+    "entries": 50,
+    "files": 1,
+    "loops": 21
+  },
+  "jmax-stat": {
+    "entries": 279,
+    "files": 22,
+    "loops": 199
+  },
+  "jmax-symbolic": {
+    "entries": 428,
+    "files": 30,
+    "loops": 179
+  },
+  "jmax-tensor": {
+    "entries": 132,
+    "files": 5,
+    "loops": 98
+  },
+  "jmax-units": {
+    "entries": 24,
+    "files": 1,
+    "loops": 7
+  },
+  "jmax-verify": {
+    "entries": 17,
+    "files": 2,
+    "loops": 2
+  },
+  "jmax-viz": {
+    "entries": 164,
+    "files": 13,
+    "loops": 70
+  },
+  "jmax-viz-gpu": {
+    "entries": 39,
+    "files": 3,
+    "loops": 41
+  },
+  "jmax-wasm": {
+    "entries": 218,
+    "files": 17,
+    "loops": 126
+  },
+  "lux-flowg": {
+    "entries": 4309,
+    "files": 137,
+    "loops": 1996
+  },
+  "lux-lang": {
+    "entries": 352,
+    "files": 9,
+    "loops": 174
+  },
+  "mgai-algebra": {
+    "entries": 561,
+    "files": 22,
+    "loops": 180
+  },
+  "mgai-formal": {
+    "entries": 33,
+    "files": 1,
+    "loops": 1
+  },
+  "mgai-formal-lean": {
+    "entries": 73,
+    "files": 2,
+    "loops": 14
+  },
+  "substrate-energy": {
+    "entries": 76,
+    "files": 4,
+    "loops": 14
+  }
+}

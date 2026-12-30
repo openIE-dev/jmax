@@ -1,0 +1,5 @@
+expected Cpu > 1 mJ after 200ms burn (unit-scaling guard); got 0 µJ, channels = {Total: 24274771, Gpu: 24274771}
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 30 filtered out; finished in 1.90s
+CHANNEL Some("DIE_0_CPU Energy") 0
+CHANNEL Some("DIE_1_CPU Energy") 0
+CHANNEL Some("GPU Energy") 24274771419

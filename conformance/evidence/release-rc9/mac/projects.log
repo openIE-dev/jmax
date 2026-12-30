@@ -1,0 +1,111 @@
+jmax-pkg-0.2.0-macos-aarch64.tar.gz: OK
+jmax-sdk-0.1.0-macos-aarch64.tar.gz: OK
+{
+  "0.1.33": {
+    "solar_w": 304,
+    "restored_w": 304,
+    "sensitivity": 1,
+    "docs": {
+      "packages": "ac16495523e802722da00ebf6234c73b2109d700a29c8ac6f90c8d4f296bda3d",
+      "composition": "0c2351bfbd5bd37d55b9c76b19468ab8d2eba98249c82e301acb4e602cabdd20"
+    }
+  },
+  "0.1.34-rc.5": {
+    "solar_w": 304,
+    "restored_w": 304,
+    "sensitivity": 1,
+    "docs": {
+      "packages": "ac16495523e802722da00ebf6234c73b2109d700a29c8ac6f90c8d4f296bda3d",
+      "composition": "0c2351bfbd5bd37d55b9c76b19468ab8d2eba98249c82e301acb4e602cabdd20"
+    }
+  },
+  "sdk": {
+    "groups": [
+      192.0,
+      60.0,
+      6.0
+    ],
+    "prediction": 35.00304964529791,
+    "docs": "aab863c61431e6c6219c1d3c68f2699a58d22346143474d67795b02084f5b25a"
+  }
+}
+jmax-pkg-0.2.0-macos-aarch64.tar.gz: OK
+jmax-sdk-0.1.0-macos-aarch64.tar.gz: OK
+PASS C product 22 28 49 64, atomic buffers, stale handles, 4096 cycles, 0 live handles
+PASS Rust C input, broadcast 73 96, group 192 60 6, owned errors, thread transfer, 0 live handles
+BRIDGE_DATA {"machine": "arm64", "product": [22.0, 28.0, 49.0, 64.0], "sums": [73.0, 96.0], "table": [{"type": "text", "name": "\u7ad9\u70b9", "values": ["\u5317", "Sud", ""]}, {"type": "float", "name": "sum_double_W", "values": [192.0, 60.0, 6.0]}], "predictions": {"ridge": [35.00304964529791, 105.11523601422743, 167.0561135144231, 34.29822629141858, 104.41041266034809, 166.35129016054373, 29.47950492196151, 103.70558930646875, 165.64646680666442], "logistic": [0.06818535440807919, 0.41157951444293767, 0.878820739845144, 0.06265536429792094, 0.3898513334066443, 0.8688481322290997, 0.1479672425116611, 0.36855176863751216, 0.8581872510861598], "kmeans": [1.0, 2.0, 3.0, 1.0, 2.0, 3.0, 1.0, 2.0, 3.0]}}
+PASS Python 128 threaded copies, nullable UTF-8, 3 models, errors, GC, 0 live handles
+PASS Python to C 192 60 6, 0 live handles
+jmax-pkg-0.2.0-macos-aarch64.tar.gz: OK
+jmax-sdk-0.1.0-macos-aarch64.tar.gz: OK
+published inverter@1.0.0.jmx d7b349c7971e3c6adfe32129ceeddf653050ba40a8e928d8b33c8d65b1af39dd
+published inverter@1.1.0.jmx 2841384829d5e53b6d619145170eff7b7dae90fd401e56f865c63c2b06ff4d1c
+published inverter@1.2.0.jmx 880ce13afe630f577f832c0b3854a6a29e721374aeb939de28725b89b7b10e2e
+published inverter@1.3.0.jmx 0accd21774063f021b8b841be75378227ebeeb90a21cd34b22f74023795503fe
+published panel@1.0.0.jmx 4a4125e1ca625ae839fee80d3ccf3a62bcd7ef4c87642c5f17a7574fa2f28500
+published panel@1.1.0.jmx dc06ffad3926ae01b0fc361e69c4d2d90355a120fa45d0d7992fcc6a61fa8c2e
+published power@1.0.0.jmx 788869813741ccd521ca56b2449bb28002d728521e1a92475f82acede9e0c7cb
+published power@1.1.0.jmx c2b8138fd4f56d30634f424f7f96cef80ff74fea5170d82d9c8c658ea86280bb
+published power@2.0.0.jmx 321110c3763ada3cdf051925008d60def9ffc602a06c2201e8d0b374c1cb69c6
+published inverter@1.0.0.jmx 40d8731beaf1c4d4547fee7e481a254b2ddc583612952597744c347a1e56ce59
+published inverter@1.1.0.jmx c618e00bc670064b959a7557a2129c401f8fa957f0dd5a07690581fea35e1647
+published inverter@1.2.0.jmx 780b89dabeb48f4e31d7f429eacd774e1c44663a1452193680f515b55def3c6e
+published inverter@1.3.0.jmx 76b84ab2c2e8e9518d290050a57385061a95f02b64ad8eb3301e2141a073fc6c
+published panel@1.0.0.jmx 4cf606ae117999c303c73f9ff354a20a1c367b8faf7213b491e23ddd59666bac
+published panel@1.1.0.jmx de914dd09426da1c33e0fc51b728619a48249ff57352cc592ec6eff960fb83c7
+published power@1.0.0.jmx b082dc0602571449de036c9aec4b8e1cc1c866e4fb5c0965769271623d53aa4d
+published power@1.1.0.jmx b1dcd5d5241a5e1bedb47917152a3bcec19ce54f8db6c2aa08e89eaa8f6fe0e1
+published power@2.0.0.jmx 143dcbcfa965a432e7f3ff451a30ca65fbe08425be5a48460f13e1829bdea883
+COMPANION jmax-pkg 0.2.0 6d258e2df60cde1801be1afd7618ece450cbf8565992d122202862289d2d525c
+ENGINE jmax 0.1.34-rc.5 586af20c51a1c00b4ee2fd05f1e410ef4a85677e2a548336f4645e594aac1957
+WATTS 288 4958d97aca2e602707f8aed2f1b17e8044bd6021223c6ce384410449694b8094
+WATTS 304 211faca0ea541585aa6b100e36c1ded305b2cd58ea655648125c177d63eccdcf
+PASS upgrade 288 to 304 W and idempotent resolution
+REJECT lock dependency conflict
+REJECT lock incompatible platform
+REJECT lock incompatible platform or runtime
+PASS conflict, unsupported target and runtime leave both locks intact
+REJECT run revoked package
+REJECT bundle revoked package
+WATTS 288 4958d97aca2e602707f8aed2f1b17e8044bd6021223c6ce384410449694b8094
+REJECT rollback revoked package
+PASS revoked upgrade blocked, previous lock restored, revoked rollback blocked
+REJECT verify revoked publisher key
+REJECT run untrusted publisher
+REJECT lock invalid package signature
+REJECT publish destination already exists
+REJECT lock untrusted publisher
+PASS publisher scopes, key revocation, signature and immutable version
+REJECT run project changed
+REJECT verify lock metadata mismatch
+REJECT run runtime hash
+REJECT run package hash mismatch
+WATTS 288 4958d97aca2e602707f8aed2f1b17e8044bd6021223c6ce384410449694b8094
+PASS edited source, lock, engine and stored package rejected before run
+PASS semver backtracking, shared transitive package and platform filtering
+REJECT restore bundle hash mismatch
+REJECT restore revoked package
+REJECT restore restore needs a new directory
+PASS deterministic bundle, rejected wrong digest, revoked dependency and existing destination
+verified 3 packages macos-aarch64 b8f2f49e4280da3132beb051e6081bfc8217030f867dd53a3f93469c4b36d814
+RESTORED 304.0 b42f9fef25b7d79d693900f4546e0bc489fec4bd841be49a78f369b02c94ec26 bc222abf1d2c34586edf688851c75b45ab8a8fa43b8bc44830fa5a7563a232a1
+published dual@1.0.0.jmx 5474f71cc2be65e63d50e17690e3fa914848651db2dd1591557bd0a21ab72f82
+published grid@1.0.0.jmx 451f4b7fa3becc44591c25fbca09a630f4945cafa76129ad6fe36c00cd6c8621
+COMPANION jmax-pkg 0.2.0 6d258e2df60cde1801be1afd7618ece450cbf8565992d122202862289d2d525c
+ENGINE jmax 0.1.34-rc.5 586af20c51a1c00b4ee2fd05f1e410ef4a85677e2a548336f4645e594aac1957
+PASS dd_slope grid__net$0 1.0 e1be2ab7f4bcbea9a612fab4455c2cbbf61094995bc60df2b0b2226e48a08ed9
+REJECT source destination already exists
+REJECT profile revoked package
+REJECT source revoked package
+PASS dd_value grid__net$0 295.0 1224c081d2e3284412e3eb5cf4c1164a8c499432d434d48d44aaddf9880ae9ca
+PASS df_slope grid__net$1 1.625 deb57fb974dc41e95477a8be74348454d5f1ede756aa8be9ab018d71623123b6
+PASS df_value grid__net$1 295.0 2d55b3f004519860753beda00300548e1a4fcb7d73d2e3296c9b2cf31d2f7893
+PASS fd_slope grid__net$2 -0.875 acbfe5b8e292eeba0470e9a6bea006b96670b7725bbc811f92fc50473185e65f
+PASS fd_value grid__net$2 295.0 26aeda58004681ab7cea9424c2c215660234360e865845bb9ce1533df6ffe145
+REJECT profile No matching method
+REJECT run No matching method
+REJECT profile Ambiguous method
+REJECT run Ambiguous method
+REJECT profile project changed
+PASS two signed packages, exact dispatch, both rejections, recovery
+PASS pinned projects and SDK

@@ -1,0 +1,18 @@
+{
+  "binary": "c0fe567af31e45e372bcb8f88cf4cf717d8c2e511138e1a4ac97537a7c4309e5",
+  "denied": {
+    "argument bytes": 99,
+    "argument count": 99,
+    "file bytes": 99,
+    "credential input": 99,
+    "credential argument": 99,
+    "link": 99,
+    "multiple links": 99,
+    "duplicate": 99,
+    "path": 99
+  },
+  "help": 99,
+  "stdin": 3,
+  "project_isolation": true,
+  "mcp_grants": true
+}

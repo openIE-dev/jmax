@@ -1,0 +1,14 @@
+jmax 0.1.34-rc.9
+Rscript (R) version 4.5.2 (2025-10-31)
+GNU Octave (x86_64-pc-linux-gnu) version 11.1.0
+PASS R 30/30 cases, maximum scaled absolute error 6.521e-16
+PASS Octave 39/39 cases, maximum scaled absolute error 5.246e-15
+PASS Octave selections 19/19 exact values and nested shapes
+eval milliseconds 2.523 1.363 1.503 rc9/rc8 1.075
+notebook milliseconds 3.753 2.284 2.685 rc9/rc8 1.165
+session milliseconds 2.53 1.405 1.519 rc9/rc8 1.096
+harvest {'cold_ns': 1.0714895312934016, 'warm_ns': 1.134621607877583, 'tail_ns': 1.1454326393276422, 'peak_kib': 1.0256038647342995}
+projection {'cold_ns': 1.0726032614786625, 'warm_ns': 1.041304083438526, 'tail_ns': 1.0490026073703347, 'peak_kib': 1.0365853658536586}
+delivery {'cold_ns': 1.0712405612671938, 'warm_ns': 1.0103419607699828, 'tail_ns': 1.0163363894503803, 'peak_kib': 1.0306271268838114}
+variance {'cold_ns': 1.1508649556760215, 'warm_ns': 0.9773149285408043, 'tail_ns': 0.9547475953000014, 'peak_kib': 1.0336257309941521}
+outside budget []

@@ -2,6 +2,12 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.34-rc.9 · 2026-12-30
+
+- Lower the native work, call-depth or output budget for individual isolated jobs. Fused range sums reserve their work before entering the numeric loop.
+- Stream the text REPL in a private workspace. Screen escaped JSON fields in staged files, batch input and live requests.
+- See the [qualification report](conformance/evidence/release-rc9/README.md) for the Mac CPU energy counter failure and other coverage limits.
+
 ## 0.1.34-rc.8 · 2026-12-30
 
 - Start compute workers only for large sparse matrix operations. Common evaluation, notebook and session commands skip construction of the full help tree and use the same validation as other commands.

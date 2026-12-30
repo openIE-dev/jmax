@@ -1,0 +1,5 @@
+jmax 0.1.34-rc.9 / Julia 1.13.5
+PASS 60 inverses and 60 solves, maximum relative error or normalized residual 1.776e-15
+eval milliseconds 8.543 7.546 7.303 rc9/rc8 0.986
+notebook milliseconds 8.886 8.153 8.119 rc9/rc8 1.001
+session milliseconds 7.75 7.224 7.617 rc9/rc8 1.052

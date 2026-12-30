@@ -1,0 +1,111 @@
+jmax-pkg-0.2.0-linux-x86_64.tar.gz: OK
+jmax-sdk-0.1.0-linux-x86_64.tar.gz: OK
+{
+  "0.1.33": {
+    "solar_w": 304,
+    "restored_w": 304,
+    "sensitivity": 1,
+    "docs": {
+      "packages": "ac16495523e802722da00ebf6234c73b2109d700a29c8ac6f90c8d4f296bda3d",
+      "composition": "0c2351bfbd5bd37d55b9c76b19468ab8d2eba98249c82e301acb4e602cabdd20"
+    }
+  },
+  "0.1.34-rc.5": {
+    "solar_w": 304,
+    "restored_w": 304,
+    "sensitivity": 1,
+    "docs": {
+      "packages": "ac16495523e802722da00ebf6234c73b2109d700a29c8ac6f90c8d4f296bda3d",
+      "composition": "0c2351bfbd5bd37d55b9c76b19468ab8d2eba98249c82e301acb4e602cabdd20"
+    }
+  },
+  "sdk": {
+    "groups": [
+      192.0,
+      60.0,
+      6.0
+    ],
+    "prediction": 35.00304964529791,
+    "docs": "aab863c61431e6c6219c1d3c68f2699a58d22346143474d67795b02084f5b25a"
+  }
+}
+jmax-pkg-0.2.0-linux-x86_64.tar.gz: OK
+jmax-sdk-0.1.0-linux-x86_64.tar.gz: OK
+PASS C product 22 28 49 64, atomic buffers, stale handles, 4096 cycles, 0 live handles
+PASS Rust C input, broadcast 73 96, group 192 60 6, owned errors, thread transfer, 0 live handles
+BRIDGE_DATA {"machine": "x86_64", "product": [22.0, 28.0, 49.0, 64.0], "sums": [73.0, 96.0], "table": [{"type": "text", "name": "\u7ad9\u70b9", "values": ["\u5317", "Sud", ""]}, {"type": "float", "name": "sum_double_W", "values": [192.0, 60.0, 6.0]}], "predictions": {"ridge": [35.00304964529791, 105.11523601422743, 167.0561135144231, 34.29822629141858, 104.41041266034809, 166.35129016054373, 29.47950492196151, 103.70558930646875, 165.64646680666442], "logistic": [0.06818535440807919, 0.41157951444293767, 0.878820739845144, 0.06265536429792094, 0.3898513334066443, 0.8688481322290997, 0.1479672425116611, 0.36855176863751216, 0.8581872510861598], "kmeans": [1.0, 2.0, 3.0, 1.0, 2.0, 3.0, 1.0, 2.0, 3.0]}}
+PASS Python 128 threaded copies, nullable UTF-8, 3 models, errors, GC, 0 live handles
+PASS Python to C 192 60 6, 0 live handles
+jmax-pkg-0.2.0-linux-x86_64.tar.gz: OK
+jmax-sdk-0.1.0-linux-x86_64.tar.gz: OK
+published inverter@1.0.0.jmx 4f019e158c351e4f1904030252e3b51716d8ad9df416a8f1f2bd068e66387e97
+published inverter@1.1.0.jmx 85330f74f1b18f02b49415374a8865f1983101ba9e6281002b4119fc6f500cb8
+published inverter@1.2.0.jmx 5955e599ff89072fc59ad88ee3151119a9edb929195f90d757a328dcfba1f443
+published inverter@1.3.0.jmx 34d55e681aa712950f3e257cd0d0b6a143a905438295a768b123531ec5e3b6a8
+published panel@1.0.0.jmx 64f17a71c50480ac76fa52c7e172841d2d2c2dce0232a46a79df5ac90641b83d
+published panel@1.1.0.jmx 00f9ea8947dd7d1353e672dd0a11c41c11117e52fa9f91bfcadb5bef89e34034
+published power@1.0.0.jmx 92b09719ac86e8da74fa3b84305def02f8db1cad734ad199781ee2c9e6708c99
+published power@1.1.0.jmx 293c4ae5fa98fcd4f8f9c93b0ea31c141de40d9d61d4129dc0059e918d7aac28
+published power@2.0.0.jmx eaf65c4ae934ca4beda725c1c4a1c73dd3459862c2ee4a2cbca6db3cfe3224ea
+published inverter@1.0.0.jmx e7deece280a58c1b1eaf89016fcfc6213a27065679bc0be7ac62b15befa2a30f
+published inverter@1.1.0.jmx 0413b6f8143a187f33a4e3cf999f9d1457fe973e128e4408f3d9a9284e2c740c
+published inverter@1.2.0.jmx e80c6a2e802953e2df958156bb0f8c761edc62e4bfe373a02d19ffdb28155bac
+published inverter@1.3.0.jmx 6b24b50c2687bcb5a27bab03c10d9ac4a2c59c3284ec71cb5438a766b68f9b65
+published panel@1.0.0.jmx 6dc978f161e5a823e5d3338d444e8edfd5385c8d4a16a77140fad02a2662dd5f
+published panel@1.1.0.jmx 47215f9e07dd834559735877ebc7a78b88cd1a92182a06489bfc801bbd173414
+published power@1.0.0.jmx e1e28f758780ded6668ce7d565a5c2ff298cff5a28181a9992482298bc5854d0
+published power@1.1.0.jmx 19018e22a3fbc7d85bd2240fd30f2a75ff37de52e2f3f131babbedffeef081a5
+published power@2.0.0.jmx 454b2a5c50c7b10bd12ba42b9535bab4568570897f788643ca127d21b4c1f5c1
+COMPANION jmax-pkg 0.2.0 59557a4497f51ae82546832f412223eb49b93865c93b0c57e0d9135cebc90ccb
+ENGINE jmax 0.1.34-rc.5 55f1a667a2b1edcfade54e58a5ba6be59899c01debab56553587e8436a998510
+WATTS 288 e654e12d4940d905db9e4ba8c473ceec9bcf231fbb45daecdb1c135cedf68c28
+WATTS 304 f933f1f942b774a1824ee87cfe1bf690b91da5928deb3db89c051e200a55287e
+PASS upgrade 288 to 304 W and idempotent resolution
+REJECT lock dependency conflict
+REJECT lock incompatible platform
+REJECT lock incompatible platform or runtime
+PASS conflict, unsupported target and runtime leave both locks intact
+REJECT run revoked package
+REJECT bundle revoked package
+WATTS 288 e654e12d4940d905db9e4ba8c473ceec9bcf231fbb45daecdb1c135cedf68c28
+REJECT rollback revoked package
+PASS revoked upgrade blocked, previous lock restored, revoked rollback blocked
+REJECT verify revoked publisher key
+REJECT run untrusted publisher
+REJECT lock invalid package signature
+REJECT publish destination already exists
+REJECT lock untrusted publisher
+PASS publisher scopes, key revocation, signature and immutable version
+REJECT run project changed
+REJECT verify lock metadata mismatch
+REJECT run runtime hash
+REJECT run package hash mismatch
+WATTS 288 e654e12d4940d905db9e4ba8c473ceec9bcf231fbb45daecdb1c135cedf68c28
+PASS edited source, lock, engine and stored package rejected before run
+PASS semver backtracking, shared transitive package and platform filtering
+REJECT restore bundle hash mismatch
+REJECT restore revoked package
+REJECT restore restore needs a new directory
+PASS deterministic bundle, rejected wrong digest, revoked dependency and existing destination
+verified 3 packages linux-x86_64 b8f2f49e4280da3132beb051e6081bfc8217030f867dd53a3f93469c4b36d814
+RESTORED 304.0 71ba9cdaccbbd78a88c95debb8aac81f609c0ae2cfa0f07df3ff5a4371ba8d8b 65451acbdad45a91151b8c7cb6a34e3271b51cfdbdd246114a626ee25cc1a0de
+published dual@1.0.0.jmx 7094dd2947b9e9fcf15c0c77ad962b54558bf7b82264f2882f80b6cb08a89db6
+published grid@1.0.0.jmx a887ab2f0df3ae4c04b7991a5fc62202fe4fe19702b47b29a66ec197a13272e7
+COMPANION jmax-pkg 0.2.0 59557a4497f51ae82546832f412223eb49b93865c93b0c57e0d9135cebc90ccb
+ENGINE jmax 0.1.34-rc.5 55f1a667a2b1edcfade54e58a5ba6be59899c01debab56553587e8436a998510
+PASS dd_slope grid__net$0 1.0 e1be2ab7f4bcbea9a612fab4455c2cbbf61094995bc60df2b0b2226e48a08ed9
+REJECT source destination already exists
+REJECT profile revoked package
+REJECT source revoked package
+PASS dd_value grid__net$0 295.0 1224c081d2e3284412e3eb5cf4c1164a8c499432d434d48d44aaddf9880ae9ca
+PASS df_slope grid__net$1 1.625 deb57fb974dc41e95477a8be74348454d5f1ede756aa8be9ab018d71623123b6
+PASS df_value grid__net$1 295.0 2d55b3f004519860753beda00300548e1a4fcb7d73d2e3296c9b2cf31d2f7893
+PASS fd_slope grid__net$2 -0.875 acbfe5b8e292eeba0470e9a6bea006b96670b7725bbc811f92fc50473185e65f
+PASS fd_value grid__net$2 295.0 26aeda58004681ab7cea9424c2c215660234360e865845bb9ce1533df6ffe145
+REJECT profile No matching method
+REJECT run No matching method
+REJECT profile Ambiguous method
+REJECT run Ambiguous method
+REJECT profile project changed
+PASS two signed packages, exact dispatch, both rejections, recovery
+PASS pinned projects and SDK
