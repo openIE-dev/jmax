@@ -1,0 +1,628 @@
+{
+  "binary": "d987007b66cc6c4096b2f90e3941c4c1f68d5eb2867a35b01be49c6f127dd77f",
+  "results": {
+    "advect": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 427
+    },
+    "animate": {
+      "exit": 0,
+      "inputs": [
+        "x",
+        "y"
+      ],
+      "output_bytes": 61
+    },
+    "anova": {
+      "exit": 0,
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "output_bytes": 171
+    },
+    "bench": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 699
+    },
+    "biquad": {
+      "exit": 0,
+      "inputs": [
+        "a"
+      ],
+      "output_bytes": 211
+    },
+    "bvp": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 444
+    },
+    "chart": {
+      "exit": 0,
+      "inputs": [
+        "x"
+      ],
+      "output_bytes": 39
+    },
+    "cheb": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 100
+    },
+    "convert": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 38
+    },
+    "dataset": {
+      "exit": 0,
+      "inputs": [
+        "receiver.json"
+      ],
+      "output_bytes": 28
+    },
+    "det": {
+      "exit": 0,
+      "inputs": [
+        "m"
+      ],
+      "output_bytes": 10
+    },
+    "df": {
+      "exit": 0,
+      "inputs": [
+        "sales.csv"
+      ],
+      "output_bytes": 111
+    },
+    "dsolve": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 46
+    },
+    "eig": {
+      "exit": 0,
+      "inputs": [
+        "m"
+      ],
+      "output_bytes": 70
+    },
+    "eigs": {
+      "exit": 0,
+      "inputs": [
+        "matrix.dat"
+      ],
+      "output_bytes": 203
+    },
+    "eigvals": {
+      "exit": 0,
+      "inputs": [
+        "A.dat"
+      ],
+      "output_bytes": 122
+    },
+    "einsum": {
+      "exit": 0,
+      "inputs": [
+        "A.dat",
+        "B.dat"
+      ],
+      "output_bytes": 134
+    },
+    "emit": {
+      "exit": 0,
+      "inputs": [
+        "kernel.jmax"
+      ],
+      "output_bytes": 42
+    },
+    "energy": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 695
+    },
+    "eval": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 2
+    },
+    "expm": {
+      "exit": 0,
+      "inputs": [
+        "A.dat"
+      ],
+      "output_bytes": 172
+    },
+    "export": {
+      "exit": 0,
+      "inputs": [
+        "kernel.jmax"
+      ],
+      "output_bytes": 33
+    },
+    "fft": {
+      "exit": 0,
+      "inputs": [
+        "a"
+      ],
+      "output_bytes": 269
+    },
+    "fit": {
+      "exit": 0,
+      "inputs": [
+        "fit.csv"
+      ],
+      "output_bytes": 109
+    },
+    "fmt": {
+      "exit": 0,
+      "inputs": [
+        "calibration.jm"
+      ],
+      "output_bytes": 20
+    },
+    "fno": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 176
+    },
+    "forecast": {
+      "exit": 0,
+      "inputs": [
+        "series.dat"
+      ],
+      "output_bytes": 315
+    },
+    "friedman": {
+      "exit": 0,
+      "inputs": [
+        "t"
+      ],
+      "output_bytes": 131
+    },
+    "fsolve": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 156
+    },
+    "geneig": {
+      "exit": 0,
+      "inputs": [
+        "K.dat",
+        "M.dat"
+      ],
+      "output_bytes": 127
+    },
+    "glm": {
+      "exit": 0,
+      "inputs": [
+        "glm-example.json"
+      ],
+      "output_bytes": 1112
+    },
+    "grad": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 90
+    },
+    "heat": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 257
+    },
+    "heat3d": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 271
+    },
+    "hessian": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 99
+    },
+    "infer": {
+      "exit": 0,
+      "inputs": [
+        "deployment.json"
+      ],
+      "output_bytes": 4345
+    },
+    "ingest": {
+      "exit": 0,
+      "inputs": [
+        "model.onnx"
+      ],
+      "output_bytes": 31
+    },
+    "interp": {
+      "exit": 0,
+      "inputs": [
+        "data.dat"
+      ],
+      "output_bytes": 110
+    },
+    "inverse": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 370
+    },
+    "inverse-design": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 422
+    },
+    "kalman": {
+      "exit": 0,
+      "inputs": [
+        "track.dat"
+      ],
+      "output_bytes": 642
+    },
+    "lbm": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 165
+    },
+    "learn": {
+      "exit": 0,
+      "inputs": [
+        "ridge.json"
+      ],
+      "output_bytes": 5099
+    },
+    "levene": {
+      "exit": 0,
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "output_bytes": 127
+    },
+    "linalg": {
+      "exit": 0,
+      "inputs": [
+        "lin"
+      ],
+      "output_bytes": 203
+    },
+    "linsolve": {
+      "exit": 0,
+      "inputs": [
+        "m",
+        "rhs"
+      ],
+      "output_bytes": 44
+    },
+    "lm": {
+      "exit": 0,
+      "inputs": [
+        "lm-example.json"
+      ],
+      "output_bytes": 1153
+    },
+    "logm": {
+      "exit": 0,
+      "inputs": [
+        "A.dat"
+      ],
+      "output_bytes": 189
+    },
+    "lowrank": {
+      "exit": 0,
+      "inputs": [
+        "counts.dat"
+      ],
+      "output_bytes": 1060
+    },
+    "lp": {
+      "exit": 0,
+      "inputs": [
+        "lp.txt"
+      ],
+      "output_bytes": 104
+    },
+    "lsq": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 198
+    },
+    "lusolve": {
+      "exit": 0,
+      "inputs": [
+        "A.dat",
+        "b.vec"
+      ],
+      "output_bytes": 176
+    },
+    "mcp": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 290
+    },
+    "minimize": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 142
+    },
+    "modal": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 471
+    },
+    "modal3d": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 416
+    },
+    "network": {
+      "exit": 0,
+      "inputs": [
+        "input-719.json"
+      ],
+      "output_bytes": 5645
+    },
+    "nmf": {
+      "exit": 0,
+      "inputs": [
+        "counts.dat"
+      ],
+      "output_bytes": 839
+    },
+    "notebook": {
+      "exit": 0,
+      "inputs": [
+        "study.jmnb"
+      ],
+      "output_bytes": 8923
+    },
+    "ode": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 282
+    },
+    "pinv": {
+      "exit": 0,
+      "inputs": [
+        "m"
+      ],
+      "output_bytes": 128
+    },
+    "plot": {
+      "exit": 0,
+      "inputs": [
+        "signal.jmax"
+      ],
+      "output_bytes": 37
+    },
+    "project": {
+      "exit": 0,
+      "inputs": [
+        "t"
+      ],
+      "output_bytes": 99
+    },
+    "qp": {
+      "exit": 0,
+      "inputs": [
+        "qp.txt"
+      ],
+      "output_bytes": 78
+    },
+    "quad": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 132
+    },
+    "quad2": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 78
+    },
+    "quad3": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 76
+    },
+    "query": {
+      "exit": 0,
+      "inputs": [
+        "power.csv",
+        "power.schema.json"
+      ],
+      "output_bytes": 34
+    },
+    "rank": {
+      "exit": 0,
+      "inputs": [
+        "m"
+      ],
+      "output_bytes": 17
+    },
+    "reason": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 725
+    },
+    "repl": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 96
+    },
+    "replay-integral": {
+      "exit": 0,
+      "inputs": [
+        "integral.json"
+      ],
+      "output_bytes": 142
+    },
+    "root": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 25
+    },
+    "rrqr": {
+      "exit": 0,
+      "inputs": [
+        "A.dat"
+      ],
+      "output_bytes": 203
+    },
+    "run": {
+      "exit": 0,
+      "inputs": [
+        "hello.jmax"
+      ],
+      "output_bytes": 6
+    },
+    "sample": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 104
+    },
+    "scalar": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 33
+    },
+    "sde": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 157
+    },
+    "session": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 17
+    },
+    "solve-system": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 148
+    },
+    "spectrogram": {
+      "exit": 0,
+      "inputs": [
+        "signal.dat"
+      ],
+      "output_bytes": 5167
+    },
+    "splom": {
+      "exit": 0,
+      "inputs": [
+        "t"
+      ],
+      "output_bytes": 163
+    },
+    "sqrtm": {
+      "exit": 0,
+      "inputs": [
+        "A.dat"
+      ],
+      "output_bytes": 191
+    },
+    "stats": {
+      "exit": 0,
+      "inputs": [
+        "a"
+      ],
+      "output_bytes": 98
+    },
+    "stokes": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 287
+    },
+    "stokes3d": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 310
+    },
+    "stress": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 284
+    },
+    "stress3d": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 301
+    },
+    "svd": {
+      "exit": 0,
+      "inputs": [
+        "m"
+      ],
+      "output_bytes": 76
+    },
+    "thermo": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 225
+    },
+    "topopt": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 329
+    },
+    "topopt3d": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 324
+    },
+    "touchstone": {
+      "exit": 0,
+      "inputs": [
+        "filter.s2p"
+      ],
+      "output_bytes": 1906
+    },
+    "transcode": {
+      "exit": 0,
+      "inputs": [
+        "selected.csv",
+        "selected.schema.json"
+      ],
+      "output_bytes": 28
+    },
+    "transient": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 336
+    },
+    "ttest": {
+      "exit": 0,
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "output_bytes": 163
+    },
+    "unsteady": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 464
+    },
+    "verify": {
+      "exit": 0,
+      "inputs": [],
+      "output_bytes": 35
+    },
+    "wavelet": {
+      "exit": 0,
+      "inputs": [
+        "signal.dat"
+      ],
+      "output_bytes": 241
+    },
+    "wilcoxon": {
+      "exit": 0,
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "output_bytes": 114
+    }
+  }
+}

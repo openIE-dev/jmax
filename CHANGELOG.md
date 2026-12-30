@@ -2,6 +2,13 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.34-rc.8 · 2026-12-30
+
+- Start compute workers only for large sparse matrix operations. Common evaluation, notebook and session commands skip construction of the full help tree and use the same validation as other commands.
+- Keep an offline JSON session or MCP connection open with `--isolate --stream`. Each connection has a private working directory and explicit file grants.
+- Check dimensions and work estimates before starting selected simulations. Bound piped REPL input and recover at the next record.
+- [Replay evidence](conformance/evidence/release-rc8/) includes 95 historical checks, Metal studies on two Macs and measured startup times.
+
 ## 0.1.34-rc.7 · 2026-12-30
 
 - Added native offline jobs on Apple silicon and Linux x86-64. Select files by name, grant proof tools separately and collect results from standard output.

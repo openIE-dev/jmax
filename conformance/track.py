@@ -1602,20 +1602,22 @@ def render(base=BASE):
                     "X02":"A second Linux host passed 69 high-precision boundary comparisons and 45 expected rejections."
                 }[row["id"]]
         partial.append((delivery_replay.ID,[r.copy() for r in rows],1))
+        import stream_replay
+        date = max(date, stream_replay.check(base, load, digest))
         import native_replay
         date = max(date, native_replay.check(base, load, digest))
         import release_replay
         date = max(date, release_replay.check(base, load, digest))
         updates = {
-            "U02": "rc.7 limits the Rust heap and CPU pool. Four hosts checked 99 names against nine input refusals each. Per-algorithm recursion, work and deterministic errors remain open.",
-            "U03": "rc.7 isolated all 99 command names and the REPL on Linux and macOS, plus 8,372 denied MCP pairs per host. Persistent sessions and other entry points need separate review.",
-            "W05": "rc.7 passed 187 manual and CLI examples on four hosts and two Linux offline replays. GPU and archived workflows remain open.",
-            "X03": "Two hosts per platform reproduced the rc.7 CPU executables. Full platform, reference, performance and accessibility replay remains open."
+            "U02": "rc.8 adds typed shape checks and bounded streaming. Four hosts rejected overlong arguments for all 99 commands. Work derived from files, recursion and deterministic failures still need per-algorithm coverage.",
+            "U03": "rc.8 isolated live JSON sessions and MCP on Linux and macOS. Each host denied 8,372 streaming tool pairs. Direct, embedded and browser paths still need a complete permissions and redaction review.",
+            "W05": "rc.8 ran 177 published commands across 52 guides and tested Metal separately. 95 historical drivers passed on pinned releases. Remaining tutorials and migration paths need clean replay.",
+            "X03": "Two Linux and two Mac hosts reproduced the rc.8 CPU binaries. Both Linux installs ran disconnected. Full parity, accessibility and regression replay remains open."
         }
         for row in rows:
             if row["id"] in updates:
                 row["note"] += " " + updates[row["id"]]
-                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{native_replay.ID}/README.md"
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{native_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{stream_replay.ID}/README.md"
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()

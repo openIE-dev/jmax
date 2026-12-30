@@ -1,0 +1,87 @@
+jmax-0.1.33-x86_64-unknown-linux-gnu.tar.gz: OK
+jmax-0.1.34-rc.8-x86_64-unknown-linux-gnu.tar: OK
+jmax-study-kit-0.1.34-rc.5-linux-x86_64.tar: OK
+{
+  "target": "x86_64-unknown-linux-gnu",
+  "steps": [
+    {
+      "version": "jmax 0.1.33",
+      "sha256": "ada240ef90d914d466034fdb2f30aa14dbb2f95dcc9ae4b454170566dcd709b6"
+    },
+    {
+      "version": "jmax 0.1.34-rc.8",
+      "sha256": "d987007b66cc6c4096b2f90e3941c4c1f68d5eb2867a35b01be49c6f127dd77f",
+      "joules": 6.647500000000001
+    },
+    {
+      "version": "jmax 0.1.33",
+      "sha256": "ada240ef90d914d466034fdb2f30aa14dbb2f95dcc9ae4b454170566dcd709b6"
+    },
+    {
+      "version": "jmax 0.1.34-rc.8",
+      "sha256": "d987007b66cc6c4096b2f90e3941c4c1f68d5eb2867a35b01be49c6f127dd77f",
+      "joules": 6.647500000000001
+    }
+  ],
+  "rejected": 5
+}
+141 commands 141 passed
+PASS reference guide matches host output
+PASS matrix/verify.py
+PASS arrays/verify_031.py
+PASS arrays/verify_writes_031.py
+PASS stations/verify_stations_031.py
+PASS datasets_031/verify_datasets.py
+PASS domains_031/verify_domains.py
+PASS exchange_031/verify_exchange.py
+PASS inference_031/verify_inference.py
+PASS models_031/verify_models.py
+PASS neural_031/verify_network.py
+PASS precision_031/verify_precision.py
+PASS seasonal_031/verify_seasonal.py
+PASS streaming_031/verify_query.py
+PASS integrals/verify_integrals.py
+PASS migration across five dialects
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.004s
+
+OK
+PASS Touchstone import and three tolerance settings
+PASS control loop at 241 time points
+PASS both study controls. No participants.
+PASS MCP permissions, input limits and recovery
+PASS filtered history with valid entries on either side
+PASS four solver preflights and fresh evaluation
+PASS 460 synthetic markers withheld and 92 session recovery checks
+{
+  "default_denied": 6,
+  "export_json": true,
+  "native": "d987007b66cc6c4096b2f90e3941c4c1f68d5eb2867a35b01be49c6f127dd77f",
+  "private_markers": 3,
+  "recovery": true,
+  "scoped_denied": 5,
+  "startup_denied": 3,
+  "tools": [
+    "export",
+    "stats"
+  ]
+}
+{
+  "accepted_bytes": 1048576,
+  "executable": "d987007b66cc6c4096b2f90e3941c4c1f68d5eb2867a35b01be49c6f127dd77f",
+  "final_ping": true,
+  "oversize_error": -32001,
+  "polynomial_result": 117,
+  "records": 10,
+  "rejected_constant": true,
+  "replies": 7,
+  "tools": 92,
+  "utf8_error": -32700
+}
+8 session and file boundary cases passed
+{"executable": "d987007b66cc6c4096b2f90e3941c4c1f68d5eb2867a35b01be49c6f127dd77f", "platform": "x86_64", "columns": 65536, "rank": 1, "sigma": 256.0, "rejections": 4, "address_space_mib": 512}
+jmax_viz_web.js: OK
+jmax_viz_web_bg.wasm: OK
+PASS additional 40 command fixtures
+PASS disconnected CPU replay

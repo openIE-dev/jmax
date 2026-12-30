@@ -10,9 +10,9 @@ The [signed recovery download](https://github.com/openIE-dev/jmax/releases/tag/r
 
 From the extracted folder, run `python3 -B activate.py status` to check the selected binary or `python3 -B activate.py rollback` to restore 0.1.33 without a network connection. This changes only the preview slot. [Compare the tested platforms and interfaces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md).
 
-## Native preview 0.1.34-rc.7
+## Native preview 0.1.34-rc.8
 
-[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.7) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc7)
+[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.8) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc8)
 
 Use this preview to run notebooks locally on **Apple silicon macOS** or **Linux x86-64 with glibc 2.39 or newer**. These CPU builds reject missing cells, invalid numbers and out-of-range sparse indices. The shared numerical readers accept regular files of up to 32 MiB with at most one million values or sparse triples. GPU execution requires a separate build. The macOS build is ad hoc signed and has no notarization. If your Mac declines to open it, keep your security settings and use [Studio](https://charlot-lang.dev/studio/). For other platforms use the stable packages below.
 
@@ -22,7 +22,7 @@ Run each command only if the previous one succeeded. The two calculated hashes m
 
 ```sh
 ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s SHA256SUMS.sig < SHA256SUMS
-for file in install.py jmax-0.1.34-rc.7-*.tar; do
+for file in install.py jmax-0.1.34-rc.8-*.tar; do
   grep -Fx "$(shasum -a 256 "$file")" SHA256SUMS || exit 1
 done
 ```
@@ -30,7 +30,7 @@ done
 If signature verification and both checksum checks succeed, install in a separate preview directory. Your PATH and existing installation stay unchanged.
 
 ```sh
-python3 install.py install jmax-0.1.34-rc.7-*.tar
+python3 install.py install jmax-0.1.34-rc.8-*.tar
 ~/.local/share/jmax-preview/jmax --version
 ```
 
@@ -42,7 +42,7 @@ python3 install.py rollback jmax-0.1.33-*.tar.gz
 
 ### Run a calculation in a private workspace
 
-Use the native preview for a finite job with no network access. First try a calculation with no files. Then give the program one small example file.
+Use the native preview to calculate offline with access to only the files you select. First try a calculation with no files. Then give the program one small example file.
 
 ```sh
 engine="$HOME/.local/share/jmax-preview/jmax"
@@ -55,8 +55,32 @@ Expect `I64(42)` followed by `375`. Run the example in a new folder. The file st
 
 - On Linux x86-64, isolation needs Bubblewrap at `/usr/bin/bwrap`, working user namespaces and the Ubuntu library layout. On Apple silicon, it needs `/usr/bin/sandbox-exec`. If the sandbox cannot start, the job stops.
 - Repeat `--input` for up to 16 regular files in the current directory, including any required schema files. Each can contain up to 1,500,000 bytes and the group can total 8 MiB. Links are refused. Keep credentials out of files and commands.
-- A finite REPL, session or MCP batch waits for the end of standard input. MCP also needs explicit tool and file grants. For proof commands only, `--lean-root DIR` grants access to a trusted Lean installation.
-- After launch the job has 45 seconds and 8 MiB of combined output. Direct native runs retain your normal access to files and networks. They have a 1 GiB Rust allocation budget, up to four Rayon workers, 300 CPU seconds, 256 open descriptors and a 128 MiB per-file limit. The operating system can stop a process at a hard limit. The allocation budget excludes memory managed outside the Rust allocator.
+- Batch mode reads REPL, session or MCP input through the end of standard input. MCP also needs explicit tool and file grants. For proof commands only, `--lean-root DIR` grants access to a trusted Lean installation.
+- After launch a batch job has 45 seconds and 8 MiB of combined output. Direct native runs retain your normal access to files and networks. They have a 1 GiB Rust allocation budget, up to four Rayon workers, 300 CPU seconds, 256 open descriptors and a 128 MiB per-file limit. The operating system can stop a process at a hard limit. The allocation budget excludes memory managed outside the Rust allocator.
+
+### Keep an isolated session open
+
+For a calculation with several steps, start one session and enter these three lines in order. The second answer uses the value from the first line. The third clears the workspace.
+
+```sh
+~/.local/share/jmax-preview/jmax --isolate --stream -- session --json
+```
+
+```json
+{"op":"append","source":"let marker = 41"}
+{"op":"append","source":"marker + 1"}
+{"op":"reset"}
+```
+
+You should see a result of 42 before you reset. Press Control-D to finish. Each session starts with an empty workspace. If you want to keep your code, save it separately before leaving.
+
+For an MCP client that only needs statistics on a selected local file, use the following argument order. Start in the folder containing the file. The first grant copies it to the workspace and the second allows the tool to read that copy.
+
+```sh
+~/.local/share/jmax-preview/jmax --isolate --stream --input sensor.csv -- mcp --allow-tool stats --read sensor.csv
+```
+
+Streaming accepts JSON sessions and MCP. It returns replies as you work. Each connection lasts up to 15 minutes and accepts up to 4,096 input lines. Allow up to 1,500,000 bytes per line including the newline, 8 MiB of input and 8 MiB of output in total. A limit violation or a sensitive marker detected by the broker ends the connection. The filter recognizes common patterns and can miss sensitive data. Use only the information you mean to share. Child diagnostics stay private.
 
 ## Stable 0.1.33
 
