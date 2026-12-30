@@ -1,0 +1,172 @@
+{
+  "examples": {
+    "run examples/matrix/grid.jm": "converged",
+    "run examples/hello/hello.jm": 5.0,
+    "run examples/linear-algebra/solve.jm": [
+      11.0,
+      0.09090909090909091,
+      0.6363636363636364,
+      0.0
+    ],
+    "notebook examples/signal-processing/filters.jmnb --fresh --json": [
+      [
+        8.5,
+        8.5,
+        8.5,
+        8.5,
+        8.499999999999998,
+        8.49999999999999,
+        8.500000000000059,
+        8.500000000000096,
+        8.49999999998718
+      ],
+      [
+        0.0,
+        -0.3731994625461382,
+        -0.799203687695592,
+        -1.283952257725418,
+        -1.746169714260151,
+        -2.1077821082926493,
+        -2.369750494538252,
+        -2.5633297765558107,
+        -2.7142249601736035
+      ],
+      0.6075161540069224,
+      [
+        0.004861521897081814,
+        0.7810562534405017,
+        0.4389352271694503,
+        -0.5163394744944968,
+        0.9231341826828637,
+        0.31781712049124333,
+        -0.613915931802291,
+        1.2499052061045959,
+        -0.04187443069302426,
+        -0.48186409455224244,
+        0.16773879060938518
+      ]
+    ],
+    "notebook examples/modem/modem.jmnb --fresh --json": [
+      [
+        2,
+        11.0,
+        0.0,
+        0.0,
+        0.26834024997261685
+      ],
+      [
+        5,
+        6.0,
+        0.0,
+        0.0,
+        0.5455877974749855
+      ],
+      [
+        7,
+        3.0,
+        0.020833333333333332,
+        0.0,
+        0.6244953734624769
+      ],
+      [
+        0,
+        -1.0,
+        0.09375,
+        0.020833333333333332,
+        1.698157956977785
+      ]
+    ],
+    "run examples/statistics/stats.jm": [
+      0.0500000000000016,
+      1.9899999999999998,
+      0.9973053289009771
+    ],
+    "run examples/plotting/plot.jm": {
+      "points": 9,
+      "title": "signal"
+    }
+  },
+  "numerical": {
+    "quad '1/sqrt(x)' --from 0 --to 1 --tol 1e-10 --json": {
+      "estimated_error": 7.416989289607853e-11,
+      "method": "gk",
+      "ok": true,
+      "segments": 1,
+      "value": 1.999999999957453
+    },
+    "quad 'sign(x-0.3)' --breaks 0.3 --json": {
+      "estimated_error": 3.4416913763379853e-15,
+      "method": "gk",
+      "ok": true,
+      "segments": 2,
+      "value": 0.39999999999999875
+    },
+    "quad 'abs(x-0.2)+abs(x-0.8)' --breaks 0.2,0.8 --json": {
+      "estimated_error": 2.4702462297909733e-15,
+      "method": "gk",
+      "ok": true,
+      "segments": 3,
+      "value": 0.6799999999999979
+    },
+    "root 'cos(x)-x' --bracket 0 1 --json": {
+      "method": "bisection",
+      "ok": true,
+      "residual": 3.3306690738754696e-16,
+      "root": 0.7390851332151605,
+      "variable": "x"
+    },
+    "root 'x*x-2' 1 --json": {
+      "method": "newton",
+      "ok": true,
+      "residual": 4.440892098500626e-16,
+      "root": 1.4142135623730951,
+      "variable": "x"
+    },
+    "root '1/(x-0.31)' --bracket 0 1 --json": {
+      "error": "nonfinite value at x=0.31",
+      "ok": false
+    },
+    "interp samples.csv --method pchip --at 0.5 --json": {
+      "at": 0.5,
+      "clamped": false,
+      "domain": [
+        0.0,
+        2.0
+      ],
+      "method": "pchip",
+      "ok": true,
+      "samples": 3,
+      "value": 0.75
+    },
+    "interp samples.csv --at 2.01 --json": {
+      "at": 2.01,
+      "clamped": true,
+      "domain": [
+        0.0,
+        2.0
+      ],
+      "method": "spline",
+      "ok": true,
+      "samples": 3,
+      "value": 0.0
+    },
+    "interp samples.csv --at 2.01 --outside error --json": {
+      "error": "query outside [0, 2]",
+      "ok": false
+    },
+    "scalar 'gamma(x)' --at -0.5 --json": {
+      "at": -0.5,
+      "ok": true,
+      "value": -3.544907701811031
+    },
+    "scalar 'erfc(3)' --json": {
+      "at": null,
+      "ok": true,
+      "value": 2.2090496998585438e-05
+    },
+    "scalar 'lgamma(-3)' --json": {
+      "error": "nonfinite value at =0",
+      "ok": false
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "jmax.notebook.v1",
+  "cells": [
+    {
+      "type": "md",
+      "source": "# Can a radio stay within 36 joules?\nSynthetic envelope. The transmitter is on for 28.5 to 28.9 seconds. Power is constant over the window. Excludes retries and conversion losses."
+    },
+    {
+      "type": "code",
+      "source": "#@input V 4.8 5.2 Bench supply tolerance S1\nlet supply = 5.0\nsupply"
+    },
+    {
+      "type": "code",
+      "source": "#@input A 0.18 0.22 Radio current envelope R1\nlet radio = 0.2\nradio"
+    },
+    {
+      "type": "code",
+      "source": "#@bound W 0.86 1.15\nlet power = supply * radio\npower"
+    },
+    {
+      "type": "code",
+      "source": "#@input W 0.05 0.1 Auxiliary load L1\nlet standby = 0.075\nstandby"
+    },
+    {
+      "type": "code",
+      "source": "#@derive W\nlet draw = power + standby\ndraw"
+    },
+    {
+      "type": "code",
+      "source": "#@input s 28.5 28.9 Shorter transmission window T2\nlet duration = 28.7\nduration"
+    },
+    {
+      "type": "code",
+      "source": "#@bound J 26.0 36.0\nlet energy = draw * duration\nenergy"
+    },
+    {
+      "type": "code",
+      "source": "#@input J 36.0 39.0 Energy budget B1\nlet budget = 37.5\nbudget"
+    },
+    {
+      "type": "code",
+      "source": "#@bound J 0.0 13.0\nlet reserve = budget - energy\nreserve"
+    }
+  ]
+}

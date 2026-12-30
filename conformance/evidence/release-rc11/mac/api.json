@@ -1,0 +1,93 @@
+{
+  "commands": {
+    "added": [],
+    "after": 99,
+    "before": 99,
+    "changed": {
+      "energy": [
+        {
+          "flags": [
+            "--help",
+            "--max-n",
+            "--measure-energy"
+          ],
+          "usage": "jmax energy [OPTIONS]"
+        },
+        {
+          "flags": [
+            "--device-seconds",
+            "--help",
+            "--max-n",
+            "--measure-energy"
+          ],
+          "usage": "jmax energy [OPTIONS]"
+        }
+      ],
+      "mcp": [
+        {
+          "flags": [
+            "--help",
+            "--measure-energy"
+          ],
+          "usage": "jmax mcp [OPTIONS]"
+        },
+        {
+          "flags": [
+            "--allow-tool",
+            "--help",
+            "--lean-dir",
+            "--measure-energy",
+            "--read",
+            "--save"
+          ],
+          "usage": "jmax mcp [OPTIONS]"
+        }
+      ]
+    },
+    "removed": []
+  },
+  "schemas": {
+    "added": [],
+    "after": 92,
+    "before": 92,
+    "changed": {
+      "energy": [
+        {
+          "properties": {
+            "max_n": {
+              "description": "Largest grid resolution to run (cells per side)",
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "device_seconds": {
+              "description": "Sample whole-Mac input power for 2 to 30 seconds instead of solving",
+              "type": "string"
+            },
+            "max_n": {
+              "description": "Largest grid resolution to run (cells per side)",
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      ]
+    },
+    "removed": []
+  },
+  "versions": {
+    "0.1.33": {
+      "binary": "592e46f0a17dc949582e31745781bbd6789ac7c7c63ab05dd4189424acb3dd01",
+      "inventory": "8b078f60b067c3c5c67a2c329455c1bb8ce2b6179906b234b8f69f913e491aa8"
+    },
+    "0.1.34-rc.11": {
+      "binary": "23adf95db830d6f5918210052c96592b2890639ee878375868cb6ca55ec192c2",
+      "inventory": "601c40ae1c5bf528e73bbca2c288e51d84a9365d2459b1984e13d3d0484a3f6f"
+    }
+  }
+}

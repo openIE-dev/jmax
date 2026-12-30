@@ -1,0 +1,13 @@
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+binary: rustc
+commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a
+commit-date: 2026-11-09
+host: aarch64-apple-darwin
+release: 1.100.0
+LLVM version: 23.1.5
+23adf95db830d6f5918210052c96592b2890639ee878375868cb6ca55ec192c2
+jmax 0.1.34-rc.11
+I64(42)
+{"joules":615.2929079079465,"mean_watts":149.6217333826508,"method":"trapezoidal integration","samples":17,"scope":"whole-device","seconds":4.112323083,"source":"apple-smc-pstr"}
+    macos-process counters available. Each row identifies its energy source.
+      16         4096        27136      20     3.3 MFLOP        198.4 µJ        60.0  (est.)

@@ -1602,6 +1602,8 @@ def render(base=BASE):
                     "X02":"A second Linux host passed 69 high-precision boundary comparisons and 45 expected rejections."
                 }[row["id"]]
         partial.append((delivery_replay.ID,[r.copy() for r in rows],1))
+        import typed_replay
+        date = max(date, typed_replay.check(base, load, digest))
         import job_replay
         date = max(date, job_replay.check(base, load, digest))
         import meter_replay
@@ -1619,15 +1621,15 @@ def render(base=BASE):
             "X03": "rc.9 passed all 2,855 Linux workspace tests. One Apple energy counter test failed. Full independent parity, performance, accessibility and regression replay remains open."
         }
         updates.update({
-            "U02": "rc.10 shares native work across threads and MCP children. All 100 isolated jobs rejected separate work, depth and output violations. Direct, embedded, accelerated and browser limits still need full coverage.",
-            "U03": "rc.10 checked direct argument filtering on 99 commands, private input recovery and the 92-tool grant matrix. Direct OS access, data paths and the browser require further review.",
-            "W05": "rc.10 replayed the introduction, 30 text examples and the mixed CPU and Metal guide. Clean replay of every tutorial and migration remains open.",
-            "X03": "Two Apple hosts reproduced the CPU binary and measured process energy. Both failed the device-wide CPU counter test. Linux notebook startup and the independent platform matrix remain open."
+            "U02": "rc.11 adds live Rust heap limits. All 100 isolated cases refused separate work, depth, heap and output overruns on Linux and macOS. Implicit work, foreign code, embedded, browser and GPU paths still need coverage.",
+            "U03": "rc.11 refused 297 sensitive marker cases and 8,372 ungranted tool pairs per platform. The broker remains opt-in. Direct execution, embedded callers and browser data flows need further review.",
+            "W05": "rc.11 replayed 141 manual cases, 46 guide cases and 177 commands on both platforms. Another 31 historical guides ran with pinned versions. Of 438 catalog entries, 189 still need classification or replay.",
+            "X03": "Two Linux hosts reproduced rc.11. Linux passed 2,857 workspace tests. Mac passed 2,869 with one raw CPU counter failure. Whole-device sampling worked independently. The full platform matrix and earlier startup baseline remain open."
         })
         for row in rows:
             if row["id"] in updates:
                 row["note"] += " " + updates[row["id"]]
-                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{native_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{stream_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{meter_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{job_replay.ID}/README.md"
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{native_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{stream_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{meter_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{job_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{typed_replay.ID}/README.md"
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()

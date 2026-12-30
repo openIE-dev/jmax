@@ -1,0 +1,2 @@
+jmax 0.1.34-rc.11 / Julia 1.13.5
+PASS 60 inverses and 60 solves, maximum relative error or normalized residual 1.776e-15

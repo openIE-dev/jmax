@@ -1,0 +1,15 @@
+{"joules":550.3099245769481,"mean_watts":133.78396978888821,"method":"trapezoidal integration","samples":17,"scope":"whole-device","seconds":4.113422,"source":"apple-smc-pstr"}
+  ▸ sparse-Poisson energy receipts — 3-D Laplacian, ILU(0)-preconditioned CG
+    macos-process counters available. Each row identifies its energy source.
+       n     unknowns          nnz   iters         FLOPs          energy     pJ/FLOP
+      16         4096        27136      20     3.3 MFLOP         51.7 mJ     15630.4  (measured)
+{"joules":580.4935734099043,"mean_watts":141.55301347781358,"method":"trapezoidal integration","samples":17,"scope":"whole-device","seconds":4.100891667,"source":"apple-smc-pstr"}
+  ▸ sparse-Poisson energy receipts — 3-D Laplacian, ILU(0)-preconditioned CG
+    macos-process counters available. Each row identifies its energy source.
+       n     unknowns          nnz   iters         FLOPs          energy     pJ/FLOP
+      16         4096        27136      20     3.3 MFLOP        198.4 µJ        60.0  (est.)
+{"joules":567.8638985676471,"mean_watts":137.4893347907501,"method":"trapezoidal integration","samples":17,"scope":"whole-device","seconds":4.130239625,"source":"apple-smc-pstr"}
+  ▸ sparse-Poisson energy receipts — 3-D Laplacian, ILU(0)-preconditioned CG
+    macos-process counters available. Each row identifies its energy source.
+       n     unknowns          nnz   iters         FLOPs          energy     pJ/FLOP
+      16         4096        27136      20     3.3 MFLOP        198.4 µJ        60.0  (est.)
