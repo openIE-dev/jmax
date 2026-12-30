@@ -1,0 +1,14 @@
+{
+  "binary": "6316ee0dc71754c63d32ab1feeb04ce571d1e951c277268f52e822161bc580bc",
+  "denied": {
+    "argument bytes": 99,
+    "argument count": 99,
+    "payload": 99,
+    "file bytes": 99,
+    "selected credential": 99,
+    "credential argument": 99,
+    "link": 99,
+    "duplicate": 99
+  },
+  "help_after_rejection": 99
+}

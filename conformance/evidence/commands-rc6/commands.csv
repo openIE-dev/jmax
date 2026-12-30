@@ -1,0 +1,100 @@
+command,linux,linux2,mac
+advect,manual or CLI guide,manual or CLI guide,manual or CLI guide
+animate,fixture,fixture,fixture
+anova,fixture,fixture,fixture
+bench,manual or CLI guide,manual or CLI guide,manual or CLI guide
+biquad,fixture,fixture,fixture
+bvp,manual or CLI guide,manual or CLI guide,manual or CLI guide
+chart,fixture,fixture,fixture
+cheb,manual or CLI guide,manual or CLI guide,manual or CLI guide
+convert,manual or CLI guide,manual or CLI guide,manual or CLI guide
+dataset,manual or CLI guide,manual or CLI guide,manual or CLI guide
+det,fixture,fixture,fixture
+df,manual or CLI guide,manual or CLI guide,manual or CLI guide
+dsolve,manual or CLI guide,manual or CLI guide,manual or CLI guide
+eig,fixture,fixture,fixture
+eigs,manual or CLI guide,manual or CLI guide,manual or CLI guide
+eigvals,manual or CLI guide,manual or CLI guide,manual or CLI guide
+einsum,manual or CLI guide,manual or CLI guide,manual or CLI guide
+emit,fixture,fixture,fixture
+energy,manual or CLI guide,manual or CLI guide,manual or CLI guide
+eval,manual or CLI guide,manual or CLI guide,manual or CLI guide
+expm,manual or CLI guide,manual or CLI guide,manual or CLI guide
+export,fixture,fixture,fixture
+fft,fixture,fixture,fixture
+fit,manual or CLI guide,manual or CLI guide,manual or CLI guide
+fmt,manual or CLI guide,manual or CLI guide,manual or CLI guide
+fno,manual or CLI guide,manual or CLI guide,manual or CLI guide
+forecast,manual or CLI guide,manual or CLI guide,manual or CLI guide
+friedman,fixture,fixture,fixture
+fsolve,manual or CLI guide,manual or CLI guide,manual or CLI guide
+geneig,manual or CLI guide,manual or CLI guide,manual or CLI guide
+glm,fixture,fixture,fixture
+grad,manual or CLI guide,manual or CLI guide,manual or CLI guide
+heat,manual or CLI guide,manual or CLI guide,manual or CLI guide
+heat3d,fixture,fixture,fixture
+hessian,fixture,fixture,fixture
+infer,manual or CLI guide,manual or CLI guide,manual or CLI guide
+ingest,fixture,fixture,fixture
+interp,manual or CLI guide,manual or CLI guide,manual or CLI guide
+inverse,fixture,fixture,fixture
+inverse-design,manual or CLI guide,manual or CLI guide,manual or CLI guide
+kalman,manual or CLI guide,manual or CLI guide,manual or CLI guide
+lbm,manual or CLI guide,manual or CLI guide,manual or CLI guide
+learn,fixture,fixture,fixture
+levene,fixture,fixture,fixture
+linalg,fixture,fixture,fixture
+linsolve,fixture,fixture,fixture
+lm,fixture,fixture,fixture
+logm,manual or CLI guide,manual or CLI guide,manual or CLI guide
+lowrank,manual or CLI guide,manual or CLI guide,manual or CLI guide
+lp,fixture,fixture,fixture
+lsq,manual or CLI guide,manual or CLI guide,manual or CLI guide
+lusolve,manual or CLI guide,manual or CLI guide,manual or CLI guide
+mcp,manual or CLI guide,manual or CLI guide,manual or CLI guide
+minimize,manual or CLI guide,manual or CLI guide,manual or CLI guide
+modal,manual or CLI guide,manual or CLI guide,manual or CLI guide
+modal3d,fixture,fixture,fixture
+network,manual or CLI guide,manual or CLI guide,manual or CLI guide
+nmf,manual or CLI guide,manual or CLI guide,manual or CLI guide
+notebook,manual or CLI guide,manual or CLI guide,manual or CLI guide
+ode,manual or CLI guide,manual or CLI guide,manual or CLI guide
+pinv,fixture,fixture,fixture
+plot,manual or CLI guide,manual or CLI guide,manual or CLI guide
+project,fixture,fixture,fixture
+qp,fixture,fixture,fixture
+quad,manual or CLI guide,manual or CLI guide,manual or CLI guide
+quad2,manual or CLI guide,manual or CLI guide,manual or CLI guide
+quad3,manual or CLI guide,manual or CLI guide,manual or CLI guide
+query,manual or CLI guide,manual or CLI guide,manual or CLI guide
+rank,fixture,fixture,fixture
+reason,manual or CLI guide,manual or CLI guide,manual or CLI guide
+replay-integral,manual or CLI guide,manual or CLI guide,manual or CLI guide
+root,manual or CLI guide,manual or CLI guide,manual or CLI guide
+rrqr,manual or CLI guide,manual or CLI guide,manual or CLI guide
+run,manual or CLI guide,manual or CLI guide,manual or CLI guide
+sample,fixture,fixture,fixture
+scalar,fixture,fixture,fixture
+sde,manual or CLI guide,manual or CLI guide,manual or CLI guide
+session,fixture,fixture,fixture
+solve-system,manual or CLI guide,manual or CLI guide,manual or CLI guide
+spectrogram,manual or CLI guide,manual or CLI guide,manual or CLI guide
+splom,fixture,fixture,fixture
+sqrtm,manual or CLI guide,manual or CLI guide,manual or CLI guide
+stats,fixture,fixture,fixture
+stokes,manual or CLI guide,manual or CLI guide,manual or CLI guide
+stokes3d,fixture,fixture,fixture
+stress,manual or CLI guide,manual or CLI guide,manual or CLI guide
+stress3d,fixture,fixture,fixture
+svd,fixture,fixture,fixture
+thermo,fixture,fixture,fixture
+topopt,manual or CLI guide,manual or CLI guide,manual or CLI guide
+topopt3d,fixture,fixture,fixture
+touchstone,manual or CLI guide,manual or CLI guide,manual or CLI guide
+transcode,manual or CLI guide,manual or CLI guide,manual or CLI guide
+transient,fixture,fixture,fixture
+ttest,fixture,fixture,fixture
+unsteady,fixture,fixture,fixture
+verify,manual or CLI guide,manual or CLI guide,manual or CLI guide
+wavelet,manual or CLI guide,manual or CLI guide,manual or CLI guide
+wilcoxon,fixture,fixture,fixture

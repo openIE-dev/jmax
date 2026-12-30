@@ -1,0 +1,2 @@
+brushed 34 rows (linked across 2 projections)
+PASS two linked projections, brush and reset in headless Chromium with software WebGPU

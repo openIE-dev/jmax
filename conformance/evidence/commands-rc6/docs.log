@@ -1,0 +1,8 @@
+PASS install.html 390
+PASS reference/completion.html 390
+PASS qualification.html 390
+PASS install.html 1280
+PASS reference/completion.html 1280
+PASS qualification.html 1280
+PASS 390 88.3% 24 workstreams, 120 criteria, filter invariants, direct links, evidence, no page overflow
+PASS 1280 88.3% 24 workstreams, 120 criteria, filter invariants, direct links, evidence, no page overflow
