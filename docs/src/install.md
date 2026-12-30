@@ -10,9 +10,9 @@ The [signed recovery download](https://github.com/openIE-dev/jmax/releases/tag/r
 
 From the extracted folder, run `python3 -B activate.py status` to check the selected binary or `python3 -B activate.py rollback` to restore 0.1.33 without a network connection. This changes only the preview slot. [Compare the tested platforms and interfaces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md).
 
-## Native preview 0.1.34-rc.6
+## Native preview 0.1.34-rc.7
 
-[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.6) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc6)
+[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.7) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc7)
 
 Use this preview to run notebooks locally on **Apple silicon macOS** or **Linux x86-64 with glibc 2.39 or newer**. These CPU builds reject missing cells, invalid numbers and out-of-range sparse indices. The shared numerical readers accept regular files of up to 32 MiB with at most one million values or sparse triples. GPU execution requires a separate build. The macOS build is ad hoc signed and has no notarization. If your Mac declines to open it, keep your security settings and use [Studio](https://charlot-lang.dev/studio/). For other platforms use the stable packages below.
 
@@ -22,7 +22,7 @@ Run each command only if the previous one succeeded. The two calculated hashes m
 
 ```sh
 ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s SHA256SUMS.sig < SHA256SUMS
-for file in install.py jmax-0.1.34-rc.6-*.tar; do
+for file in install.py jmax-0.1.34-rc.7-*.tar; do
   grep -Fx "$(shasum -a 256 "$file")" SHA256SUMS || exit 1
 done
 ```
@@ -30,7 +30,7 @@ done
 If signature verification and both checksum checks succeed, install in a separate preview directory. Your PATH and existing installation stay unchanged.
 
 ```sh
-python3 install.py install jmax-0.1.34-rc.6-*.tar
+python3 install.py install jmax-0.1.34-rc.7-*.tar
 ~/.local/share/jmax-preview/jmax --version
 ```
 
@@ -40,16 +40,23 @@ For offline rollback, save the matching [0.1.33 tar.gz](https://github.com/openI
 python3 install.py rollback jmax-0.1.33-*.tar.gz
 ```
 
-### Run a single job offline on Linux
+### Run a calculation in a private workspace
 
-Download the optional `offline.py` from the same preview. Verify its digest against the signed list before use. This launcher needs Python 3.11+, Bubblewrap at `/usr/bin/bwrap`, the Ubuntu x86-64 library layout and permission to use unprivileged namespaces. It stops if isolation is unavailable.
+Use the native preview for a finite job with no network access. First try a calculation with no files. Then give the program one small example file.
 
 ```sh
-grep -Fx "$(shasum -a 256 offline.py)" SHA256SUMS || exit 1
-python3 offline.py --engine "$HOME/.local/share/jmax-preview/jmax" eval '6*7'
+engine="$HOME/.local/share/jmax-preview/jmax"
+"$engine" --isolate -- eval '6*7'
+printf '252+123\n' > example.jm
+"$engine" --isolate --input example.jm -- run example.jm
 ```
 
-Expect `I64(42)`. Add `--input samples.csv` before the command to make a regular file in the current directory available read-only. A tool called through MCP also needs its own grant. File exports in the temporary directory disappear at exit. Save the process output locally to retain results. Avoid credentials in all files and commands. The wrapper is optional and applies only to jobs started through it.
+Expect `I64(42)` followed by `375`. Run the example in a new folder. The file stays on your computer. JMax works on a temporary copy and removes working files when the job ends. Save standard output if you need to keep results.
+
+- On Linux x86-64, isolation needs Bubblewrap at `/usr/bin/bwrap`, working user namespaces and the Ubuntu library layout. On Apple silicon, it needs `/usr/bin/sandbox-exec`. If the sandbox cannot start, the job stops.
+- Repeat `--input` for up to 16 regular files in the current directory, including any required schema files. Each can contain up to 1,500,000 bytes and the group can total 8 MiB. Links are refused. Keep credentials out of files and commands.
+- A finite REPL, session or MCP batch waits for the end of standard input. MCP also needs explicit tool and file grants. For proof commands only, `--lean-root DIR` grants access to a trusted Lean installation.
+- After launch the job has 45 seconds and 8 MiB of combined output. Direct native runs retain your normal access to files and networks. They have a 1 GiB Rust allocation budget, up to four Rayon workers, 300 CPU seconds, 256 open descriptors and a 128 MiB per-file limit. The operating system can stop a process at a hard limit. The allocation budget excludes memory managed outside the Rust allocator.
 
 ## Stable 0.1.33
 

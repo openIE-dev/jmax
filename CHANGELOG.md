@@ -2,6 +2,12 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.34-rc.7 · 2026-12-30
+
+- Added native offline jobs on Apple silicon and Linux x86-64. Select files by name, grant proof tools separately and collect results from standard output.
+- Bound the Rust heap, CPU time, file growth and open descriptors. Limited the Rayon pool to four workers after a many-core simulation hit its CPU budget.
+- Added direct and isolated checks for 99 commands and the REPL. [Read the coverage and limits](conformance/evidence/release-rc7/).
+
 ## 0.1.34-rc.6 · 2026-12-30
 
 - Added solver work estimates, bounded REPL history, additional credential filters and Unix resource limits on MCP child processes.

@@ -1602,18 +1602,20 @@ def render(base=BASE):
                     "X02":"A second Linux host passed 69 high-precision boundary comparisons and 45 expected rejections."
                 }[row["id"]]
         partial.append((delivery_replay.ID,[r.copy() for r in rows],1))
+        import native_replay
+        date = max(date, native_replay.check(base, load, digest))
         import release_replay
         date = max(date, release_replay.check(base, load, digest))
         updates = {
-            "U02": "rc.6 adds solver preflights, Unix tool limits and bounded browser concurrency. Per-command allocation and recursion coverage remains open.",
-            "U03": "rc.6 checked 8,372 denied tool pairs per host and the Linux offline launcher on two hosts. Other execution paths still need confinement review.",
-            "W05": "rc.6 passed 187 guide commands on three hosts, including disconnected replay on Linux. Archived and GPU workflows remain open.",
-            "X03": "Two Linux hosts reproduced the rc.6 executable. The Mac repeated on one host. Full platform and reference replay remains open."
+            "U02": "rc.7 limits the Rust heap and CPU pool. Four hosts checked 99 names against nine input refusals each. Per-algorithm recursion, work and deterministic errors remain open.",
+            "U03": "rc.7 isolated all 99 command names and the REPL on Linux and macOS, plus 8,372 denied MCP pairs per host. Persistent sessions and other entry points need separate review.",
+            "W05": "rc.7 passed 187 manual and CLI examples on four hosts and two Linux offline replays. GPU and archived workflows remain open.",
+            "X03": "Two hosts per platform reproduced the rc.7 CPU executables. Full platform, reference, performance and accessibility replay remains open."
         }
         for row in rows:
             if row["id"] in updates:
                 row["note"] += " " + updates[row["id"]]
-                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md"
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{native_replay.ID}/README.md"
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
