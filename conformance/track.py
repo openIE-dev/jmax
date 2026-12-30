@@ -1602,6 +1602,18 @@ def render(base=BASE):
                     "X02":"A second Linux host passed 69 high-precision boundary comparisons and 45 expected rejections."
                 }[row["id"]]
         partial.append((delivery_replay.ID,[r.copy() for r in rows],1))
+        import release_replay
+        date = max(date, release_replay.check(base, load, digest))
+        updates = {
+            "U02": "rc.6 adds solver preflights, Unix tool limits and bounded browser concurrency. Per-command allocation and recursion coverage remains open.",
+            "U03": "rc.6 checked 8,372 denied tool pairs per host and the Linux offline launcher on two hosts. Other execution paths still need confinement review.",
+            "W05": "rc.6 passed 187 guide commands on three hosts, including disconnected replay on Linux. Archived and GPU workflows remain open.",
+            "X03": "Two Linux hosts reproduced the rc.6 executable. The Mac repeated on one host. Full platform and reference replay remains open."
+        }
+        for row in rows:
+            if row["id"] in updates:
+                row["note"] += " " + updates[row["id"]]
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md"
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()

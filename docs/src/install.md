@@ -10,9 +10,9 @@ The [signed recovery download](https://github.com/openIE-dev/jmax/releases/tag/r
 
 From the extracted folder, run `python3 -B activate.py status` to check the selected binary or `python3 -B activate.py rollback` to restore 0.1.33 without a network connection. This changes only the preview slot. [Compare the tested platforms and interfaces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md).
 
-## Native preview 0.1.34-rc.5
+## Native preview 0.1.34-rc.6
 
-[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.5) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/notebook-rc5)
+[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.6) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc6)
 
 Use this preview to run notebooks locally on **Apple silicon macOS** or **Linux x86-64 with glibc 2.39 or newer**. These CPU builds reject missing cells, invalid numbers and out-of-range sparse indices. The shared numerical readers accept regular files of up to 32 MiB with at most one million values or sparse triples. GPU execution requires a separate build. The macOS build is ad hoc signed and has no notarization. If your Mac declines to open it, keep your security settings and use [Studio](https://charlot-lang.dev/studio/). For other platforms use the stable packages below.
 
@@ -22,14 +22,15 @@ Run each command only if the previous one succeeded. The two calculated hashes m
 
 ```sh
 ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s SHA256SUMS.sig < SHA256SUMS
-shasum -a 256 install.py jmax-0.1.34-rc.5-*.tar
-cat SHA256SUMS
+for file in install.py jmax-0.1.34-rc.6-*.tar; do
+  grep -Fx "$(shasum -a 256 "$file")" SHA256SUMS || exit 1
+done
 ```
 
-After comparing the two hashes, install in a separate preview directory. Your PATH and existing installation stay unchanged.
+If signature verification and both checksum checks succeed, install in a separate preview directory. Your PATH and existing installation stay unchanged.
 
 ```sh
-python3 install.py install jmax-0.1.34-rc.5-*.tar
+python3 install.py install jmax-0.1.34-rc.6-*.tar
 ~/.local/share/jmax-preview/jmax --version
 ```
 
@@ -38,6 +39,17 @@ For offline rollback, save the matching [0.1.33 tar.gz](https://github.com/openI
 ```sh
 python3 install.py rollback jmax-0.1.33-*.tar.gz
 ```
+
+### Run a single job offline on Linux
+
+Download the optional `offline.py` from the same preview. Verify its digest against the signed list before use. This launcher needs Python 3.11+, Bubblewrap at `/usr/bin/bwrap`, the Ubuntu x86-64 library layout and permission to use unprivileged namespaces. It stops if isolation is unavailable.
+
+```sh
+grep -Fx "$(shasum -a 256 offline.py)" SHA256SUMS || exit 1
+python3 offline.py --engine "$HOME/.local/share/jmax-preview/jmax" eval '6*7'
+```
+
+Expect `I64(42)`. Add `--input samples.csv` before the command to make a regular file in the current directory available read-only. A tool called through MCP also needs its own grant. File exports in the temporary directory disappear at exit. Save the process output locally to retain results. Avoid credentials in all files and commands. The wrapper is optional and applies only to jobs started through it.
 
 ## Stable 0.1.33
 

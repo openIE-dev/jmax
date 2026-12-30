@@ -1,0 +1,22 @@
+{
+  "bindings": "c274035534ff63a1e546c9b5b136b1eed1868bc67539515e988b1c605a2de0ef",
+  "cases": [
+    "negative",
+    "fractional",
+    "length",
+    "product",
+    "compute",
+    "result",
+    "nesting",
+    "operators"
+  ],
+  "cli_recovered": 8,
+  "mcp_recovered": 8,
+  "native": "0aa100fe38e3df205a1a19edd3ca9619be9cef753b154380f7a69ff7b06a501d",
+  "oversized_file": [
+    "fmt",
+    "run"
+  ],
+  "session_reused": 10,
+  "wasm": "9a16131ae2fdb63f1b32fe0e33ffd41b5ebf5c47f74e9a67ceb170a596042670"
+}

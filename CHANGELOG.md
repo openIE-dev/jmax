@@ -2,6 +2,13 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.34-rc.6 · 2026-12-30
+
+- Added solver work estimates, bounded REPL history, additional credential filters and Unix resource limits on MCP child processes.
+- Added an optional Linux offline launcher with read-only file selection and a separate network namespace.
+- Checked 99 command signatures and 92 tool schemas against 0.1.33. The only command flag changes are the MCP grants introduced in earlier previews. See the [CPU qualification record](conformance/evidence/release-rc6/).
+- The signed project, study and recovery kits remain pinned to their original versions.
+
 ## 0.1.34-rc.5 · 2026-12-29
 
 - Added [offline installation and recovery](https://github.com/openIE-dev/jmax/releases/tag/recovery-0.1.34-rc.5) for both CPU preview targets. The kit checks the active binary and carries 0.1.33 for rollback. [View the versioned acceptance matrix](conformance/evidence/delivery-rc5/README.md).

@@ -14,7 +14,7 @@ class Coverage(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name)/'conformance'
         shutil.copytree(BASE, self.base)
-        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5"):
+        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5", "release-rc6"):
             study = Path("examples/conformance") / name
             shutil.copytree(BASE.parent/study, self.base.parent/study)
         self.results = self.base/'results.json'
@@ -1188,6 +1188,19 @@ class Coverage(unittest.TestCase):
         self.assertIn("Build review and recovery | 105/120 | 87.5% | [U04](#track-u), [X04](#track-x) | — |", "\n".join(lines))
 
         self.assertIn("Offline installers | 106/120 | 88.3% | [V05](#track-v) | — |", "\n".join(lines))
+
+    def test_cpu_replay_requires_both_builders_and_offline_sources(self):
+        from release_replay import check, ID
+        from track import load, digest
+        check(self.base, load, digest)
+        for path in (self.base/"evidence"/ID/"linux2/manual.json",
+                     self.base/"evidence"/ID/"mac/rust.log",
+                     self.base.parent/"examples/conformance"/ID/"offline.py"):
+            data = path.read_bytes()
+            path.write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "CPU replay"):
+                check(self.base, load, digest)
+            path.write_bytes(data)
 
     def test_delivery_requires_both_targets_and_the_published_source(self):
         from delivery_replay import check
