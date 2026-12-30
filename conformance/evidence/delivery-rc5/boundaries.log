@@ -1,0 +1,2 @@
+PASS boundary comparisons {'quad': 8, 'interp': 28, 'scalar': 27, 'root': 6} rejections 45
+Maximum scaled errors {'quad': 2.1273538486354937e-11, 'interp': 0, 'scalar': 2.3897468617146432e-15, 'root': 2.253673324449967e-16}

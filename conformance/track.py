@@ -1157,6 +1157,9 @@ def history(base, current, partial=()):
         if version.startswith(("batch-", "certify-", "migrate-")):
             timeline.append((version, rows, " · Rust companion"))
             continue
+        if version == "delivery-rc5":
+            timeline.append((version, rows, " · Offline installers"))
+            continue
         if version == "recovery-rc2":
             timeline.append((version, rows, " · Build review and recovery"))
             continue
@@ -1583,6 +1586,22 @@ def render(base=BASE):
                 row["note"] += " " + progress[row["id"]]
                 row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{browser_replay.ID}/README.md"
         partial.append((recovery.ID,[r.copy() for r in rows],2))
+        import delivery_replay
+        date = max(date, delivery_replay.check(base, load, digest))
+        delivery_url = f"{REPO}/blob/main/conformance/evidence/{delivery_replay.ID}/README.md"
+        delivery.update(credit=1, completion="100%", state="verified",
+                        note="Both CPU preview installers reproduced byte for byte on Linux and Apple silicon. Published signed checksums, rollback to 0.1.33, changelog, API comparison and platform matrix. OS signing and notarization remain separate.",
+                        evidence=delivery_url)
+        origins["V05"] = delivery_replay.ID
+        for row in rows:
+            if row["id"] in ("W05","X03","X02"):
+                row["evidence"] += " " + delivery_url
+                row["note"] += " " + {
+                    "W05":"Catalogued 433 fenced examples and checked seven Studio examples against numerical and figure expectations.",
+                    "X03":"A second Linux host replayed the CPU workflows, the web build, Chromium suite and native timing baseline.",
+                    "X02":"A second Linux host passed 69 high-precision boundary comparisons and 45 expected rejections."
+                }[row["id"]]
+        partial.append((delivery_replay.ID,[r.copy() for r in rows],1))
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
@@ -1593,14 +1612,14 @@ def render(base=BASE):
         notebooks = sum(v.startswith("notebook-history-") for v in origins.values())
         hardware = sum(v == devices.ID for v in origins.values())
         inventories = sum(v == inventory.ID for v in origins.values())
-        older = tally(rows)[0] - fresh - studio - companions - notebooks - hardware - inventories - 3
+        older = tally(rows)[0] - fresh - studio - companions - notebooks - hardware - inventories - 4
         coverage = (f"{fresh} workflow{'' if fresh == 1 else 's'} passed on {latest}. "
                     f'{studio} additional workflows passed in Studio. '
                     f'{notebooks} workflow passed in Notebook with offline replay. '
                     f'{companions} workflows passed with Rust companions. '
                     f'{hardware} workflow passed across CPU, Metal, WebGPU and CUDA. '
                     f'{inventories} criterion covers the versioned inventory. '
-                    f'One research workflow passed on two hosts with Lean. Two checks cover the build review and recovery. '
+                    f'One research workflow passed on two hosts with Lean. Two checks cover the build review and recovery. One covers published offline installers. '
                     f'{older} retain earlier evidence and await a new run. Each workflow counts once.')
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(rows[0]), lineterminator="\n")

@@ -1,0 +1,5 @@
+Good "jmax-build" signature for jmax-build with ED25519 key SHA256:VVQtmx9LQI9KW3UPXX6sLYg1t25b2b3B4dB7i86AAyE
+f10052c36ff5b18b541de6ce5ba0ea21823644aa9536d9ee3cb9688f71131ce4  jmax-recovery-0.1.34-rc.5-x86_64-unknown-linux-gnu.tar
+Verified 0.1.34-rc.5
+Verified 0.1.33
+PASS x86_64-unknown-linux-gnu install, status, rollback, tamper rejection, recovery, notebook, 99 commands, 92 schemas, 8372 denials

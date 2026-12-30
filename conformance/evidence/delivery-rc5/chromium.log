@@ -1,0 +1,24 @@
+WebAssembly memory ceiling, output cap and recovery PASS
+Temporary workspaces, export, tab separation, reload and saved project isolation PASS 390
+Playground size rejection, cancellation and recovery PASS 390
+Temporary workspaces, export, tab separation, reload and saved project isolation PASS 1350
+Playground size rejection, cancellation and recovery PASS 1350
+Access keyboard editing, calculation, save, tab escape and accessibility tree PASS
+Access contrast, forced colors, zoom and three viewports PASS
+Access offline startup, local project, Rust execution and study PASS
+Access renderer crash, unsent edits, engine restart and removal PASS
+PASS publication million samples, linked table, extrema and three exports 390
+PASS publication million samples, linked table, extrema and three exports 1350
+PASS Smith 10 projections, 9 disk bounds, linked markers, SVG and CSV inverse replay, 28 vectors 390
+PASS Smith 10 projections, 9 disk bounds, linked markers, SVG and CSV inverse replay, 28 vectors 1350
+Study isolation PASS 390 file, URL, source and oversized input denied, cancel and recover
+Study isolation PASS 1350 file, URL, source and oversized input denied, cancel and recover
+Two-sided bandwidth export and restoration PASS adaptive 390
+Two-sided bandwidth export and restoration PASS phase 390
+Two-sided bandwidth export and restoration PASS adaptive 1350
+Studio PASS 390
+Two-sided bandwidth export and restoration PASS phase 1350
+Studio PASS 1350
+Notebook and playground transfer PASS 390
+Notebook and playground transfer PASS 1350
+JMax browser PASS

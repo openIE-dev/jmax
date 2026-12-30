@@ -1,0 +1,35 @@
+{
+  "incorrect_result": {
+    "error": [
+      "ValueError: wrong answer for baseline harvest 0"
+    ],
+    "exit": 1,
+    "regressions": null
+  },
+  "missing_octave": {
+    "error": [
+      "ValueError: incomplete run"
+    ],
+    "exit": 1,
+    "regressions": null
+  },
+  "slow_delivery": {
+    "error": [],
+    "exit": 1,
+    "regressions": [
+      [
+        "delivery",
+        "warm_ns"
+      ],
+      [
+        "delivery",
+        "tail_ns"
+      ]
+    ]
+  },
+  "unmodified": {
+    "error": [],
+    "exit": 0,
+    "regressions": []
+  }
+}

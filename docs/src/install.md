@@ -4,6 +4,12 @@
 
 [Run the offline study kit](./qualification.md) to try 14 worked suites and analyze your own one-port RF data before installing JMax.
 
+## Install once and recover offline
+
+The [signed recovery download](https://github.com/openIE-dev/jmax/releases/tag/recovery-0.1.34-rc.5) includes the CPU preview and the previous stable executable. Choose Linux x86-64 or Apple silicon. Follow the signature check on the download page before extracting. Python 3.11 or newer is required. The Apple binaries have ad hoc signatures and lack notarization.
+
+From the extracted folder, run `python3 -B activate.py status` to check the selected binary or `python3 -B activate.py rollback` to restore 0.1.33 without a network connection. This changes only the preview slot. [Compare the tested platforms and interfaces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md).
+
 ## Native preview 0.1.34-rc.5
 
 [Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.5) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/notebook-rc5)

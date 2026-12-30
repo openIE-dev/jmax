@@ -1,0 +1,33 @@
+{
+  "tested": "2026-12-30",
+  "files": {
+    "README.md": "21e4912041cb0e88e2158a09e6acef424ca4f54553dbeb0069ac741d54f1c05c",
+    "SHA256SUMS": "78d10570e90df342c61303262519e405aa1d320fdc5d1f453272fca340d88718",
+    "SHA256SUMS.sig": "07b7a0c900e19700535e6297c481905d5f41f11d3fc745b75a478553a422ba5c",
+    "boundaries.log": "12ca285f8dd143bfd75c0f395c5f625de17618b1bf940280cbb41d2b9b6e5a52",
+    "catalog.csv": "3bada3ac409d370cc797d8551d28ef938be38316f8f70cdf5050b8a22f44a566",
+    "challenge37.json": "d46440a0b99d2bb0ed0976b82c8a2aa696ec154b379cc019ba8c5f6e92338936",
+    "chromium.log": "9a4937967e826bd5831629643f6306e7eeda5657986904ded798e3de125fe3cb",
+    "delivery37f.log": "21419b495d18f609df2a72276db608a953e8f0f3629a15f387600f4682d8429c",
+    "delivery37m.log": "36ea43772992a4b2d7ee1fcf43067336c68f750f07fa728bb5c3ad270e1acc12",
+    "download-f.log": "ebf148fe8200de0cbc89ace0689f7a816f018f012e9d3502bc0ae214c35f7963",
+    "download-m.log": "c46cdef732ea2451b7431095a79a34b970db572226d7ea608d512058389c2d8c",
+    "frame37.json": "d2854ba3cee75a1d4ac772d6b506233eace81afcb364f3049aec9f903a29112f",
+    "gate37.json": "3b9e114758a2a4e4b84c2e48583684fdb6e88f53ef13e2d28c5c49f2b04e8a6f",
+    "independent.log": "4a4748b8f132af9b3db08a480c89f097aec55ba24007998e53a9c6ff7ba3998a",
+    "workflows.log": "038301c460af74f8076807b17a1784d0fc70d5543095549495823b71304b79a3"
+  },
+  "sources": {
+    "delivery-rc5": {
+      "README.md": "8514ca1216a0777b9e7883c98f25e097358db41f123590231288dbfe1d2dba92",
+      "activate.py": "7ae25b96f795b85f2ae0b201c2cdd3a0d7fed82a4a6dc9ca5376f581b3ec7b79",
+      "build.py": "fa869b0150d921cbebacfd1d45d5041cde03a53b89b7bef15fc797e985f581f1",
+      "check.py": "72dce053902b3acdf59022e21948d83997bcf6d958f32e3b65f12033dd2ebed9"
+    },
+    "workflows-rc5": {
+      "README.md": "26e71d5a59746b335f7dcfe8f4c45612bbefb2073d5d04e8c91e37873421afc9",
+      "catalog.py": "5a80456bc4b82e2c7f8773eb212a8c87da95d8ddeb2eb5d008cdadfd4a5462af",
+      "web.mjs": "4451264609b6d2fca47a4c6c3aac74048d5a77c77c578dcda50775cd47f79a66"
+    }
+  }
+}

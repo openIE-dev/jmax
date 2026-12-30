@@ -14,7 +14,7 @@ class Coverage(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name)/'conformance'
         shutil.copytree(BASE, self.base)
-        for name in ("window-v1", "survival-v1", "browser-rc5"):
+        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5"):
             study = Path("examples/conformance") / name
             shutil.copytree(BASE.parent/study, self.base.parent/study)
         self.results = self.base/'results.json'
@@ -541,7 +541,7 @@ class Coverage(unittest.TestCase):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["A03", "A05", "B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "Q02", "S05", "T03", "T04", "T05", "U04", "U05", "W04", "X01", "X04"])
+                          if int(r["credit"]) != b["credit"]], ["A03", "A05", "B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "Q02", "S05", "T03", "T04", "T05", "U04", "U05", "V05", "W04", "X01", "X04"])
         assignment = next(r for r in rows if r["id"] == "B05")
         self.assertEqual(assignment["note"], "Verified on 0.1.31.")
         self.assertIn("mutation-native.json", assignment["evidence"])
@@ -555,7 +555,7 @@ class Coverage(unittest.TestCase):
     def test_partial_release_cannot_double_count(self):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
-        verified.update(("A03", "A05", "C05", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "Q02", "S05", "T03", "T04", "T05", "U04", "U05", "W04", "X01", "X04"))
+        verified.update(("A03", "A05", "C05", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "Q02", "S05", "T03", "T04", "T05", "U04", "U05", "V05", "W04", "X01", "X04"))
         for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
@@ -1186,6 +1186,20 @@ class Coverage(unittest.TestCase):
         self.assertIn("Radio runtime | 103/120 | 85.8% | [W04](#track-w) | — |", "\n".join(lines))
 
         self.assertIn("Build review and recovery | 105/120 | 87.5% | [U04](#track-u), [X04](#track-x) | — |", "\n".join(lines))
+
+        self.assertIn("Offline installers | 106/120 | 88.3% | [V05](#track-v) | — |", "\n".join(lines))
+
+    def test_delivery_requires_both_targets_and_the_published_source(self):
+        from delivery_replay import check
+        from track import load, digest
+        check(self.base, load, digest)
+        for name in ("download-f.log", "download-m.log", "manifest.json.sig", "SHA256SUMS"):
+            path = self.base/"evidence/delivery-rc5"/name
+            original = path.read_bytes()
+            path.write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "Delivery replay"):
+                check(self.base, load, digest)
+            path.write_bytes(original)
 
     def test_recovery_checks_require_intact_signed_production_and_audit_records(self):
         from recovery_evidence import check,ID
