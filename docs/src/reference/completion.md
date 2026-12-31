@@ -2,11 +2,43 @@
 
 **88.3% verified** · 106 of 120 criteria · 14 remaining · 2026-12-30
 
-[Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
+[Interactive dashboard](./dashboard.html) · [Remaining work](#remaining-work) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · [Scope and evidence](https://github.com/openIE-dev/jmax/tree/main/conformance) · [Reproduce numerical comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/conformance)
 
 Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. A library check earns credit only for the library behavior it names.
 
 2 workflows passed on 0.1.33. 12 additional workflows passed in Studio. 1 workflow passed in Notebook with offline replay. 3 workflows passed with Rust companions. 1 workflow passed across CPU, Metal, WebGPU and CUDA. 1 criterion covers the versioned inventory. One research workflow passed on two hosts with Lean. Two checks cover the build review and recovery. One covers published offline installers. 82 retain earlier evidence and await a new run. Each workflow counts once.
+
+The [native preview 14 report](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc14/README.md) covers isolated execution, performance and documentation. The [archived inventory](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc14/catalog.csv) has evidence for 403 of 438 blocks. The 35 remaining blocks belong to W05. This count is separate from acceptance credit.
+
+## Remaining work
+
+**14 open criteria.** Select a code to inspect the evidence. A partial test result does not earn a fraction of a point.
+
+### Execution and replay
+
+- [U02](./dashboard.html#U02) · Measure input, recursion, memory, work and output at the exact limit and one step over it. Cover implicit work, foreign memory, browser workers and recovery after a refusal.
+- [U03](./dashboard.html#U03) · Replay a project with and without each file or tool grant. Verify redaction, offline operation and project separation in direct, isolated, embedded, browser and assistant paths.
+- [W05](./dashboard.html#W05) · Match the current manual to the archived inventory. Run each complete workflow in a clean environment and retain inputs, versions and output. Recover the exact historical replay engine before signing off its example.
+- [X03](./dashboard.html#X03) · Reproduce the entire candidate on an independent host. Repeat cold and warm timings under contention with identical-binary controls. Include selection time, accessibility, reference parity and prior regressions.
+
+### Reference studies and measurements
+
+- [H05](./dashboard.html#H05) · Run the conditional integration study with a licensed Wolfram kernel. Compare conditions, substitutions, identities and exported reasoning.
+- [O04](./dashboard.html#O04) · Replay instrument import, matching, bandwidth, uncertainty and exports with MATLAB RF Toolbox on the same inputs.
+- [O05](./dashboard.html#O05) · Compare approved calibrated VNA and spectrum readings against the model at matching reference planes. Publish uncertainty and residuals.
+- [R02](./dashboard.html#R02) · Compare sample and event times against the independent Simulink model, including the multirate loop.
+- [X02](./dashboard.html#X02) · Run the common workload against every declared reference product with pinned versions, inputs, tolerances and raw outputs.
+
+### Installation and participant studies
+
+- [V02](./dashboard.html#V02) · Verify signatures and notarization on Apple silicon and Intel hardware. Record clean installation, update and removal.
+- [V03](./dashboard.html#V03) · Verify a signed Windows installer on clean hardware through installation, update, repair, replay and removal.
+- [W02](./dashboard.html#W02) · Observe a first-time scientist completing the report. Retain the result, task timing and failure notes separately from the automated controls.
+- [W03](./dashboard.html#W03) · Observe an independent engineer rebuilding the marker design and explaining the comparison. Retain timings and the saved design.
+
+### Final review
+
+- [X05](./dashboard.html#X05) · After all other criteria pass, publish the scope, remaining differences, independent report and verified release archive.
 
 ## Release history
 

@@ -1,5 +1,9 @@
 # JMax acceptance ledger
 
+**[Release status](https://openie-dev.github.io/jmax/reference/completion.html)** · [Remaining work](https://openie-dev.github.io/jmax/reference/completion.html#remaining-work) · [Download the tracker](https://openie-dev.github.io/jmax/reference/completion.csv)
+
+Stable **0.1.33** and native preview **0.1.34-rc.14** are separate downloads. The [signed preview report](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc14/README.md) covers Linux x86-64 and Apple silicon. The browser has its [own verification record](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/browser-rc13/README.md).
+
 [Explore the verified radio runtime study](https://charlot-lang.dev/notebook/?example=window). [Notebook rc.2 evidence](../conformance/evidence/notebook-rc2/) covers 124 selected numerical cases, 141 manual commands and two native builds. The [tracker](https://openie-dev.github.io/jmax/reference/dashboard.html) records 106 of 120 criteria verified. [Review the clean builds and production recovery test](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/recovery-rc2).
 
 [Explore recovery time in Notebook](https://charlot-lang.dev/notebook/?example=recovery). The browser kernel and Apple silicon 0.1.34-rc.1 matched 124 selected results against R, Julia and GNU Octave. [See the inputs, reference versions and remaining limits](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/survival-v1).

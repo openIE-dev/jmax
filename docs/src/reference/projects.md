@@ -9,7 +9,7 @@ Run `jmax --version` first. An error saying the project platform or runtime is i
 | Installed runtime | Folder | Example publisher |
 |---|---|---|
 | [Stable 0.1.33](https://github.com/openIE-dev/jmax/releases/tag/v0.1.33) | 0.1.33 | Original sample catalogs |
-| [Preview 0.1.34-rc.5](../install.md) | 0.1.34-rc.5 | Separate catalogs for this exact preview |
+| [Preview 0.1.34-rc.5](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.5) | 0.1.34-rc.5 | Separate catalogs for this exact preview |
 
 Install [jmax-pkg 0.2.0](https://github.com/openIE-dev/jmax/releases/tag/pkg-v0.2.0) alongside JMax. Linux needs glibc 2.39 or newer. The Apple silicon preview is ad hoc signed without notarization. The demonstration keys belong to these examples only. Review the project code before running it.
 

@@ -1203,6 +1203,48 @@ def history(base, current, partial=()):
     return output
 
 
+def remaining_work(rows):
+    """Keep the work queue tied to the same evidence credits as the dashboard."""
+    pending = {r["id"]: r for r in rows if not r["credit"]}
+    lines = ["## Remaining work", "",
+             f"**{len(pending)} open criteria.** Select a code to inspect the evidence. "
+             "A partial test result does not earn a fraction of a point.", ""]
+    groups = [
+        ("Execution and replay", [
+            ("U02", "Measure input, recursion, memory, work and output at the exact limit and one step over it. Cover implicit work, foreign memory, browser workers and recovery after a refusal."),
+            ("U03", "Replay a project with and without each file or tool grant. Verify redaction, offline operation and project separation in direct, isolated, embedded, browser and assistant paths."),
+            ("W05", "Match the current manual to the archived inventory. Run each complete workflow in a clean environment and retain inputs, versions and output. Recover the exact historical replay engine before signing off its example."),
+            ("X03", "Reproduce the entire candidate on an independent host. Repeat cold and warm timings under contention with identical-binary controls. Include selection time, accessibility, reference parity and prior regressions."),
+        ]),
+        ("Reference studies and measurements", [
+            ("H05", "Run the conditional integration study with a licensed Wolfram kernel. Compare conditions, substitutions, identities and exported reasoning."),
+            ("O04", "Replay instrument import, matching, bandwidth, uncertainty and exports with MATLAB RF Toolbox on the same inputs."),
+            ("O05", "Compare approved calibrated VNA and spectrum readings against the model at matching reference planes. Publish uncertainty and residuals."),
+            ("R02", "Compare sample and event times against the independent Simulink model, including the multirate loop."),
+            ("X02", "Run the common workload against every declared reference product with pinned versions, inputs, tolerances and raw outputs."),
+        ]),
+        ("Installation and participant studies", [
+            ("V02", "Verify signatures and notarization on Apple silicon and Intel hardware. Record clean installation, update and removal."),
+            ("V03", "Verify a signed Windows installer on clean hardware through installation, update, repair, replay and removal."),
+            ("W02", "Observe a first-time scientist completing the report. Retain the result, task timing and failure notes separately from the automated controls."),
+            ("W03", "Observe an independent engineer rebuilding the marker design and explaining the comparison. Retain timings and the saved design."),
+        ]),
+        ("Final review", [
+            ("X05", "After all other criteria pass, publish the scope, remaining differences, independent report and verified release archive."),
+        ]),
+    ]
+    planned = {key for _, tasks in groups for key, _ in tasks}
+    groups.append(("Other open criteria", [(key, r["criterion"]) for key, r in pending.items()
+                                            if key not in planned]))
+    for title, tasks in groups:
+        active = [(key, text) for key, text in tasks if key in pending]
+        if active:
+            lines += ["### " + title, ""]
+            lines += [f"- [{key}](./dashboard.html#{key}) · {text}" for key, text in active]
+            lines.append("")
+    return lines
+
+
 def render(base=BASE):
     plan, meta, baseline = score(base)
     rows = [r.copy() for r in baseline]
@@ -1660,12 +1702,16 @@ def render(base=BASE):
     out = [
         "# JMax completion tracker", "",
         f'**{percent} verified** · {n} of {count} criteria · {count-n} remaining · {date}', "",
-        "[Interactive dashboard](./dashboard.html) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · "
+        "[Interactive dashboard](./dashboard.html) · [Remaining work](#remaining-work) · [Blueprint](./blueprint.md) · [Download CSV](./completion.csv) · "
         f"[Scope and evidence]({root}) · [Reproduce numerical comparisons]({REPO}/tree/main/examples/conformance)", "",
         "Each row below counts five equally weighted outcomes. Select a workstream to see its tests and evidence. "
         "Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. "
         "A library check earns credit only for the library behavior it names.", "",
         coverage, "",
+        "The [native preview 14 report](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc14/README.md) "
+        "covers isolated execution, performance and documentation. The [archived inventory](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc14/catalog.csv) "
+        "has evidence for 403 of 438 blocks. The 35 remaining blocks belong to W05. This count is separate from acceptance credit.", "",
+        *remaining_work(rows),
         *history(base, (meta["version"], baseline), partial), "",
         "[Run the radio study](https://charlot-lang.dev/notebook/?example=window) · "
         "[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · "

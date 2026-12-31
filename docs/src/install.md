@@ -12,6 +12,8 @@ From the extracted folder, run `python3 -B activate.py status` to check the sele
 
 ## Native preview 0.1.34-rc.14
 
+[Check the acceptance tracker](./reference/completion.md) before choosing a version. For interactive Linux sessions, the [optional CPU selector](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/release-rc14#optional-linux-placement) samples activity for one second before starting the isolated launcher. Use the ordinary launcher for short jobs. The [measurements](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc14/README.md#linux-measurements) exclude that sampling time and include misses during contention.
+
 [Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.14) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc14)
 
 Use this preview to run notebooks locally on **Apple silicon macOS** or **Linux x86-64 with glibc 2.39 or newer**. These CPU builds reject missing cells, invalid numbers and out-of-range sparse indices. The shared numerical readers accept regular files of up to 32 MiB with at most one million values or sparse triples. GPU execution requires a separate build. For energy measurements, the preview prefers Apple’s process CPU counter. Stable builds use IOReport. Check the source label before comparing results. The macOS build is ad hoc signed and has no notarization. If your Mac declines to open it, keep your security settings and use [Studio](https://charlot-lang.dev/studio/). For other platforms use the stable packages below.

@@ -1762,6 +1762,19 @@ class Coverage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Changed evidence"):
             render(self.base)
 
+    def test_open_work_matches_credits_and_includes_reopened_rows(self):
+        from track import remaining_work
+        files = render(self.base)
+        rows = list(csv.DictReader(io.StringIO(files["completion.csv"])))
+        queue = files["completion.md"].split("## Remaining work\n")[1].split("## Release history")[0]
+        for row in rows:
+            self.assertEqual(queue.count(f'./dashboard.html#{row["id"]})'), int(row["credit"] == "0"))
+        changed = [dict(id="A01", criterion="Repeat comparison", credit=0),
+                   dict(id="U02", criterion="Execution", credit=1)]
+        result = "\n".join(remaining_work(changed))
+        self.assertIn("Repeat comparison", result)
+        self.assertNotIn("U02", result)
+
     def test_exports_match(self):
         files = render(self.base)
         rows = list(csv.DictReader(io.StringIO(files["completion.csv"])))

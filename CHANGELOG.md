@@ -2,6 +2,30 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.34-rc.14 · 2026-12-31 UTC
+
+- Evaluate long native range sums in groups of up to 16 while retaining accumulation order. The two Linux hosts produced identical executables.
+- Use the signed installer’s opt-in isolated launcher to verify the active binary before a job. The [installation guide](docs/src/install.md) distinguishes the direct CLI, protected runner and optional Linux CPU selection.
+- [Review qualification results](conformance/evidence/release-rc14/README.md) for the fixed-CPU passes, timing misses during compilation and the one-second placement cost. Stable remains 0.1.33. The Apple silicon preview has an ad hoc signature without notarization.
+- [Review remaining work](https://openie-dev.github.io/jmax/reference/completion.html#remaining-work) for all open criteria. The 60 additional documentation checks leave 35 archived blocks to review.
+
+## 0.1.34-rc.13 · 2026-12-31 UTC
+
+- Reserve work before fixed sparse solver loops and account for matrix rows and stored entries. Screen sensitive input split across lines.
+- [Inspect the sparse solver and execution checks](conformance/evidence/release-rc13/README.md) and [separate browser results](conformance/evidence/browser-rc13/README.md).
+
+## 0.1.34-rc.12 · 2026-12-30 UTC
+
+- Restore a raw Mac CPU reading on the tested M3 Ultra with AppleCLPC. Keep process, CPU and whole-device readings distinct. [See the measurement and reproduction notes](conformance/evidence/release-rc12/README.md).
+
+## 0.1.34-rc.11 · 2026-12-30 UTC
+
+- Read typed notebook results directly and integrate whole-system input power on supported Macs. [Compare notebook startup and measurement scopes](conformance/evidence/release-rc11/README.md).
+
+## 0.1.34-rc.10 · 2026-12-30 UTC
+
+- Share work accounting across Rust threads and reserve a bounded share for synchronous MCP children. [Review the native limits and platform results](conformance/evidence/release-rc10/README.md).
+
 ## 0.1.34-rc.9 · 2026-12-30
 
 - Lower the native work, call-depth or output budget for individual isolated jobs. Fused range sums reserve their work before entering the numeric loop.
