@@ -21,7 +21,7 @@ For a step of P watts at time T and efficiency η, the analytic solution is `(36
 
 ## Run without Studio
 
-From a copy of this folder with Node 22 or later, run the following commands. The installer verifies both engine files against [the tested hashes](engine.json). It downloads missing files from Studio and refuses a different build. In the matching offline study kit these files are already present.
+From a copy of this folder with Node 22 or later, run the following commands. The installer verifies both engine files against [the tested hashes](engine.json). It copies missing files from the bundled runtime and refuses a different build. No network access is needed. This historical runtime is for reproducing the supplied station study. Use current Studio for new projects.
 
 ```sh
 node install.mjs

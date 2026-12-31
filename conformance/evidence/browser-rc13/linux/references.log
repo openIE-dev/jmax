@@ -1,0 +1,11 @@
+PASS profile reconciliation, nested calls, truncation, workspace isolation and recovery
+PASS five source scopes, two passes each, analytical mean-square and standalone main
+Notebook SHA256 8594fdf09a4e77dccb552c4d2487a14344fc5543e76edd69ec76c434443ea08d
+SciPy 1.18.1 NumPy 2.5.5
+PASS fresh 22 vectors, 4 plots, 4 results and 22 alterations rejected
+PASS incremental 22 vectors, 4 plots, 4 results and 22 alterations rejected
+Notebook SHA256 14e30d72939824fd07be88372c52aa3ce7c71da301e874cbfcc4ece637f62300
+SciPy 1.18.1 NumPy 2.5.5
+PASS fresh 22 vectors, 4 plots, 4 results and 22 alterations rejected
+PASS incremental 22 vectors, 4 plots, 4 results and 22 alterations rejected
+PASS built-in and manual convolution

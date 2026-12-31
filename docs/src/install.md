@@ -80,6 +80,10 @@ On Apple silicon, the preview uses the kernel’s process CPU energy counter whe
 
 ### Keep an isolated session open
 
+For repeated Linux calculations, the [bounded Python client](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/browser-rc13/resident.py) starts the preview in isolated streaming mode. Open one session per user and project, call `replace` with the complete calculation, then close the session. The client caps each request at 64 KiB, each reply at 1 MiB and each session at 64 requests. It retires the process on a timeout or broken response. A running session shares one job budget. See the [timing measurements and limitations](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/browser-rc13/README.md).
+
+For a long interactive Linux session on a shared host, the optional [placement launcher](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/browser-rc13/launch.py) takes the absolute path to the preview as its only argument. It samples load for one second, chooses an allowed CPU and starts the isolated JSON session there. The choice lasts for that process. Subsequent changes in load can still cause delays.
+
 For a plain text REPL, use `jmax --isolate --stream --`. Its standard error stream stays private. Choose the JSON session for structured diagnostics.
 
 For a calculation with several steps, start one session and enter these three lines in order. The second answer uses the value from the first line. The third clears the workspace.

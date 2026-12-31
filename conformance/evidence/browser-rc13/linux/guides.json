@@ -1,0 +1,39 @@
+{
+  "assertions": {
+    "kernel.mjs": "c919ea7c3333e62145584658b831b75f7eb1a536c8cce6740109008a354a534d",
+    "jmax_wasm_bg.wasm": "4ada01817a6390d5b4b5cc22192df879d99caba259e038e24ffb5d0a71bbd9a6",
+    "assertions": "804f1909ab6812bbf8ca87824d9602afed5d1be8fc545b89303ea7ea5ae5d0ec"
+  },
+  "closures": {
+    "kernel.mjs": "0057faa3ea579a6a743992be2619d686139a489bfaf4471538f26fa8e5d75e33",
+    "jmax_wasm_bg.wasm": "16bedb063f4ffaf7d9dd9c62af45b773431a7d773fc3b481cc185d9f0d8f4fc6",
+    "check": "ac05f3e6fc70a23cf345b7e07a5894fe6d2b7821c48b40ae8d1d634c88f6421e",
+    "compare": "5e52039226cb434cebd45fd358d47b19be9ced44be51fbdc0da7567c551edaa4"
+  },
+  "exceptions": {
+    "kernel.mjs": "92bddd4f582cfa383f7a0f87e93626e55b46d3b24bd06bdc02f5aabe13895bfb",
+    "jmax_wasm_bg.wasm": "2a9e341dcab96e150182514755660c48d4f3a6867c18b6463a302b8e6ffe391b",
+    "exceptions": "f7f04a1c8795c03136482bf8f91570047aff3f5ec0d1ebfc8b2e7f8a9b15bdc9"
+  },
+  "fields": {
+    "kernel.mjs": "189b0e295355600d1780403d52b6cae9a3f72665ba01a59837ab21d831fa3805",
+    "jmax_wasm_bg.wasm": "c3eb7bc604690f8b6c9a667a338aee30df7c0c0cd201fa7eefed84b4186aecae",
+    "verify": "28412f039cadb61001a47b051fd8b9f9282126ca6cc3d9fd3477b86167154c88",
+    "kernel-check": "b6bb7483b19c1f8c74c99342eb7c57bc35994913757b1dca8cba4d7bd10e3cf8"
+  },
+  "format": {
+    "kernel.mjs": "ed52cef218e3469ea16604c83647c63669e5fe18c741740ebd6533311e5d86ad",
+    "jmax_wasm_bg.wasm": "7182d2f328630bee103a474171828a5483e8a43aea6efcb5b7b36524016ebdcd",
+    "check": "bfab1c69e8183ecd7e0237eb463d5e49eabecf870bd01f697de7c02718780f4d"
+  },
+  "site": {
+    "kernel.mjs": "9d99bdbf03ded9318752f84833361c18965e493d0c6d0e78a17e49daae20e57c",
+    "jmax_wasm_bg.wasm": "dfc7cb4f48b4e9822c93dae4f8b50859e57fd2bf8374832858f9d26a543aca19",
+    "kernel-check": "0c66956467644ceb6690868c65324838d81921de55d83e49ec2a14768a632c6e"
+  },
+  "smith": {
+    "kernel.mjs": "0c0263dc3f437c847e5b9edd49a56da0c8f843dec88c35a4e4ef314af01b4b27",
+    "jmax_wasm_bg.wasm": "9e605a06118283d1ec616b936d91347916d44fb4abe7882b953915659e3f7547",
+    "check": "3ea6c45b05aabe2536e215c67c8001597a712713f08c60c640d9c2c51da12569"
+  }
+}

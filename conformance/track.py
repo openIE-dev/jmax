@@ -1602,6 +1602,8 @@ def render(base=BASE):
                     "X02":"A second Linux host passed 69 high-precision boundary comparisons and 45 expected rejections."
                 }[row["id"]]
         partial.append((delivery_replay.ID,[r.copy() for r in rows],1))
+        import sweep_replay
+        date = max(date, sweep_replay.check(base, load, digest))
         import solver_replay
         date = max(date, solver_replay.check(base, load, digest))
         import cpu_replay
@@ -1625,15 +1627,15 @@ def render(base=BASE):
             "X03": "rc.9 passed all 2,855 Linux workspace tests. One Apple energy counter test failed. Full independent parity, performance, accessibility and regression replay remains open."
         }
         updates.update({
-            "U02": "rc.13 charged the same sparse solve 21,798,846 work units under four worker settings. All 100 isolated entries rejected excess work, depth, heap and output. Implicit work, foreign memory, subprocesses, embedded and browser limits still need comprehensive checks.",
-            "U03": "rc.13 rejected 1,500 additional synthetic field assignments and 45 split keys on each platform. Streaming tests denied 8,372 ungranted tool pairs per host. Isolation remains opt-in. Direct, embedded and browser data flows need broader review.",
-            "W05": "rc.13 replayed 141 manual cases, 46 CLI guide cases and 177 commands. Another 43 blocks now have evidence, leaving 118 of 438 for review. Prior evidence and individual checks do not establish complete clean replay.",
-            "X03": "Both Linux builders reproduced rc.13, passed 3,153 workspace tests each and met the fixed-CPU budgets. Mac passed 3,166. Alternate CPU timing remains variable. A Studio timeout passed on retry. Other platforms, reference, accessibility and regression checks remain open."
+            "U02": "100 isolated entries previously rejected excess work, depth, heap and output. Studio now bounds sweep batches, validates every input and returns partial batches for large reports. Implicit work, foreign memory and direct, embedded and browser execution still need complete accounting.",
+            "U03": "Studio rejected 80 synthetic sensitive or invalid requests and recovered. Study workers share calculation slots. The bounded Linux session client retires on protocol failure. Isolation remains opt-in and all data paths still need independent review.",
+            "W05": "Seven historical kernels and the offline station guide ran on Linux and macOS. Julia reproduced the closure reference. Generated controllers, profiler exports and two SciPy convolution checks also passed. The rc.13 inventory has 95 of 438 blocks left for review. Prior evidence and individual checks do not establish a complete clean replay.",
+            "X03": "Studio completed mobile and desktop refinement with the original timeout. All 40 new Linux candidate groups met the cold-start budget across two hosts. Four identical-binary control groups missed. Linux 2 missed delivery tail latency on CPU 9. Load-aware placement passed 16 of 16. Cross-platform performance, reference parity, accessibility and regression reproduction remain open."
         })
         for row in rows:
             if row["id"] in updates:
                 row["note"] += " " + updates[row["id"]]
-                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{native_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{stream_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{meter_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{job_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{typed_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{cpu_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{solver_replay.ID}/README.md"
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{native_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{stream_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{meter_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{job_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{typed_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{cpu_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{solver_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{sweep_replay.ID}/README.md"
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
