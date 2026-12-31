@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-24f74922.js";
+            window.path_to_searchindex_js = "searchindex-f25d7a5b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a6c50a8c.js"></script>
@@ -228,6 +228,8 @@ printf '252+123\n' &gt; example.jm
 <p>A unit of work counts a metered function entry or loop step. Some numeric operations reserve several units up front. All worker threads in a native job draw from one pool of 64 billion units by default. Each thread may nest 256 metered calls. Sessions keep the remaining balance between requests. Each MCP tool receives up to half the remaining work so the server can keep responding. The tool returns unused units on normal exit. A lost receipt costs the full reservation. These units do not measure elapsed time or cover every dependency, hardware operation or generated instruction. Direct native clients can lower the work and depth ceilings with <code>JMAX_WORK_LIMIT</code> and <code>JMAX_DEPTH_LIMIT</code>. Use the broker flags for isolated jobs.</p>
 <p>On Apple silicon, the preview uses the kernel’s process CPU energy counter when available. Run <code>jmax energy --max-n 16</code> and look for <code>macos-process</code> and <code>(measured)</code>. This covers the current process. It excludes GPU consumption and whole-machine power. Two M3 Ultra hosts reported frozen device-wide CPU counters. The preview rejects GPU-only readings for CPU solves.</p>
 <h3 id="keep-an-isolated-session-open"><a class="header" href="#keep-an-isolated-session-open">Keep an isolated session open</a></h3>
+<p>For repeated Linux calculations, the <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/browser-rc13/resident.py">bounded Python client</a> starts the preview in isolated streaming mode. Open one session per user and project, call <code>replace</code> with the complete calculation, then close the session. The client caps each request at 64 KiB, each reply at 1 MiB and each session at 64 requests. It retires the process on a timeout or broken response. A running session shares one job budget. See the <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/browser-rc13/README.md">timing measurements and limitations</a>.</p>
+<p>For a long interactive Linux session on a shared host, the optional <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/browser-rc13/launch.py">placement launcher</a> takes the absolute path to the preview as its only argument. It samples load for one second, chooses an allowed CPU and starts the isolated JSON session there. The choice lasts for that process. Subsequent changes in load can still cause delays.</p>
 <p>For a plain text REPL, use <code>jmax --isolate --stream --</code>. Its standard error stream stays private. Choose the JSON session for structured diagnostics.</p>
 <p>For a calculation with several steps, start one session and enter these three lines in order. The second answer uses the value from the first line. The third clears the workspace.</p>
 <pre><code class="language-sh">~/.local/share/jmax-preview/jmax --isolate --stream -- session --json
