@@ -1,0 +1,70 @@
+{
+  "binary": "2fd74b344a97551d390bc8cb91be4426a6fe3a2199fad337260f0726521f6faf",
+  "results": [
+    {
+      "doc": "docs/src/hello.md",
+      "block": "0e9db8289158cc2ef451c07db18517c885ed0169c14c9b8cb5fb9943df0e9649",
+      "outputs": [
+        "785fc04fabc26d38147b134a471a7a97c813774b5efdf80e115757db3f60f16f"
+      ]
+    },
+    {
+      "doc": "docs/src/tutorial/index.md",
+      "block": "046e3bc77f3014c818f94886d1d8e724187514ac38aab96ddb0ecc078de1b25d",
+      "outputs": [
+        "785fc04fabc26d38147b134a471a7a97c813774b5efdf80e115757db3f60f16f"
+      ]
+    },
+    {
+      "doc": "docs/src/tutorial/index.md",
+      "block": "96463d6c623c5a790fa2fe3edb46bb9463b8df7f55b6a72de632e8338c6d0acf",
+      "outputs": [
+        "bd248b99ddf20bc830943fc2dac47bf48e73e5120a64a7dc744f1fae80aadc29"
+      ]
+    },
+    {
+      "doc": "examples/conformance/common-v1/README.md",
+      "block": "49e825e35a7898dd92d1e516462a6c6df3864c90f6637df17bc923df5ff11c5c",
+      "outputs": [
+        "c1a625faa8aa76dd79001660f19f6ea5fe2801754d0dc59428fc9af633258813"
+      ]
+    },
+    {
+      "doc": "examples/conformance/science-v1/README.md",
+      "block": "49e825e35a7898dd92d1e516462a6c6df3864c90f6637df17bc923df5ff11c5c",
+      "outputs": [
+        "49e5a3fc28fa3fc7335fe79d7bd03984b25ca831c90407875272ed8066568a2a"
+      ]
+    },
+    {
+      "doc": "examples/conformance/rf-window-v1/README.md",
+      "block": "b5b39b8cb292d18206d60eb4a8e80ae53b6c1744c00391412f6d87b3e5502109",
+      "outputs": [
+        "d42415a5ad7406fa0a760da7117cfa77e37a4a4bc6dc86927c4063ec4fa9a890",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+    },
+    {
+      "doc": "examples/conformance/sessions-v1/README.md",
+      "block": "f61dade2c7c3b900f3c024ca897b82f66fe669184e63198ff041f57c77c4887a",
+      "outputs": [
+        "5b45f8ef2b6ab785e67a45b47612ebc6aebfd93ae42b8e2e060e3ab613b73635",
+        "bb12377bc3ecc1950dcde95c3759ea36025b47f4224061ce59378d56d7b88063"
+      ]
+    },
+    {
+      "doc": "examples/conformance/development/accelerators/README.md",
+      "block": "1b0f62c61f98921d1b6404f018b73fb7afc000e15431b46430b8a62bde4923ee",
+      "outputs": [
+        "2d3170dd78d7817f0cae6f06dac163a931dc81972b8e23dbb637ad837830c5eb"
+      ]
+    },
+    {
+      "doc": "docs/src/reference/parity.md",
+      "block": "1d5019affdb8308840b4a4c4d7ce1f62ff575547e38ff2cdea187dcbc99ac437",
+      "outputs": [
+        "536585fb7723d992c440b8261ba0a07ae8c186c8d44927b8bc04b4b55936ebfb"
+      ]
+    }
+  ]
+}

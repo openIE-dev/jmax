@@ -1,0 +1,10 @@
+{
+  "binary": "2fd74b344a97551d390bc8cb91be4426a6fe3a2199fad337260f0726521f6faf",
+  "blocks": [
+    "0097f0c500dfaff681baa9c56c4712afed7a56ff0254779e4278ffe4a69bd021",
+    "59e84c6c848566191dba172f44a9a221a64eaa268e0bb0f08b3dfc7e6a0a9eae",
+    "f5fbd0133564e787f930e9bfa4ffb5bb37ede68681e5b2a5625a60aa6c52d064"
+  ],
+  "determinant": 5,
+  "repl": 42
+}

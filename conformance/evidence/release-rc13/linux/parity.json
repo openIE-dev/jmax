@@ -1,0 +1,105 @@
+{
+  "binary": "2fd74b344a97551d390bc8cb91be4426a6fe3a2199fad337260f0726521f6faf",
+  "results": {
+    "quad": {
+      "block": "60919dfe0b240af4ee5a10b1701d397dcc87fca291581fd0064435390f018de9",
+      "trials": [
+        {
+          "command": "jmax quad '1/sqrt(x)' --from 0 --to 1 --tol 1e-10 --json",
+          "status": 0,
+          "isolated": 0
+        },
+        {
+          "command": "jmax quad 'sign(x-0.3)' --breaks 0.3 --json",
+          "status": 0,
+          "isolated": 0
+        },
+        {
+          "command": "jmax quad 'abs(x-0.2)+abs(x-0.8)' --breaks 0.2,0.8 --json",
+          "status": 0,
+          "isolated": 0
+        }
+      ]
+    },
+    "root": {
+      "block": "be40578fef0402589ed9b6008a3bd1dcb17e1058cfb2694af68c7a781b22b6a8",
+      "trials": [
+        {
+          "command": "jmax root 'cos(x)-x' --bracket 0 1 --json",
+          "status": 0,
+          "isolated": 0
+        },
+        {
+          "command": "jmax root 'x*x-2' 1 --json",
+          "status": 0,
+          "isolated": 0
+        },
+        {
+          "command": "jmax root '1/(x-0.31)' --bracket 0 1 --json",
+          "status": 2,
+          "isolated": 2
+        }
+      ]
+    },
+    "interp": {
+      "block": "cc404ac35318cd2e8c347ccd1894278a5a1ffd5b92c9a5b0a3978c243ebf09ad",
+      "trials": [
+        {
+          "command": "jmax interp samples.csv --method pchip --at 0.5 --json",
+          "status": 0,
+          "isolated": 0
+        },
+        {
+          "command": "jmax interp samples.csv --at 2.01 --json",
+          "status": 0,
+          "isolated": 0
+        },
+        {
+          "command": "jmax interp samples.csv --at 2.01 --outside error --json",
+          "status": 2,
+          "isolated": 2
+        }
+      ]
+    },
+    "scalar": {
+      "block": "b7bf32f584f270e1c1a724dd1baca9ad850bb0a7b53d56e52540bfc1471f782b",
+      "trials": [
+        {
+          "command": "jmax scalar 'gamma(x)' --at -0.5 --json",
+          "status": 0,
+          "isolated": 0
+        },
+        {
+          "command": "jmax scalar 'erfc(3)' --json",
+          "status": 0,
+          "isolated": 0
+        },
+        {
+          "command": "jmax scalar 'lgamma(-3)' --json",
+          "status": 2,
+          "isolated": 2
+        }
+      ]
+    },
+    "ode": {
+      "block": "968f289a4e91783d5dbd69c6ca6257ebc3a162a06b2be92337a1db05e66dfcfd",
+      "trials": [
+        {
+          "command": "jmax ode \"-1000*y\" 1 --method rosenbrock --tf 1 --rtol 1e-8 --atol 1e-11 --events \"y-0.5\" --terminal --sample 0,0.0002 --json",
+          "status": 0,
+          "isolated": 0
+        }
+      ]
+    },
+    "minimize": {
+      "block": "284629becebcc8a95b4354d2269ffae0db393a15784573721274c47bcc224b21",
+      "trials": [
+        {
+          "command": "jmax minimize \"(x-3)^2+(y-4)^2\" 0 0 --constraints \"x^2+y^2<=1\" --json",
+          "status": 0,
+          "isolated": 0
+        }
+      ]
+    }
+  }
+}

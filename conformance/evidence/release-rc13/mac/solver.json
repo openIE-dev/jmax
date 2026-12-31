@@ -1,0 +1,81 @@
+{
+  "binaries": [
+    "fcf26ad5096ac3b0b30c27a6a85d14e964c68246c99c3bb20007d0c6bee1162f",
+    "26c451e58ba06f53170b63f3112116cec733b535d58b4d767f1965d0e15c02b5"
+  ],
+  "cavity": [
+    {
+      "workers": null,
+      "ns": 12439020875,
+      "svg": "088389ea68a042272ea5d25e090a26c86310214a31671cc7c2eccbd4fa69a7d7"
+    },
+    {
+      "workers": 1,
+      "ns": 28834185500,
+      "svg": "088389ea68a042272ea5d25e090a26c86310214a31671cc7c2eccbd4fa69a7d7"
+    },
+    {
+      "workers": 4,
+      "ns": 27774879958,
+      "svg": "088389ea68a042272ea5d25e090a26c86310214a31671cc7c2eccbd4fa69a7d7"
+    }
+  ],
+  "limits": [
+    {
+      "workers": null,
+      "ns": 24780709,
+      "svg": "17771718b2005d3b8164330d9378ddfd09e38f1e27f8499803ec08443ce344bf",
+      "accepted": 21798846,
+      "rejected": 21798845
+    },
+    {
+      "workers": null,
+      "ns": 25918250,
+      "svg": "17771718b2005d3b8164330d9378ddfd09e38f1e27f8499803ec08443ce344bf",
+      "accepted": 21798846,
+      "rejected": 21798845
+    },
+    {
+      "workers": 1,
+      "ns": 23502333,
+      "svg": "17771718b2005d3b8164330d9378ddfd09e38f1e27f8499803ec08443ce344bf",
+      "accepted": 21798846,
+      "rejected": 21798845
+    },
+    {
+      "workers": 1,
+      "ns": 23196833,
+      "svg": "17771718b2005d3b8164330d9378ddfd09e38f1e27f8499803ec08443ce344bf",
+      "accepted": 21798846,
+      "rejected": 21798845
+    },
+    {
+      "workers": 2,
+      "ns": 26635709,
+      "svg": "17771718b2005d3b8164330d9378ddfd09e38f1e27f8499803ec08443ce344bf",
+      "accepted": 21798846,
+      "rejected": 21798845
+    },
+    {
+      "workers": 2,
+      "ns": 27609833,
+      "svg": "17771718b2005d3b8164330d9378ddfd09e38f1e27f8499803ec08443ce344bf",
+      "accepted": 21798846,
+      "rejected": 21798845
+    },
+    {
+      "workers": 4,
+      "ns": 32782500,
+      "svg": "17771718b2005d3b8164330d9378ddfd09e38f1e27f8499803ec08443ce344bf",
+      "accepted": 21798846,
+      "rejected": 21798845
+    },
+    {
+      "workers": 4,
+      "ns": 32724750,
+      "svg": "17771718b2005d3b8164330d9378ddfd09e38f1e27f8499803ec08443ce344bf",
+      "accepted": 21798846,
+      "rejected": 21798845
+    }
+  ]
+}

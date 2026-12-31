@@ -1,0 +1,24 @@
+{
+  "binary": "26c451e58ba06f53170b63f3112116cec733b535d58b4d767f1965d0e15c02b5",
+  "direct": 99,
+  "files": 2,
+  "recovered": 3,
+  "successful_calls": 12,
+  "limited": {
+    "direct": [
+      true,
+      true,
+      false
+    ],
+    "batch": [
+      true,
+      true,
+      false
+    ],
+    "stream": [
+      true,
+      true,
+      false
+    ]
+  }
+}

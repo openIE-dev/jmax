@@ -1602,6 +1602,8 @@ def render(base=BASE):
                     "X02":"A second Linux host passed 69 high-precision boundary comparisons and 45 expected rejections."
                 }[row["id"]]
         partial.append((delivery_replay.ID,[r.copy() for r in rows],1))
+        import solver_replay
+        date = max(date, solver_replay.check(base, load, digest))
         import cpu_replay
         date = max(date, cpu_replay.check(base, load, digest))
         import typed_replay
@@ -1623,15 +1625,15 @@ def render(base=BASE):
             "X03": "rc.9 passed all 2,855 Linux workspace tests. One Apple energy counter test failed. Full independent parity, performance, accessibility and regression replay remains open."
         }
         updates.update({
-            "U02": "rc.12 limits total file and stdin bytes in isolated jobs. Direct startup refused 600 work, depth and heap overruns per host. All 100 isolated cases also refused excess output and file input. Implicit work, foreign code, embedded, browser and GPU paths remain open.",
-            "U03": "rc.12 refused 697 sensitive marker cases and 8,372 ungranted tool pairs per host. Isolation is opt-in. Direct, embedded and browser data flows still need independent checks.",
-            "W05": "rc.12 replayed 141 manual cases, 46 CLI guide cases and 177 commands. Forty historical guides used pinned versions. Of 438 blocks, 161 await review. Some entries still require complete clean replay.",
-            "X03": "Two Linux hosts reproduced rc.12 and passed 2,859 workspace tests each. Mac passed 2,872 including the raw CPU test. The second host missed performance budgets even in a same-binary control. Broader platform, parity and accessibility checks remain open."
+            "U02": "rc.13 charged the same sparse solve 21,798,846 work units under four worker settings. All 100 isolated entries rejected excess work, depth, heap and output. Implicit work, foreign memory, subprocesses, embedded and browser limits still need comprehensive checks.",
+            "U03": "rc.13 rejected 1,500 additional synthetic field assignments and 45 split keys on each platform. Streaming tests denied 8,372 ungranted tool pairs per host. Isolation remains opt-in. Direct, embedded and browser data flows need broader review.",
+            "W05": "rc.13 replayed 141 manual cases, 46 CLI guide cases and 177 commands. Another 34 blocks now have evidence, leaving 127 of 438 for review. Prior evidence and individual checks do not establish complete clean replay.",
+            "X03": "Two Linux builders reproduced rc.13 byte for byte and passed the fixed-CPU comparisons. A second CPU placement missed one cold-start budget even for identical binaries. Mac recorded 30 valid raw CPU intervals. Other platforms, references, accessibility and historical regression coverage remain open."
         })
         for row in rows:
             if row["id"] in updates:
                 row["note"] += " " + updates[row["id"]]
-                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{native_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{stream_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{meter_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{job_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{typed_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{cpu_replay.ID}/README.md"
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{native_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{stream_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{meter_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{job_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{typed_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{cpu_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{solver_replay.ID}/README.md"
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()

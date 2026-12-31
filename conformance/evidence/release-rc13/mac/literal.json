@@ -1,0 +1,1067 @@
+{
+  "binary": "26c451e58ba06f53170b63f3112116cec733b535d58b4d767f1965d0e15c02b5",
+  "commands": [
+    {
+      "path": "examples/datasets/README.md",
+      "command": "jmax dataset receiver.json sweep.mat",
+      "exit": 0,
+      "sha256": "82958f0fb81ca8e5faeac72518755c4f459b3a64c65349ef4f0ad106bc5fde3f"
+    },
+    {
+      "path": "examples/datasets/README.md",
+      "command": "jmax dataset sweep.mat",
+      "exit": 0,
+      "sha256": "eaaa255ef6c4f845dd8146948b64245f34dfa56c3996e18d24cea1f153982f62"
+    },
+    {
+      "path": "examples/datasets/README.md",
+      "command": "jmax dataset sweep.mat power.nc --array power",
+      "exit": 0,
+      "sha256": "d38e360781815dd4f93610557673cdc24c240d1ce6c6de74855b290d803acc8e"
+    },
+    {
+      "path": "examples/datasets/README.md",
+      "command": "jmax dataset power.nc results.h5",
+      "exit": 0,
+      "sha256": "13fa2e998d3c895bd4f6d54aee75f7c5dbd9e4520aa96bd7114955c6a283449f"
+    },
+    {
+      "path": "examples/datasets/README.md",
+      "command": "jmax dataset results.h5 study.rds",
+      "exit": 0,
+      "sha256": "9775d30a2e20a94c7b58272d64c0ae974a9ea4e13b548f46f24b1125518fab73"
+    },
+    {
+      "path": "examples/datasets/README.md",
+      "command": "jmax dataset study.rds study.RData",
+      "exit": 0,
+      "sha256": "c230966d6891ab271d8948917253d2564a0559b76fc01fb79024d36f15872e77"
+    },
+    {
+      "path": "examples/datasets/README.md",
+      "command": "jmax dataset study.RData power.jm --array power",
+      "exit": 0,
+      "sha256": "8a2b201bffcc7a1a39350f4002cce8524ca0700096e49180b24e36d4e181f93b"
+    },
+    {
+      "path": "examples/datasets/README.md",
+      "command": "jmax run power.jm",
+      "exit": 0,
+      "sha256": "861e0b79ea4c2b95dfa44cd2c96c2d2a0f3a610ba17bfb9aff04d89a21496c26"
+    },
+    {
+      "path": "examples/datasets_024/README.md",
+      "command": "jmax dataset receiver.json sweep.mat",
+      "exit": 0,
+      "sha256": "82958f0fb81ca8e5faeac72518755c4f459b3a64c65349ef4f0ad106bc5fde3f"
+    },
+    {
+      "path": "examples/datasets_024/README.md",
+      "command": "jmax dataset sweep.mat",
+      "exit": 0,
+      "sha256": "eaaa255ef6c4f845dd8146948b64245f34dfa56c3996e18d24cea1f153982f62"
+    },
+    {
+      "path": "examples/datasets_024/README.md",
+      "command": "jmax dataset sweep.mat power.nc --array power",
+      "exit": 0,
+      "sha256": "d38e360781815dd4f93610557673cdc24c240d1ce6c6de74855b290d803acc8e"
+    },
+    {
+      "path": "examples/datasets_024/README.md",
+      "command": "jmax dataset power.nc results.h5",
+      "exit": 0,
+      "sha256": "13fa2e998d3c895bd4f6d54aee75f7c5dbd9e4520aa96bd7114955c6a283449f"
+    },
+    {
+      "path": "examples/datasets_024/README.md",
+      "command": "jmax dataset results.h5 study.rds",
+      "exit": 0,
+      "sha256": "9775d30a2e20a94c7b58272d64c0ae974a9ea4e13b548f46f24b1125518fab73"
+    },
+    {
+      "path": "examples/datasets_024/README.md",
+      "command": "jmax dataset study.rds study.RData",
+      "exit": 0,
+      "sha256": "c230966d6891ab271d8948917253d2564a0559b76fc01fb79024d36f15872e77"
+    },
+    {
+      "path": "examples/datasets_024/README.md",
+      "command": "jmax dataset study.RData power.jm --array power",
+      "exit": 0,
+      "sha256": "8a2b201bffcc7a1a39350f4002cce8524ca0700096e49180b24e36d4e181f93b"
+    },
+    {
+      "path": "examples/datasets_024/README.md",
+      "command": "jmax run power.jm",
+      "exit": 0,
+      "sha256": "861e0b79ea4c2b95dfa44cd2c96c2d2a0f3a610ba17bfb9aff04d89a21496c26"
+    },
+    {
+      "path": "examples/datasets_025/README.md",
+      "command": "jmax dataset receiver.json sweep.mat",
+      "exit": 0,
+      "sha256": "82958f0fb81ca8e5faeac72518755c4f459b3a64c65349ef4f0ad106bc5fde3f"
+    },
+    {
+      "path": "examples/datasets_025/README.md",
+      "command": "jmax dataset sweep.mat",
+      "exit": 0,
+      "sha256": "eaaa255ef6c4f845dd8146948b64245f34dfa56c3996e18d24cea1f153982f62"
+    },
+    {
+      "path": "examples/datasets_025/README.md",
+      "command": "jmax dataset sweep.mat power.nc --array power",
+      "exit": 0,
+      "sha256": "d38e360781815dd4f93610557673cdc24c240d1ce6c6de74855b290d803acc8e"
+    },
+    {
+      "path": "examples/datasets_025/README.md",
+      "command": "jmax dataset power.nc results.h5",
+      "exit": 0,
+      "sha256": "13fa2e998d3c895bd4f6d54aee75f7c5dbd9e4520aa96bd7114955c6a283449f"
+    },
+    {
+      "path": "examples/datasets_025/README.md",
+      "command": "jmax dataset results.h5 study.rds",
+      "exit": 0,
+      "sha256": "9775d30a2e20a94c7b58272d64c0ae974a9ea4e13b548f46f24b1125518fab73"
+    },
+    {
+      "path": "examples/datasets_025/README.md",
+      "command": "jmax dataset study.rds study.RData",
+      "exit": 0,
+      "sha256": "c230966d6891ab271d8948917253d2564a0559b76fc01fb79024d36f15872e77"
+    },
+    {
+      "path": "examples/datasets_025/README.md",
+      "command": "jmax dataset study.RData power.jm --array power",
+      "exit": 0,
+      "sha256": "8a2b201bffcc7a1a39350f4002cce8524ca0700096e49180b24e36d4e181f93b"
+    },
+    {
+      "path": "examples/datasets_025/README.md",
+      "command": "jmax run power.jm",
+      "exit": 0,
+      "sha256": "861e0b79ea4c2b95dfa44cd2c96c2d2a0f3a610ba17bfb9aff04d89a21496c26"
+    },
+    {
+      "path": "examples/datasets_026/README.md",
+      "command": "jmax dataset receiver.json sweep.mat",
+      "exit": 0,
+      "sha256": "82958f0fb81ca8e5faeac72518755c4f459b3a64c65349ef4f0ad106bc5fde3f"
+    },
+    {
+      "path": "examples/datasets_026/README.md",
+      "command": "jmax dataset sweep.mat",
+      "exit": 0,
+      "sha256": "eaaa255ef6c4f845dd8146948b64245f34dfa56c3996e18d24cea1f153982f62"
+    },
+    {
+      "path": "examples/datasets_026/README.md",
+      "command": "jmax dataset sweep.mat power.nc --array power",
+      "exit": 0,
+      "sha256": "d38e360781815dd4f93610557673cdc24c240d1ce6c6de74855b290d803acc8e"
+    },
+    {
+      "path": "examples/datasets_026/README.md",
+      "command": "jmax dataset power.nc results.h5",
+      "exit": 0,
+      "sha256": "13fa2e998d3c895bd4f6d54aee75f7c5dbd9e4520aa96bd7114955c6a283449f"
+    },
+    {
+      "path": "examples/datasets_026/README.md",
+      "command": "jmax dataset results.h5 study.rds",
+      "exit": 0,
+      "sha256": "9775d30a2e20a94c7b58272d64c0ae974a9ea4e13b548f46f24b1125518fab73"
+    },
+    {
+      "path": "examples/datasets_026/README.md",
+      "command": "jmax dataset study.rds study.RData",
+      "exit": 0,
+      "sha256": "c230966d6891ab271d8948917253d2564a0559b76fc01fb79024d36f15872e77"
+    },
+    {
+      "path": "examples/datasets_026/README.md",
+      "command": "jmax dataset study.RData power.jm --array power",
+      "exit": 0,
+      "sha256": "8a2b201bffcc7a1a39350f4002cce8524ca0700096e49180b24e36d4e181f93b"
+    },
+    {
+      "path": "examples/datasets_026/README.md",
+      "command": "jmax run power.jm",
+      "exit": 0,
+      "sha256": "861e0b79ea4c2b95dfa44cd2c96c2d2a0f3a610ba17bfb9aff04d89a21496c26"
+    },
+    {
+      "path": "examples/datasets_027/README.md",
+      "command": "jmax dataset receiver.json sweep.mat",
+      "exit": 0,
+      "sha256": "82958f0fb81ca8e5faeac72518755c4f459b3a64c65349ef4f0ad106bc5fde3f"
+    },
+    {
+      "path": "examples/datasets_027/README.md",
+      "command": "jmax dataset sweep.mat",
+      "exit": 0,
+      "sha256": "eaaa255ef6c4f845dd8146948b64245f34dfa56c3996e18d24cea1f153982f62"
+    },
+    {
+      "path": "examples/datasets_027/README.md",
+      "command": "jmax dataset sweep.mat power.nc --array power",
+      "exit": 0,
+      "sha256": "d38e360781815dd4f93610557673cdc24c240d1ce6c6de74855b290d803acc8e"
+    },
+    {
+      "path": "examples/datasets_027/README.md",
+      "command": "jmax dataset power.nc results.h5",
+      "exit": 0,
+      "sha256": "13fa2e998d3c895bd4f6d54aee75f7c5dbd9e4520aa96bd7114955c6a283449f"
+    },
+    {
+      "path": "examples/datasets_027/README.md",
+      "command": "jmax dataset results.h5 study.rds",
+      "exit": 0,
+      "sha256": "9775d30a2e20a94c7b58272d64c0ae974a9ea4e13b548f46f24b1125518fab73"
+    },
+    {
+      "path": "examples/datasets_027/README.md",
+      "command": "jmax dataset study.rds study.RData",
+      "exit": 0,
+      "sha256": "c230966d6891ab271d8948917253d2564a0559b76fc01fb79024d36f15872e77"
+    },
+    {
+      "path": "examples/datasets_027/README.md",
+      "command": "jmax dataset study.RData power.jm --array power",
+      "exit": 0,
+      "sha256": "8a2b201bffcc7a1a39350f4002cce8524ca0700096e49180b24e36d4e181f93b"
+    },
+    {
+      "path": "examples/datasets_027/README.md",
+      "command": "jmax run power.jm",
+      "exit": 0,
+      "sha256": "861e0b79ea4c2b95dfa44cd2c96c2d2a0f3a610ba17bfb9aff04d89a21496c26"
+    },
+    {
+      "path": "examples/datasets_028/README.md",
+      "command": "jmax dataset receiver.json sweep.mat",
+      "exit": 0,
+      "sha256": "82958f0fb81ca8e5faeac72518755c4f459b3a64c65349ef4f0ad106bc5fde3f"
+    },
+    {
+      "path": "examples/datasets_028/README.md",
+      "command": "jmax dataset sweep.mat",
+      "exit": 0,
+      "sha256": "eaaa255ef6c4f845dd8146948b64245f34dfa56c3996e18d24cea1f153982f62"
+    },
+    {
+      "path": "examples/datasets_028/README.md",
+      "command": "jmax dataset sweep.mat power.nc --array power",
+      "exit": 0,
+      "sha256": "d38e360781815dd4f93610557673cdc24c240d1ce6c6de74855b290d803acc8e"
+    },
+    {
+      "path": "examples/datasets_028/README.md",
+      "command": "jmax dataset power.nc results.h5",
+      "exit": 0,
+      "sha256": "13fa2e998d3c895bd4f6d54aee75f7c5dbd9e4520aa96bd7114955c6a283449f"
+    },
+    {
+      "path": "examples/datasets_028/README.md",
+      "command": "jmax dataset results.h5 study.rds",
+      "exit": 0,
+      "sha256": "9775d30a2e20a94c7b58272d64c0ae974a9ea4e13b548f46f24b1125518fab73"
+    },
+    {
+      "path": "examples/datasets_028/README.md",
+      "command": "jmax dataset study.rds study.RData",
+      "exit": 0,
+      "sha256": "c230966d6891ab271d8948917253d2564a0559b76fc01fb79024d36f15872e77"
+    },
+    {
+      "path": "examples/datasets_028/README.md",
+      "command": "jmax dataset study.RData power.jm --array power",
+      "exit": 0,
+      "sha256": "8a2b201bffcc7a1a39350f4002cce8524ca0700096e49180b24e36d4e181f93b"
+    },
+    {
+      "path": "examples/datasets_028/README.md",
+      "command": "jmax run power.jm",
+      "exit": 0,
+      "sha256": "861e0b79ea4c2b95dfa44cd2c96c2d2a0f3a610ba17bfb9aff04d89a21496c26"
+    },
+    {
+      "path": "examples/datasets_029/README.md",
+      "command": "jmax dataset receiver.json sweep.mat",
+      "exit": 0,
+      "sha256": "82958f0fb81ca8e5faeac72518755c4f459b3a64c65349ef4f0ad106bc5fde3f"
+    },
+    {
+      "path": "examples/datasets_029/README.md",
+      "command": "jmax dataset sweep.mat",
+      "exit": 0,
+      "sha256": "eaaa255ef6c4f845dd8146948b64245f34dfa56c3996e18d24cea1f153982f62"
+    },
+    {
+      "path": "examples/datasets_029/README.md",
+      "command": "jmax dataset sweep.mat power.nc --array power",
+      "exit": 0,
+      "sha256": "d38e360781815dd4f93610557673cdc24c240d1ce6c6de74855b290d803acc8e"
+    },
+    {
+      "path": "examples/datasets_029/README.md",
+      "command": "jmax dataset power.nc results.h5",
+      "exit": 0,
+      "sha256": "13fa2e998d3c895bd4f6d54aee75f7c5dbd9e4520aa96bd7114955c6a283449f"
+    },
+    {
+      "path": "examples/datasets_029/README.md",
+      "command": "jmax dataset results.h5 study.rds",
+      "exit": 0,
+      "sha256": "9775d30a2e20a94c7b58272d64c0ae974a9ea4e13b548f46f24b1125518fab73"
+    },
+    {
+      "path": "examples/datasets_029/README.md",
+      "command": "jmax dataset study.rds study.RData",
+      "exit": 0,
+      "sha256": "c230966d6891ab271d8948917253d2564a0559b76fc01fb79024d36f15872e77"
+    },
+    {
+      "path": "examples/datasets_029/README.md",
+      "command": "jmax dataset study.RData power.jm --array power",
+      "exit": 0,
+      "sha256": "8a2b201bffcc7a1a39350f4002cce8524ca0700096e49180b24e36d4e181f93b"
+    },
+    {
+      "path": "examples/datasets_029/README.md",
+      "command": "jmax run power.jm",
+      "exit": 0,
+      "sha256": "861e0b79ea4c2b95dfa44cd2c96c2d2a0f3a610ba17bfb9aff04d89a21496c26"
+    },
+    {
+      "path": "examples/datasets_030/README.md",
+      "command": "jmax dataset receiver.json sweep.mat",
+      "exit": 0,
+      "sha256": "82958f0fb81ca8e5faeac72518755c4f459b3a64c65349ef4f0ad106bc5fde3f"
+    },
+    {
+      "path": "examples/datasets_030/README.md",
+      "command": "jmax dataset sweep.mat",
+      "exit": 0,
+      "sha256": "eaaa255ef6c4f845dd8146948b64245f34dfa56c3996e18d24cea1f153982f62"
+    },
+    {
+      "path": "examples/datasets_030/README.md",
+      "command": "jmax dataset sweep.mat power.nc --array power",
+      "exit": 0,
+      "sha256": "d38e360781815dd4f93610557673cdc24c240d1ce6c6de74855b290d803acc8e"
+    },
+    {
+      "path": "examples/datasets_030/README.md",
+      "command": "jmax dataset power.nc results.h5",
+      "exit": 0,
+      "sha256": "13fa2e998d3c895bd4f6d54aee75f7c5dbd9e4520aa96bd7114955c6a283449f"
+    },
+    {
+      "path": "examples/datasets_030/README.md",
+      "command": "jmax dataset results.h5 study.rds",
+      "exit": 0,
+      "sha256": "9775d30a2e20a94c7b58272d64c0ae974a9ea4e13b548f46f24b1125518fab73"
+    },
+    {
+      "path": "examples/datasets_030/README.md",
+      "command": "jmax dataset study.rds study.RData",
+      "exit": 0,
+      "sha256": "c230966d6891ab271d8948917253d2564a0559b76fc01fb79024d36f15872e77"
+    },
+    {
+      "path": "examples/datasets_030/README.md",
+      "command": "jmax dataset study.RData power.jm --array power",
+      "exit": 0,
+      "sha256": "8a2b201bffcc7a1a39350f4002cce8524ca0700096e49180b24e36d4e181f93b"
+    },
+    {
+      "path": "examples/datasets_030/README.md",
+      "command": "jmax run power.jm",
+      "exit": 0,
+      "sha256": "861e0b79ea4c2b95dfa44cd2c96c2d2a0f3a610ba17bfb9aff04d89a21496c26"
+    },
+    {
+      "path": "examples/datasets_031/README.md",
+      "command": "jmax dataset receiver.json sweep.mat",
+      "exit": 0,
+      "sha256": "82958f0fb81ca8e5faeac72518755c4f459b3a64c65349ef4f0ad106bc5fde3f"
+    },
+    {
+      "path": "examples/datasets_031/README.md",
+      "command": "jmax dataset sweep.mat",
+      "exit": 0,
+      "sha256": "eaaa255ef6c4f845dd8146948b64245f34dfa56c3996e18d24cea1f153982f62"
+    },
+    {
+      "path": "examples/datasets_031/README.md",
+      "command": "jmax dataset sweep.mat power.nc --array power",
+      "exit": 0,
+      "sha256": "d38e360781815dd4f93610557673cdc24c240d1ce6c6de74855b290d803acc8e"
+    },
+    {
+      "path": "examples/datasets_031/README.md",
+      "command": "jmax dataset power.nc results.h5",
+      "exit": 0,
+      "sha256": "13fa2e998d3c895bd4f6d54aee75f7c5dbd9e4520aa96bd7114955c6a283449f"
+    },
+    {
+      "path": "examples/datasets_031/README.md",
+      "command": "jmax dataset results.h5 study.rds",
+      "exit": 0,
+      "sha256": "9775d30a2e20a94c7b58272d64c0ae974a9ea4e13b548f46f24b1125518fab73"
+    },
+    {
+      "path": "examples/datasets_031/README.md",
+      "command": "jmax dataset study.rds study.RData",
+      "exit": 0,
+      "sha256": "c230966d6891ab271d8948917253d2564a0559b76fc01fb79024d36f15872e77"
+    },
+    {
+      "path": "examples/datasets_031/README.md",
+      "command": "jmax dataset study.RData power.jm --array power",
+      "exit": 0,
+      "sha256": "8a2b201bffcc7a1a39350f4002cce8524ca0700096e49180b24e36d4e181f93b"
+    },
+    {
+      "path": "examples/datasets_031/README.md",
+      "command": "jmax run power.jm",
+      "exit": 0,
+      "sha256": "861e0b79ea4c2b95dfa44cd2c96c2d2a0f3a610ba17bfb9aff04d89a21496c26"
+    },
+    {
+      "path": "examples/exchange/README.md",
+      "command": "jmax transcode readings.json sample.parquet",
+      "exit": 0,
+      "sha256": "ec06ab57d998332a150db797ac3b3ea934fde117446f2b74e0655e35fcb0215a"
+    },
+    {
+      "path": "examples/exchange/README.md",
+      "command": "jmax transcode sample.parquet sample.arrow",
+      "exit": 0,
+      "sha256": "feaf828d6d553313c590705c62170bce8a610a066f1481424cb092c4aba97bc4"
+    },
+    {
+      "path": "examples/exchange/README.md",
+      "command": "jmax transcode sample.arrow sample.csv",
+      "exit": 0,
+      "sha256": "a6d065272bd29aa6d20b84bacaac25d9fd003aba900e1803cef6fe85fa25022f"
+    },
+    {
+      "path": "examples/exchange/README.md",
+      "command": "jmax transcode sample.csv recovered.json",
+      "exit": 0,
+      "sha256": "0fe706285ea56eab270107b298d850ac0bbde1ac6d098c304c0e86fe2baf6ff7"
+    },
+    {
+      "path": "examples/exchange_023/README.md",
+      "command": "jmax transcode readings.json sample.parquet",
+      "exit": 0,
+      "sha256": "ec06ab57d998332a150db797ac3b3ea934fde117446f2b74e0655e35fcb0215a"
+    },
+    {
+      "path": "examples/exchange_023/README.md",
+      "command": "jmax transcode sample.parquet sample.arrow",
+      "exit": 0,
+      "sha256": "feaf828d6d553313c590705c62170bce8a610a066f1481424cb092c4aba97bc4"
+    },
+    {
+      "path": "examples/exchange_023/README.md",
+      "command": "jmax transcode sample.arrow sample.csv",
+      "exit": 0,
+      "sha256": "a6d065272bd29aa6d20b84bacaac25d9fd003aba900e1803cef6fe85fa25022f"
+    },
+    {
+      "path": "examples/exchange_023/README.md",
+      "command": "jmax transcode sample.csv recovered.json",
+      "exit": 0,
+      "sha256": "0fe706285ea56eab270107b298d850ac0bbde1ac6d098c304c0e86fe2baf6ff7"
+    },
+    {
+      "path": "examples/exchange_024/README.md",
+      "command": "jmax transcode readings.json sample.parquet",
+      "exit": 0,
+      "sha256": "ec06ab57d998332a150db797ac3b3ea934fde117446f2b74e0655e35fcb0215a"
+    },
+    {
+      "path": "examples/exchange_024/README.md",
+      "command": "jmax transcode sample.parquet sample.arrow",
+      "exit": 0,
+      "sha256": "feaf828d6d553313c590705c62170bce8a610a066f1481424cb092c4aba97bc4"
+    },
+    {
+      "path": "examples/exchange_024/README.md",
+      "command": "jmax transcode sample.arrow sample.csv",
+      "exit": 0,
+      "sha256": "a6d065272bd29aa6d20b84bacaac25d9fd003aba900e1803cef6fe85fa25022f"
+    },
+    {
+      "path": "examples/exchange_024/README.md",
+      "command": "jmax transcode sample.csv recovered.json",
+      "exit": 0,
+      "sha256": "0fe706285ea56eab270107b298d850ac0bbde1ac6d098c304c0e86fe2baf6ff7"
+    },
+    {
+      "path": "examples/exchange_025/README.md",
+      "command": "jmax transcode readings.json sample.parquet",
+      "exit": 0,
+      "sha256": "ec06ab57d998332a150db797ac3b3ea934fde117446f2b74e0655e35fcb0215a"
+    },
+    {
+      "path": "examples/exchange_025/README.md",
+      "command": "jmax transcode sample.parquet sample.arrow",
+      "exit": 0,
+      "sha256": "feaf828d6d553313c590705c62170bce8a610a066f1481424cb092c4aba97bc4"
+    },
+    {
+      "path": "examples/exchange_025/README.md",
+      "command": "jmax transcode sample.arrow sample.csv",
+      "exit": 0,
+      "sha256": "a6d065272bd29aa6d20b84bacaac25d9fd003aba900e1803cef6fe85fa25022f"
+    },
+    {
+      "path": "examples/exchange_025/README.md",
+      "command": "jmax transcode sample.csv recovered.json",
+      "exit": 0,
+      "sha256": "0fe706285ea56eab270107b298d850ac0bbde1ac6d098c304c0e86fe2baf6ff7"
+    },
+    {
+      "path": "examples/exchange_026/README.md",
+      "command": "jmax transcode readings.json sample.parquet",
+      "exit": 0,
+      "sha256": "ec06ab57d998332a150db797ac3b3ea934fde117446f2b74e0655e35fcb0215a"
+    },
+    {
+      "path": "examples/exchange_026/README.md",
+      "command": "jmax transcode sample.parquet sample.arrow",
+      "exit": 0,
+      "sha256": "feaf828d6d553313c590705c62170bce8a610a066f1481424cb092c4aba97bc4"
+    },
+    {
+      "path": "examples/exchange_026/README.md",
+      "command": "jmax transcode sample.arrow sample.csv",
+      "exit": 0,
+      "sha256": "a6d065272bd29aa6d20b84bacaac25d9fd003aba900e1803cef6fe85fa25022f"
+    },
+    {
+      "path": "examples/exchange_026/README.md",
+      "command": "jmax transcode sample.csv recovered.json",
+      "exit": 0,
+      "sha256": "0fe706285ea56eab270107b298d850ac0bbde1ac6d098c304c0e86fe2baf6ff7"
+    },
+    {
+      "path": "examples/exchange_027/README.md",
+      "command": "jmax transcode readings.json sample.parquet",
+      "exit": 0,
+      "sha256": "ec06ab57d998332a150db797ac3b3ea934fde117446f2b74e0655e35fcb0215a"
+    },
+    {
+      "path": "examples/exchange_027/README.md",
+      "command": "jmax transcode sample.parquet sample.arrow",
+      "exit": 0,
+      "sha256": "feaf828d6d553313c590705c62170bce8a610a066f1481424cb092c4aba97bc4"
+    },
+    {
+      "path": "examples/exchange_027/README.md",
+      "command": "jmax transcode sample.arrow sample.csv",
+      "exit": 0,
+      "sha256": "a6d065272bd29aa6d20b84bacaac25d9fd003aba900e1803cef6fe85fa25022f"
+    },
+    {
+      "path": "examples/exchange_027/README.md",
+      "command": "jmax transcode sample.csv recovered.json",
+      "exit": 0,
+      "sha256": "0fe706285ea56eab270107b298d850ac0bbde1ac6d098c304c0e86fe2baf6ff7"
+    },
+    {
+      "path": "examples/exchange_028/README.md",
+      "command": "jmax transcode readings.json sample.parquet",
+      "exit": 0,
+      "sha256": "ec06ab57d998332a150db797ac3b3ea934fde117446f2b74e0655e35fcb0215a"
+    },
+    {
+      "path": "examples/exchange_028/README.md",
+      "command": "jmax transcode sample.parquet sample.arrow",
+      "exit": 0,
+      "sha256": "feaf828d6d553313c590705c62170bce8a610a066f1481424cb092c4aba97bc4"
+    },
+    {
+      "path": "examples/exchange_028/README.md",
+      "command": "jmax transcode sample.arrow sample.csv",
+      "exit": 0,
+      "sha256": "a6d065272bd29aa6d20b84bacaac25d9fd003aba900e1803cef6fe85fa25022f"
+    },
+    {
+      "path": "examples/exchange_028/README.md",
+      "command": "jmax transcode sample.csv recovered.json",
+      "exit": 0,
+      "sha256": "0fe706285ea56eab270107b298d850ac0bbde1ac6d098c304c0e86fe2baf6ff7"
+    },
+    {
+      "path": "examples/exchange_029/README.md",
+      "command": "jmax transcode readings.json sample.parquet",
+      "exit": 0,
+      "sha256": "ec06ab57d998332a150db797ac3b3ea934fde117446f2b74e0655e35fcb0215a"
+    },
+    {
+      "path": "examples/exchange_029/README.md",
+      "command": "jmax transcode sample.parquet sample.arrow",
+      "exit": 0,
+      "sha256": "feaf828d6d553313c590705c62170bce8a610a066f1481424cb092c4aba97bc4"
+    },
+    {
+      "path": "examples/exchange_029/README.md",
+      "command": "jmax transcode sample.arrow sample.csv",
+      "exit": 0,
+      "sha256": "a6d065272bd29aa6d20b84bacaac25d9fd003aba900e1803cef6fe85fa25022f"
+    },
+    {
+      "path": "examples/exchange_029/README.md",
+      "command": "jmax transcode sample.csv recovered.json",
+      "exit": 0,
+      "sha256": "0fe706285ea56eab270107b298d850ac0bbde1ac6d098c304c0e86fe2baf6ff7"
+    },
+    {
+      "path": "examples/exchange_030/README.md",
+      "command": "jmax transcode readings.json sample.parquet",
+      "exit": 0,
+      "sha256": "ec06ab57d998332a150db797ac3b3ea934fde117446f2b74e0655e35fcb0215a"
+    },
+    {
+      "path": "examples/exchange_030/README.md",
+      "command": "jmax transcode sample.parquet sample.arrow",
+      "exit": 0,
+      "sha256": "feaf828d6d553313c590705c62170bce8a610a066f1481424cb092c4aba97bc4"
+    },
+    {
+      "path": "examples/exchange_030/README.md",
+      "command": "jmax transcode sample.arrow sample.csv",
+      "exit": 0,
+      "sha256": "a6d065272bd29aa6d20b84bacaac25d9fd003aba900e1803cef6fe85fa25022f"
+    },
+    {
+      "path": "examples/exchange_030/README.md",
+      "command": "jmax transcode sample.csv recovered.json",
+      "exit": 0,
+      "sha256": "0fe706285ea56eab270107b298d850ac0bbde1ac6d098c304c0e86fe2baf6ff7"
+    },
+    {
+      "path": "examples/exchange_031/README.md",
+      "command": "jmax transcode readings.json sample.parquet",
+      "exit": 0,
+      "sha256": "ec06ab57d998332a150db797ac3b3ea934fde117446f2b74e0655e35fcb0215a"
+    },
+    {
+      "path": "examples/exchange_031/README.md",
+      "command": "jmax transcode sample.parquet sample.arrow",
+      "exit": 0,
+      "sha256": "feaf828d6d553313c590705c62170bce8a610a066f1481424cb092c4aba97bc4"
+    },
+    {
+      "path": "examples/exchange_031/README.md",
+      "command": "jmax transcode sample.arrow sample.csv",
+      "exit": 0,
+      "sha256": "a6d065272bd29aa6d20b84bacaac25d9fd003aba900e1803cef6fe85fa25022f"
+    },
+    {
+      "path": "examples/exchange_031/README.md",
+      "command": "jmax transcode sample.csv recovered.json",
+      "exit": 0,
+      "sha256": "0fe706285ea56eab270107b298d850ac0bbde1ac6d098c304c0e86fe2baf6ff7"
+    },
+    {
+      "path": "examples/inference/README.md",
+      "command": "jmax infer paired.json",
+      "exit": 0,
+      "sha256": "a2f52f293fb34f76de4736dd25bbe3a871ed813eac052119a582ade6e0e11fa7"
+    },
+    {
+      "path": "examples/inference_026/README.md",
+      "command": "jmax infer paired.json",
+      "exit": 0,
+      "sha256": "a2f52f293fb34f76de4736dd25bbe3a871ed813eac052119a582ade6e0e11fa7"
+    },
+    {
+      "path": "examples/inference_027/README.md",
+      "command": "jmax infer paired.json",
+      "exit": 0,
+      "sha256": "a2f52f293fb34f76de4736dd25bbe3a871ed813eac052119a582ade6e0e11fa7"
+    },
+    {
+      "path": "examples/inference_028/README.md",
+      "command": "jmax infer paired.json",
+      "exit": 0,
+      "sha256": "a2f52f293fb34f76de4736dd25bbe3a871ed813eac052119a582ade6e0e11fa7"
+    },
+    {
+      "path": "examples/inference_029/README.md",
+      "command": "jmax infer paired.json",
+      "exit": 0,
+      "sha256": "a2f52f293fb34f76de4736dd25bbe3a871ed813eac052119a582ade6e0e11fa7"
+    },
+    {
+      "path": "examples/inference_030/README.md",
+      "command": "jmax infer paired.json",
+      "exit": 0,
+      "sha256": "a2f52f293fb34f76de4736dd25bbe3a871ed813eac052119a582ade6e0e11fa7"
+    },
+    {
+      "path": "examples/inference_031/README.md",
+      "command": "jmax infer paired.json",
+      "exit": 0,
+      "sha256": "a2f52f293fb34f76de4736dd25bbe3a871ed813eac052119a582ade6e0e11fa7"
+    },
+    {
+      "path": "examples/models/README.md",
+      "command": "jmax infer deployment.json > results.json",
+      "exit": 0,
+      "sha256": "afa11d48a107170ac26eb0d1f58df50966edaa566273c0610cfcc733a84f270b"
+    },
+    {
+      "path": "examples/models/README.md",
+      "command": "jmax infer deployment.json --html > report.html",
+      "exit": 0,
+      "sha256": "f843583d858897ed32cc91b12a178d35f85da504f98ebd33e37c9034bdb0a70e"
+    },
+    {
+      "path": "examples/models_027/README.md",
+      "command": "jmax infer deployment.json > results.json",
+      "exit": 0,
+      "sha256": "afa11d48a107170ac26eb0d1f58df50966edaa566273c0610cfcc733a84f270b"
+    },
+    {
+      "path": "examples/models_027/README.md",
+      "command": "jmax infer deployment.json --html > report.html",
+      "exit": 0,
+      "sha256": "f843583d858897ed32cc91b12a178d35f85da504f98ebd33e37c9034bdb0a70e"
+    },
+    {
+      "path": "examples/models_028/README.md",
+      "command": "jmax infer deployment.json > results.json",
+      "exit": 0,
+      "sha256": "afa11d48a107170ac26eb0d1f58df50966edaa566273c0610cfcc733a84f270b"
+    },
+    {
+      "path": "examples/models_028/README.md",
+      "command": "jmax infer deployment.json --html > report.html",
+      "exit": 0,
+      "sha256": "f843583d858897ed32cc91b12a178d35f85da504f98ebd33e37c9034bdb0a70e"
+    },
+    {
+      "path": "examples/models_029/README.md",
+      "command": "jmax infer deployment.json > results.json",
+      "exit": 0,
+      "sha256": "afa11d48a107170ac26eb0d1f58df50966edaa566273c0610cfcc733a84f270b"
+    },
+    {
+      "path": "examples/models_029/README.md",
+      "command": "jmax infer deployment.json --html > report.html",
+      "exit": 0,
+      "sha256": "f843583d858897ed32cc91b12a178d35f85da504f98ebd33e37c9034bdb0a70e"
+    },
+    {
+      "path": "examples/models_030/README.md",
+      "command": "jmax infer deployment.json > results.json",
+      "exit": 0,
+      "sha256": "afa11d48a107170ac26eb0d1f58df50966edaa566273c0610cfcc733a84f270b"
+    },
+    {
+      "path": "examples/models_030/README.md",
+      "command": "jmax infer deployment.json --html > report.html",
+      "exit": 0,
+      "sha256": "f843583d858897ed32cc91b12a178d35f85da504f98ebd33e37c9034bdb0a70e"
+    },
+    {
+      "path": "examples/models_031/README.md",
+      "command": "jmax infer deployment.json > results.json",
+      "exit": 0,
+      "sha256": "afa11d48a107170ac26eb0d1f58df50966edaa566273c0610cfcc733a84f270b"
+    },
+    {
+      "path": "examples/models_031/README.md",
+      "command": "jmax infer deployment.json --html > report.html",
+      "exit": 0,
+      "sha256": "f843583d858897ed32cc91b12a178d35f85da504f98ebd33e37c9034bdb0a70e"
+    },
+    {
+      "path": "examples/neural/README.md",
+      "command": "jmax network input-719.json --out cpu.json",
+      "exit": 0,
+      "sha256": "32b2502f7f94bb2216fc8f08dd3164fd1ca9ed64ca0c4ef8927cbd22e567f5e0"
+    },
+    {
+      "path": "examples/neural_029/README.md",
+      "command": "jmax network input-719.json --out cpu.json",
+      "exit": 0,
+      "sha256": "32b2502f7f94bb2216fc8f08dd3164fd1ca9ed64ca0c4ef8927cbd22e567f5e0"
+    },
+    {
+      "path": "examples/neural_030/README.md",
+      "command": "jmax network input-719.json --out cpu.json",
+      "exit": 0,
+      "sha256": "32b2502f7f94bb2216fc8f08dd3164fd1ca9ed64ca0c4ef8927cbd22e567f5e0"
+    },
+    {
+      "path": "examples/neural_031/README.md",
+      "command": "jmax network input-719.json --out cpu.json",
+      "exit": 0,
+      "sha256": "32b2502f7f94bb2216fc8f08dd3164fd1ca9ed64ca0c4ef8927cbd22e567f5e0"
+    },
+    {
+      "path": "examples/precision/README.md",
+      "command": "jmax eval --digits 40 'sin(1/3)'",
+      "exit": 0,
+      "sha256": "93cd9412eafaeb4ce6e5c254ecb0d886be38a6357300f4b685b35ed92c8e3712"
+    },
+    {
+      "path": "examples/precision/README.md",
+      "command": "jmax eval --digits 80 'sqrt(10^70+1)-10^35'",
+      "exit": 0,
+      "sha256": "0ffa300dd41f996acb9546a03920cd0e6ebe0649ce6ca689831ad1fdadf37612"
+    },
+    {
+      "path": "examples/precision/README.md",
+      "command": "jmax eval --digits 80 '(-37/41)^57'",
+      "exit": 0,
+      "sha256": "021c64d38dfdb8959d13cbc2446879cf0dc94d8378c87405b483bbcf46e93bb7"
+    },
+    {
+      "path": "examples/precision/README.md",
+      "command": "jmax eval --digits 40 'roots((x^2+1)^2,x)'",
+      "exit": 0,
+      "sha256": "760e12c2fa6e2120cac49bd2d3d2eba0a6f2d522ff44ff206faddaacda346ec0"
+    },
+    {
+      "path": "examples/precision/README.md",
+      "command": "jmax eval --digits 40 'taylor(exp(-x)*cos(2*x),x,0,12)'",
+      "exit": 0,
+      "sha256": "0c11fd9e1028512f5ba60bd61b224aff4f928647542f8d588f588f97c81f78cb"
+    },
+    {
+      "path": "examples/precision/README.md",
+      "command": "jmax eval --digits 80 'laplace(exp(-2*t)*sin(3*t),t,w)'",
+      "exit": 0,
+      "sha256": "11a09e39880a78c28007fdef702db087e68caee7f548560621318fdfd844c36e"
+    },
+    {
+      "path": "examples/precision/README.md",
+      "command": "jmax eval --digits 40 'limit((1-cos(x))/x^2,x,0)'",
+      "exit": 0,
+      "sha256": "0ed415940a38e72fec2f753679549b61dbfc1e86b55298bcabfb066578e010f7"
+    },
+    {
+      "path": "examples/precision_030/README.md",
+      "command": "jmax eval --digits 40 'sin(1/3)'",
+      "exit": 0,
+      "sha256": "93cd9412eafaeb4ce6e5c254ecb0d886be38a6357300f4b685b35ed92c8e3712"
+    },
+    {
+      "path": "examples/precision_030/README.md",
+      "command": "jmax eval --digits 80 'sqrt(10^70+1)-10^35'",
+      "exit": 0,
+      "sha256": "0ffa300dd41f996acb9546a03920cd0e6ebe0649ce6ca689831ad1fdadf37612"
+    },
+    {
+      "path": "examples/precision_030/README.md",
+      "command": "jmax eval --digits 80 '(-37/41)^57'",
+      "exit": 0,
+      "sha256": "021c64d38dfdb8959d13cbc2446879cf0dc94d8378c87405b483bbcf46e93bb7"
+    },
+    {
+      "path": "examples/precision_030/README.md",
+      "command": "jmax eval --digits 40 'roots((x^2+1)^2,x)'",
+      "exit": 0,
+      "sha256": "760e12c2fa6e2120cac49bd2d3d2eba0a6f2d522ff44ff206faddaacda346ec0"
+    },
+    {
+      "path": "examples/precision_030/README.md",
+      "command": "jmax eval --digits 40 'taylor(exp(-x)*cos(2*x),x,0,12)'",
+      "exit": 0,
+      "sha256": "0c11fd9e1028512f5ba60bd61b224aff4f928647542f8d588f588f97c81f78cb"
+    },
+    {
+      "path": "examples/precision_030/README.md",
+      "command": "jmax eval --digits 80 'laplace(exp(-2*t)*sin(3*t),t,w)'",
+      "exit": 0,
+      "sha256": "11a09e39880a78c28007fdef702db087e68caee7f548560621318fdfd844c36e"
+    },
+    {
+      "path": "examples/precision_030/README.md",
+      "command": "jmax eval --digits 40 'limit((1-cos(x))/x^2,x,0)'",
+      "exit": 0,
+      "sha256": "0ed415940a38e72fec2f753679549b61dbfc1e86b55298bcabfb066578e010f7"
+    },
+    {
+      "path": "examples/precision_031/README.md",
+      "command": "jmax eval --digits 40 'sin(1/3)'",
+      "exit": 0,
+      "sha256": "93cd9412eafaeb4ce6e5c254ecb0d886be38a6357300f4b685b35ed92c8e3712"
+    },
+    {
+      "path": "examples/precision_031/README.md",
+      "command": "jmax eval --digits 80 'sqrt(10^70+1)-10^35'",
+      "exit": 0,
+      "sha256": "0ffa300dd41f996acb9546a03920cd0e6ebe0649ce6ca689831ad1fdadf37612"
+    },
+    {
+      "path": "examples/precision_031/README.md",
+      "command": "jmax eval --digits 80 '(-37/41)^57'",
+      "exit": 0,
+      "sha256": "021c64d38dfdb8959d13cbc2446879cf0dc94d8378c87405b483bbcf46e93bb7"
+    },
+    {
+      "path": "examples/precision_031/README.md",
+      "command": "jmax eval --digits 40 'roots((x^2+1)^2,x)'",
+      "exit": 0,
+      "sha256": "760e12c2fa6e2120cac49bd2d3d2eba0a6f2d522ff44ff206faddaacda346ec0"
+    },
+    {
+      "path": "examples/precision_031/README.md",
+      "command": "jmax eval --digits 40 'taylor(exp(-x)*cos(2*x),x,0,12)'",
+      "exit": 0,
+      "sha256": "0c11fd9e1028512f5ba60bd61b224aff4f928647542f8d588f588f97c81f78cb"
+    },
+    {
+      "path": "examples/precision_031/README.md",
+      "command": "jmax eval --digits 80 'laplace(exp(-2*t)*sin(3*t),t,w)'",
+      "exit": 0,
+      "sha256": "11a09e39880a78c28007fdef702db087e68caee7f548560621318fdfd844c36e"
+    },
+    {
+      "path": "examples/precision_031/README.md",
+      "command": "jmax eval --digits 40 'limit((1-cos(x))/x^2,x,0)'",
+      "exit": 0,
+      "sha256": "0ed415940a38e72fec2f753679549b61dbfc1e86b55298bcabfb066578e010f7"
+    },
+    {
+      "path": "examples/seasonal/README.md",
+      "command": "jmax forecast window.json --model seasonal --out predictions.json --plot power.svg",
+      "exit": 0,
+      "sha256": "7780c148f5aecdd4a45e204efc772b545d48571028f9efb771c781d4f8d08cf6"
+    },
+    {
+      "path": "examples/seasonal_028/README.md",
+      "command": "jmax forecast window.json --model seasonal --out predictions.json --plot power.svg",
+      "exit": 0,
+      "sha256": "7780c148f5aecdd4a45e204efc772b545d48571028f9efb771c781d4f8d08cf6"
+    },
+    {
+      "path": "examples/seasonal_029/README.md",
+      "command": "jmax forecast window.json --model seasonal --out predictions.json --plot power.svg",
+      "exit": 0,
+      "sha256": "7780c148f5aecdd4a45e204efc772b545d48571028f9efb771c781d4f8d08cf6"
+    },
+    {
+      "path": "examples/seasonal_030/README.md",
+      "command": "jmax forecast window.json --model seasonal --out predictions.json --plot power.svg",
+      "exit": 0,
+      "sha256": "7780c148f5aecdd4a45e204efc772b545d48571028f9efb771c781d4f8d08cf6"
+    },
+    {
+      "path": "examples/seasonal_031/README.md",
+      "command": "jmax forecast window.json --model seasonal --out predictions.json --plot power.svg",
+      "exit": 0,
+      "sha256": "7780c148f5aecdd4a45e204efc772b545d48571028f9efb771c781d4f8d08cf6"
+    },
+    {
+      "path": "examples/streaming/README.md",
+      "command": "jmax query power.csv selected.csv --sql \"SELECT seq, station, mw AS power FROM power WHERE mw >= 8.25 AND station <> '003'\"",
+      "exit": 0,
+      "sha256": "78b9c8200b3a164f8a97680de9903b8210ecee9efc7daad5214ee99be2004ace"
+    },
+    {
+      "path": "examples/streaming/README.md",
+      "command": "jmax transcode selected.csv sample.json",
+      "exit": 0,
+      "sha256": "ef59df7dedecd2e249197f5f1b8067f0ea13c9748d9eed9258b95bf5f955d7ad"
+    },
+    {
+      "path": "examples/streaming_025/README.md",
+      "command": "jmax query power.csv selected.csv --sql \"SELECT seq, station, mw AS power FROM power WHERE mw >= 8.25 AND station <> '003'\"",
+      "exit": 0,
+      "sha256": "78b9c8200b3a164f8a97680de9903b8210ecee9efc7daad5214ee99be2004ace"
+    },
+    {
+      "path": "examples/streaming_025/README.md",
+      "command": "jmax transcode selected.csv sample.json",
+      "exit": 0,
+      "sha256": "ef59df7dedecd2e249197f5f1b8067f0ea13c9748d9eed9258b95bf5f955d7ad"
+    },
+    {
+      "path": "examples/streaming_026/README.md",
+      "command": "jmax query power.csv selected.csv --sql \"SELECT seq, station, mw AS power FROM power WHERE mw >= 8.25 AND station <> '003'\"",
+      "exit": 0,
+      "sha256": "78b9c8200b3a164f8a97680de9903b8210ecee9efc7daad5214ee99be2004ace"
+    },
+    {
+      "path": "examples/streaming_026/README.md",
+      "command": "jmax transcode selected.csv sample.json",
+      "exit": 0,
+      "sha256": "ef59df7dedecd2e249197f5f1b8067f0ea13c9748d9eed9258b95bf5f955d7ad"
+    },
+    {
+      "path": "examples/streaming_027/README.md",
+      "command": "jmax query power.csv selected.csv --sql \"SELECT seq, station, mw AS power FROM power WHERE mw >= 8.25 AND station <> '003'\"",
+      "exit": 0,
+      "sha256": "78b9c8200b3a164f8a97680de9903b8210ecee9efc7daad5214ee99be2004ace"
+    },
+    {
+      "path": "examples/streaming_027/README.md",
+      "command": "jmax transcode selected.csv sample.json",
+      "exit": 0,
+      "sha256": "ef59df7dedecd2e249197f5f1b8067f0ea13c9748d9eed9258b95bf5f955d7ad"
+    },
+    {
+      "path": "examples/streaming_028/README.md",
+      "command": "jmax query power.csv selected.csv --sql \"SELECT seq, station, mw AS power FROM power WHERE mw >= 8.25 AND station <> '003'\"",
+      "exit": 0,
+      "sha256": "78b9c8200b3a164f8a97680de9903b8210ecee9efc7daad5214ee99be2004ace"
+    },
+    {
+      "path": "examples/streaming_028/README.md",
+      "command": "jmax transcode selected.csv sample.json",
+      "exit": 0,
+      "sha256": "ef59df7dedecd2e249197f5f1b8067f0ea13c9748d9eed9258b95bf5f955d7ad"
+    },
+    {
+      "path": "examples/streaming_029/README.md",
+      "command": "jmax query power.csv selected.csv --sql \"SELECT seq, station, mw AS power FROM power WHERE mw >= 8.25 AND station <> '003'\"",
+      "exit": 0,
+      "sha256": "78b9c8200b3a164f8a97680de9903b8210ecee9efc7daad5214ee99be2004ace"
+    },
+    {
+      "path": "examples/streaming_029/README.md",
+      "command": "jmax transcode selected.csv sample.json",
+      "exit": 0,
+      "sha256": "ef59df7dedecd2e249197f5f1b8067f0ea13c9748d9eed9258b95bf5f955d7ad"
+    },
+    {
+      "path": "examples/streaming_030/README.md",
+      "command": "jmax query power.csv selected.csv --sql \"SELECT seq, station, mw AS power FROM power WHERE mw >= 8.25 AND station <> '003'\"",
+      "exit": 0,
+      "sha256": "78b9c8200b3a164f8a97680de9903b8210ecee9efc7daad5214ee99be2004ace"
+    },
+    {
+      "path": "examples/streaming_030/README.md",
+      "command": "jmax transcode selected.csv sample.json",
+      "exit": 0,
+      "sha256": "ef59df7dedecd2e249197f5f1b8067f0ea13c9748d9eed9258b95bf5f955d7ad"
+    },
+    {
+      "path": "examples/streaming_031/README.md",
+      "command": "jmax query power.csv selected.csv --sql \"SELECT seq, station, mw AS power FROM power WHERE mw >= 8.25 AND station <> '003'\"",
+      "exit": 0,
+      "sha256": "78b9c8200b3a164f8a97680de9903b8210ecee9efc7daad5214ee99be2004ace"
+    },
+    {
+      "path": "examples/streaming_031/README.md",
+      "command": "jmax transcode selected.csv sample.json",
+      "exit": 0,
+      "sha256": "ef59df7dedecd2e249197f5f1b8067f0ea13c9748d9eed9258b95bf5f955d7ad"
+    }
+  ]
+}

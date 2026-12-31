@@ -1,0 +1,183 @@
+{
+  "binary": "2fd74b344a97551d390bc8cb91be4426a6fe3a2199fad337260f0726521f6faf",
+  "results": [
+    {
+      "doc": "examples/hello/README.md",
+      "block": "a2f29c19d28e393ceabe2e50794a0b3010635c22ed8b56a0b1aa1e0440512149",
+      "commands": [
+        {
+          "exit": 0,
+          "output": "785fc04fabc26d38147b134a471a7a97c813774b5efdf80e115757db3f60f16f"
+        }
+      ]
+    },
+    {
+      "doc": "examples/linear-algebra/README.md",
+      "block": "e8e31162f38b211d86c05c349eccd136193a0b8c6eb6d82ce3874c0d498ef896",
+      "commands": [
+        {
+          "exit": 0,
+          "output": "3b78a821fe258336c1dc4cd8166c73e5b604daf5fef7b4c6667a40764c928dd9"
+        }
+      ]
+    },
+    {
+      "doc": "examples/linear-algebra/README.md",
+      "block": "d61bc1d0826294d6c59bd9794fffed8413f6b24641a211515ffd24c2141133ec",
+      "commands": [
+        {
+          "exit": 0,
+          "output": "a667c000c4df33382a46150edd604295f9bfe50f0eed9f902702618600e89f82"
+        },
+        {
+          "exit": 0,
+          "output": "8df1962082cbf2f3a83c623699db45140b2e5bf42bd3f933d84f1250b9fe958e"
+        }
+      ]
+    },
+    {
+      "doc": "examples/plotting/README.md",
+      "block": "4e85a9912863ea07cd3ea50eb86f699b5155995a19da8de0f91822d4c74aeb9d",
+      "commands": [
+        {
+          "exit": 0,
+          "output": "908548440a1896855cce97cec89d46e240d1c9c9ba67fd23c2675606e8ead5cb"
+        }
+      ]
+    },
+    {
+      "doc": "examples/energy/README.md",
+      "block": "db512df467e0aa769df74f26fb211efe3b1517798f85c1acfb54e64a0a4f369c",
+      "commands": [
+        {
+          "exit": 0,
+          "output": "8127c5a7eb8c2292b97d218ab7d976fe836d64169816c514ee8d133a904a3d48"
+        }
+      ]
+    },
+    {
+      "doc": "examples/links/README.md",
+      "block": "db512df467e0aa769df74f26fb211efe3b1517798f85c1acfb54e64a0a4f369c",
+      "commands": [
+        {
+          "exit": 0,
+          "output": "d5dbba33716d5a0249018025bb21cc330f6b6ecaeac68fe63e20f74749e1832a"
+        }
+      ]
+    },
+    {
+      "doc": "examples/marker/README.md",
+      "block": "0ddf2e5c5eb33de22559bd016ef385f09e0b22f18d63837e5a362812f4b778c4",
+      "commands": [
+        {
+          "exit": 0,
+          "output": "77c4ef4925c537ff771f1eb77223bba698ccc6fed6ac494fe8289c3d8560c07b"
+        },
+        {
+          "exit": 0,
+          "output": "458cfdda314fd6a636b95a215614a6c8a21f44b852adead1cda00aa24242f9f9"
+        }
+      ]
+    },
+    {
+      "doc": "examples/mesh/README.md",
+      "block": "cb438ca76bd72e95210b1f409b2a81cc30f2ce5ce9d1dea4273080f69d8db6da",
+      "commands": [
+        {
+          "exit": 0,
+          "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "output": "c5d78f66cc42d42b9a14426fe7831033e88e08a1a1ba82c29103aa04367467f0"
+        }
+      ]
+    },
+    {
+      "doc": "examples/modem/README.md",
+      "block": "d41457c8221b7ec1866b4a5d3d6ad151f9219fb1efc0ebaa3e44ea8b0d011c80",
+      "commands": [
+        {
+          "exit": 0,
+          "output": "c6c82b40aaec2377431cf19161d4b1ef017f47820439edb92a7793235a06dc29"
+        }
+      ]
+    },
+    {
+      "doc": "examples/signal-processing/README.md",
+      "block": "0d30174b6423a0ca3e6ffa69bd9842c7e8999a56e7cdfa2ce079f95bdbc77660",
+      "commands": [
+        {
+          "exit": 0,
+          "output": "aee4854c30b7bf4ae629b8a40f091aadfcd4fe351a0397f679468481d7604eb9"
+        }
+      ]
+    },
+    {
+      "doc": "examples/conformance/development/format/README.md",
+      "block": "5fd6c25f8d28c9baa8e19bc609b77075037d45881e872880fe1acf02981aca09",
+      "commands": [
+        {
+          "exit": 0,
+          "output": "c6a1df9ed478d0ff46f6ab3b220ff621fb30e725a72044c3b634bbbe0d16794e"
+        },
+        {
+          "exit": 0,
+          "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "output": "c7e31816d83e2839a8bb44ff0b477ffce8f5a6a906599394f45b41627fe2bdf4"
+        },
+        {
+          "exit": 0,
+          "output": "7c4d1a16e8cb1902b693f8fcaa6780ba962c1211f5ddefebe8882471140ecdd5"
+        }
+      ]
+    },
+    {
+      "doc": "examples/conformance/isolation-v1/README.md",
+      "block": "7a137ab1d13b99412ec06f68b3ab91517d519588b8a95073bb101da2f42adb25",
+      "commands": [
+        {
+          "exit": 0,
+          "output": "4935063c80deda3ec53cf49cbc5bc6c19d4abc2d7af453980bf52e23fdeced90"
+        }
+      ]
+    },
+    {
+      "doc": "examples/conformance/mcp-limits-v1/README.md",
+      "block": "cf97e32c94a2307c55a8b5992da13b8de885286c48e07ce513b345a42e7a1521",
+      "commands": [
+        {
+          "exit": 0,
+          "output": "f662d508d1ea42448824521b8e8254cfe6adec9ccdc1b23f051eb86b5f3c0e11"
+        }
+      ]
+    },
+    {
+      "doc": "examples/conformance/README.md",
+      "block": "4baaeae54d3590eb3aa5aaa9d1fad2a808502dec3d81e6155828ea1736a869b2",
+      "commands": [
+        {
+          "exit": 0,
+          "output": "2b20c61927b40b8d3f4c6d29fefae1c72139b484d56957493f6f2a5d62c349a6"
+        },
+        {
+          "exit": 0,
+          "output": "ed13ecb23bf1c776ab594ebb8beb0d7e3aaf5705fd3671c503709d48caf224a2"
+        }
+      ]
+    },
+    {
+      "doc": "examples/conformance/README.md",
+      "block": "1d95ab174b4bb3d8394ac3acb1e66e1a0e3e0d6a0d3c7a937cdb09f95b5f8f71",
+      "commands": [
+        {
+          "exit": 0,
+          "output": "28d381460602cc8f1067fb0afd33c4104633323c5d1a198e29c4130c0e4cc51d"
+        }
+      ]
+    }
+  ]
+}

@@ -10,9 +10,9 @@ The [signed recovery download](https://github.com/openIE-dev/jmax/releases/tag/r
 
 From the extracted folder, run `python3 -B activate.py status` to check the selected binary or `python3 -B activate.py rollback` to restore 0.1.33 without a network connection. This changes only the preview slot. [Compare the tested platforms and interfaces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md).
 
-## Native preview 0.1.34-rc.12
+## Native preview 0.1.34-rc.13
 
-[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.12) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc12)
+[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.13) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc13)
 
 Use this preview to run notebooks locally on **Apple silicon macOS** or **Linux x86-64 with glibc 2.39 or newer**. These CPU builds reject missing cells, invalid numbers and out-of-range sparse indices. The shared numerical readers accept regular files of up to 32 MiB with at most one million values or sparse triples. GPU execution requires a separate build. For energy measurements, the preview prefers Apple’s process CPU counter. Stable builds use IOReport. Check the source label before comparing results. The macOS build is ad hoc signed and has no notarization. If your Mac declines to open it, keep your security settings and use [Studio](https://charlot-lang.dev/studio/). For other platforms use the stable packages below.
 
@@ -28,7 +28,7 @@ Run each command only if the previous one succeeded. The two calculated hashes m
 
 ```sh
 ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s SHA256SUMS.sig < SHA256SUMS
-for file in install.py jmax-0.1.34-rc.12-*.tar; do
+for file in install.py jmax-0.1.34-rc.13-*.tar; do
   grep -Fx "$(shasum -a 256 "$file")" SHA256SUMS || exit 1
 done
 ```
@@ -36,7 +36,7 @@ done
 If signature verification and both checksum checks succeed, install in a separate preview directory. Your PATH and existing installation stay unchanged.
 
 ```sh
-python3 install.py install jmax-0.1.34-rc.12-*.tar
+python3 install.py install jmax-0.1.34-rc.13-*.tar
 ~/.local/share/jmax-preview/jmax --version
 ```
 
@@ -206,6 +206,6 @@ Add the extracted directory to your user `Path` to use `jmax` from any folder.
 available commands. [Replay a notebook](./reference/cli.md#studio-and-notebooks)
 or [check an energy receipt](./reference/simulation.md#measuring-energy).
 
-## Slow Linux simulation on the rc.12 preview
+## Running a cavity simulation on a shared machine
 
-On a busy Linux machine, try `RAYON_NUM_THREADS=1 jmax stokes --n 48 --reynolds 200 --out cavity-re200.svg` if the [finite-Reynolds cavity example](./reference/simulation.md) runs slowly. The command keeps the same grid and physics. In the rc.12 check it converged in 18 Picard iterations. Runtime depends on the machine and competing work.
+Run `jmax stokes --n 48 --reynolds 200 --out cavity-re200.svg` for the [finite-Reynolds example](./reference/simulation.md). The rc.13 sparse matrix multiply defaults to one worker. To compare parallel performance, prefix the command with `RAYON_NUM_THREADS=4`. Both settings produced identical figures in our checks. The work limit now includes sparse dot products, so a very tight budget from a previous version may stop the calculation earlier.

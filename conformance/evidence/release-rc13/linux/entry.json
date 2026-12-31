@@ -1,0 +1,1 @@
+{"binary": "2fd74b344a97551d390bc8cb91be4426a6fe3a2199fad337260f0726521f6faf", "checks": {"JMAX_WORK_LIMIT": {"exit": 78, "entries": 100, "repeats": 2}, "JMAX_DEPTH_LIMIT": {"exit": 79, "entries": 100, "repeats": 2}, "JMAX_HEAP_BYTES": {"exit": 80, "entries": 100, "repeats": 2}}, "recovery": 42}

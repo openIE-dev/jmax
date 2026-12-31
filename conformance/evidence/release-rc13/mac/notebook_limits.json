@@ -1,0 +1,10 @@
+{
+  "binary": "26c451e58ba06f53170b63f3112116cec733b535d58b4d767f1965d0e15c02b5",
+  "thresholds": {
+    "WORK": 21361,
+    "DEPTH": 20
+  },
+  "repeats": 3,
+  "output_boundary": 4945,
+  "source": "e88840ae1200b7f67896a6c158229ebdc1b5c69cae3f8bc79e4abde414024013"
+}
