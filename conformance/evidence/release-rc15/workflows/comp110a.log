@@ -1,0 +1,15 @@
+PASS dd_slope grid__net$0 1.0 e1be2ab7f4bcbea9a612fab4455c2cbbf61094995bc60df2b0b2226e48a08ed9
+PASS dd_value grid__net$0 295.0 1224c081d2e3284412e3eb5cf4c1164a8c499432d434d48d44aaddf9880ae9ca
+PASS df_slope grid__net$1 1.625 deb57fb974dc41e95477a8be74348454d5f1ede756aa8be9ab018d71623123b6
+PASS df_value grid__net$1 295.0 2d55b3f004519860753beda00300548e1a4fcb7d73d2e3296c9b2cf31d2f7893
+PASS fd_slope grid__net$2 -0.875 acbfe5b8e292eeba0470e9a6bea006b96670b7725bbc811f92fc50473185e65f
+PASS fd_value grid__net$2 295.0 26aeda58004681ab7cea9424c2c215660234360e865845bb9ce1533df6ffe145
+PASS two signed packages, exact dispatch, both rejections, recovery
+PASS Julia 1.13.5 dd_slope 1.0 Dual Dual
+PASS Julia 1.13.5 dd_value 295.0 Dual Dual
+PASS Julia 1.13.5 df_slope 1.625 Dual Float64
+PASS Julia 1.13.5 df_value 295.0 Dual Float64
+PASS Julia 1.13.5 fd_slope -0.875 Float64 Dual
+PASS Julia 1.13.5 fd_value 295.0 Float64 Dual
+PASS all six dispatch and allocation comparisons
+PASS composition

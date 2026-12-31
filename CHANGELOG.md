@@ -2,6 +2,12 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.1.34-rc.15 · 2026-12-31 UTC
+
+- Set a Linux address-space limit per isolated process and cap descriptors and core dumps on Linux and Apple silicon. See the [installation guide](docs/src/install.md) for the Lean exception.
+- Enforce one combined output budget for both pipes in a captured batch. Verify ten address-limit cases per host and recovery after refusal.
+- [Review the signed comparisons](conformance/evidence/release-rc15/README.md) for the 96 numerical cases, Linux timing misses and 18 more archived workflow blocks. The [tracker](docs/src/reference/completion.md) remains at 106 of 120. Stable is 0.1.33.
+
 ## 0.1.34-rc.14 · 2026-12-31 UTC
 
 - Evaluate long native range sums in groups of up to 16 while retaining accumulation order. The two Linux hosts produced identical executables.

@@ -2,13 +2,13 @@
 
 **[Release status](https://openie-dev.github.io/jmax/reference/completion.html)** · [Remaining work](https://openie-dev.github.io/jmax/reference/completion.html#remaining-work) · [Download the tracker](https://openie-dev.github.io/jmax/reference/completion.csv)
 
-Stable **0.1.33** and native preview **0.1.34-rc.14** are separate downloads. The [signed preview report](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc14/README.md) covers Linux x86-64 and Apple silicon. The browser has its [own verification record](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/browser-rc13/README.md).
+Stable **0.1.33** and native preview **0.1.34-rc.15** are separate downloads. The [signed preview report](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc15/README.md) covers Linux x86-64 and Apple silicon. The browser has its [own verification record](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/browser-rc13/README.md).
 
 [Restore a signed project offline](https://openie-dev.github.io/jmax/reference/projects.html) with separate stable and preview examples, or run a bounded calculation in the optional Linux container. [See the interface comparison](conformance/evidence/continuity-rc5/).
 
 [Run the offline study kit](https://openie-dev.github.io/jmax/qualification.html) on Linux x86-64 or Apple silicon. Replay 14 example suites, check migrations and find matching bands in a one-port Touchstone file. [Review the signed reports](conformance/evidence/qualification-rc5/).
 
-[Try native 0.1.34-rc.14](https://openie-dev.github.io/jmax/install.html) on Apple silicon or Linux x86-64. Try an isolated calculation with `jmax --isolate -- eval "6*7"`. Native CPU jobs also have heap and compute limits. [Review the release checks](conformance/evidence/release-rc14/). Stable downloads remain at 0.1.33.
+[Try native 0.1.34-rc.15](https://openie-dev.github.io/jmax/install.html) on Apple silicon or Linux x86-64. Try an isolated calculation with `jmax --isolate -- eval "6*7"`. Native CPU jobs also have heap and compute limits. [Review the release checks](conformance/evidence/release-rc15/). Stable downloads remain at 0.1.33.
 
 [Explore the verified radio runtime study](https://charlot-lang.dev/notebook/?example=window). [Notebook rc.2 evidence](conformance/evidence/notebook-rc2/) covers 124 selected numerical cases, 141 manual commands and two native builds. The [tracker](https://openie-dev.github.io/jmax/reference/dashboard.html) records 106 of 120 criteria verified. [Review the clean builds and production recovery test](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/recovery-rc2).
 

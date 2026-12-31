@@ -1,6 +1,6 @@
 # Run the offline study kit
 
-For the latest native preview, follow [Install](./install.md#native-preview-0134-rc14). The study kit below preserves the older engine required by its signed examples. Keep the bundled tools together when reproducing those results.
+For the latest native preview, follow [Install](./install.md#native-preview-0134-rc15). The study kit below preserves the older engine required by its signed examples. Keep the bundled tools together when reproducing those results.
 
 Try a signal design, replay a controller or check a migration without changing your installed JMax. The kit includes the 0.1.34-rc.5 CPU preview, a Rust translation tool, sample data and a Python runner. Once downloaded and verified, it works without an account or an internet connection.
 

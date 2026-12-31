@@ -1,0 +1,27 @@
+PASS Lean replay 6 checked theorems and 6 independently validated counterexamples
+26600cc54cd1683e1b91442c14216b2a94a19f587a132a4757258d6c6bbb14e8  proof.json
+PASS missing verifier returned unverified and exit 2
+PASS counterexample returned without verifier and exit 1
+PASS deadline returned unverified and released temporary files
+PASS Lean replay 6 checked theorems and 6 independently validated counterexamples
+26600cc54cd1683e1b91442c14216b2a94a19f587a132a4757258d6c6bbb14e8  proof.json
+26600cc54cd1683e1b91442c14216b2a94a19f587a132a4757258d6c6bbb14e8  proof.json
+PASS proof
+PASS notices installed and 0.1.33 executable matches archive
+PASS proportional rows have rank 1
+PASS amd64 ubuntu:24.04 new replay and purge
+PASS notices installed and 0.1.33 executable matches archive
+PASS proportional rows have rank 1
+PASS notices installed and 0.1.33 executable matches archive
+PASS amd64 ubuntu:24.04 rollback to 0.1.32 and return to 0.1.33 with identical executables and results
+PASS amd64 ubuntu:24.04 upgrade replay and purge
+PASS notices installed and 0.1.33 executable matches archive
+PASS proportional rows have rank 1
+PASS amd64 debian:trixie new replay and purge
+PASS notices installed and 0.1.33 executable matches archive
+PASS proportional rows have rank 1
+PASS notices installed and 0.1.33 executable matches archive
+PASS amd64 debian:trixie rollback to 0.1.32 and return to 0.1.33 with identical executables and results
+PASS amd64 debian:trixie upgrade replay and purge
+PASS amd64 debian:bookworm rejected unmet libc6 dependency
+PASS distros

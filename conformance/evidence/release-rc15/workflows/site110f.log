@@ -1,0 +1,8 @@
+PASS service and installation controls
+PASS 18 profiles, 5473 terrain samples, 10080 service minutes and three installations
+PASS site, terrain, transport, installation, maps and clearance script 390
+PASS site, terrain, transport, installation, maps and clearance script 1350
+PASS service and installation controls
+PASS exported JMax script 151 clearances
+PASS GDAL 3.10.3 EPSG:4326 27 features, 18 geodesic distances
+PASS GIS

@@ -10,15 +10,19 @@ The [signed recovery download](https://github.com/openIE-dev/jmax/releases/tag/r
 
 From the extracted folder, run `python3 -B activate.py status` to check the selected binary or `python3 -B activate.py rollback` to restore 0.1.33 without a network connection. This changes only the preview slot. [Compare the tested platforms and interfaces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md).
 
-## Native preview 0.1.34-rc.14
+## Native preview 0.1.34-rc.15
 
-[Check the acceptance tracker](./reference/completion.md) before choosing a version. For interactive Linux sessions, the [optional CPU selector](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/release-rc14#optional-linux-placement) samples activity for one second before starting the isolated launcher. Use the ordinary launcher for short jobs. The [measurements](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc14/README.md#linux-measurements) exclude that sampling time and include misses during contention.
+[Check the acceptance tracker](./reference/completion.md) before choosing a version. For interactive Linux sessions, the [optional CPU selector](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/release-rc15#optional-linux-placement) samples activity for one second before starting the isolated launcher. Use the ordinary launcher for short jobs. The [measurements](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc15/README.md#linux-measurements) exclude that sampling time and include misses during contention.
 
-[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.14) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc14)
+[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.15) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc15)
 
 Use this preview to run notebooks locally on **Apple silicon macOS** or **Linux x86-64 with glibc 2.39 or newer**. These CPU builds reject missing cells, invalid numbers and out-of-range sparse indices. The shared numerical readers accept regular files of up to 32 MiB with at most one million values or sparse triples. GPU execution requires a separate build. For energy measurements, the preview prefers Apple’s process CPU counter. Stable builds use IOReport. Check the source label before comparing results. The macOS build is ad hoc signed and has no notarization. If your Mac declines to open it, keep your security settings and use [Studio](https://charlot-lang.dev/studio/). For other platforms use the stable packages below.
 
-In rc.14, native sums over long ranges evaluate up to 16 independent samples together. They retain the original summation order, work accounting and iteration limits. Short ranges and unsupported expressions continue to use the existing evaluator. The timing report includes measurements from shared Linux hosts. A busy CPU can still delay a session.
+For isolated Linux jobs, the engine now sets a 2 GiB virtual address limit per process by default. Use `--address-bytes` to set a limit from 67,108,864 to 2,147,483,648 bytes. For example, try `jmax --isolate --address-bytes 536870912 -- eval "6*7"`. Virtual memory includes mapped files. The operating system can refuse a mapping before the Rust heap limit is reached. An explicit Lean toolchain grant disables the default address limit because Lean maps its library. You can still set a limit explicitly. On macOS the runner rejects this Linux option.
+
+On both systems, isolated jobs inherit at most 256 open file descriptors and cannot produce core dumps. A stricter host limit still applies. Batch jobs share one output allowance across standard output and standard error. If a batch exceeds it, the runner discards its captured output. Streaming jobs can already have delivered earlier records.
+
+Since rc.14, native sums over long ranges evaluate up to 16 independent samples together. They retain the original summation order, work accounting and iteration limits. Short ranges and unsupported expressions continue to use the existing evaluator. The timing report includes measurements from shared Linux hosts. A busy CPU can still delay a session.
 
 For a five-second reading of **whole-Mac energy**, run `jmax energy --device-seconds 5` using the installed preview. JMax samples system input power four times per second and integrates over elapsed time. The result includes other running apps. Use `jmax energy --max-n 16` for the separate solver study. Check whether the row says measured or estimated. No whole-device value is substituted for a missing CPU reading.
 
@@ -32,7 +36,7 @@ Run each command only if the previous one succeeded. The two calculated hashes m
 
 ```sh
 ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s SHA256SUMS.sig < SHA256SUMS
-for file in install.py jmax-0.1.34-rc.14-*.tar; do
+for file in install.py jmax-0.1.34-rc.15-*.tar; do
   grep -Fx "$(shasum -a 256 "$file")" SHA256SUMS || exit 1
 done
 ```
@@ -40,7 +44,7 @@ done
 If signature verification and both checksum checks succeed, install in a separate preview directory. Your PATH and existing installation stay unchanged.
 
 ```sh
-python3 install.py install jmax-0.1.34-rc.14-*.tar
+python3 install.py install jmax-0.1.34-rc.15-*.tar
 ~/.local/share/jmax-preview/jmax --version
 ```
 
@@ -86,7 +90,7 @@ On Apple silicon, the preview uses the kernel’s process CPU energy counter whe
 
 Keep the verified installer with your preview. From a directory with the data you intend to share, use `python3 -I /path/to/install.py run -- eval '6*7'`. For a file named study.jm, use `python3 -I /path/to/install.py run --input study.jm -- run study.jm`. An MCP client can use `python3 -I /path/to/install.py run --stream -- mcp` and name each permitted tool explicitly.
 
-The launcher checks the active binary against the signed installer’s pin and starts an isolated process. It accepts the native work, depth, input, output and heap limits before the separator. It grants no Lean directory. It refuses an older or changed engine, including after rollback. Direct invocations of the binary still need `--isolate` for this protection. Use trusted local files and a private installation directory.
+The launcher checks the active binary against the signed installer’s pin and starts an isolated process. It accepts the native work, depth, input, output and heap limits, plus the Linux address limit, before the separator. It grants no Lean directory. It refuses an older or changed engine, including after rollback. Direct invocations of the binary still need `--isolate` for this protection. Use trusted local files and a private installation directory.
 
 ### Keep an isolated session open
 

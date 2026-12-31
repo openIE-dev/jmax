@@ -1,0 +1,32 @@
+PASS hardware-28
+PASS neural CPU 642 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite b78c2df4f77e9111666a6929b35537fcd3751649f36d077a0e7d09115a49e78c
+HARDWARE {"adapter": "AMD Radeon 8060S Graphics (RADV STRIX_HALO)", "api": "Vulkan", "backend": "gpu", "batches": 35, "device_type": "IntegratedGpu", "precision": "f32 + f64 reduction"}
+PASS neural CPU+GPU 1884 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite b78c2df4f77e9111666a6929b35537fcd3751649f36d077a0e7d09115a49e78c
+af339d5e788210effb041d5ec0597c6ae99973bd6180e0c7e0d5ddc2959788dc  cpu.json
+a9ca1e9b8e29549a558aee53bce995a0f4d1237d3148d275e6bfd9a07dac403d  gpu.json
+9a09ebd68ec6842c43b5b6f55bd4c509a35600e9c73fd88162e78fd3e4ad9520  comparison.json
+PASS neural-28
+PASS hardware-29
+PASS neural CPU 642 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite 2b4721ab06633d9f0e0f0f90b96edea7d954414c7fb112885f6d5f89fb46c97b
+HARDWARE {"adapter": "AMD Radeon 8060S Graphics (RADV STRIX_HALO)", "api": "Vulkan", "backend": "gpu", "batches": 35, "device_type": "IntegratedGpu", "precision": "f32 + f64 reduction"}
+PASS neural CPU+GPU 1884 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite 2b4721ab06633d9f0e0f0f90b96edea7d954414c7fb112885f6d5f89fb46c97b
+af339d5e788210effb041d5ec0597c6ae99973bd6180e0c7e0d5ddc2959788dc  cpu.json
+a9ca1e9b8e29549a558aee53bce995a0f4d1237d3148d275e6bfd9a07dac403d  gpu.json
+240871228e3f691ae2fcb00645cee10d66273e8ee3e2a353791a963ae135371b  comparison.json
+PASS neural-29
+PASS hardware-30
+PASS neural CPU 642 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite 493932a85eb8119b95521cbdf06df462de03f908d4f5104396052e059f39e27a
+HARDWARE {"adapter": "AMD Radeon 8060S Graphics (RADV STRIX_HALO)", "api": "Vulkan", "backend": "gpu", "batches": 35, "device_type": "IntegratedGpu", "precision": "f32 + f64 reduction"}
+PASS neural CPU+GPU 1884 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite 493932a85eb8119b95521cbdf06df462de03f908d4f5104396052e059f39e27a
+af339d5e788210effb041d5ec0597c6ae99973bd6180e0c7e0d5ddc2959788dc  cpu.json
+a9ca1e9b8e29549a558aee53bce995a0f4d1237d3148d275e6bfd9a07dac403d  gpu.json
+dc827cdc04b89088f513a6dd468f840e46342f1bd4e7ed442127da096aedc30b  comparison.json
+PASS neural-30
+PASS hardware-31
+PASS neural CPU 642 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite 3e7eb19cfc9bd017f4bb670aa06d295519bbd76af6778532634d9b719d263807
+HARDWARE {"adapter": "AMD Radeon 8060S Graphics (RADV STRIX_HALO)", "api": "Vulkan", "backend": "gpu", "batches": 35, "device_type": "IntegratedGpu", "precision": "f32 + f64 reduction"}
+PASS neural CPU+GPU 1884 comparisons, 2 seeds, split isolation, 14 rejections and no overwrite 3e7eb19cfc9bd017f4bb670aa06d295519bbd76af6778532634d9b719d263807
+af339d5e788210effb041d5ec0597c6ae99973bd6180e0c7e0d5ddc2959788dc  cpu.json
+a9ca1e9b8e29549a558aee53bce995a0f4d1237d3148d275e6bfd9a07dac403d  gpu.json
+7873da4b8b2a268737c7e98d9ed82f5ddec3022f629a9008dc79fbbc4e266380  comparison.json
+PASS neural-31

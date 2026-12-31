@@ -1644,6 +1644,8 @@ def render(base=BASE):
                     "X02":"A second Linux host passed 69 high-precision boundary comparisons and 45 expected rejections."
                 }[row["id"]]
         partial.append((delivery_replay.ID,[r.copy() for r in rows],1))
+        import guard_replay
+        date = max(date, guard_replay.check(base, load, digest))
         import tile_replay
         date = max(date, tile_replay.check(base, load, digest))
         import sweep_replay
@@ -1665,15 +1667,15 @@ def render(base=BASE):
         import release_replay
         date = max(date, release_replay.check(base, load, digest))
         updates = {
-            "U02": "On two Linux hosts and macOS, 99 commands and the REPL consistently refused excess work, depth and heap. Direct, batch and streaming jobs shared their caps. Preview 14 preserved work thresholds at all four tested range lengths. Complete accounting of implicit work, foreign allocations and browser execution remains open.",
-            "U03": "The preview launcher verifies the installed binary and starts isolated jobs with explicit inputs. Each host passed 200 input and privacy refusals, 8,372 cross-tool denials and recovery for 92 tools. The launcher is opt-in. Direct execution, embedded use, browser and assistant paths still require full isolation review.",
-            "W05": "60 more pinned blocks ran, including offline project restoration, R and Octave file exchange, Lean, Julia, SQLite and browser exports. The rc.13 inventory has 35 of 438 blocks left for review. Preview 14 installation and rollback ran separately. Historical examples and component checks do not establish clean replay of the entire current manual.",
-            "X03": "Two Linux hosts rebuilt the same preview binary. Delivery passed all ten 11-pair tail groups against rc.13. Under contention, two of five groups on Linux 2 missed against rc.12. After compilation, both fixed CPUs passed all 64 measures. New placement passed 96 of 96. Sampling adds one second. The prior policy missed two cold starts. Full reference parity, accessibility, performance and cross-platform regression reproduction remain open."
+            "U02": "Preview 15 bounds combined batch output across both pipes. Isolated Linux processes have an address ceiling by default unless a Lean toolchain is granted. All three hosts passed the launcher boundaries and recovery checks. Implicit solver work, external allocations and browser coverage remain open.",
+            "U03": "The isolated runner restricts descriptors and core dumps on both platforms. Three hosts exercised all 99 commands and the REPL, with 200 input and privacy refusals and ten address-limit cases per host. Direct and embedded permissions and the full browser matrix remain open.",
+            "W05": "18 additional blocks have evidence, including four CPU and GPU studies, independent scientific comparisons, project recovery, Lean, installation and GIS. The frozen inventory has 421 of 438 covered. Review the other 17 and repeat the complete current manual on clean systems.",
+            "X03": "Preview 15 produced identical Linux binaries and the same 96 numerical results across three hosts. Linux 1 passed 48 of 48 timing checks and Linux 2 passed 36 of 48. Linux 2 missed three of ten delivery tail groups. Resolve the variability and repeat independent reference, accessibility and platform checks."
         }
         for row in rows:
             if row["id"] in updates:
                 row["note"] += " " + updates[row["id"]]
-                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{native_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{stream_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{meter_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{job_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{typed_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{cpu_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{solver_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{sweep_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{tile_replay.ID}/README.md"
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{native_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{stream_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{meter_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{job_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{typed_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{cpu_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{solver_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{sweep_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{tile_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{guard_replay.ID}/README.md"
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()
@@ -1708,9 +1710,9 @@ def render(base=BASE):
         "Open means that acceptance has yet to be demonstrated. Existing code can still have open criteria. "
         "A library check earns credit only for the library behavior it names.", "",
         coverage, "",
-        "The [native preview 14 report](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc14/README.md) "
-        "covers isolated execution, performance and documentation. The [archived inventory](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc14/catalog.csv) "
-        "has evidence for 403 of 438 blocks. The 35 remaining blocks belong to W05. This count is separate from acceptance credit.", "",
+        "The [native preview 15 report](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc15/README.md) "
+        "covers isolated execution, performance and documentation. The [archived inventory](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc15/catalog.csv) "
+        "has evidence for 421 of 438 blocks. The 17 remaining blocks belong to W05. This count is separate from acceptance credit.", "",
         *remaining_work(rows),
         *history(base, (meta["version"], baseline), partial), "",
         "[Run the radio study](https://charlot-lang.dev/notebook/?example=window) · "

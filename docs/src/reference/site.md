@@ -51,3 +51,7 @@ The example uses 915 MHz, 24 dBm EIRP, 2 dBi receive gain, 2 dB receive loss, �
 This approximation does not resolve multiple obstacles, clutter, vegetation, buildings, interference, weather or fading. The service percentages apply only to the stated scenario. They establish no reliability guarantee. Confirm radio permissions, mounting, electrical and maintenance requirements and measured link performance before deployment.
 
 [Read the reproducibility notes](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/site) · [Inspect the GIS export](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-ae2007af1ab8/site-390.geojson) · [Check the workflow tracker](./completion.md#track-q)
+
+## Reproduce the original terrain
+
+The USGS current tile has changed. To recover the 5,473 elevations used by the published study, run `uv run --python 3.12 --with rasterio==1.4.3 --with pyproj==3.7.1 python examples/conformance/release-rc15/terrain.py` at the repository root. This [replay](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/release-rc15/terrain.py) uses the [May 2022 archive](https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/historical/n36w083/USGS_13_n36w083_20220512.tif) and compares the entire output file with the study. Use current survey data for new installations.
