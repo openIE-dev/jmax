@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-7a43af55.js";
+            window.path_to_searchindex_js = "../searchindex-351ed4ac.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-a6c50a8c.js"></script>
@@ -231,6 +231,8 @@
 <p>The example uses 915 MHz, 24 dBm EIRP, 2 dBi receive gain, 2 dB receive loss, −106 dBm sensitivity and 12 dB reserve. This leaves 118 dB for propagation. The calculation uses the <a href="https://www.itu.int/rec/R-REC-P.525/en">free-space attenuation relation in ITU-R P.525</a> with the slant distance. Effective Earth radius is 4/3 of 6,371 km. At each interior sample, subtract the ground elevation and Earth bulge from the interpolated sight line. Divide that clearance by the first Fresnel radius and multiply by −√2. Use the largest result for a single-edge loss estimate following <a href="https://www.itu.int/rec/R-REC-P.526/en">ITU-R P.526</a>.</p>
 <p>This approximation does not resolve multiple obstacles, clutter, vegetation, buildings, interference, weather or fading. The service percentages apply only to the stated scenario. They establish no reliability guarantee. Confirm radio permissions, mounting, electrical and maintenance requirements and measured link performance before deployment.</p>
 <p><a href="https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/site">Read the reproducibility notes</a> · <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/studio-ae2007af1ab8/site-390.geojson">Inspect the GIS export</a> · <a href="./completion.html#track-q">Check the workflow tracker</a></p>
+<h2 id="reproduce-the-original-terrain"><a class="header" href="#reproduce-the-original-terrain">Reproduce the original terrain</a></h2>
+<p>The USGS current tile has changed. To recover the 5,473 elevations used by the published study, run <code>uv run --python 3.12 --with rasterio==1.4.3 --with pyproj==3.7.1 python examples/conformance/release-rc15/terrain.py</code> at the repository root. This <a href="https://github.com/openIE-dev/jmax/blob/main/examples/conformance/release-rc15/terrain.py">replay</a> uses the <a href="https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/historical/n36w083/USGS_13_n36w083_20220512.tif">May 2022 archive</a> and compares the entire output file with the study. Use current survey data for new installations.</p>
 
                     </main>
 
