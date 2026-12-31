@@ -1,0 +1,3 @@
+8192 8814910 {'selected': 1240, 'nulls': 628, 'boundary': 16, 'identifier': 344, 'empty': 0}
+524288 565160097 {'selected': 79867, 'nulls': 40088, 'boundary': 219184, 'identifier': 22010, 'empty': 0}
+PASS streaming

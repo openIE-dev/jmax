@@ -1,0 +1,3 @@
+PASS stable
+PASS physical WebGPU, WASM, unavailable adapter, strict rejection, local import, cancellation and recovery
+PASS gpu

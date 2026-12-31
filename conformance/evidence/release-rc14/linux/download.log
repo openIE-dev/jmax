@@ -1,0 +1,4 @@
+Good "jmax-build" signature for jmax-build with ED25519 key SHA256:VVQtmx9LQI9KW3UPXX6sLYg1t25b2b3B4dB7i86AAyE
+176746d9cced47e2f620f70b9ae58fbe21781446d688451e3823b5436b5c3e3a  install.py
+03f438d3281213a1f9032bf5769a873a93bf4b2004a188f6a67a932e19e2ec14  jmax-0.1.34-rc.14-x86_64-unknown-linux-gnu.tar
+PASS verified release downloads, installer, accounting, isolation and rollback

@@ -1,0 +1,6 @@
+PASS MAT 4 arrays, 64 exact coordinates
+PASS HDF5 4 arrays, 64 exact coordinates
+PASS NetCDF 4 arrays, 64 exact coordinates
+PASS RDS 4 arrays, 64 exact coordinates
+PASS RDS dimensions, double storage and all values
+PASS R

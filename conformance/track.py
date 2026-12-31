@@ -1602,6 +1602,8 @@ def render(base=BASE):
                     "X02":"A second Linux host passed 69 high-precision boundary comparisons and 45 expected rejections."
                 }[row["id"]]
         partial.append((delivery_replay.ID,[r.copy() for r in rows],1))
+        import tile_replay
+        date = max(date, tile_replay.check(base, load, digest))
         import sweep_replay
         date = max(date, sweep_replay.check(base, load, digest))
         import solver_replay
@@ -1621,21 +1623,15 @@ def render(base=BASE):
         import release_replay
         date = max(date, release_replay.check(base, load, digest))
         updates = {
-            "U02": "rc.9 meters Rust function entries and loops. Three exact limit thresholds matched across Linux and macOS. Per-thread counts leave implicit, external and parallel work to verify.",
-            "U03": "rc.9 exercised isolated streams for the REPL, JSON and MCP. Each platform rejected 300 limit violations across 100 jobs. Direct, embedded and browser callers need independent review.",
-            "W05": "rc.9 ran the installer examples and 177 commands from 52 guides. The historical SDK and package examples passed on Linux and macOS. The full catalog still needs clean replay.",
-            "X03": "rc.9 passed all 2,855 Linux workspace tests. One Apple energy counter test failed. Full independent parity, performance, accessibility and regression replay remains open."
+            "U02": "On two Linux hosts and macOS, 99 commands and the REPL consistently refused excess work, depth and heap. Direct, batch and streaming jobs shared their caps. Preview 14 preserved work thresholds at all four tested range lengths. Complete accounting of implicit work, foreign allocations and browser execution remains open.",
+            "U03": "The preview launcher verifies the installed binary and starts isolated jobs with explicit inputs. Each host passed 200 input and privacy refusals, 8,372 cross-tool denials and recovery for 92 tools. The launcher is opt-in. Direct execution, embedded use, browser and assistant paths still require full isolation review.",
+            "W05": "60 more pinned blocks ran, including offline project restoration, R and Octave file exchange, Lean, Julia, SQLite and browser exports. The rc.13 inventory has 35 of 438 blocks left for review. Preview 14 installation and rollback ran separately. Historical examples and component checks do not establish clean replay of the entire current manual.",
+            "X03": "Two Linux hosts rebuilt the same preview binary. Delivery passed all ten 11-pair tail groups against rc.13. Under contention, two of five groups on Linux 2 missed against rc.12. After compilation, both fixed CPUs passed all 64 measures. New placement passed 96 of 96. Sampling adds one second. The prior policy missed two cold starts. Full reference parity, accessibility, performance and cross-platform regression reproduction remain open."
         }
-        updates.update({
-            "U02": "100 isolated entries previously rejected excess work, depth, heap and output. Studio now bounds sweep batches, validates every input and returns partial batches for large reports. Implicit work, foreign memory and direct, embedded and browser execution still need complete accounting.",
-            "U03": "Studio rejected 80 synthetic sensitive or invalid requests and recovered. Study workers share calculation slots. The bounded Linux session client retires on protocol failure. Isolation remains opt-in and all data paths still need independent review.",
-            "W05": "Seven historical kernels and the offline station guide ran on Linux and macOS. Julia reproduced the closure reference. Generated controllers, profiler exports and two SciPy convolution checks also passed. The rc.13 inventory has 95 of 438 blocks left for review. Prior evidence and individual checks do not establish a complete clean replay.",
-            "X03": "Studio completed mobile and desktop refinement with the original timeout. All 40 new Linux candidate groups met the cold-start budget across two hosts. Four identical-binary control groups missed. Linux 2 missed delivery tail latency on CPU 9. Load-aware placement passed 16 of 16. Cross-platform performance, reference parity, accessibility and regression reproduction remain open."
-        })
         for row in rows:
             if row["id"] in updates:
                 row["note"] += " " + updates[row["id"]]
-                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{native_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{stream_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{meter_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{job_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{typed_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{cpu_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{solver_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{sweep_replay.ID}/README.md"
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/{release_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{native_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{stream_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{meter_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{job_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{typed_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{cpu_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{solver_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{sweep_replay.ID}/README.md {REPO}/blob/main/conformance/evidence/{tile_replay.ID}/README.md"
         for row in rows:
             if row["credit"]:
                 row["note"] = (f'Verified on {origins[row["id"]]}. ' + row["note"]).strip()

@@ -1,0 +1,10 @@
+PASS inventory
+FAIL stations
+PASS debugger
+PASS editor
+PASS diagram
+PASS iq
+PASS million
+FAIL figures
+PASS fields
+PASS assistant

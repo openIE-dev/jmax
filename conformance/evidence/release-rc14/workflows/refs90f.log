@@ -1,0 +1,9 @@
+PASS models
+PASS modem
+FAIL inference
+PASS neural
+PASS conditional
+PASS interchange
+PASS sklearn
+FAIL solar
+FAIL datasets
