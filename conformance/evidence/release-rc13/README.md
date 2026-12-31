@@ -32,7 +32,7 @@ Isolation remains opt-in. Entry tests cannot prove every algorithm stops within 
 
 ## W05 and X03
 
-The [catalog](catalog.csv) contains 438 fenced blocks. The review queue fell from 161 to 127. The 34 additions include [15 example blocks](linux/guides.json) on both platforms, [nine Linux lessons and checks](linux/lessons.json), [four pinned historical blocks](history.json) and six stable proof and batch blocks. Classifications include earlier results, example inputs and individual commands. They are not a count of complete workflows.
+The [catalog](catalog.csv) contains 438 fenced blocks. The review queue fell from 161 to 118. The 43 additions include [15 example blocks](linux/guides.json) on both platforms, [nine Linux lessons and checks](linux/lessons.json), [four pinned historical blocks](history.json) six stable proof and batch blocks, and nine additional native and reference examples. Classifications include earlier results, example inputs and individual commands. They are not a count of complete workflows.
 
 Using stable 0.1.33, [Lean checked 22 theorems](linux/lean.json). The [second Linux host](linux2/resumed.json) reused 33 checkpoints and finished the remaining 95 jobs. All 128 outputs, the sum and the mean matched the [uninterrupted run](linux/solution.json). These are engineering replays. No participant study is implied.
 
@@ -40,4 +40,18 @@ The two Linux builds have the same executable SHA-256. [Julia](julia.log) passed
 
 All four criteria remain active. The supported preview targets are a subset of the release matrix. Full cross-platform reproduction, historical regression coverage, accessibility and complete workflow replay remain outstanding.
 
-The full Rust release workspace passed [3,153 tests on Linux](linux/workspace.log) and [3,166 on Apple silicon](mac/workspace.log). Two documentation tests were marked ignored on each. [Linux 2](linux2/rust.log) passed 409 selected tests. These overlap the workspace counts. The [live Studio run](browser.log) includes 208 pass records. The [second host](linux2/access.log) also exercised keyboard navigation, forced colors, offline startup and renderer recovery.
+The full Rust release workspace passed [3,153 tests on Linux](linux/workspace.log) and [3,166 on Apple silicon](mac/workspace.log). Two documentation tests were marked ignored on each. [Linux 2](linux2/workspace.log) also passed 3,153 tests. Each host passed 409 selected tests. These overlap the workspace counts. The [live Studio run](browser.log) includes 208 pass records. The [second host](linux2/access.log) also exercised keyboard navigation, forced colors, offline startup and renderer recovery.
+
+## Follow-up qualification
+
+The published binaries and their checksums have not changed. This signed report adds independent checks after publication. Both hosts downloaded the public release, checked the signature and archive, installed the preview and restored stable. See the [Linux](linux/download.log) and [Apple silicon](mac/download.log) results.
+
+A workspace test build can replace Cargo's executable at the same path. We discarded preliminary Linux 1 observations carrying the other digest and repeated those measurements with the published bytes. The [snapshot driver](../../../examples/conformance/release-rc13/frozen.py) now verifies the platform digest before starting a trusted replay, supplies a private copy, and checks it afterward. The driver is for reproducible tests. It does not isolate arbitrary scripts.
+
+[Linux](linux/extra.json) and [Mac](mac/extra.json) checked typed dispatch, captured values, matrix multiplication and assertion failure followed by recovery. The direct runner reported the assertion condition. The isolated runner withheld that detail. Both returned no calculation output on failure.
+
+The [migration example](../../../examples/conformance/release-rc13/migrate.sh) converted five sample formats. The recovered calculation and linear model matched byte for byte between direct and isolated execution on each host. Between [Linux](linux/model.json) and [Mac](mac/model.json), the coefficients and predicted means matched exactly. Three prediction standard errors near zero differed by less than 1e-30. These conversions use fixture files. They do not demonstrate general compatibility with the source languages. A [separate replay](linux/reference.log) reproduced the historical performance report, station table and seasonal reference with R 4.5.2 and nlme 3.1-168.
+
+On the same alternate CPU that missed the startup limit, [55 additional cold-start pairs](linux2/diagnostic.json) gave a median ratio of 1.093 for rc.13 versus rc.12 and 1.006 for the same-binary control. Two of five 11-pair groups still exceeded 1.25. The longer result cannot establish reliable startup under contention.
+
+On the second Linux host a [live browser run](linux2/first.log) timed out after 30 seconds at the 390-pixel margin refinement in Studio. The [retry](linux2/retry.log) restarted Studio and the remaining routes at both widths with the original assertions and timeouts. It completed the previously missed step. This is a split run, and the cause of the original timeout remains open.

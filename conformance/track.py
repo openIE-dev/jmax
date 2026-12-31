@@ -1627,8 +1627,8 @@ def render(base=BASE):
         updates.update({
             "U02": "rc.13 charged the same sparse solve 21,798,846 work units under four worker settings. All 100 isolated entries rejected excess work, depth, heap and output. Implicit work, foreign memory, subprocesses, embedded and browser limits still need comprehensive checks.",
             "U03": "rc.13 rejected 1,500 additional synthetic field assignments and 45 split keys on each platform. Streaming tests denied 8,372 ungranted tool pairs per host. Isolation remains opt-in. Direct, embedded and browser data flows need broader review.",
-            "W05": "rc.13 replayed 141 manual cases, 46 CLI guide cases and 177 commands. Another 34 blocks now have evidence, leaving 127 of 438 for review. Prior evidence and individual checks do not establish complete clean replay.",
-            "X03": "Two Linux builders reproduced rc.13 byte for byte and passed the fixed-CPU comparisons. A second CPU placement missed one cold-start budget even for identical binaries. Mac recorded 30 valid raw CPU intervals. Other platforms, references, accessibility and historical regression coverage remain open."
+            "W05": "rc.13 replayed 141 manual cases, 46 CLI guide cases and 177 commands. Another 43 blocks now have evidence, leaving 118 of 438 for review. Prior evidence and individual checks do not establish complete clean replay.",
+            "X03": "Both Linux builders reproduced rc.13, passed 3,153 workspace tests each and met the fixed-CPU budgets. Mac passed 3,166. Alternate CPU timing remains variable. A Studio timeout passed on retry. Other platforms, reference, accessibility and regression checks remain open."
         })
         for row in rows:
             if row["id"] in updates:

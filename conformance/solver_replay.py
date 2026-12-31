@@ -4,7 +4,7 @@ import re
 import subprocess
 
 ID = "release-rc13"
-PIN = "3aadc362cb3e3c4beb469d1b3aae668a2f1c8f07eeed281d5e8f19c9ffa08f6b"
+PIN = "6a5340e9fede9aa0d12c0972448dcbe608284cfe911e351fef9058a4ef1fcf2a"
 
 
 def check(base, load, digest):
@@ -129,7 +129,7 @@ def check(base, load, digest):
                 and limits["output_boundary"] == 4945 and limits["repeats"] == 3, "notebook limits")
         neural = load(d/"neural.json")
         require(neural["binary"] == binary and neural["comparisons"] == 642, "network")
-        raw = (d/("rust.log" if target == "linux2" else "workspace.log")).read_text()
+        raw = (d/"workspace.log").read_text()
         passed = sum(map(int, re.findall(r"test result: (?:ok|FAILED)\. (\d+) passed;",raw)))
         require(binary in (d/"build.log").read_text(), "build")
         require("FAILED" not in raw and "0 failed" in raw, "workspace")
@@ -146,7 +146,7 @@ def check(base, load, digest):
             f"{mode}-{case}": (0 if case == "exact" else 2)
             for mode in ("mcp","session") for case in ("exact","short","marker")
         }, "fragmented input")
-        require(passed == {"linux":3153, "linux2":409, "mac":3166}[target], "release suite")
+        require(passed == {"linux":3153, "linux2":3153, "mac":3166}[target], "release suite")
         solver = load(d/"solver.json")
         solves = solver["cavity"]
         require(solver["binaries"] == speed["sha256"][1:] and [x["workers"] for x in solves] == [None,1,4]
@@ -179,7 +179,7 @@ def check(base, load, digest):
     require(lessons["binary"] == hashes["lin"] and len(lessons["results"]) == 9 and all("error" not in x and x["outputs"] for x in lessons["results"]), "tutorials")
     require(len(load(path/"history.json")) == 4, "historical replay")
     catalog = (path/"catalog.csv").read_text().splitlines()
-    require(len(catalog) == 439 and sum(row.endswith(",review") for row in catalog) == 127, "inventory")
+    require(len(catalog) == 439 and sum(row.endswith(",review") for row in catalog) == 118, "inventory")
     solution = load(path/"linux/solution.json")
     resumed = load(path/"linux2/resumed.json")
     require(resumed["result"] == solution == load(path/"linux/batch.json")["result"]
@@ -196,4 +196,26 @@ def check(base, load, digest):
     require(len(browser) == 208 and browser[-1] == "JMax browser PASS" and
             all("PASS" in r for r in browser), "browser")
     require(len((path/"linux2/access.log").read_text().splitlines()) == 4, "accessibility")
+    for target in ("mac","linux"):
+        extra = load(path/target/"extra.json")
+        require(extra["binary"] == hashes[target[:3]] and len(extra["blocks"]) == 5 and
+                len(extra["pairs"]) == 6 and all(a == b for a,b in extra["pairs"]) and
+                extra["pairs"][-2] == ["rejected"]*2 and extra["pairs"][-1] == [4]*2, "dispatch")
+        migration = load(path/target/"migration.json")
+        require(migration["model.out"] == digest(path/target/"model.json"), "migration output")
+        model = load(path/target/"model.json")
+        require(model["schema"] == "jmax.lm.v1" and len(model["coefficients"]) == 4 and
+                all(abs(x-y) < 1e-12 for x,y in zip(model["coefficients"],[.5,.5,0,.25])), "model")
+    require((path/"linux/reference.log").read_text().count("PASS") == 3, "R and historical replay")
+    diag = load(path/"linux2/diagnostic.json")
+    require(diag["engines"] == load(path/"linux2/solver.json")["binaries"] and
+            all(len(diag["series"][key]) == 55 for key in ("control","candidate")), "timing pairs")
+    first = (path/"linux2/first.log").read_text()
+    retry = (path/"linux2/retry.log").read_text()
+    require("Timeout 30000ms exceeded" in first and "JMax Studio and remaining routes PASS" in retry
+            and all(f"Dense grid, sparse ties, pin alignment, refinement and replay PASS {w}" in retry
+                    for w in (390,1350)), "Studio retry")
+    for target in ("linux","mac"):
+        result = (path/target/"download.log").read_text()
+        require(sums["install.py"] in result and "PASS verified release downloads" in result, "published release")
     return evidence["tested"]

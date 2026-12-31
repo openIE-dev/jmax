@@ -1,0 +1,70 @@
+{
+  "binary": "2fd74b344a97551d390bc8cb91be4426a6fe3a2199fad337260f0726521f6faf",
+  "blocks": {
+    "examples/conformance/development/README.md#1": "709834d752525f3fabf04d2078000f5395efa3d7b7f7fd5f8462b7371b9e9565",
+    "examples/conformance/development/closures/README.md#1": "0123e6923009e6034301bb35a96ca9e59f5ea46ce11b4b29581997515d530552",
+    "examples/conformance/development/closures/README.md#2": "2fe0045c6d40d0c522faa6455cddde2931a4fabd8ae73bfa58a9486a51d53664",
+    "examples/conformance/development/format/README.md#4": "cacdb4e7cd4146b33610ff4a635e22eb45cbd5c260ad48e5d27178b5f43a4a6d",
+    "examples/conformance/development/assertions/README.md#1": "911d8e1e3b35f478a8587ef8d407249e308fc9ddb3336dd5e8ccca7dcc639196"
+  },
+  "pairs": [
+    [
+      [
+        12.0,
+        12.0
+      ],
+      [
+        12.0,
+        12.0
+      ]
+    ],
+    [
+      [
+        2.0,
+        2.0,
+        9.5,
+        6.5
+      ],
+      [
+        2.0,
+        2.0,
+        9.5,
+        6.5
+      ]
+    ],
+    [
+      6.0,
+      6.0
+    ],
+    [
+      [
+        [
+          7.0,
+          10.0
+        ],
+        [
+          15.0,
+          22.0
+        ]
+      ],
+      [
+        [
+          7.0,
+          10.0
+        ],
+        [
+          15.0,
+          22.0
+        ]
+      ]
+    ],
+    [
+      "rejected",
+      "rejected"
+    ],
+    [
+      4.0,
+      4.0
+    ]
+  ]
+}

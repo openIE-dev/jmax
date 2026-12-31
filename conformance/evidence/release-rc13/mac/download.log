@@ -1,0 +1,4 @@
+Good "jmax-build" signature for jmax-build with ED25519 key SHA256:VVQtmx9LQI9KW3UPXX6sLYg1t25b2b3B4dB7i86AAyE
+555786a7f8e74f2ade5c7b8a9de2bd0b47c5a1707a0844db28eddc3bdaba3197  install.py
+3bb7b8677564843e0ab8ae8a74e3242de99afc7cbc8382eec4af84523799acdf  jmax-0.1.34-rc.13-aarch64-apple-darwin.tar
+PASS verified release downloads, installer, accounting, isolation and rollback

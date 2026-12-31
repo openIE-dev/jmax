@@ -194,13 +194,13 @@ examples/conformance/continuity-rc5/README.md,2,18,sh,76638c7dfcc984e9c62c094749
 examples/conformance/continuity-rc5/START.md,1,7,sh,551f59bd31b330c85774ae3123a5873176736636e2bc6296d0eefa5f30e28e56,review
 examples/conformance/continuity-rc5/START.md,2,22,sh,0bd8f7c5a6ab87811ebbfbdee95152d6a49f42d8b0546dd593cfca0f2d953803,review
 examples/conformance/continuity-rc5/START.md,3,39,sh,85be5ce7938d781eeff023952845ffade830d308496b4ba2d581c697d3574b46,review
-examples/conformance/development/README.md,1,5,text,709834d752525f3fabf04d2078000f5395efa3d7b7f7fd5f8462b7371b9e9565,review
+examples/conformance/development/README.md,1,5,text,709834d752525f3fabf04d2078000f5395efa3d7b7f7fd5f8462b7371b9e9565,native example or reference replay
 examples/conformance/development/README.md,2,27,sh,60bd2e414d249711f3c593caaa56a0a8b1ec9386c9f72800511eeedfad157a44,review
 examples/conformance/development/README.md,3,33,sh,cb25408c26ff60807a4c11e6563033ce05b35936a409bdcba8378a1a577561c7,review
 examples/conformance/development/accelerators/README.md,1,9,sh,1b0f62c61f98921d1b6404f018b73fb7afc000e15431b46430b8a62bde4923ee,tutorial or reference check on Linux
 examples/conformance/development/accelerators/README.md,2,23,sh,0a0f2e179b48ccfdc12e7cfadea26136995f1f6d1163c2b94bbc4744d07f0be8,review
 examples/conformance/development/accelerators/README.md,3,31,sh,927a7854ee73c4199fff1c7e7b5af19017a49349cc2be2e320e0d31a994a58a9,review
-examples/conformance/development/assertions/README.md,1,5,sh,911d8e1e3b35f478a8587ef8d407249e308fc9ddb3336dd5e8ccca7dcc639196,review
+examples/conformance/development/assertions/README.md,1,5,sh,911d8e1e3b35f478a8587ef8d407249e308fc9ddb3336dd5e8ccca7dcc639196,native example or reference replay
 examples/conformance/development/assertions/README.md,2,22,sh,55021bdd671f3dc56ee60396fdcaff6a036948fdf88f0ae9725366310b3e9037,review
 examples/conformance/development/assertions/README.md,3,28,text,2efc61a194032bc13e5b20571ed7e4f522fc7fa085e758049c29b6c4aca363d7,review
 examples/conformance/development/assistant/README.md,1,5,csv,c6b0356e2e3792f23e75a304d38397d7a407cedafcf708708fc73fee83a78fbf,data or request fixture
@@ -209,8 +209,8 @@ examples/conformance/development/certified/README.md,1,21,sh,ed4ce2091471634d0ba
 examples/conformance/development/certified/README.md,2,39,text,0bd6d59311adb8721ff285a136707d0df6864a0024202549c524a19eface1d76,review
 examples/conformance/development/certified/README.md,3,45,text,07b547bc0c518434944b8c15349469fb186705c089e7e5319786b20474a59736,review
 examples/conformance/development/certified/README.md,4,51,text,1428f440f34d9ca21b255a3ce4c2b8a570258a5d483c10ea1ce7fef0a67b92fc,review
-examples/conformance/development/closures/README.md,1,7,text,0123e6923009e6034301bb35a96ca9e59f5ea46ce11b4b29581997515d530552,review
-examples/conformance/development/closures/README.md,2,18,text,2fe0045c6d40d0c522faa6455cddde2931a4fabd8ae73bfa58a9486a51d53664,review
+examples/conformance/development/closures/README.md,1,7,text,0123e6923009e6034301bb35a96ca9e59f5ea46ce11b4b29581997515d530552,native example or reference replay
+examples/conformance/development/closures/README.md,2,18,text,2fe0045c6d40d0c522faa6455cddde2931a4fabd8ae73bfa58a9486a51d53664,native example or reference replay
 examples/conformance/development/closures/README.md,3,37,sh,b262eb766ad0aca982b2a3633f3b06aba8a76d001f3c1ca1ce29a2d5ba9949b0,review
 examples/conformance/development/closures/README.md,4,43,text,b4711567cc76f16d600922e3edb65b71c2c1fe48ddb3f016c46e3cd613893085,review
 examples/conformance/development/closures/README.md,5,48,sh,cc2f95178c3592da2ed4d8b3793f3970eba36030e3ade1258c46ed1523baadd2,review
@@ -228,12 +228,12 @@ examples/conformance/development/fields/README.md,4,47,sh,67831dd3fcd9ab36f55849
 examples/conformance/development/format/README.md,1,13,sh,f54125f7f237a9419de06ade846ff946af18a5f012196eb5e8b997dcdc9f9051,review
 examples/conformance/development/format/README.md,2,21,text,12c6dbd7c0260b4c7f3e3f6b791fb3cba76f4abe27a7f86f6b5ce58ba8604692,review
 examples/conformance/development/format/README.md,3,34,sh,5fd6c25f8d28c9baa8e19bc609b77075037d45881e872880fe1acf02981aca09,temporary directory replay on both platforms
-examples/conformance/development/format/README.md,4,55,text,cacdb4e7cd4146b33610ff4a635e22eb45cbd5c260ad48e5d27178b5f43a4a6d,review
+examples/conformance/development/format/README.md,4,55,text,cacdb4e7cd4146b33610ff4a635e22eb45cbd5c260ad48e5d27178b5f43a4a6d,native example or reference replay
 examples/conformance/development/history/README.md,1,18,text,9b1954148193f6234cf255955a834899d01d1f1baaaed81ff71172f962d03668,review
 examples/conformance/development/history/README.md,2,38,sh,d58ad880519aca55bbf263cc29dc95d44917cd583b2cd885f7b48368e05ffbb2,review
 examples/conformance/development/inference/README.md,1,9,sh,10bd114c35578bef648bc006af57c1536ce846a8ca989bbd1edfb9edf7f214e5,review
 examples/conformance/development/interchange/README.md,1,5,sh,82239d8fea9f608bcf223ef678ca7f381f0c8d3a225f7c9fc8b623e3efe15558,review
-examples/conformance/development/migration/README.md,1,5,sh,fc293b46fd76cf6d78c3b6717a145debd169afe8b25e3515fd7fd7d72c653ea9,review
+examples/conformance/development/migration/README.md,1,5,sh,fc293b46fd76cf6d78c3b6717a145debd169afe8b25e3515fd7fd7d72c653ea9,native example or reference replay
 examples/conformance/development/million/README.md,1,11,sh,bbc8aaa96fa0967b8fc4740fdd14f8d326d002a483e803375e87119862f81439,review
 examples/conformance/development/million/README.md,2,35,sh,6aaee576653ea36fa96278407fdf3f18d70c9f7815baec7acd4226a3e3cd71f8,review
 examples/conformance/development/neural/README.md,1,7,sh,41acb2586de6ec65c6ae428a28d99e33011c28aaeeb9d935578cf7add8bb2042,review
@@ -241,8 +241,8 @@ examples/conformance/development/parallel/README.md,1,7,sh,5d68eb84400718ac949e6
 examples/conformance/development/parallel/README.md,2,24,sh,7d2b8c3f58e2835233512b930485d914bbc753ddf12cf394f7c45eeee912e0e1,stable batch or proof workflow
 examples/conformance/development/parallel/README.md,3,30,sh,462d255cafa854ebafe444adf618eea3ffc92e05549c1b939e16f78f71c53258,stable batch or proof workflow
 examples/conformance/development/project-editor/README.md,1,18,sh,7490dd74e50829c7a7cd9596d743a4bd5ebfdb7a1949d9c9d703ff962a204ea3,review
-examples/conformance/development/range-sums/README.md,1,26,sh,8991123754c1becba34f6cc37068db74e4a6e6edeb40d6fe2e63bd033d41fbcc,review
-examples/conformance/development/seasonal/README.md,1,7,sh,73975f173bb70d95bd115e3fc276c90067a0b92fab9b2ae0bafbd0106fbb4c2c,review
+examples/conformance/development/range-sums/README.md,1,26,sh,8991123754c1becba34f6cc37068db74e4a6e6edeb40d6fe2e63bd033d41fbcc,native example or reference replay
+examples/conformance/development/seasonal/README.md,1,7,sh,73975f173bb70d95bd115e3fc276c90067a0b92fab9b2ae0bafbd0106fbb4c2c,native example or reference replay
 examples/conformance/development/site/README.md,1,11,sh,7c7a2c72eb6033955a03a50b5f406300990b167afd7034cac694bdff259c36b0,review
 examples/conformance/development/site/README.md,2,17,text,e1eacfe293347e9dc9950668ef53b1d13342aac6dc4aa70afa723e69561db909,review
 examples/conformance/development/site/README.md,3,22,sh,618c9de26ed1462bdda6d9b28ed8fbea2cb5d592f798fef68bd548c221b8a008,review
@@ -416,7 +416,7 @@ examples/signal-processing/README.md,3,30,text,349d3dbf2f15343ce1b1619af477e7a9b
 examples/solar/README.md,1,27,sh,7e51a93071dd8e0bc7ef28d7b7a408ecbf72939f826ee6d59f2dbee2a67044f8,review
 examples/stations/README.md,1,15,text,1a0f5aa24f0794872432bb9b2aacdde088b8018ed1077f658fc30c416616df94,review
 examples/stations/README.md,2,25,sh,4652534a6f6e151b35edac8c50dd8ebbc764ff63e1abc43bd8140e49c0246a3b,pinned historical replay
-examples/stations/README.md,3,34,sh,7077f16972c82c5a0b37db260126e3649340bf262cb9659b0a1acbbbaaebe99b,review
+examples/stations/README.md,3,34,sh,7077f16972c82c5a0b37db260126e3649340bf262cb9659b0a1acbbbaaebe99b,native example or reference replay
 examples/statistics/README.md,1,5,bash,6ed4f22df9a57b9156e7de26b5d28d0707083d6fea9400de00ca95b6c7186aa8,native workflow replay
 examples/statistics/README.md,2,11,bash,6e69bb43bae7a1ad5b48edd4b3e328d81d2efb73e9f122bf245a5b145a2ac60b,native workflow replay
 examples/streaming/README.md,1,7,sh,b73775a081b4991a3991f65d665119896853fc9f6a3e356e7335a99a9fdbf439,literal CPU commands

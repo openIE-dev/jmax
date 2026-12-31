@@ -72,6 +72,20 @@ verified = {
     ('examples/conformance/development/parallel/README.md', '462d255cafa854ebafe444adf618eea3ffc92e05549c1b939e16f78f71c53258'),
 } if (batch["result"] == resumed["result"] and 31 <= resumed["reused"] < 128
       and proof["theorems"] == 22 and proof["missing_prover_rejected"]) else set()
+def dispatch(platform):
+    report = json.loads((delivery/platform/"extra.json").read_text())
+    return report["blocks"] if all(a == b for a,b in report["pairs"]) else {}
+clean_blocks = dispatch("linux")
+if clean_blocks != dispatch("mac"):
+    raise ValueError("Inconsistent dispatch evidence")
+if (delivery/"linux/reference.log").read_text().count("PASS") == 3 and all(
+        (delivery/t/"migration.json").is_file() for t in ("linux","mac")):
+    clean_blocks.update({
+        "examples/conformance/development/migration/README.md#1": "fc293b46fd76cf6d78c3b6717a145debd169afe8b25e3515fd7fd7d72c653ea9",
+        "examples/conformance/development/range-sums/README.md#1": "8991123754c1becba34f6cc37068db74e4a6e6edeb40d6fe2e63bd033d41fbcc",
+        "examples/conformance/development/seasonal/README.md#1": "73975f173bb70d95bd115e3fc276c90067a0b92fab9b2ae0bafbd0106fbb4c2c",
+        "examples/stations/README.md#3": "7077f16972c82c5a0b37db260126e3649340bf262cb9659b0a1acbbbaaebe99b",
+    })
 files = [root/"README.md", *root.glob("docs/src/**/*.md"), *root.glob("examples/**/*.md")]
 out = csv.writer(sys.stdout,lineterminator="\n")
 out.writerow(("document","block","line","format","sha256","evidence"))
@@ -85,7 +99,9 @@ for path in sorted(files):
         state = "review"
         lines = {line.strip() for line in body.splitlines() if line.strip()}
         driver=re.fullmatch(r'python3 (verify[\w]*\.py) "\$\(command -v jmax\)"',body.strip())
-        if (rel,digest) in verified:
+        if clean_blocks.get(f"{rel}#{n}") == digest:
+            state="native example or reference replay"
+        elif (rel,digest) in verified:
             state="stable batch or proof workflow"
         elif (rel,digest) in lessons:
             state="tutorial or reference check on Linux"
