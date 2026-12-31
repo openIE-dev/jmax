@@ -10,11 +10,13 @@ The [signed recovery download](https://github.com/openIE-dev/jmax/releases/tag/r
 
 From the extracted folder, run `python3 -B activate.py status` to check the selected binary or `python3 -B activate.py rollback` to restore 0.1.33 without a network connection. This changes only the preview slot. [Compare the tested platforms and interfaces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md).
 
-## Native preview 0.1.34-rc.13
+## Native preview 0.1.34-rc.14
 
-[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.13) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc13)
+[Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.14) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc14)
 
 Use this preview to run notebooks locally on **Apple silicon macOS** or **Linux x86-64 with glibc 2.39 or newer**. These CPU builds reject missing cells, invalid numbers and out-of-range sparse indices. The shared numerical readers accept regular files of up to 32 MiB with at most one million values or sparse triples. GPU execution requires a separate build. For energy measurements, the preview prefers Apple’s process CPU counter. Stable builds use IOReport. Check the source label before comparing results. The macOS build is ad hoc signed and has no notarization. If your Mac declines to open it, keep your security settings and use [Studio](https://charlot-lang.dev/studio/). For other platforms use the stable packages below.
+
+In rc.14, native sums over long ranges evaluate up to 16 independent samples together. They retain the original summation order, work accounting and iteration limits. Short ranges and unsupported expressions continue to use the existing evaluator. The timing report includes measurements from shared Linux hosts. A busy CPU can still delay a session.
 
 For a five-second reading of **whole-Mac energy**, run `jmax energy --device-seconds 5` using the installed preview. JMax samples system input power four times per second and integrates over elapsed time. The result includes other running apps. Use `jmax energy --max-n 16` for the separate solver study. Check whether the row says measured or estimated. No whole-device value is substituted for a missing CPU reading.
 
@@ -28,7 +30,7 @@ Run each command only if the previous one succeeded. The two calculated hashes m
 
 ```sh
 ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s SHA256SUMS.sig < SHA256SUMS
-for file in install.py jmax-0.1.34-rc.13-*.tar; do
+for file in install.py jmax-0.1.34-rc.14-*.tar; do
   grep -Fx "$(shasum -a 256 "$file")" SHA256SUMS || exit 1
 done
 ```
@@ -36,7 +38,7 @@ done
 If signature verification and both checksum checks succeed, install in a separate preview directory. Your PATH and existing installation stay unchanged.
 
 ```sh
-python3 install.py install jmax-0.1.34-rc.13-*.tar
+python3 install.py install jmax-0.1.34-rc.14-*.tar
 ~/.local/share/jmax-preview/jmax --version
 ```
 
@@ -77,6 +79,12 @@ Expect `I64(42)`. Change `--work 10000` to `--work 100` to see a refusal. The ne
 A unit of work counts a metered function entry or loop step. Some numeric operations reserve several units up front. All worker threads in a native job draw from one pool of 64 billion units by default. Each thread may nest 256 metered calls. Sessions keep the remaining balance between requests. Each MCP tool receives up to half the remaining work so the server can keep responding. The tool returns unused units on normal exit. A lost receipt costs the full reservation. These units do not measure elapsed time or cover every dependency, hardware operation or generated instruction. Direct native clients can lower the work and depth ceilings with `JMAX_WORK_LIMIT` and `JMAX_DEPTH_LIMIT`. Use the broker flags for isolated jobs.
 
 On Apple silicon, the preview uses the kernel’s process CPU energy counter when available. Run `jmax energy --max-n 16` and look for `macos-process` and `(measured)`. This covers the current process. It excludes GPU consumption and whole-machine power. Two M3 Ultra hosts reported frozen device-wide CPU counters. The preview rejects GPU-only readings for CPU solves.
+
+### Run a protected job
+
+Keep the verified installer with your preview. From a directory with the data you intend to share, use `python3 -I /path/to/install.py run -- eval '6*7'`. For a file named study.jm, use `python3 -I /path/to/install.py run --input study.jm -- run study.jm`. An MCP client can use `python3 -I /path/to/install.py run --stream -- mcp` and name each permitted tool explicitly.
+
+The launcher checks the active binary against the signed installer’s pin and starts an isolated process. It accepts the native work, depth, input, output and heap limits before the separator. It grants no Lean directory. It refuses an older or changed engine, including after rollback. Direct invocations of the binary still need `--isolate` for this protection. Use trusted local files and a private installation directory.
 
 ### Keep an isolated session open
 
