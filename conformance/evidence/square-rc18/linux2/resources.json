@@ -1,0 +1,870 @@
+{
+  "abs": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 81,
+    "output-bytes": 149,
+    "work": 386
+  },
+  "accuracy": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 94,
+    "output-bytes": 149,
+    "work": 849
+  },
+  "acos": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 82,
+    "output-bytes": 179,
+    "work": 388
+  },
+  "asin": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 82,
+    "output-bytes": 181,
+    "work": 388
+  },
+  "atan2": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 83,
+    "output-bytes": 179,
+    "work": 481
+  },
+  "blackman": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 84,
+    "output-bytes": 307,
+    "work": 410
+  },
+  "ceil": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 82,
+    "output-bytes": 149,
+    "work": 388
+  },
+  "chol": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 100,
+    "output-bytes": 188,
+    "work": 890
+  },
+  "cholesky": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 104,
+    "output-bytes": 188,
+    "work": 898
+  },
+  "clamp": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 85,
+    "output-bytes": 149,
+    "work": 567
+  },
+  "cond": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 100,
+    "output-bytes": 151,
+    "work": 870
+  },
+  "convolve": {
+    "depth": 43,
+    "heap-bytes": 707592,
+    "input-bytes": 97,
+    "output-bytes": 183,
+    "work": 991
+  },
+  "copy": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 92,
+    "output-bytes": 171,
+    "work": 648
+  },
+  "corr": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 106,
+    "output-bytes": 150,
+    "work": 1076
+  },
+  "correlation": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 113,
+    "output-bytes": 150,
+    "work": 1090
+  },
+  "cos": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 81,
+    "output-bytes": 179,
+    "work": 386
+  },
+  "cov": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 105,
+    "output-bytes": 150,
+    "work": 1066
+  },
+  "covariance": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 112,
+    "output-bytes": 150,
+    "work": 1080
+  },
+  "cross": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 95,
+    "output-bytes": 172,
+    "work": 1036
+  },
+  "cumsum": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 94,
+    "output-bytes": 171,
+    "work": 677
+  },
+  "det": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 99,
+    "output-bytes": 151,
+    "work": 847
+  },
+  "diff": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 92,
+    "output-bytes": 164,
+    "work": 670
+  },
+  "dot": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 89,
+    "output-bytes": 149,
+    "work": 835
+  },
+  "erf": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 79,
+    "output-bytes": 179,
+    "work": 398
+  },
+  "erfc": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 80,
+    "output-bytes": 185,
+    "work": 400
+  },
+  "exp": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 81,
+    "output-bytes": 179,
+    "work": 386
+  },
+  "eye": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 79,
+    "output-bytes": 188,
+    "work": 410
+  },
+  "factorial": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 85,
+    "output-bytes": 149,
+    "work": 401
+  },
+  "fft": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 95,
+    "output-bytes": 180,
+    "work": 784
+  },
+  "fir_filter": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 108,
+    "output-bytes": 171,
+    "work": 985
+  },
+  "flatten": {
+    "depth": 53,
+    "heap-bytes": 707592,
+    "input-bytes": 106,
+    "output-bytes": 181,
+    "work": 1219
+  },
+  "floor": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 83,
+    "output-bytes": 149,
+    "work": 390
+  },
+  "gamma": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 81,
+    "output-bytes": 149,
+    "work": 403
+  },
+  "gelu": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 82,
+    "output-bytes": 149,
+    "work": 389
+  },
+  "hamming": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 83,
+    "output-bytes": 235,
+    "work": 408
+  },
+  "hann": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 80,
+    "output-bytes": 171,
+    "work": 402
+  },
+  "identity": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 84,
+    "output-bytes": 188,
+    "work": 420
+  },
+  "imag": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 95,
+    "output-bytes": 149,
+    "work": 622
+  },
+  "inv": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 99,
+    "output-bytes": 220,
+    "work": 897
+  },
+  "inverse": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 103,
+    "output-bytes": 220,
+    "work": 905
+  },
+  "km_after": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 95,
+    "output-bytes": 149,
+    "work": 951
+  },
+  "km_before": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 107,
+    "output-bytes": 150,
+    "work": 1304
+  },
+  "km_curve": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 102,
+    "output-bytes": 302,
+    "work": 1279
+  },
+  "km_open": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 99,
+    "output-bytes": 149,
+    "work": 959
+  },
+  "km_quantile": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 109,
+    "output-bytes": 150,
+    "work": 1307
+  },
+  "km_rmst": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 103,
+    "output-bytes": 152,
+    "work": 1296
+  },
+  "km_stderr": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 105,
+    "output-bytes": 182,
+    "work": 1301
+  },
+  "km_survival": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 107,
+    "output-bytes": 154,
+    "work": 1304
+  },
+  "km_zero": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 103,
+    "output-bytes": 180,
+    "work": 1131
+  },
+  "len": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 91,
+    "output-bytes": 145,
+    "work": 655
+  },
+  "lgamma": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 82,
+    "output-bytes": 149,
+    "work": 404
+  },
+  "linspace": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 88,
+    "output-bytes": 171,
+    "work": 583
+  },
+  "ln": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 78,
+    "output-bytes": 179,
+    "work": 387
+  },
+  "ln_gamma": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 84,
+    "output-bytes": 149,
+    "work": 408
+  },
+  "log": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 81,
+    "output-bytes": 179,
+    "work": 386
+  },
+  "log10": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 83,
+    "output-bytes": 181,
+    "work": 390
+  },
+  "log2": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 82,
+    "output-bytes": 181,
+    "work": 388
+  },
+  "mask": {
+    "depth": 53,
+    "heap-bytes": 707592,
+    "input-bytes": 103,
+    "output-bytes": 163,
+    "work": 1216
+  },
+  "matmul": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 124,
+    "output-bytes": 193,
+    "work": 1445
+  },
+  "max": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 91,
+    "output-bytes": 149,
+    "work": 662
+  },
+  "max_drawdown": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 102,
+    "output-bytes": 149,
+    "work": 685
+  },
+  "mean": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 92,
+    "output-bytes": 149,
+    "work": 669
+  },
+  "median": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 94,
+    "output-bytes": 149,
+    "work": 664
+  },
+  "min": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 91,
+    "output-bytes": 149,
+    "work": 662
+  },
+  "mse_loss": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 102,
+    "output-bytes": 149,
+    "work": 865
+  },
+  "ndims": {
+    "depth": 53,
+    "heap-bytes": 707592,
+    "input-bytes": 104,
+    "output-bytes": 146,
+    "work": 1197
+  },
+  "norm": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 84,
+    "output-bytes": 149,
+    "work": 566
+  },
+  "normal_cdf": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 88,
+    "output-bytes": 149,
+    "work": 406
+  },
+  "normal_pdf": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 88,
+    "output-bytes": 179,
+    "work": 401
+  },
+  "npv": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 95,
+    "output-bytes": 149,
+    "work": 759
+  },
+  "ones": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 82,
+    "output-bytes": 188,
+    "work": 503
+  },
+  "pearson": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 109,
+    "output-bytes": 150,
+    "work": 1082
+  },
+  "percentile": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 96,
+    "output-bytes": 149,
+    "work": 765
+  },
+  "phase": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 96,
+    "output-bytes": 179,
+    "work": 624
+  },
+  "pinv": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 100,
+    "output-bytes": 220,
+    "work": 912
+  },
+  "polyval": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 91,
+    "output-bytes": 149,
+    "work": 755
+  },
+  "pow": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 81,
+    "output-bytes": 145,
+    "work": 517
+  },
+  "prod": {
+    "depth": 41,
+    "heap-bytes": 707592,
+    "input-bytes": 92,
+    "output-bytes": 149,
+    "work": 646
+  },
+  "rank": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 100,
+    "output-bytes": 145,
+    "work": 866
+  },
+  "real": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 95,
+    "output-bytes": 149,
+    "work": 622
+  },
+  "relu": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 82,
+    "output-bytes": 149,
+    "work": 389
+  },
+  "round": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 83,
+    "output-bytes": 149,
+    "work": 390
+  },
+  "shape": {
+    "depth": 53,
+    "heap-bytes": 707592,
+    "input-bytes": 104,
+    "output-bytes": 155,
+    "work": 1207
+  },
+  "sigmoid": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 85,
+    "output-bytes": 149,
+    "work": 395
+  },
+  "sin": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 81,
+    "output-bytes": 179,
+    "work": 386
+  },
+  "size": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 92,
+    "output-bytes": 145,
+    "work": 657
+  },
+  "sma": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 93,
+    "output-bytes": 162,
+    "work": 777
+  },
+  "smith_gamma": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 101,
+    "output-bytes": 162,
+    "work": 693
+  },
+  "smith_sphere": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 96,
+    "output-bytes": 171,
+    "work": 610
+  },
+  "softmax": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 91,
+    "output-bytes": 162,
+    "work": 589
+  },
+  "solve": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 112,
+    "output-bytes": 163,
+    "work": 1159
+  },
+  "sort": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 92,
+    "output-bytes": 171,
+    "work": 673
+  },
+  "spmv": {
+    "depth": 53,
+    "heap-bytes": 707592,
+    "input-bytes": 122,
+    "output-bytes": 165,
+    "work": 1798
+  },
+  "spsolve": {
+    "depth": 53,
+    "heap-bytes": 707592,
+    "input-bytes": 135,
+    "output-bytes": 163,
+    "work": 2064
+  },
+  "sqrt": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 82,
+    "output-bytes": 179,
+    "work": 388
+  },
+  "std": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 91,
+    "output-bytes": 149,
+    "work": 661
+  },
+  "sum": {
+    "depth": 41,
+    "heap-bytes": 707592,
+    "input-bytes": 91,
+    "output-bytes": 149,
+    "work": 648
+  },
+  "svd": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 99,
+    "output-bytes": 162,
+    "work": 874
+  },
+  "swish": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 83,
+    "output-bytes": 149,
+    "work": 391
+  },
+  "syntax/assert": {
+    "depth": 21,
+    "heap-bytes": 707592,
+    "input-bytes": 102,
+    "output-bytes": 145,
+    "work": 565
+  },
+  "syntax/compound": {
+    "depth": 20,
+    "heap-bytes": 707592,
+    "input-bytes": 97,
+    "output-bytes": 212,
+    "work": 645
+  },
+  "syntax/comprehension": {
+    "depth": 33,
+    "heap-bytes": 707592,
+    "input-bytes": 92,
+    "output-bytes": 160,
+    "work": 768
+  },
+  "syntax/conditional": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 159,
+    "output-bytes": 146,
+    "work": 1280
+  },
+  "syntax/fn": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 114,
+    "output-bytes": 149,
+    "work": 850
+  },
+  "syntax/for": {
+    "depth": 23,
+    "heap-bytes": 707592,
+    "input-bytes": 127,
+    "output-bytes": 221,
+    "work": 1197
+  },
+  "syntax/index": {
+    "depth": 30,
+    "heap-bytes": 707592,
+    "input-bytes": 83,
+    "output-bytes": 145,
+    "work": 638
+  },
+  "syntax/let": {
+    "depth": 20,
+    "heap-bytes": 707592,
+    "input-bytes": 89,
+    "output-bytes": 212,
+    "work": 515
+  },
+  "syntax/matrix multiply": {
+    "depth": 30,
+    "heap-bytes": 707592,
+    "input-bytes": 102,
+    "output-bytes": 189,
+    "work": 1274
+  },
+  "syntax/plot value": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 109,
+    "output-bytes": 271,
+    "work": 1618
+  },
+  "syntax/power": {
+    "depth": 21,
+    "heap-bytes": 707592,
+    "input-bytes": 76,
+    "output-bytes": 149,
+    "work": 324
+  },
+  "syntax/power alias": {
+    "depth": 21,
+    "heap-bytes": 707592,
+    "input-bytes": 77,
+    "output-bytes": 149,
+    "work": 330
+  },
+  "syntax/reduction": {
+    "depth": 44,
+    "heap-bytes": 707592,
+    "input-bytes": 97,
+    "output-bytes": 152,
+    "work": 861
+  },
+  "syntax/slice": {
+    "depth": 30,
+    "heap-bytes": 707592,
+    "input-bytes": 84,
+    "output-bytes": 154,
+    "work": 673
+  },
+  "syntax/transpose operator": {
+    "depth": 30,
+    "heap-bytes": 707592,
+    "input-bytes": 87,
+    "output-bytes": 188,
+    "work": 753
+  },
+  "tan": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 81,
+    "output-bytes": 179,
+    "work": 386
+  },
+  "tanh_act": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 86,
+    "output-bytes": 149,
+    "work": 397
+  },
+  "to_matrix": {
+    "depth": 53,
+    "heap-bytes": 707592,
+    "input-bytes": 108,
+    "output-bytes": 189,
+    "work": 1236
+  },
+  "tr": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 98,
+    "output-bytes": 151,
+    "work": 843
+  },
+  "trace": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 101,
+    "output-bytes": 151,
+    "work": 849
+  },
+  "transpose": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 105,
+    "output-bytes": 188,
+    "work": 891
+  },
+  "unique": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 88,
+    "output-bytes": 162,
+    "work": 664
+  },
+  "var": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 91,
+    "output-bytes": 149,
+    "work": 661
+  },
+  "variance": {
+    "depth": 42,
+    "heap-bytes": 707592,
+    "input-bytes": 96,
+    "output-bytes": 149,
+    "work": 708
+  },
+  "zeros": {
+    "depth": 31,
+    "heap-bytes": 707592,
+    "input-bytes": 83,
+    "output-bytes": 188,
+    "work": 505
+  }
+}

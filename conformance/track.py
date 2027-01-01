@@ -1734,6 +1734,19 @@ def render(base=BASE):
             if row["id"] in changes:
                 row["evidence"] += f" {REPO}/blob/main/conformance/evidence/session-rc17/README.md"
                 row["note"] += " " + changes[row["id"]]
+        import square_replay
+        date = max(date,square_replay.check(base,load,digest))
+        changes = {
+            "X03": "With Linux scheduling, rc.18 passed 216/216 original, 216/216 alternate and 216/216 all-new latency comparisons. Startup placement passed 213, 216 and 216 respectively.",
+            "U02": "Two Linux hosts reproduced 124 five-budget notebook thresholds and five assistant work, depth and heap boundaries. Browser and foreign allocation coverage remains open.",
+            "U03": "The assistant notebook tool passed 124 explicit read and tool grants, independent refusals and streaming recovery on each Linux host.",
+            "X02": "All 72 square groups matched independently summed products. The assistant notebook matched all 124 responses. Its smaller calculator accepted 99 of 124 inputs.",
+            "W05": "The four pending workflow hashes still match current documentation. Control reruns cannot establish fresh hardware or licensed observations.",
+        }
+        for row in rows:
+            if row["id"] in changes:
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/square-rc18/README.md"
+                row["note"] += " " + changes[row["id"]]
         partial.append((session_replay.ID,[r.copy() for r in rows],2))
         for row in rows:
             if row["credit"]:
@@ -1772,9 +1785,9 @@ def render(base=BASE):
         "The [native preview 15 report](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc15/README.md) "
         "covers isolated execution, performance and documentation. The [archived inventory](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/session-rc15/catalog.csv) "
         "has evidence for 434 of 438 blocks (99.1%). The four remaining blocks belong to W05. This count is separate from acceptance credit.", "",
-        "[Linux session preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.17) · "
-        "[Timing and resource evidence](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/session-rc17). "
-        "With CPU placement the Linux session preview passed 216/216 original, 216/216 alternate and 214/216 all-new latency comparisons under moving load. Both hosts matched five simultaneous notebook limits across 124 cases.", "",
+        "[Linux square preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.18) · "
+        "[Linux and assistant evidence](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/square-rc18). "
+        "With Linux scheduling, rc.18 passed 216/216 original, 216/216 alternate and 216/216 all-new latency comparisons. The assistant notebook tool matched 124 responses on each host.", "",
         *remaining_work(rows),
         *history(base, (meta["version"], baseline), partial), "",
         "[Run the radio study](https://charlot-lang.dev/notebook/?example=window) · "
@@ -1814,6 +1827,7 @@ def render(base=BASE):
                        f"site-{build}.log": "Deployed files"})
 
     labels.update(study_labels)
+    labels[f"{REPO}/blob/main/conformance/evidence/square-rc18/README.md"] = "Linux latency and assistant notebook grants"
     labels[f"{REPO}/blob/main/conformance/evidence/session-rc17/README.md"] = "Session latency and combined limits"
     labels[f"{REPO}/blob/main/conformance/evidence/pressure-rc16/README.md"] = "Sustained latency and notebook limits"
     labels[f"{REPO}/blob/main/conformance/evidence/latency-rc16/README.md"] = "Linux range results"

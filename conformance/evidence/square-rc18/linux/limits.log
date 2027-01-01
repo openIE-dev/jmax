@@ -1,0 +1,15 @@
+1 abs {'input-bytes': 81, 'output-bytes': 149, 'work': 386, 'depth': 31, 'heap-bytes': 707592}
+21 det {'input-bytes': 99, 'output-bytes': 151, 'work': 847, 'depth': 42, 'heap-bytes': 707592}
+41 len {'input-bytes': 91, 'output-bytes': 145, 'work': 655, 'depth': 42, 'heap-bytes': 707592}
+61 npv {'input-bytes': 95, 'output-bytes': 149, 'work': 759, 'depth': 42, 'heap-bytes': 707592}
+81 softmax {'input-bytes': 91, 'output-bytes': 162, 'work': 589, 'depth': 42, 'heap-bytes': 707592}
+101 syntax/power {'input-bytes': 76, 'output-bytes': 149, 'work': 324, 'depth': 21, 'heap-bytes': 707592}
+121 km_before {'input-bytes': 107, 'output-bytes': 150, 'work': 1304, 'depth': 42, 'heap-bytes': 707592}
+PASS 124 combined five-limit replays and repeated individual refusals
+Calculator accepted 99 of 124
+127 {'--work': 4143, '--depth': 40, '--heap-bytes': 2000429}
+128 {'--work': 4157, '--depth': 40, '--heap-bytes': 2000429}
+129 {'--work': 4171, '--depth': 40, '--heap-bytes': 2000429}
+2048 {'--work': 31049, '--depth': 40, '--heap-bytes': 2000436}
+16384 {'--work': 231765, '--depth': 40, '--heap-bytes': 2000443}
+PASS 124 assistant notebooks with grant checks and streaming recovery

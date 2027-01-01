@@ -1,0 +1,15 @@
+set -eu
+cd dist
+sha256sum -c SHA256SUMS
+ssh-keygen -Y verify -f ../allowed_signers -I jmax-build -n jmax-build -s SHA256SUMS.sig < SHA256SUMS
+cp ../entry_cases.json ../guard.py .
+python3 -B guard.py jmax-*.tar
+export HOME="$(mktemp -d)"
+trap 'rm -rf "$HOME"' EXIT
+python3 -I install.py install jmax-*.tar
+python3 -I install.py run -- eval "6*7" | grep -Fx 'I64(42)'
+python3 -I install.py rollback ../jmax-0.1.33-*.tar.gz
+"$HOME/.local/share/jmax-square-lab/jmax" --version | grep -x "jmax 0.1.33"
+test ! -e "$HOME/.local/share/jmax-preview"
+python3 -I install.py install jmax-*.tar
+python3 -I install.py run -- eval "7*8" | grep -Fx 'I64(56)'

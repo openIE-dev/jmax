@@ -1,0 +1,622 @@
+{
+  "abs": {
+    "input_bytes": 81,
+    "output_bytes": 149,
+    "reply": "1957bd6f91740444131271f796bf01521df7ec1eb874358aa1f5f244c14ae7bb"
+  },
+  "accuracy": {
+    "input_bytes": 94,
+    "output_bytes": 149,
+    "reply": "ad2026e8277cb0cafc4e6fc4120fb283f9f33a3e2eafb48e0b554da6355dd226"
+  },
+  "acos": {
+    "input_bytes": 82,
+    "output_bytes": 179,
+    "reply": "fc6dc4bccecf4de9ae9ffd089a8c78a2f4be8eb89f0ab7e75076c5b56a38d14a"
+  },
+  "asin": {
+    "input_bytes": 82,
+    "output_bytes": 181,
+    "reply": "7418c9a1102665c746017451d62f747a1b53c7f01dd2f41acd2375a4956c8d8c"
+  },
+  "atan2": {
+    "input_bytes": 83,
+    "output_bytes": 179,
+    "reply": "8d981e12959d97831da8b0597e91efd6457d5665ba47bc1e96b31015c042329a"
+  },
+  "blackman": {
+    "input_bytes": 84,
+    "output_bytes": 307,
+    "reply": "fb34f3df6d58baac2b5199db103776b6cae47860c93df35b2de7f93bc5c22030"
+  },
+  "ceil": {
+    "input_bytes": 82,
+    "output_bytes": 149,
+    "reply": "51620ad829e50b12d183345b3d643195a0c94f74fed35b39595e5b67cdaa9d2a"
+  },
+  "chol": {
+    "input_bytes": 100,
+    "output_bytes": 188,
+    "reply": "1eb18473e42d165302b5e6664bf58c3dbc6ec88c08f5b2b8e86f0a3549d6d860"
+  },
+  "cholesky": {
+    "input_bytes": 104,
+    "output_bytes": 188,
+    "reply": "1eb18473e42d165302b5e6664bf58c3dbc6ec88c08f5b2b8e86f0a3549d6d860"
+  },
+  "clamp": {
+    "input_bytes": 85,
+    "output_bytes": 149,
+    "reply": "08f0bfe634483650aacdcc4c7aa9b8df877a7248b4fb3b8147ec035a0eaf0778"
+  },
+  "cond": {
+    "input_bytes": 100,
+    "output_bytes": 151,
+    "reply": "4a3b7f4fc26807c95c562323fd19ab92745db6569a64bc3217234d8704f44549"
+  },
+  "convolve": {
+    "input_bytes": 97,
+    "output_bytes": 183,
+    "reply": "4708a1b9d77d59f6946b06531325f727dcf550e382198cc33e1a326a09d7ccf4"
+  },
+  "copy": {
+    "input_bytes": 92,
+    "output_bytes": 171,
+    "reply": "be36907220acc009ad517fc742b21784929314742dc6ad42e780a9f3d27dbe87"
+  },
+  "corr": {
+    "input_bytes": 106,
+    "output_bytes": 150,
+    "reply": "f4048e8716fddcdd3ab3d0c497de52b07a007e8d40b7cd92808e632ddb157a90"
+  },
+  "correlation": {
+    "input_bytes": 113,
+    "output_bytes": 150,
+    "reply": "f4048e8716fddcdd3ab3d0c497de52b07a007e8d40b7cd92808e632ddb157a90"
+  },
+  "cos": {
+    "input_bytes": 81,
+    "output_bytes": 179,
+    "reply": "ee7b372e227a0d72b687c86769f82022d8fdd7c72683ba1767759a4188bc7695"
+  },
+  "cov": {
+    "input_bytes": 105,
+    "output_bytes": 150,
+    "reply": "f4048e8716fddcdd3ab3d0c497de52b07a007e8d40b7cd92808e632ddb157a90"
+  },
+  "covariance": {
+    "input_bytes": 112,
+    "output_bytes": 150,
+    "reply": "f4048e8716fddcdd3ab3d0c497de52b07a007e8d40b7cd92808e632ddb157a90"
+  },
+  "cross": {
+    "input_bytes": 95,
+    "output_bytes": 172,
+    "reply": "09ff674908b87c797c3d353c96f316958ab6ce05790fced681c90aa1bd652b4f"
+  },
+  "cumsum": {
+    "input_bytes": 94,
+    "output_bytes": 171,
+    "reply": "b7a090d82d1c2935e98663f4603cd729c343eb1f7b2c87ace4d2047f5c48c0da"
+  },
+  "det": {
+    "input_bytes": 99,
+    "output_bytes": 151,
+    "reply": "97227b855b27f79617c330848e5a2222f25548f7fb2d0be34587cca116ace052"
+  },
+  "diff": {
+    "input_bytes": 92,
+    "output_bytes": 164,
+    "reply": "2c2b3b7eae03b5c90b67cb16d35b050f9eb65ad9f9a566c2ad60f9ec413face3"
+  },
+  "dot": {
+    "input_bytes": 89,
+    "output_bytes": 149,
+    "reply": "581316171c258aafa8c63294e1dc6e2bbe1b4c0c22d020be1ea21ea1de9e9b5b"
+  },
+  "erf": {
+    "input_bytes": 79,
+    "output_bytes": 179,
+    "reply": "4c1e9ac8e830f9a675f716a4302cba77c5fda4aa226ecf01d27599c2ebd50f59"
+  },
+  "erfc": {
+    "input_bytes": 80,
+    "output_bytes": 185,
+    "reply": "43691495531773760d8c36580a884dcad6c9c9bced0e2c77bc0a265ff3eb04eb"
+  },
+  "exp": {
+    "input_bytes": 81,
+    "output_bytes": 179,
+    "reply": "cea3edc508ee766953edf74af09491f93c4f5dd9264209193bdb80953e74708c"
+  },
+  "eye": {
+    "input_bytes": 79,
+    "output_bytes": 188,
+    "reply": "2cb08d196e30c192547e94d9d17ed5aa050dfa5f493811acf570afdd94369672"
+  },
+  "factorial": {
+    "input_bytes": 85,
+    "output_bytes": 149,
+    "reply": "d5a5a7e4e2de1b85b534a6e26cdd45373f309fa5d02e9d6b511b30eba1b36995"
+  },
+  "fft": {
+    "input_bytes": 95,
+    "output_bytes": 180,
+    "reply": "fee9f20065610185734223af032c3b06e5856b44ce53fbf67056e65b52b4e15f"
+  },
+  "fir_filter": {
+    "input_bytes": 108,
+    "output_bytes": 171,
+    "reply": "776fb5445604724ba1b8e8bbda4836f05fabd3131469df33caed935bdc595fbf"
+  },
+  "flatten": {
+    "input_bytes": 106,
+    "output_bytes": 181,
+    "reply": "cc0241235dbf387dde630a66bac54a18ae118eac8af02ff3b94c8278f0e33669"
+  },
+  "floor": {
+    "input_bytes": 83,
+    "output_bytes": 149,
+    "reply": "74b1b78ec45eb72c9fbfe3bec9aef5ebe7a29d0b882b167708173403e9fa03c8"
+  },
+  "gamma": {
+    "input_bytes": 81,
+    "output_bytes": 149,
+    "reply": "51620ad829e50b12d183345b3d643195a0c94f74fed35b39595e5b67cdaa9d2a"
+  },
+  "gelu": {
+    "input_bytes": 82,
+    "output_bytes": 149,
+    "reply": "74b1b78ec45eb72c9fbfe3bec9aef5ebe7a29d0b882b167708173403e9fa03c8"
+  },
+  "hamming": {
+    "input_bytes": 83,
+    "output_bytes": 235,
+    "reply": "ae305f843d6e5195065fa8384937f72306023939f993bd19e3a58dcbdad9cabf"
+  },
+  "hann": {
+    "input_bytes": 80,
+    "output_bytes": 171,
+    "reply": "4d9ddcff2f3fa12c1ede96a929b5ffbccdab4613c3cb231d075ffe825046ca42"
+  },
+  "identity": {
+    "input_bytes": 84,
+    "output_bytes": 188,
+    "reply": "2cb08d196e30c192547e94d9d17ed5aa050dfa5f493811acf570afdd94369672"
+  },
+  "imag": {
+    "input_bytes": 95,
+    "output_bytes": 149,
+    "reply": "08f0bfe634483650aacdcc4c7aa9b8df877a7248b4fb3b8147ec035a0eaf0778"
+  },
+  "inv": {
+    "input_bytes": 99,
+    "output_bytes": 220,
+    "reply": "41f6a5bed4b33e5b05641190d01cb93d89d8c6994e6b99c9930099031bc4b093"
+  },
+  "inverse": {
+    "input_bytes": 103,
+    "output_bytes": 220,
+    "reply": "41f6a5bed4b33e5b05641190d01cb93d89d8c6994e6b99c9930099031bc4b093"
+  },
+  "km_after": {
+    "input_bytes": 95,
+    "output_bytes": 149,
+    "reply": "ea48a54e537b621094572ad15f1f44b5e7c0accf249607229f47a5dc01fe2c05"
+  },
+  "km_before": {
+    "input_bytes": 107,
+    "output_bytes": 150,
+    "reply": "b6d9a1463eb9fa01e17129c9f839406677147c807fb7ceb1bce319f129212929"
+  },
+  "km_curve": {
+    "input_bytes": 102,
+    "output_bytes": 302,
+    "reply": "d8d5f843bf7594369e528fa1b2cbd1786b69ed06a6f06079bf65433471412bf9"
+  },
+  "km_open": {
+    "input_bytes": 99,
+    "output_bytes": 149,
+    "reply": "a5236844db927bbe140d2af7df4d22fcaaf3621e6212186ae4d1bc9e9d859b6a"
+  },
+  "km_quantile": {
+    "input_bytes": 109,
+    "output_bytes": 150,
+    "reply": "0816106cefd75daf281ba966c7286fe4d83108ac591b74a4b552737370da766c"
+  },
+  "km_rmst": {
+    "input_bytes": 103,
+    "output_bytes": 152,
+    "reply": "44c89ea1b77f4ef0f9951f8f701c2c5f59d196692f12db8073559089ceca862a"
+  },
+  "km_stderr": {
+    "input_bytes": 105,
+    "output_bytes": 182,
+    "reply": "473c67e29269e90c81d66f84aeb9d4763949632113f285ff2ac9ebaf057639fe"
+  },
+  "km_survival": {
+    "input_bytes": 107,
+    "output_bytes": 154,
+    "reply": "4667f2ce6502c83894f1353219b973e826428e5d029beace02fe6c19a66f8097"
+  },
+  "km_zero": {
+    "input_bytes": 103,
+    "output_bytes": 180,
+    "reply": "02d0f4736a6156951e139a147275e3170ca7319020b434b16efd8b8dfcfef8ad"
+  },
+  "len": {
+    "input_bytes": 91,
+    "output_bytes": 145,
+    "reply": "cd28c12d684b50f2d6013e86d87b2e69697ae41369972d03df2b7609a4b0fff6"
+  },
+  "lgamma": {
+    "input_bytes": 82,
+    "output_bytes": 149,
+    "reply": "74b1b78ec45eb72c9fbfe3bec9aef5ebe7a29d0b882b167708173403e9fa03c8"
+  },
+  "linspace": {
+    "input_bytes": 88,
+    "output_bytes": 171,
+    "reply": "782532ad2dffab60b6bc2359df8a69aabecb52299e8cbbdc2896e3a7f9385043"
+  },
+  "ln": {
+    "input_bytes": 78,
+    "output_bytes": 179,
+    "reply": "031a9888353ac2a492f032cbd7be54246e5fed910d89e730ead7bd025c8e9c32"
+  },
+  "ln_gamma": {
+    "input_bytes": 84,
+    "output_bytes": 149,
+    "reply": "74b1b78ec45eb72c9fbfe3bec9aef5ebe7a29d0b882b167708173403e9fa03c8"
+  },
+  "log": {
+    "input_bytes": 81,
+    "output_bytes": 179,
+    "reply": "03bb56d3f4d927b858cfe366ff0244e7b6772fc15aa02e00c7d97760880bda4a"
+  },
+  "log10": {
+    "input_bytes": 83,
+    "output_bytes": 181,
+    "reply": "ae6d4c09ec5ab0041e8ef003da8ec44659ed8ec237c1955f513ac168362ab8db"
+  },
+  "log2": {
+    "input_bytes": 82,
+    "output_bytes": 181,
+    "reply": "015902ca0c5a62da09a4bea21b30230ea7532cbba7847ad7e3af5c2d75c7a7a2"
+  },
+  "mask": {
+    "input_bytes": 103,
+    "output_bytes": 163,
+    "reply": "022ae87d7cc441f711ac1627589988b10a567a688cda1ea5fbd3f46174771600"
+  },
+  "matmul": {
+    "input_bytes": 124,
+    "output_bytes": 193,
+    "reply": "9f0707639d9afbfd0a6cd97fc08221bc9abcbd3c767301c9a3e5cc005e75e3d9"
+  },
+  "max": {
+    "input_bytes": 91,
+    "output_bytes": 149,
+    "reply": "2d6c28be6a93172057f7cb9cec99687a2828174eb4263054170ab7089b05006d"
+  },
+  "max_drawdown": {
+    "input_bytes": 102,
+    "output_bytes": 149,
+    "reply": "725ba72b0811831f646c8699fbf97bea5611a05f31c0f65afb9f2f1bc1bd8c4a"
+  },
+  "mean": {
+    "input_bytes": 92,
+    "output_bytes": 149,
+    "reply": "0e453fae860b7e8a65583d52690602a89b467bb7e94c018704b7eaae88e479d1"
+  },
+  "median": {
+    "input_bytes": 94,
+    "output_bytes": 149,
+    "reply": "0e453fae860b7e8a65583d52690602a89b467bb7e94c018704b7eaae88e479d1"
+  },
+  "min": {
+    "input_bytes": 91,
+    "output_bytes": 149,
+    "reply": "f46824452977b048106fc9708b0dee4841a98946c0cf303db87e4f1b329b1415"
+  },
+  "mse_loss": {
+    "input_bytes": 102,
+    "output_bytes": 149,
+    "reply": "ad2026e8277cb0cafc4e6fc4120fb283f9f33a3e2eafb48e0b554da6355dd226"
+  },
+  "ndims": {
+    "input_bytes": 104,
+    "output_bytes": 146,
+    "reply": "eb816df154051625b39ec5ba496a7b0687c48f5421ae111005ce0fbd5f5d3460"
+  },
+  "norm": {
+    "input_bytes": 84,
+    "output_bytes": 149,
+    "reply": "933873a60561dbcc39e9e528b5c54951b18c7117f0c95491ee9c9c338e79e4ae"
+  },
+  "normal_cdf": {
+    "input_bytes": 88,
+    "output_bytes": 149,
+    "reply": "e98cfac6aec6dfe16297b5b8a616a0ffa62ba1f03cbcc220164903e52004fea7"
+  },
+  "normal_pdf": {
+    "input_bytes": 88,
+    "output_bytes": 179,
+    "reply": "3b47d9cf58dd93007096610b07f386dc1f4572ab1f7ed131655b32dd1c80757d"
+  },
+  "npv": {
+    "input_bytes": 95,
+    "output_bytes": 149,
+    "reply": "6ad7db9127618fd5809f9cb011ce0a1721bf7fb77fbc9e5dba914255ed738201"
+  },
+  "ones": {
+    "input_bytes": 82,
+    "output_bytes": 188,
+    "reply": "abc717cc1cd516e113caa731f68cb8582c04f401fb63768006c431353b2740a4"
+  },
+  "pearson": {
+    "input_bytes": 109,
+    "output_bytes": 150,
+    "reply": "f4048e8716fddcdd3ab3d0c497de52b07a007e8d40b7cd92808e632ddb157a90"
+  },
+  "percentile": {
+    "input_bytes": 96,
+    "output_bytes": 149,
+    "reply": "75cff15f98bf84923ccc6394b5766376e3cdd5374c2f3b2a882636dc2cc38dcf"
+  },
+  "phase": {
+    "input_bytes": 96,
+    "output_bytes": 179,
+    "reply": "5861c385421ce2dd3cc56c7e2439cdfa9fa4661dd1d3c75358a718bbc4bd9e90"
+  },
+  "pinv": {
+    "input_bytes": 100,
+    "output_bytes": 220,
+    "reply": "41f6a5bed4b33e5b05641190d01cb93d89d8c6994e6b99c9930099031bc4b093"
+  },
+  "polyval": {
+    "input_bytes": 91,
+    "output_bytes": 149,
+    "reply": "df7c9ff4e3624c2388d8e863ac344afbc3a16d54b805e7da1eec597a6ccce5c4"
+  },
+  "pow": {
+    "input_bytes": 81,
+    "output_bytes": 145,
+    "reply": "490c251df43aca651dc9c23b9adac0e837680dfb59246a93f6885cc93e2b41d7"
+  },
+  "prod": {
+    "input_bytes": 92,
+    "output_bytes": 149,
+    "reply": "fd362d134729aea221b22bd4d365b507c5d65f20a722fae3c5eff926508237ba"
+  },
+  "rank": {
+    "input_bytes": 100,
+    "output_bytes": 145,
+    "reply": "9e6128a66c15ef0bf8404d4bdddd243b6c6966ad0b25980c170a960286b8f079"
+  },
+  "real": {
+    "input_bytes": 95,
+    "output_bytes": 149,
+    "reply": "ac0f6c114f26d5b8aba875101dac148e4cc61633118df7038fd71f1536107c15"
+  },
+  "relu": {
+    "input_bytes": 82,
+    "output_bytes": 149,
+    "reply": "74b1b78ec45eb72c9fbfe3bec9aef5ebe7a29d0b882b167708173403e9fa03c8"
+  },
+  "round": {
+    "input_bytes": 83,
+    "output_bytes": 149,
+    "reply": "74b1b78ec45eb72c9fbfe3bec9aef5ebe7a29d0b882b167708173403e9fa03c8"
+  },
+  "shape": {
+    "input_bytes": 104,
+    "output_bytes": 155,
+    "reply": "286f4e3166aa8013eeb2e8420abf76bb96153d551f358bb8c7ba05a625b8ad28"
+  },
+  "sigmoid": {
+    "input_bytes": 85,
+    "output_bytes": 149,
+    "reply": "e98cfac6aec6dfe16297b5b8a616a0ffa62ba1f03cbcc220164903e52004fea7"
+  },
+  "sin": {
+    "input_bytes": 81,
+    "output_bytes": 179,
+    "reply": "3e82349659553f5420f076c9fdc32dbd9dd40dd3d77d6cb02b809559eb2f91d0"
+  },
+  "size": {
+    "input_bytes": 92,
+    "output_bytes": 145,
+    "reply": "cd28c12d684b50f2d6013e86d87b2e69697ae41369972d03df2b7609a4b0fff6"
+  },
+  "sma": {
+    "input_bytes": 93,
+    "output_bytes": 162,
+    "reply": "e96124222ea75867315d56e287426eaaf0d4eaeaf7d41f1e39f5443b78591ff9"
+  },
+  "smith_gamma": {
+    "input_bytes": 101,
+    "output_bytes": 162,
+    "reply": "b8032cf7e0be90f8099f2892c6d9ea9f7f7c9e2dc19b419092ebcd3c9f722060"
+  },
+  "smith_sphere": {
+    "input_bytes": 96,
+    "output_bytes": 171,
+    "reply": "8e5838cfc9e6f8c897474885e7176c7e91f7a07e21fb5d4d5e4a640220aac7a0"
+  },
+  "softmax": {
+    "input_bytes": 91,
+    "output_bytes": 162,
+    "reply": "f4923c939c22d2a1218f9336f620450cc4c0e1052b7336636803cde4e6f9de4b"
+  },
+  "solve": {
+    "input_bytes": 112,
+    "output_bytes": 163,
+    "reply": "604e98d0754f6d4e0b5e2c626d812fc496b901dc3216c9e2a4bc5d7c27cc94cb"
+  },
+  "sort": {
+    "input_bytes": 92,
+    "output_bytes": 171,
+    "reply": "98217633cbf632c4d5b94854fe5efe8e68518820b91111d926560ce1ed957f4e"
+  },
+  "spmv": {
+    "input_bytes": 122,
+    "output_bytes": 165,
+    "reply": "111d29f05b326b7a9f712ad81cc093ba37605da739fc3e0f2a3381eaccf9b8d8"
+  },
+  "spsolve": {
+    "input_bytes": 135,
+    "output_bytes": 163,
+    "reply": "6063ce043ed222edadd1e94ce250754365f4aa6f77839ee643377a392f3a79eb"
+  },
+  "sqrt": {
+    "input_bytes": 82,
+    "output_bytes": 179,
+    "reply": "b5c1465436055cfbbb77e0b213293e9b8271590027085729458ecc43b49fdb34"
+  },
+  "std": {
+    "input_bytes": 91,
+    "output_bytes": 149,
+    "reply": "f46824452977b048106fc9708b0dee4841a98946c0cf303db87e4f1b329b1415"
+  },
+  "sum": {
+    "input_bytes": 91,
+    "output_bytes": 149,
+    "reply": "fd362d134729aea221b22bd4d365b507c5d65f20a722fae3c5eff926508237ba"
+  },
+  "svd": {
+    "input_bytes": 99,
+    "output_bytes": 162,
+    "reply": "2356ba148e0385eb91f76133ad74deec1a25950cdf40cb457af00bd4e3e831e8"
+  },
+  "swish": {
+    "input_bytes": 83,
+    "output_bytes": 149,
+    "reply": "74b1b78ec45eb72c9fbfe3bec9aef5ebe7a29d0b882b167708173403e9fa03c8"
+  },
+  "syntax/assert": {
+    "input_bytes": 102,
+    "output_bytes": 145,
+    "reply": "e0f1338fd8549bf3a5a4ddbbde9d52aba8c5cac978d6e1d63a74c99be73c4264"
+  },
+  "syntax/compound": {
+    "input_bytes": 97,
+    "output_bytes": 212,
+    "reply": "92a6a3683936c94bf68ffa807312acd7b9803c7eaeeadce1d2edc3ae9981e703"
+  },
+  "syntax/comprehension": {
+    "input_bytes": 92,
+    "output_bytes": 160,
+    "reply": "a1667940cff5699a999adb4ea1edb3a8eefa7440a891ed48e014e3ab90333c99"
+  },
+  "syntax/conditional": {
+    "input_bytes": 159,
+    "output_bytes": 146,
+    "reply": "d2fe1db7695ef76361edc6f784c1376ca26241e4ceacd518eafc7d0326eabf40"
+  },
+  "syntax/fn": {
+    "input_bytes": 114,
+    "output_bytes": 149,
+    "reply": "df7c9ff4e3624c2388d8e863ac344afbc3a16d54b805e7da1eec597a6ccce5c4"
+  },
+  "syntax/for": {
+    "input_bytes": 127,
+    "output_bytes": 221,
+    "reply": "6e72f1d9667bc1896844ba75586da98d758621a90e4e5bbc2f70db85628d3a73"
+  },
+  "syntax/index": {
+    "input_bytes": 83,
+    "output_bytes": 145,
+    "reply": "5d75f541e5aec659eda9a993b966ae3e8a43561ec078b2e54e316caea6cda3fc"
+  },
+  "syntax/let": {
+    "input_bytes": 89,
+    "output_bytes": 212,
+    "reply": "c1bbd01b4443c1cc52f04c49a713fd55d708dce4274951dba1141b2f6fb1a570"
+  },
+  "syntax/matrix multiply": {
+    "input_bytes": 102,
+    "output_bytes": 189,
+    "reply": "99f4d4fe7384317692395730c9af0369dedc9f880d97f74da3f4ed5699b30940"
+  },
+  "syntax/plot value": {
+    "input_bytes": 109,
+    "output_bytes": 271,
+    "reply": "6cf1148bff59dc5c455e114712fcda489ed63178549a5ade91c02a9d17ca3ab8"
+  },
+  "syntax/power": {
+    "input_bytes": 76,
+    "output_bytes": 149,
+    "reply": "56828223bbb844d4d2be492f954f2fb746b631b3029fcb27d86f9d28ce30c795"
+  },
+  "syntax/power alias": {
+    "input_bytes": 77,
+    "output_bytes": 149,
+    "reply": "56828223bbb844d4d2be492f954f2fb746b631b3029fcb27d86f9d28ce30c795"
+  },
+  "syntax/reduction": {
+    "input_bytes": 97,
+    "output_bytes": 152,
+    "reply": "c482ae3b7e2efc9f502b8eb0718c5fd01e0659e8b386d8b0addaad098eceb454"
+  },
+  "syntax/slice": {
+    "input_bytes": 84,
+    "output_bytes": 154,
+    "reply": "9d1c3b3323fd9c35e7f7d492fca1cb6195eec4eeeee118ae928e4805fc4807b9"
+  },
+  "syntax/transpose operator": {
+    "input_bytes": 87,
+    "output_bytes": 188,
+    "reply": "9428a587b5c189fb3f5003376a5cb5104cf5c420deb3fcf8faf87f92565f3266"
+  },
+  "tan": {
+    "input_bytes": 81,
+    "output_bytes": 179,
+    "reply": "3de9ac2843268a61ebcc33435a8c80a378cc8048a37d45a588569e0c6dd9379a"
+  },
+  "tanh_act": {
+    "input_bytes": 86,
+    "output_bytes": 149,
+    "reply": "74b1b78ec45eb72c9fbfe3bec9aef5ebe7a29d0b882b167708173403e9fa03c8"
+  },
+  "to_matrix": {
+    "input_bytes": 108,
+    "output_bytes": 189,
+    "reply": "43050a34cf21fbce09af96f1e4f7e448f919bd766224671cb18c776efc21e9e3"
+  },
+  "tr": {
+    "input_bytes": 98,
+    "output_bytes": 151,
+    "reply": "98ed025d16b2fc49f983bebe63b3f116a096a5a02f09d85e3fe38b6abc8507d5"
+  },
+  "trace": {
+    "input_bytes": 101,
+    "output_bytes": 151,
+    "reply": "98ed025d16b2fc49f983bebe63b3f116a096a5a02f09d85e3fe38b6abc8507d5"
+  },
+  "transpose": {
+    "input_bytes": 105,
+    "output_bytes": 188,
+    "reply": "66d4934b5e79aefa919752b5d82c52abdcf2277309c3fc72647d7b71ab72dcdd"
+  },
+  "unique": {
+    "input_bytes": 88,
+    "output_bytes": 162,
+    "reply": "a303df4dfa1c93328d10696ebfa84539724a3ede0870c44c598e48918754ebb5"
+  },
+  "var": {
+    "input_bytes": 91,
+    "output_bytes": 149,
+    "reply": "f46824452977b048106fc9708b0dee4841a98946c0cf303db87e4f1b329b1415"
+  },
+  "variance": {
+    "input_bytes": 96,
+    "output_bytes": 149,
+    "reply": "f46824452977b048106fc9708b0dee4841a98946c0cf303db87e4f1b329b1415"
+  },
+  "zeros": {
+    "input_bytes": 83,
+    "output_bytes": 188,
+    "reply": "ec25ad199233568c90c5b46c05f6e02173e22634e1eefe833a0821d06bb49d3e"
+  }
+}

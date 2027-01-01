@@ -1,0 +1,84 @@
+{
+  "original": {
+    "passed": 213,
+    "hosts": {
+      "linux": 108,
+      "linux2": 105
+    },
+    "missed": [
+      [
+        "linux2",
+        3,
+        "harvest",
+        8,
+        5.3151
+      ],
+      [
+        "linux2",
+        3,
+        "variance",
+        4,
+        1.3775
+      ],
+      [
+        "linux2",
+        3,
+        "variance",
+        8,
+        1.3776
+      ]
+    ],
+    "median": 0.7033,
+    "worst": 5.3151
+  },
+  "freeoriginal": {
+    "passed": 216,
+    "hosts": {
+      "linux": 108,
+      "linux2": 108
+    },
+    "missed": [],
+    "median": 0.1383,
+    "worst": 1.0047
+  },
+  "confirm": {
+    "passed": 216,
+    "hosts": {
+      "linux": 108,
+      "linux2": 108
+    },
+    "missed": [],
+    "median": 0.7842,
+    "worst": 1.0582
+  },
+  "freeconfirm": {
+    "passed": 216,
+    "hosts": {
+      "linux": 108,
+      "linux2": 108
+    },
+    "missed": [],
+    "median": 0.1219,
+    "worst": 1.0553
+  },
+  "fresh": {
+    "passed": 216,
+    "hosts": {
+      "linux": 108,
+      "linux2": 108
+    },
+    "missed": [],
+    "median": 0.9461,
+    "worst": 1.0424
+  },
+  "freefresh": {
+    "passed": 216,
+    "hosts": {
+      "linux": 108,
+      "linux2": 108
+    },
+    "missed": [],
+    "median": 0.4253,
+    "worst": 1.1235
+  }
+}

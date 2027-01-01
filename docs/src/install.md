@@ -10,6 +10,21 @@ The [signed recovery download](https://github.com/openIE-dev/jmax/releases/tag/r
 
 From the extracted folder, run `python3 -B activate.py status` to check the selected binary or `python3 -B activate.py rollback` to restore 0.1.33 without a network connection. This changes only the preview slot. [Compare the tested platforms and interfaces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md).
 
+## Linux square preview
+
+[Download 0.1.34-rc.18 for Linux x86-64](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.18) for the new range evaluator. Verify the installer using the release instructions. This preview has its own folder and leaves earlier installations in place.
+
+Start with [ready18.py](./downloads/ready18.py) and [its signature](./downloads/ready18.py.sig) in the verified release directory. Linux can move the session between CPUs as the machine gets busy.
+
+    ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s ready18.py.sig < ready18.py
+    python3 -I ready18.py --stream -- session --json
+
+Enter `{"op":"replace","source":"sum((k*1.25-640.625)^2 for k in 1..=1024)"}` and press Enter. Expect 139810000. Press Ctrl+D on an empty line to exit.
+
+For startup CPU selection, substitute [placed18.py](./downloads/placed18.py) and [its signature](./downloads/placed18.py.sig) in both commands. [Compare both policies under load](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/square-rc18). Use trusted projects while broader isolation testing continues.
+
+For the full scientific examples through MCP, select the notebook tool. Grant only the individual notebook for this run. The calculator tool handles a smaller set of expressions.
+
 ## Linux session preview
 
 Use [0.1.34-rc.17 for Linux x86-64](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.17) when exploring a calculation and returning to earlier settings. Follow the release page to verify and install the preview. It has a separate installation folder. Stable and previous previews stay in place.

@@ -1,0 +1,441 @@
+{
+  "groups": 72,
+  "paths": 3,
+  "replies_per_path": 216,
+  "changed": 0,
+  "max_ulp": 0,
+  "rows": [
+    {
+      "source": "sum((k*0.0-(0.0))^2 for k in 1..=1)",
+      "previous": 0.0,
+      "square": 0.0,
+      "reference": 0.0
+    },
+    {
+      "source": "sum((k*-1.0-(-1.0))^2 for k in 1..=1)",
+      "previous": 0.0,
+      "square": 0.0,
+      "reference": 0.0
+    },
+    {
+      "source": "sum((k*0.001-(0.001))^2 for k in 1..=1)",
+      "previous": 0.0,
+      "square": 0.0,
+      "reference": 0.0
+    },
+    {
+      "source": "sum((k*1.137-(1.137))^2 for k in 1..=1)",
+      "previous": 0.0,
+      "square": 0.0,
+      "reference": 0.0
+    },
+    {
+      "source": "sum((k*8.423-(8.423))^2 for k in 1..=1)",
+      "previous": 0.0,
+      "square": 0.0,
+      "reference": 0.0
+    },
+    {
+      "source": "sum((k*0.9999999999999999-(0.9999999999999999))^2 for k in 1..=1)",
+      "previous": 0.0,
+      "square": 0.0,
+      "reference": 0.0
+    },
+    {
+      "source": "sum((k*0.0-(0.0))^2 for k in 1..=31)",
+      "previous": 0.0,
+      "square": 0.0,
+      "reference": 0.0
+    },
+    {
+      "source": "sum((k*-1.0-(-16.0))^2 for k in 1..=31)",
+      "previous": 2480.0,
+      "square": 2480.0,
+      "reference": 2480.0
+    },
+    {
+      "source": "sum((k*0.001-(0.016))^2 for k in 1..=31)",
+      "previous": 0.00248,
+      "square": 0.00248,
+      "reference": 0.00248
+    },
+    {
+      "source": "sum((k*1.137-(18.192))^2 for k in 1..=31)",
+      "previous": 3206.0671199999997,
+      "square": 3206.0671199999997,
+      "reference": 3206.0671199999997
+    },
+    {
+      "source": "sum((k*8.423-(134.768))^2 for k in 1..=31)",
+      "previous": 175948.38392,
+      "square": 175948.38392,
+      "reference": 175948.38392
+    },
+    {
+      "source": "sum((k*0.9999999999999999-(15.999999999999998))^2 for k in 1..=31)",
+      "previous": 2479.9999999999995,
+      "square": 2479.9999999999995,
+      "reference": 2479.9999999999995
+    },
+    {
+      "source": "sum((k*0.0-(0.0))^2 for k in 1..=32)",
+      "previous": 0.0,
+      "square": 0.0,
+      "reference": 0.0
+    },
+    {
+      "source": "sum((k*-1.0-(-16.5))^2 for k in 1..=32)",
+      "previous": 2728.0,
+      "square": 2728.0,
+      "reference": 2728.0
+    },
+    {
+      "source": "sum((k*0.001-(0.0165))^2 for k in 1..=32)",
+      "previous": 0.002728,
+      "square": 0.002728,
+      "reference": 0.002728
+    },
+    {
+      "source": "sum((k*1.137-(18.7605))^2 for k in 1..=32)",
+      "previous": 3526.673832,
+      "square": 3526.673832,
+      "reference": 3526.673832
+    },
+    {
+      "source": "sum((k*8.423-(138.9795))^2 for k in 1..=32)",
+      "previous": 193543.222312,
+      "square": 193543.222312,
+      "reference": 193543.222312
+    },
+    {
+      "source": "sum((k*0.9999999999999999-(16.499999999999996))^2 for k in 1..=32)",
+      "previous": 2727.999999999999,
+      "square": 2727.999999999999,
+      "reference": 2727.999999999999
+    },
+    {
+      "source": "sum((k*0.0-(0.0))^2 for k in 1..=33)",
+      "previous": 0.0,
+      "square": 0.0,
+      "reference": 0.0
+    },
+    {
+      "source": "sum((k*-1.0-(-17.0))^2 for k in 1..=33)",
+      "previous": 2992.0,
+      "square": 2992.0,
+      "reference": 2992.0
+    },
+    {
+      "source": "sum((k*0.001-(0.017))^2 for k in 1..=33)",
+      "previous": 0.002992,
+      "square": 0.002992,
+      "reference": 0.002992
+    },
+    {
+      "source": "sum((k*1.137-(19.329))^2 for k in 1..=33)",
+      "previous": 3867.964848,
+      "square": 3867.964848,
+      "reference": 3867.964848
+    },
+    {
+      "source": "sum((k*8.423-(143.191))^2 for k in 1..=33)",
+      "previous": 212273.211568,
+      "square": 212273.211568,
+      "reference": 212273.211568
+    },
+    {
+      "source": "sum((k*0.9999999999999999-(16.999999999999996))^2 for k in 1..=33)",
+      "previous": 2991.999999999999,
+      "square": 2991.999999999999,
+      "reference": 2991.999999999999
+    },
+    {
+      "source": "sum((k*0.0-(0.0))^2 for k in 1..=127)",
+      "previous": 0.0,
+      "square": 0.0,
+      "reference": 0.0
+    },
+    {
+      "source": "sum((k*-1.0-(-64.0))^2 for k in 1..=127)",
+      "previous": 170688.0,
+      "square": 170688.0,
+      "reference": 170688.0
+    },
+    {
+      "source": "sum((k*0.001-(0.064))^2 for k in 1..=127)",
+      "previous": 0.170688,
+      "square": 0.170688,
+      "reference": 0.170688
+    },
+    {
+      "source": "sum((k*1.137-(72.768))^2 for k in 1..=127)",
+      "previous": 220660.155072,
+      "square": 220660.155072,
+      "reference": 220660.155072
+    },
+    {
+      "source": "sum((k*8.423-(539.072))^2 for k in 1..=127)",
+      "previous": 12109789.417151999,
+      "square": 12109789.417151999,
+      "reference": 12109789.417151999
+    },
+    {
+      "source": "sum((k*0.9999999999999999-(63.99999999999999))^2 for k in 1..=127)",
+      "previous": 170687.99999999994,
+      "square": 170687.99999999994,
+      "reference": 170687.99999999994
+    },
+    {
+      "source": "sum((k*0.0-(0.0))^2 for k in 1..=128)",
+      "previous": 0.0,
+      "square": 0.0,
+      "reference": 0.0
+    },
+    {
+      "source": "sum((k*-1.0-(-64.5))^2 for k in 1..=128)",
+      "previous": 174752.0,
+      "square": 174752.0,
+      "reference": 174752.0
+    },
+    {
+      "source": "sum((k*0.001-(0.0645))^2 for k in 1..=128)",
+      "previous": 0.17475200000000002,
+      "square": 0.17475200000000002,
+      "reference": 0.17475200000000002
+    },
+    {
+      "source": "sum((k*1.137-(73.3365))^2 for k in 1..=128)",
+      "previous": 225913.968288,
+      "square": 225913.968288,
+      "reference": 225913.968288
+    },
+    {
+      "source": "sum((k*8.423-(543.2835))^2 for k in 1..=128)",
+      "previous": 12398117.736607999,
+      "square": 12398117.736607999,
+      "reference": 12398117.736607999
+    },
+    {
+      "source": "sum((k*0.9999999999999999-(64.49999999999999))^2 for k in 1..=128)",
+      "previous": 174751.99999999994,
+      "square": 174751.99999999994,
+      "reference": 174751.99999999994
+    },
+    {
+      "source": "sum((k*0.0-(0.0))^2 for k in 1..=129)",
+      "previous": 0.0,
+      "square": 0.0,
+      "reference": 0.0
+    },
+    {
+      "source": "sum((k*-1.0-(-65.0))^2 for k in 1..=129)",
+      "previous": 178880.0,
+      "square": 178880.0,
+      "reference": 178880.0
+    },
+    {
+      "source": "sum((k*0.001-(0.065))^2 for k in 1..=129)",
+      "previous": 0.17888,
+      "square": 0.17888,
+      "reference": 0.17888
+    },
+    {
+      "source": "sum((k*1.137-(73.905))^2 for k in 1..=129)",
+      "previous": 231250.51872,
+      "square": 231250.51872,
+      "reference": 231250.51872
+    },
+    {
+      "source": "sum((k*8.423-(547.495))^2 for k in 1..=129)",
+      "previous": 12690986.65952,
+      "square": 12690986.65952,
+      "reference": 12690986.65952
+    },
+    {
+      "source": "sum((k*0.9999999999999999-(64.99999999999999))^2 for k in 1..=129)",
+      "previous": 178879.99999999994,
+      "square": 178879.99999999994,
+      "reference": 178879.99999999994
+    },
+    {
+      "source": "sum((k*0.0-(0.0))^2 for k in 1..=159)",
+      "previous": 0.0,
+      "square": 0.0,
+      "reference": 0.0
+    },
+    {
+      "source": "sum((k*-1.0-(-80.0))^2 for k in 1..=159)",
+      "previous": 334960.0,
+      "square": 334960.0,
+      "reference": 334960.0
+    },
+    {
+      "source": "sum((k*0.001-(0.08))^2 for k in 1..=159)",
+      "previous": 0.33496000000000004,
+      "square": 0.33496000000000004,
+      "reference": 0.33496000000000004
+    },
+    {
+      "source": "sum((k*1.137-(90.96000000000001))^2 for k in 1..=159)",
+      "previous": 433025.90424,
+      "square": 433025.90424,
+      "reference": 433025.90424
+    },
+    {
+      "source": "sum((k*8.423-(673.84))^2 for k in 1..=159)",
+      "previous": 23764383.33784,
+      "square": 23764383.33784,
+      "reference": 23764383.33784
+    },
+    {
+      "source": "sum((k*0.9999999999999999-(79.99999999999999))^2 for k in 1..=159)",
+      "previous": 334959.9999999999,
+      "square": 334959.9999999999,
+      "reference": 334959.9999999999
+    },
+    {
+      "source": "sum((k*0.0-(0.0))^2 for k in 1..=160)",
+      "previous": 0.0,
+      "square": 0.0,
+      "reference": 0.0
+    },
+    {
+      "source": "sum((k*-1.0-(-80.5))^2 for k in 1..=160)",
+      "previous": 341320.0,
+      "square": 341320.0,
+      "reference": 341320.0
+    },
+    {
+      "source": "sum((k*0.001-(0.0805))^2 for k in 1..=160)",
+      "previous": 0.34132,
+      "square": 0.34132,
+      "reference": 0.34132
+    },
+    {
+      "source": "sum((k*1.137-(91.5285))^2 for k in 1..=160)",
+      "previous": 441247.91508000006,
+      "square": 441247.91508000006,
+      "reference": 441247.91508000006
+    },
+    {
+      "source": "sum((k*8.423-(678.0515))^2 for k in 1..=160)",
+      "previous": 24215605.806280002,
+      "square": 24215605.806280002,
+      "reference": 24215605.806280002
+    },
+    {
+      "source": "sum((k*0.9999999999999999-(80.49999999999999))^2 for k in 1..=160)",
+      "previous": 341319.9999999999,
+      "square": 341319.9999999999,
+      "reference": 341319.9999999999
+    },
+    {
+      "source": "sum((k*0.0-(0.0))^2 for k in 1..=161)",
+      "previous": 0.0,
+      "square": 0.0,
+      "reference": 0.0
+    },
+    {
+      "source": "sum((k*-1.0-(-81.0))^2 for k in 1..=161)",
+      "previous": 347760.0,
+      "square": 347760.0,
+      "reference": 347760.0
+    },
+    {
+      "source": "sum((k*0.001-(0.081))^2 for k in 1..=161)",
+      "previous": 0.34776,
+      "square": 0.34776,
+      "reference": 0.34776
+    },
+    {
+      "source": "sum((k*1.137-(92.097))^2 for k in 1..=161)",
+      "previous": 449573.34744000004,
+      "square": 449573.34744000004,
+      "reference": 449573.34744000004
+    },
+    {
+      "source": "sum((k*8.423-(682.263))^2 for k in 1..=161)",
+      "previous": 24672504.02904,
+      "square": 24672504.02904,
+      "reference": 24672504.02904
+    },
+    {
+      "source": "sum((k*0.9999999999999999-(80.99999999999999))^2 for k in 1..=161)",
+      "previous": 347759.9999999999,
+      "square": 347759.9999999999,
+      "reference": 347759.9999999999
+    },
+    {
+      "source": "sum((k*0.0-(0.0))^2 for k in 1..=4096)",
+      "previous": 0.0,
+      "square": 0.0,
+      "reference": 0.0
+    },
+    {
+      "source": "sum((k*-1.0-(-2048.5))^2 for k in 1..=4096)",
+      "previous": 5726622720.0,
+      "square": 5726622720.0,
+      "reference": 5726622720.0
+    },
+    {
+      "source": "sum((k*0.001-(2.0485))^2 for k in 1..=4096)",
+      "previous": 5726.62272,
+      "square": 5726.62272,
+      "reference": 5726.62272
+    },
+    {
+      "source": "sum((k*1.137-(2329.1445))^2 for k in 1..=4096)",
+      "previous": 7403200327.11168,
+      "square": 7403200327.11168,
+      "reference": 7403200327.11168
+    },
+    {
+      "source": "sum((k*8.423-(17254.5155))^2 for k in 1..=4096)",
+      "previous": 406286295525.6269,
+      "square": 406286295525.6269,
+      "reference": 406286295525.6269
+    },
+    {
+      "source": "sum((k*0.9999999999999999-(2048.4999999999995))^2 for k in 1..=4096)",
+      "previous": 5726622719.999998,
+      "square": 5726622719.999998,
+      "reference": 5726622719.999998
+    },
+    {
+      "source": "sum((k*0.0-(0.0))^2 for k in 1..=16384)",
+      "previous": 0.0,
+      "square": 0.0,
+      "reference": 0.0
+    },
+    {
+      "source": "sum((k*-1.0-(-8192.5))^2 for k in 1..=16384)",
+      "previous": 366503874560.0,
+      "square": 366503874560.0,
+      "reference": 366503874560.0
+    },
+    {
+      "source": "sum((k*0.001-(8.1925))^2 for k in 1..=16384)",
+      "previous": 366503.87456,
+      "square": 366503.87456,
+      "reference": 366503.87456
+    },
+    {
+      "source": "sum((k*1.137-(9314.8725))^2 for k in 1..=16384)",
+      "previous": 473804847411.05664,
+      "square": 473804847411.05664,
+      "reference": 473804847411.05664
+    },
+    {
+      "source": "sum((k*8.423-(69005.4275))^2 for k in 1..=16384)",
+      "previous": 26002324366633.227,
+      "square": 26002324366633.227,
+      "reference": 26002324366633.227
+    },
+    {
+      "source": "sum((k*0.9999999999999999-(8192.499999999998))^2 for k in 1..=16384)",
+      "previous": 366503874559.9999,
+      "square": 366503874559.9999,
+      "reference": 366503874559.9999
+    }
+  ]
+}
