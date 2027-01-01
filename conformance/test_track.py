@@ -14,11 +14,23 @@ class Coverage(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name)/'conformance'
         shutil.copytree(BASE, self.base)
-        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5", "release-rc6", "release-rc7", "release-rc8", "release-rc9", "release-rc10", "release-rc11", "release-rc12", "release-rc13", "browser-rc13", "release-rc14", "release-rc15"):
+        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5", "release-rc6", "release-rc7", "release-rc8", "release-rc9", "release-rc10", "release-rc11", "release-rc12", "release-rc13", "browser-rc13", "release-rc14", "release-rc15", "replay-rc15"):
             study = Path("examples/conformance") / name
             shutil.copytree(BASE.parent/study, self.base.parent/study)
         self.results = self.base/'results.json'
         self.version = json.loads((self.base/'baseline.json').read_text())["version"]
+
+    def test_reject_changed_field_receipt_or_driver(self):
+        import field_replay
+        from track import digest, load
+        field_replay.check(self.base, load, digest)
+        for f in (self.base/"evidence/replay-rc15/linux/launch.json",
+                  self.base.parent/"examples/conformance/replay-rc15/placement.py"):
+            original = f.read_bytes()
+            f.write_bytes(original + b"x")
+            with self.assertRaisesRegex(ValueError, "Field replay"):
+                field_replay.check(self.base, load, digest)
+            f.write_bytes(original)
 
     def test_reject_changed_guard_receipt_or_driver(self):
         import guard_replay

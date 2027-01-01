@@ -337,6 +337,8 @@ with sync_playwright() as tool:
    assert search.evaluate("el => el === document.activeElement")
    article=page.locator("#"+key)
    assert article.is_visible()
+   report=article.get_by_role("link",name="Linux startup and workflow replay",exact=True)
+   assert report.get_attribute("href").endswith("/replay-rc15/README.md")
    for n in range(6,16):
     report=article.get_by_role("link",name=f"Native rc.{n} report",exact=True)
     assert report.get_attribute("href").endswith(f"/release-rc{n}/README.md")

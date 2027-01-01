@@ -1,0 +1,8 @@
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+normal {'direct': 91.53, 'old': 1125.35, 'new': 157.43, 'selection_ns': 33.68}
+competition {'direct': 113.96, 'old': 1187.75, 'new': 178.16, 'selection_ns': 32.72}
+PASS launch

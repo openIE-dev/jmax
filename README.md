@@ -1,5 +1,7 @@
 # JMax
 
+[Linux startup and notebook recovery](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/replay-rc15) · The optional preview launcher now samples CPU load in about 30 ms. Nine additional archived examples passed, bringing workflow coverage to 430 of 438. Overall acceptance remains 106 of 120.
+
 **[Release status](https://openie-dev.github.io/jmax/reference/completion.html)** · [Remaining work](https://openie-dev.github.io/jmax/reference/completion.html#remaining-work) · [Download the tracker](https://openie-dev.github.io/jmax/reference/completion.csv)
 
 Stable **0.1.33** and native preview **0.1.34-rc.15** are separate downloads. The [signed preview report](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc15/README.md) covers Linux x86-64 and Apple silicon. The browser has its [own verification record](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/browser-rc13/README.md).

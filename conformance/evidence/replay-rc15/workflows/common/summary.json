@@ -1,0 +1,47 @@
+{
+  "cases": 115,
+  "matches": {
+    "browser": {
+      "matched": 89,
+      "mismatch": 1,
+      "rejected": 25
+    },
+    "native": {
+      "matched": 89,
+      "mismatch": 1,
+      "rejected": 25
+    },
+    "next-browser": {
+      "matched": 100,
+      "rejected": 15
+    },
+    "next-native": {
+      "matched": 100,
+      "rejected": 15
+    }
+  },
+  "methods": {
+    "Julia": {
+      "expression": 20,
+      "libm": 5,
+      "library or operator": 75,
+      "result only": 15
+    },
+    "Octave": {
+      "expression": 16,
+      "library or operator": 84,
+      "result only": 15
+    },
+    "R": {
+      "dense equivalent": 2,
+      "expression": 28,
+      "library or operator": 70,
+      "result only": 15
+    }
+  },
+  "versions": {
+    "Julia": "1.11.9",
+    "Octave": "11.1.0",
+    "R": "R version 4.5.2 (2025-10-31)"
+  }
+}

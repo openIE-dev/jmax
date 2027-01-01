@@ -26,7 +26,7 @@ JMax targets reproducible scientific workflows in Rust. We track evidence for in
 
 This workflow uses signed files. The owner authorizes specific browser keys to propose changes, reviews changes and signs revisions. Confirm the latest fingerprint separately. Everyone with a file can read its entire history. Save both the history and offline engine. Keep the signing profile intact, since a backup restores the calculation but cannot recover a lost private key.
 
-The offline runner needs Node 22 or newer. It checks the fingerprint and signatures, recomputes the selected revision in the pinned Rust WebAssembly environment and checks the result digest. The [test files and recovery commands](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history) include source export and an independently implemented signature check.
+For the signed marker example, use the [archived replay engine](../downloads/jmax-replay-934e6f4551c4.mjs) in place of the original download address. Save it as `jmax-replay.mjs` and verify its SHA-256 against the runtime in [lock.json](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/development/history/lock.json) before running it. The offline runner needs Node 22 or newer. It checks the fingerprint and signatures, recomputes the selected revision in the pinned Rust WebAssembly environment and checks the result digest. The [test files and recovery commands](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/history) include source export and an independently implemented signature check.
 
 ## Inspect a radio power budget
 

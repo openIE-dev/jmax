@@ -1,0 +1,1 @@
+Smoke passed {'baseline': 'jmax 0.1.32', 'candidate': 'jmax 0.1.33', 'julia': 'julia version 1.11.9', 'r': 'Rscript (R) version 4.5.2 (2025-10-31)', 'octave': 'GNU Octave (x86_64-pc-linux-gnu) version 11.1.0'}

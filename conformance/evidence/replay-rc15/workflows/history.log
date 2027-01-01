@@ -1,0 +1,9 @@
+{
+  env: '011b9fed7ce063b4b9d82ab767d0ae2d60d6e8e09db935e31bc942d09369ae10',
+  digest: '934e6f4551c4fe0060e9c9134ba0024b4bbc1457dfe4653a0bf077171008ec27',
+  url: '/notebook/replay-011b9fed7ce063b4b9d8.js'
+}
+jmax-replay.mjs: OK
+{"project":"140d3e986501e6a02c77352939798c9aa85f7733d61314a2a68904ee1a3fe4df","env":"011b9fed7ce063b4b9d82ab767d0ae2d60d6e8e09db935e31bc942d09369ae10","head":"2739f2ee1c1978776be56da15fbde37697b19943774fcd6d36920d859ef1b708","revision":4,"id":"4a8586dbcc8a6c414a7173bb80d1bb3d1879c18137f5adaef5776148ff9ddaa9","result":"7eb6f53527f776a884a68652ab9d23b400b42aec73c9372eb03ca4a493b1adb2","values":[[1,4],[2,12],[3,60],[4,12]]}
+{"system":"linux","arch":"x64","node":"v22.22.1","head":"2739f2ee1c1978776be56da15fbde37697b19943774fcd6d36920d859ef1b708","results":[30,30,14,12,12,30],"signatures":7,"restored":["let watts = 4.0","let seconds = 12.0","let cap = 60.0","cap - watts * seconds"],"alteredMerge":"rejected"}
+PASS history

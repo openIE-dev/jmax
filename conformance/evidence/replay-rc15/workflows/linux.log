@@ -1,0 +1,73 @@
+jmax-0.1.16-x86_64-unknown-linux-gnu.tar.gz: OK
+jmax 0.1.16
+b6f5952d2a15bbca5c2301730941eb87d6dd1639607184f8a2583127274343ab  frame-a.json
+PASS baseline
+jmax-0.1.32-x86_64-unknown-linux-gnu.tar.gz: OK
+jmax 0.1.32
+jmax-0.1.33-x86_64-unknown-linux-gnu.tar.gz: OK
+jmax 0.1.33
+julia-1.11.9-linux-x86_64.tar.gz: OK
+julia version 1.11.9
+345 reference results and three negative tests passed
+345 reference results and three negative tests passed
+PASS common
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.133s
+
+OK
+Completed block set 1
+Completed block set 1
+Completed block set 2
+Completed block set 3
+Completed block set 4
+Completed block set 5
+Completed block set 6
+Completed block set 7
+Completed block set 8
+Completed block set 9
+Completed block set 10
+Completed block set 11
+PASS performance
+jmax-0.1.34-rc.3-x86_64-unknown-linux-gnu.tar: OK
+jmax-0.1.33-x86_64-unknown-linux-gnu.tar.gz: OK
+{
+  "target": "x86_64-unknown-linux-gnu",
+  "steps": [
+    {
+      "version": "jmax 0.1.33",
+      "sha256": "ada240ef90d914d466034fdb2f30aa14dbb2f95dcc9ae4b454170566dcd709b6"
+    },
+    {
+      "version": "jmax 0.1.34-rc.3",
+      "sha256": "66b3ff3c9c9a4909f1130cb55f6963fd3b2ddda6bdd8afb44af9cc600672c0f8",
+      "joules": 6.647500000000001
+    },
+    {
+      "version": "jmax 0.1.33",
+      "sha256": "ada240ef90d914d466034fdb2f30aa14dbb2f95dcc9ae4b454170566dcd709b6"
+    },
+    {
+      "version": "jmax 0.1.34-rc.3",
+      "sha256": "66b3ff3c9c9a4909f1130cb55f6963fd3b2ddda6bdd8afb44af9cc600672c0f8",
+      "joules": 6.647500000000001
+    }
+  ],
+  "rejected": 5
+}
+8 session and file boundary cases passed
+{
+  "default_denied": 6,
+  "export_json": true,
+  "native": "66b3ff3c9c9a4909f1130cb55f6963fd3b2ddda6bdd8afb44af9cc600672c0f8",
+  "private_markers": 3,
+  "recovery": true,
+  "scoped_denied": 5,
+  "startup_denied": 3,
+  "tools": [
+    "export",
+    "stats"
+  ]
+}
+141 commands 141 passed
+PASS archive

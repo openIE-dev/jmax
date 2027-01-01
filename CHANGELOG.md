@@ -2,6 +2,10 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## Preview tools and documentation · 2027-01-01 UTC
+
+[Linux startup and notebook recovery](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/replay-rc15) · The optional preview launcher now samples CPU load in about 30 ms. Nine additional archived examples passed, bringing workflow coverage to 430 of 438. Overall acceptance remains 106 of 120.
+
 ## 0.1.34-rc.15 · 2026-12-31 UTC
 
 - Set a Linux address-space limit per isolated process and cap descriptors and core dumps on Linux and Apple silicon. See the [installation guide](docs/src/install.md) for the Lean exception.

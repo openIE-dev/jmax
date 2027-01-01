@@ -12,7 +12,7 @@ From the extracted folder, run `python3 -B activate.py status` to check the sele
 
 ## Native preview 0.1.34-rc.15
 
-[Check the acceptance tracker](./reference/completion.md) before choosing a version. For interactive Linux sessions, the [optional CPU selector](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/release-rc15#optional-linux-placement) samples activity for one second before starting the isolated launcher. Use the ordinary launcher for short jobs. The [measurements](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc15/README.md#linux-measurements) exclude that sampling time and include misses during contention.
+[Check the acceptance tracker](./reference/completion.md) before choosing a version. For short jobs, start directly with the verified installer. On shared Linux machines the [optional CPU selector](#optional-linux-cpu-selection) can choose a quieter core at startup.
 
 [Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.15) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc15)
 
@@ -96,7 +96,13 @@ The launcher checks the active binary against the signed installer’s pin and s
 
 For repeated Linux calculations, the [bounded Python client](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/browser-rc13/resident.py) starts the preview in isolated streaming mode. Open one session per user and project, call `replace` with the complete calculation, then close the session. The client caps each request at 64 KiB, each reply at 1 MiB and each session at 64 requests. It retires the process on a timeout or broken response. A running session shares one job budget. See the [timing measurements and limitations](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/browser-rc13/README.md).
 
-For a long interactive Linux session on a shared host, the optional [placement launcher](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/browser-rc13/launch.py) takes the absolute path to the preview as its only argument. It samples load for one second, chooses an allowed CPU and starts the isolated JSON session there. The choice lasts for that process. Subsequent changes in load can still cause delays.
+### Optional Linux CPU selection
+
+After checking the rc.15 installer and installing the preview, save [placement.py](./downloads/placement.py) and its [signature](./downloads/placement.py.sig) beside that verified `install.py`. Use the trusted `allowed_signers` from the preview instructions above. Run `ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s placement.py.sig < placement.py`. Stop if verification fails.
+
+Try `python3 -I placement.py --describe` to see a sample selection. Start a fresh isolated calculation with `python3 -I placement.py -- eval "6*7"`. Each launch samples twice for 15 ms, considers sibling threads and chooses from the CPUs allowed by Linux. If no suitable CPU is found the scheduler decides. A later load change can still delay work.
+
+On two shared Linux hosts, median time to the first result fell from 1.06–1.19 seconds with the previous selector to 89–178 ms with this version. Direct startup took 46–114 ms. [See the measurements and earlier timing misses](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/replay-rc15).
 
 For a plain text REPL, use `jmax --isolate --stream --`. Its standard error stream stays private. Choose the JSON session for structured diagnostics.
 

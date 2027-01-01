@@ -1,0 +1,29 @@
+7010adc1d7e9713cf4089bacf716d296d77592e86dc5ba22d60573d4b889d260  jmax_wasm.js
+0cd91b1f708fcd9cc5aa68e0e3a6b5d8b984491778f2505a56f8354d9d51646e  jmax_wasm_bg.wasm
+PASS typed method dispatch, missing/ambiguous diagnostics and recovery in WebAssembly, session and notebook
+PASS 10
+PASS 6
+PASS 4
+PASS [3,4,5,6]
+PASS 500000500000
+PASS [500000,1000000]
+PASS 500000500000
+PASS iteration
+PASS pins
+99 92
+release controls.json matched
+release native.json matched
+release browser.json matched
+release interfaces.json matched
+PASS release
+PASS 8 positive and 12 negative controls in eval and notebook
+PASS invalid bounds, shapes, arities, size limits and recovery in WebAssembly
+corrected controls.json matched
+corrected next-native.json matched
+corrected next-browser.json matched
+corrected regression.json matched
+PASS corrected
+native 115 inputs matched and receiver matched all three references [5.375, 3.5859375, 0.5173583984375, 0.6596354166666666, 0.9804019968873764]
+browser 115 inputs matched and receiver matched all three references [5.375, 3.5859375, 0.5173583984375, 0.6596354166666666, 0.9804019968873764]
+56eb94cf9c5d759ee39e7998c180302ef722f0e18c6c4ebe064d150e92838650  replay.json
+PASS science
