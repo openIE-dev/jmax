@@ -1,0 +1,20 @@
+b'' 1 363
+b'' 2 715
+b'\n' 1 363
+b'\n' 2 715
+b'\r\n' 1 363
+b'\r\n' 2 715
+PASS 24 tight work limits across batch and stream
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100
+110
+120
+PASS 124 isolated JSON cases and 1240 deficits with fresh-process recovery

@@ -1260,6 +1260,7 @@ def render(base=BASE):
     study_labels = {}
     partial = []
     coverage = ""
+    timing = ""
     date = meta["tested"]
     if meta["version"] == "0.1.16":
         from matrix_reference import check_study
@@ -1760,6 +1761,28 @@ def render(base=BASE):
             if row["id"] in changes:
                 row["evidence"] += f" {REPO}/blob/main/conformance/evidence/startup-rc18/README.md"
                 row["note"] += " " + changes[row["id"]]
+        import fair_replay
+        date = max(date,fair_replay.check(base,load,digest))
+        levels = load(base/"evidence"/fair_replay.ID/"totals.json")["panels"]
+        def scores(key):
+            return ", ".join(str(levels[key][k]["passed"]) for k in ("original","confirm","fresh"))
+        timing = (f"The 100 μs Linux scheduler request scored {scores('tier0')} of 216 with two moving peers "
+                  f"and {scores('tier2')} of 216 with eight more fixed peers. Input sets are original, alternate and all new, in order.")
+        changes = {
+            "X03": timing,
+            "W05": "The four published commands still match their frozen source. Replaying the available controls did not supply the missing observations.",
+            "U02": "The rc.19 EOF fix passed 24 work-limit cases and 1,240 one-unit reductions across 124 native JSON cases. The scheduler launcher passed 100 entries and 200 refusals. Offline Notebook and Studio workers recovered from four full-slot refusals and 40 input refusals.",
+            "U03": "Two simultaneous assistant projects used the same filename with different contents. Each held its original snapshot until explicitly reopened. All 24 unapproved reads were denied and recovered.",
+            "X02": "Julia 1.13.5, Octave 11.3.0 and R 4.6.2 each supplied 29,700 unique inputs across four interactive tasks. Each JMax reply was compared against all three.",
+            "H05": "The Linux preview reproduced 38 symbolic controls and rejected 12 unsupported expressions and nine changed records. Wolfram comparison is still pending.",
+            "O05": "The three simulated trims were checked against archived RF Toolbox data. Calibrated VNA and spectrum observations remain outstanding.",
+            "W02": "A private reviewer checks the seven numerical outputs without granting participation credit.",
+            "W03": "A private reviewer checks eleven numerical outputs and flags a wrong-sign result. Independent replay and explanation are still pending.",
+        }
+        for row in rows:
+            if row["id"] in changes:
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/fair-rc18/README.md"
+                row["note"] += " " + changes[row["id"]]
         partial.append((session_replay.ID,[r.copy() for r in rows],2))
         for row in rows:
             if row["credit"]:
@@ -1802,6 +1825,7 @@ def render(base=BASE):
         "[Linux and assistant evidence](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/square-rc18). "
         "With Linux scheduling, rc.18 passed 216/216 original, 216/216 alternate and 216/216 all-new latency comparisons. The assistant notebook tool matched 124 responses on each host.", "",
         "[Startup and browser measurements](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/startup-rc18) · Startup-only placement passed the three previously missed windows. The full studies scored 209/216 original, 211/216 alternate and 196/216 all-new. Other misses remain under heavy load.", "",
+        "[Linux latency by window](./latency.html) · " + timing, "",
         *remaining_work(rows),
         *history(base, (meta["version"], baseline), partial), "",
         "[Run the radio study](https://charlot-lang.dev/notebook/?example=window) · "
@@ -1841,6 +1865,7 @@ def render(base=BASE):
                        f"site-{build}.log": "Deployed files"})
 
     labels.update(study_labels)
+    labels[f"{REPO}/blob/main/conformance/evidence/fair-rc18/README.md"] = "CPU contention, project and numerical checks"
     labels[f"{REPO}/blob/main/conformance/evidence/startup-rc18/README.md"] = "Startup, browser and assistant checks"
     labels[f"{REPO}/blob/main/conformance/evidence/square-rc18/README.md"] = "Linux latency and assistant notebook grants"
     labels[f"{REPO}/blob/main/conformance/evidence/session-rc17/README.md"] = "Session latency and combined limits"
@@ -1894,8 +1919,13 @@ def render(base=BASE):
                          ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     template = (base / "dashboard.html").read_text()
     require(template.count("__DATA__") == 1, "Missing dashboard data marker")
+    latency = (base.parent / "examples/conformance/fair-rc18/windows.html").read_text()
+    require(latency.count("__DATA__") == 1, "Missing latency data marker")
+    panels = load(base/"evidence/fair-rc18/totals.json")["panels"]
+    timing_data = json.dumps(panels, separators=(",", ":")).replace("<", r"\u003c")
     return {"completion.md":"\n".join(out)+"\n", "completion.csv":buf.getvalue(),
-            "dashboard.html":template.replace("__DATA__",payload)}
+            "dashboard.html":template.replace("__DATA__",payload),
+            "latency.html":latency.replace("__DATA__",timing_data)}
 
 
 if __name__ == "__main__":

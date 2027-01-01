@@ -10,6 +10,19 @@ The [signed recovery download](https://github.com/openIE-dev/jmax/releases/tag/r
 
 From the extracted folder, run `python3 -B activate.py status` to check the selected binary or `python3 -B activate.py rollback` to restore 0.1.33 without a network connection. This changes only the preview slot. [Compare the tested platforms and interfaces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md).
 
+## Linux streaming preview
+
+[Download 0.1.34-rc.19 for Linux x86-64](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.19) for work-limited JSON sessions. An earlier preview could print a valid-looking answer and then run out of work while checking for the end of input. This build reserves that cost before accepting a request. If work runs out, earlier completed frames can remain visible in a stream. Check the process exit status as well as the replies.
+
+Verify the signed checksums using the instructions on the release page before running the installer. The new preview installs in its own folder. To keep your existing installation, use these commands from the verified download directory.
+
+    python3 -I install.py install jmax-0.1.34-rc.19-x86_64-unknown-linux-gnu.tar
+    python3 -I install.py run --stream -- session --json
+
+Enter `{"op":"replace","source":"6*7"}` and press Enter. Expect 42. Press Ctrl+D on an empty line to finish.
+
+[Explore the rc.18 timing comparison](./reference/latency.html) to see how two levels of CPU competition affected each window. These timings apply to the separate experiment below.
+
 ## Linux square preview
 
 [Download 0.1.34-rc.18 for Linux x86-64](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.18) for the new range evaluator. Verify the installer using the release instructions. This preview has its own folder and leaves earlier installations in place.
@@ -20,6 +33,8 @@ Start with [ready18.py](./downloads/ready18.py) and [its signature](./downloads/
     python3 -I ready18.py --stream -- session --json
 
 Enter `{"op":"replace","source":"sum((k*1.25-640.625)^2 for k in 1..=1024)"}` and press Enter. Expect 139810000. Press Ctrl+D on an empty line to exit.
+
+For the experimental Linux session scheduler, substitute [fair18.py](./downloads/fair18.py) and [its signature](./downloads/fair18.py.sig) in both commands. For interactive JSON sessions it requests a 100 microsecond scheduling interval on supported Linux hosts. It keeps your CPU set and priority. Linux may still delay replies when the machine is busy. [Compare every measured window](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/fair-rc18) before choosing a launcher.
 
 For optional CPU selection during verification, substitute [start18.py](./downloads/start18.py) and [its signature](./downloads/start18.py.sig) in both commands. It samples CPU use, checks the executable on a less busy core when possible and restores your original CPU set before the session starts. [Review the results under contention](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/startup-rc18). No launcher guarantees latency on an overloaded machine.
 

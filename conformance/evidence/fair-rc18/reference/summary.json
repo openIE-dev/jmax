@@ -1,0 +1,32 @@
+{
+  "julia": {
+    "version": "Julia 1.13.5",
+    "inputs": 29700,
+    "worst_absolute": {
+      "harvest": 5.968558980384842e-13,
+      "projection": 5.057065877167588e-13,
+      "delivery": 1.1102230246251565e-15,
+      "variance": 4.76837158203125e-07
+    }
+  },
+  "octave": {
+    "version": "Octave 11.3.0",
+    "inputs": 29700,
+    "worst_absolute": {
+      "harvest": 9.947598300641403e-13,
+      "projection": 5.049294315995212e-13,
+      "delivery": 1.1102230246251565e-16,
+      "variance": 1.4543533325195312e-05
+    }
+  },
+  "r": {
+    "version": "R version 4.6.2 (2026-10-29)",
+    "inputs": 29700,
+    "worst_absolute": {
+      "harvest": 9.947598300641403e-13,
+      "projection": 5.049294315995212e-13,
+      "delivery": 9.992007221626409e-16,
+      "variance": 1.4543533325195312e-05
+    }
+  }
+}

@@ -1,0 +1,8 @@
+JMax 0.1.34-rc.18 active at TEMP/.local/share/jmax-square-lab/jmax
+....
+{"input_sha256": "5529227e2569d0e749445017a1601278fc0ac08edf68db87b01f75c0e5c26456", "mismatch": [], "numeric_match": true, "positions": 7, "review": "independent review required", "status": "compared", "study": "scientist"}
+{"input_sha256": "8555fef9645fb7205c0d03ea13599fead1e763528a30b815b1a59c06a5628e71", "mismatch": [], "numeric_match": true, "positions": 11, "review": "independent review required", "status": "compared", "study": "engineer"}
+----------------------------------------------------------------------
+Ran 4 tests in 1.456s
+
+OK

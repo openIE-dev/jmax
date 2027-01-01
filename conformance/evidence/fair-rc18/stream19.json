@@ -1,0 +1,20 @@
+{
+  "binary": "2235da140db367ddf8488e658401116d0cebcc3b80ff1b5dda1a406c48ef4f3d",
+  "installer": {
+    "entries": 100,
+    "refused": 200,
+    "recovery": 42,
+    "protocols": 4,
+    "changed": true,
+    "address_cases": 10
+  },
+  "builds": 1,
+  "edges": 24,
+  "cases": 124,
+  "deficits": 1240,
+  "rollback": "0.1.33",
+  "files": {
+    "install.py": "181919c7244e2c6457b35d14ae5e47d45df209bd355016d122162eb48d9fd95d",
+    "jmax-0.1.34-rc.19-x86_64-unknown-linux-gnu.tar": "b37e6894e8c6ac550a6957bc54215bfea20443b56be0bfc8d90bff7f319cda9c"
+  }
+}

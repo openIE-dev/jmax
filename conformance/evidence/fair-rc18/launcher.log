@@ -1,0 +1,8 @@
+JMax 0.1.34-rc.18 active at TEMP/.local/share/jmax-square-lab/jmax
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.063s
+
+OK
+PASS fair {"entries": 100, "refused": 200, "recovery": 42, "protocols": 4, "changed": true, "address_cases": 10}
+{"figures":[],"nodes":16,"ok":true,"result":{"numeric":139810000.0,"truncated":false,"type":"f64","value":"139810000.0"},"session":{"bindings":[],"bytes":0,"reused":0},"variables":[]}

@@ -1,0 +1,34 @@
+[
+  {
+    "width": 390,
+    "tool": "notebook",
+    "slots": 4,
+    "available_after": 1,
+    "refusals": 4,
+    "recoveries": 5
+  },
+  {
+    "width": 390,
+    "tool": "studio",
+    "slots": 4,
+    "available_after": 1,
+    "refusals": 16,
+    "recoveries": 17
+  },
+  {
+    "width": 1280,
+    "tool": "notebook",
+    "slots": 4,
+    "available_after": 1,
+    "refusals": 4,
+    "recoveries": 5
+  },
+  {
+    "width": 1280,
+    "tool": "studio",
+    "slots": 4,
+    "available_after": 1,
+    "refusals": 16,
+    "recoveries": 17
+  }
+]
