@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4c912968.js";
+            window.path_to_searchindex_js = "searchindex-a760db82.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a6c50a8c.js"></script>
@@ -188,7 +188,12 @@
 <p>From the extracted folder, run <code>python3 -B activate.py status</code> to check the selected binary or <code>python3 -B activate.py rollback</code> to restore 0.1.33 without a network connection. This changes only the preview slot. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md">Compare the tested platforms and interfaces</a>.</p>
 <h2 id="linux-range-preview"><a class="header" href="#linux-range-preview">Linux range preview</a></h2>
 <p>For repeated numeric sweeps on Linux x86-64, <a href="https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.16">download 0.1.34-rc.16</a>. It uses a separate folder and leaves the stable and rc.15 installations alone. Follow the signature and installation instructions on the release page. Use its own installer to run calculations. The earlier shared launcher is pinned to rc.15.</p>
-<p><a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/latency-rc16">Review the measured results</a>. Four of 72 latency checks exceeded the budget on the busier host. For Apple silicon or a shared version across platforms, use the release below.</p>
+<p>For repeated calculations, download <a href="./downloads/ready.py">ready.py</a> and <a href="./downloads/ready.py.sig">its signature</a> into the verified rc.16 release folder. Use the same trusted allowed_signers file you used for installation.</p>
+<pre><code>ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s ready.py.sig &lt; ready.py
+python3 -I ready.py -- eval '6*7'
+</code></pre>
+<p>Expect <code>I64(42)</code>. For a persistent session run <code>python3 -I ready.py --stream -- session --json</code>. Enter <code>{"op":"replace","source":"6*7"}</code> on one line. Press Ctrl+D on a new line to finish. This launcher checks the installed executable and uses isolated execution. It leaves CPU scheduling to Linux.</p>
+<p><a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/pressure-rc16">Review the sustained results</a>. Four of 216 comparisons exceeded the latency budget. For Apple silicon or a shared version across platforms, use the release below.</p>
 <h2 id="native-preview-0134-rc15"><a class="header" href="#native-preview-0134-rc15">Native preview 0.1.34-rc.15</a></h2>
 <p><a href="./reference/completion.html">Check the acceptance tracker</a> before choosing a version. For short jobs, start directly with the verified installer. For longer interactive jobs, see <a href="#shared-linux-sessions">shared Linux sessions</a>.</p>
 <p><a href="https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.15">Download the preview</a> · <a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc15">Review the release checks</a></p>
