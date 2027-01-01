@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-3b70c075.js";
+            window.path_to_searchindex_js = "searchindex-f529999e.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a6c50a8c.js"></script>
@@ -193,7 +193,8 @@
 python3 -I ready18.py --stream -- session --json
 </code></pre>
 <p>Enter <code>{"op":"replace","source":"sum((k*1.25-640.625)^2 for k in 1..=1024)"}</code> and press Enter. Expect 139810000. Press Ctrl+D on an empty line to exit.</p>
-<p>For startup CPU selection, substitute <a href="./downloads/placed18.py">placed18.py</a> and <a href="./downloads/placed18.py.sig">its signature</a> in both commands. <a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/square-rc18">Compare both policies under load</a>. Use trusted projects while broader isolation testing continues.</p>
+<p>For optional CPU selection during verification, substitute <a href="./downloads/start18.py">start18.py</a> and <a href="./downloads/start18.py.sig">its signature</a> in both commands. It samples CPU use, checks the executable on a less busy core when possible and restores your original CPU set before the session starts. <a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/startup-rc18">Review the results under contention</a>. No launcher guarantees latency on an overloaded machine.</p>
+<p>To reproduce the earlier fixed CPU study, use <a href="./downloads/placed18.py">placed18.py</a> and <a href="./downloads/placed18.py.sig">its signature</a>. <a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/square-rc18">Compare the earlier runs</a>. Use trusted projects while broader isolation testing continues.</p>
 <p>For the full scientific examples through MCP, select the notebook tool. Grant only the individual notebook for this run. The calculator tool handles a smaller set of expressions.</p>
 <h2 id="linux-session-preview"><a class="header" href="#linux-session-preview">Linux session preview</a></h2>
 <p>Use <a href="https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.17">0.1.34-rc.17 for Linux x86-64</a> when exploring a calculation and returning to earlier settings. Follow the release page to verify and install the preview. It has a separate installation folder. Stable and previous previews stay in place.</p>
