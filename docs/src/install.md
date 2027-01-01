@@ -14,7 +14,14 @@ From the extracted folder, run `python3 -B activate.py status` to check the sele
 
 For repeated numeric sweeps on Linux x86-64, [download 0.1.34-rc.16](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.16). It uses a separate folder and leaves the stable and rc.15 installations alone. Follow the signature and installation instructions on the release page. Use its own installer to run calculations. The earlier shared launcher is pinned to rc.15.
 
-[Review the measured results](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/latency-rc16). Four of 72 latency checks exceeded the budget on the busier host. For Apple silicon or a shared version across platforms, use the release below.
+For repeated calculations, download [ready.py](./downloads/ready.py) and [its signature](./downloads/ready.py.sig) into the verified rc.16 release folder. Use the same trusted allowed_signers file you used for installation.
+
+    ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s ready.py.sig < ready.py
+    python3 -I ready.py -- eval '6*7'
+
+Expect `I64(42)`. For a persistent session run `python3 -I ready.py --stream -- session --json`. Enter `{"op":"replace","source":"6*7"}` on one line. Press Ctrl+D on a new line to finish. This launcher checks the installed executable and uses isolated execution. It leaves CPU scheduling to Linux.
+
+[Review the sustained results](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/pressure-rc16). Four of 216 comparisons exceeded the latency budget. For Apple silicon or a shared version across platforms, use the release below.
 
 ## Native preview 0.1.34-rc.15
 

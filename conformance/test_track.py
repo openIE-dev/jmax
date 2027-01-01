@@ -14,11 +14,23 @@ class Coverage(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name)/'conformance'
         shutil.copytree(BASE, self.base)
-        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5", "release-rc6", "release-rc7", "release-rc8", "release-rc9", "release-rc10", "release-rc11", "release-rc12", "release-rc13", "browser-rc13", "release-rc14", "release-rc15", "replay-rc15", "session-rc15", "latency-rc16"):
+        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5", "release-rc6", "release-rc7", "release-rc8", "release-rc9", "release-rc10", "release-rc11", "release-rc12", "release-rc13", "browser-rc13", "release-rc14", "release-rc15", "replay-rc15", "session-rc15", "latency-rc16", "pressure-rc16"):
             study = Path("examples/conformance") / name
             shutil.copytree(BASE.parent/study, self.base.parent/study)
         self.results = self.base/'results.json'
         self.version = json.loads((self.base/'baseline.json').read_text())["version"]
+
+    def test_reject_changed_sustained_packets(self):
+        import pressure_replay
+        from track import digest, load
+        pressure_replay.check(self.base,load,digest)
+        for item in ("linux/cycle2.json.gz","linux2/bounds.json","linux2/rebuild.log"):
+            p=self.base/"evidence/pressure-rc16"/item
+            old=p.read_bytes()
+            p.write_bytes(old+b"x")
+            with self.assertRaisesRegex(ValueError,"Pressure replay"):
+                pressure_replay.check(self.base,load,digest)
+            p.write_bytes(old)
 
     def test_reject_changed_range_telemetry_or_driver(self):
         import range_replay
