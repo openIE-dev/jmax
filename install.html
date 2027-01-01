@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-9e5785d2.js";
+            window.path_to_searchindex_js = "searchindex-c0794c79.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a6c50a8c.js"></script>
@@ -186,6 +186,28 @@
 <h2 id="install-once-and-recover-offline"><a class="header" href="#install-once-and-recover-offline">Install once and recover offline</a></h2>
 <p>The <a href="https://github.com/openIE-dev/jmax/releases/tag/recovery-0.1.34-rc.5">signed recovery download</a> includes the CPU preview and the previous stable executable. Choose Linux x86-64 or Apple silicon. Follow the signature check on the download page before extracting. Python 3.11 or newer is required. The Apple binaries have ad hoc signatures and lack notarization.</p>
 <p>From the extracted folder, run <code>python3 -B activate.py status</code> to check the selected binary or <code>python3 -B activate.py rollback</code> to restore 0.1.33 without a network connection. This changes only the preview slot. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md">Compare the tested platforms and interfaces</a>.</p>
+<h2 id="linux-range-sums"><a class="header" href="#linux-range-sums">Linux range sums</a></h2>
+<p><a href="https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.21">Download the signed rc.21 preview for Linux x86-64</a> for everything in rc.20 plus a specialized calculation for literal cubes in eligible floating-point sums. A constant exponent of three uses two multiplications. This can change the last few bits. Variable exponents keep their original evaluation.</p>
+<p>Verify the signed release first. For the optional same-CPU client, keep <a href="./downloads/client21.py">client21.py</a> and <a href="./downloads/client21.py.sig">its signature</a> in the same private directory as the verified rc.21 installer. The client checks that exact installer before starting.</p>
+<pre><code>python3 -I install.py install jmax-0.1.34-rc.21-x86_64-unknown-linux-gnu.tar
+ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s client21.py.sig &lt; client21.py
+printf 'sum((i*0.5)^3 for i in 1..=3)\n' | python3 -I client21.py
+</code></pre>
+<p>Expect 4.5 in the JSON reply. Stop on any error. Keep the matching installer and client together. Each release has its own directory. See <a href="./reference/latency.html">the CPU comparisons</a> for both tested scheduling options.</p>
+<h2 id="linux-matrix-work-limits"><a class="header" href="#linux-matrix-work-limits">Linux matrix work limits</a></h2>
+<p><a href="https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.20">Download the signed 0.1.34-rc.20 preview for Linux x86-64</a> to run dense calculations with an explicit work budget. Follow the release verification steps first. This build uses its own folder and leaves your stable installation in place.</p>
+<pre><code>python3 -I install.py install jmax-0.1.34-rc.20-x86_64-unknown-linux-gnu.tar
+python3 -I install.py run --work 123738 -- eval 'trace(matmul(ones(49,50),ones(50,49)))'
+</code></pre>
+<p>The example returns 2450. With one fewer unit the runner rejects the calculation and returns no answer. The matrix product costs 120,050 units. The rest covers constructing the matrices and evaluating the expression. Existing scripts with a tight budget may need a larger allowance.</p>
+<p>A work limit does not predict elapsed time or total memory. Use trusted projects. The <a href="./reference/latency.html">scheduling comparison</a> shows both experiments and their default controls. This installer keeps normal CPU scheduling.</p>
+<h3 id="try-one-expression-per-line"><a class="header" href="#try-one-expression-per-line">Try one expression per line</a></h3>
+<p>For a dedicated Linux session, save <a href="./downloads/client20.py">client20.py</a> and <a href="./downloads/client20.py.sig">its signature</a> beside the verified rc.20 installer in a private folder. Check allowed_signers against the trusted copy linked in the release notes first. Stop if signature verification fails.</p>
+<pre><code>ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s client20.py.sig &lt; client20.py
+printf '6*7\n5+7\n' | python3 -I client20.py
+</code></pre>
+<p>Expect two JSON replies with numerical results 42 and 12. The client tries to keep the calling thread and its isolated worker on one allowed CPU, then restores the thread’s CPU set. If counters or placement are unavailable it uses normal scheduling. It accepts expressions only, with no file or tool grants. The optional <code>--work</code> budget covers the whole session.</p>
+<p>Check the exit status before using results. If a diagnostic is withheld, the session can end without a reply. Correct the input and start a new session. Earlier replies may already have been printed.</p>
 <h2 id="linux-streaming-preview"><a class="header" href="#linux-streaming-preview">Linux streaming preview</a></h2>
 <p><a href="https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.19">Download 0.1.34-rc.19 for Linux x86-64</a> for work-limited JSON sessions. An earlier preview could print a valid-looking answer and then run out of work while checking for the end of input. This build reserves that cost before accepting a request. If work runs out, earlier completed frames can remain visible in a stream. Check the process exit status as well as the replies.</p>
 <p>Verify the signed checksums using the instructions on the release page before running the installer. The new preview installs in its own folder. To keep your existing installation, use these commands from the verified download directory.</p>
