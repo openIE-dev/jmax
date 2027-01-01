@@ -12,7 +12,7 @@ From the extracted folder, run `python3 -B activate.py status` to check the sele
 
 ## Native preview 0.1.34-rc.15
 
-[Check the acceptance tracker](./reference/completion.md) before choosing a version. For short jobs, start directly with the verified installer. On shared Linux machines the [optional CPU selector](#optional-linux-cpu-selection) can choose a quieter core at startup.
+[Check the acceptance tracker](./reference/completion.md) before choosing a version. For short jobs, start directly with the verified installer. For longer interactive jobs, see [shared Linux sessions](#shared-linux-sessions).
 
 [Download the preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.15) · [Review the release checks](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/release-rc15)
 
@@ -95,6 +95,14 @@ The launcher checks the active binary against the signed installer’s pin and s
 ### Keep an isolated session open
 
 For repeated Linux calculations, the [bounded Python client](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/browser-rc13/resident.py) starts the preview in isolated streaming mode. Open one session per user and project, call `replace` with the complete calculation, then close the session. The client caps each request at 64 KiB, each reply at 1 MiB and each session at 64 requests. It retires the process on a timeout or broken response. A running session shares one job budget. See the [timing measurements and limitations](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/browser-rc13/README.md).
+
+### Shared Linux sessions
+
+After installing rc.15, save [interactive.py](./downloads/interactive.py) and [its signature](./downloads/interactive.py.sig) in your verified release folder. Verify the download with the trusted signer from above using `ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s interactive.py.sig < interactive.py`. Stop if verification fails.
+
+Run `python3 -I interactive.py --stream -- session --json`. Enter `{"op":"replace","source":"6*7"}` on one line. The numeric result should be 42. Press Ctrl+D at a fresh prompt to finish.
+
+Linux can move the session between allowed CPUs when other work arrives. Add `--pin` before `--stream` to select one CPU at startup. Both options verify the installed executable and run with isolation. [Two shared hosts](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/session-rc15) showed faster median startup with the default than with the previous pinned launcher. Seven of 72 latency comparisons exceeded the budget.
 
 ### Optional Linux CPU selection
 

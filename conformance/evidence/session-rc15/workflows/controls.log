@@ -1,0 +1,21 @@
+cuda.json PASS cpu cuda
+94b6e45c8c0ae9e5bdddfdaaebf9b2cb4bfa7e18747f3e526387d62d455611fe  cuda.json
+PASS rf-synthetic
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.023s
+
+OK
+PASS hybrid 161 samples 10 events max error 5.5711e-13
+PASS sampled 49 samples 22 events max error 1.77636e-15
+{'times': 241, 'samples': 49, 'events': 22, 'max_abs_error': 4.218847493575595e-15}
+PASS hybrid-analytic
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+raw predicate {'predicate': 'Abs(arg(a) + pi) < pi/2', 'negative': 'False', 'positive': 'False'}
+30 pulse cases b2d3dd836f22b0ecd84e2aa10d8c036af2b27a4bcc4ddb7df7733dff3719c548
+reference.json: OK
+PASS symbolic-reference

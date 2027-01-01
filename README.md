@@ -1,6 +1,6 @@
 # JMax
 
-[Linux startup and notebook recovery](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/replay-rc15) · The optional preview launcher now samples CPU load in about 30 ms. Nine additional archived examples passed, bringing workflow coverage to 430 of 438. Overall acceptance remains 106 of 120.
+[MATLAB and Simulink results](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/session-rc15) · 108 of 120 acceptance criteria verified (90%). The two new studies cover RF tolerance and multirate feedback. Evidence covers 434 of 438 archived examples. [Run a shared Linux session](https://openie-dev.github.io/jmax/install.html#shared-linux-sessions).
 
 **[Release status](https://openie-dev.github.io/jmax/reference/completion.html)** · [Remaining work](https://openie-dev.github.io/jmax/reference/completion.html#remaining-work) · [Download the tracker](https://openie-dev.github.io/jmax/reference/completion.csv)
 
@@ -12,7 +12,7 @@ Stable **0.1.33** and native preview **0.1.34-rc.15** are separate downloads. Th
 
 [Try native 0.1.34-rc.15](https://openie-dev.github.io/jmax/install.html) on Apple silicon or Linux x86-64. Try an isolated calculation with `jmax --isolate -- eval "6*7"`. Native CPU jobs also have heap and compute limits. [Review the release checks](conformance/evidence/release-rc15/). Stable downloads remain at 0.1.33.
 
-[Explore the verified radio runtime study](https://charlot-lang.dev/notebook/?example=window). [Notebook rc.2 evidence](conformance/evidence/notebook-rc2/) covers 124 selected numerical cases, 141 manual commands and two native builds. The [tracker](https://openie-dev.github.io/jmax/reference/dashboard.html) records 106 of 120 criteria verified. [Review the clean builds and production recovery test](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/recovery-rc2).
+[Explore the verified radio runtime study](https://charlot-lang.dev/notebook/?example=window). [Notebook rc.2 evidence](conformance/evidence/notebook-rc2/) covers 124 selected numerical cases, 141 manual commands and two native builds. The [tracker](https://openie-dev.github.io/jmax/reference/dashboard.html) records 108 of 120 criteria verified. [Review the clean builds and production recovery test](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/recovery-rc2).
 
 [Explore recovery time in Notebook](https://charlot-lang.dev/notebook/?example=recovery). The browser kernel and Apple silicon 0.1.34-rc.1 matched 124 selected results against R, Julia and GNU Octave. [See the inputs, reference versions and remaining limits](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/survival-v1).
 
@@ -20,13 +20,13 @@ Stable **0.1.33** and native preview **0.1.34-rc.15** are separate downloads. Th
 
 [Search the compatibility inventory](https://openie-dev.github.io/jmax/reference/inventory.html) for supported forms, outstanding differences and reproducible inputs. **Recheck 0.1.33 calculations that used clamp.** The notebook and browser kernel returned 1 for `clamp(8,1,4)`. The corrected builds return 4. [Inspect the evidence](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/inventory-v1).
 
-[Compare 115 numerical examples in GNU Octave, R, Julia and JMax](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/science-v1). The latest native research builds and Studio kernel match all 115 inputs. The original release matched 89. The [receiver notebook](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/science-v1/receiver.jmnb) combines calibration, filtering, energy and statistics. Native MATLAB, Simulink and Mathematica comparisons remain open.
+[Compare 115 numerical examples in GNU Octave, R, Julia and JMax](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/science-v1). The latest native research builds and Studio kernel match all 115 inputs. The original release matched 89. The [receiver notebook](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/science-v1/receiver.jmnb) combines calibration, filtering, energy and statistics. [MATLAB and Simulink results](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/session-rc15) cover the recovery, RF and two-rate feedback studies. A licensed Wolfram comparison remains open.
 
 [Train a packet delivery model](https://openie-dev.github.io/jmax/reference/accelerators.html) in your browser or [replay the independent checks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/accelerators) for CPU, Metal, WebGPU and CUDA. The lab accepts local JSON and exports a scored report.
 
 [Compare JMax with Julia, R and GNU Octave](https://openie-dev.github.io/jmax/reference/parity.html#interactive-performance) on four workloads. [Replay the regression check](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/performance) against the [raw timings and answers](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/performance-0.1.33).
 
-[Migrate a radio study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) from selected MATLAB, Octave, Julia, R and Wolfram inputs. The Rust companion reports unsupported syntax before execution. [View the two-platform results](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/migrate-0.1.0). Native MATLAB and Mathematica comparisons remain open.
+[Migrate a radio study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) from selected MATLAB, Octave, Julia, R and Wolfram inputs. The Rust companion reports unsupported syntax before execution. [View the two-platform results](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/migrate-0.1.0). This migration check covers syntax. Reference results for the numerical studies are separate.
 
 [Restore a signed radio study](examples/conformance/development/history/). In [Notebook](https://charlot-lang.dev/notebook/), choose **History** to invite an editor, review a conflicting calculation or recover an earlier revision with its original engine.
 

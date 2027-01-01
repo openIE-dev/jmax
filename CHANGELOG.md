@@ -2,6 +2,11 @@
 
 All notable changes to this release surface are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## Reference studies and shared Linux sessions · 2027-01-01 UTC
+
+- Verified the RF Toolbox and multirate Simulink comparisons. [Results](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/session-rc15) include all 124 numerical cases and the four remaining archived workflows.
+- Published an optional signed Linux session launcher. It keeps the inherited CPU set by default. Seven sustained latency comparisons remain above budget.
+
 ## Preview tools and documentation · 2027-01-01 UTC
 
 [Linux startup and notebook recovery](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/replay-rc15) · The optional preview launcher now samples CPU load in about 30 ms. Nine additional archived examples passed, bringing workflow coverage to 430 of 438. Overall acceptance remains 106 of 120.

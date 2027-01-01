@@ -22,7 +22,7 @@ The installed Apple silicon 0.1.33 package matched 89 of 115 [fixed inputs](../.
 
 [Comparison by input](comparison.csv) · [Observed numbers](observed.json) · [Additional cohort results](cohort-results.json)
 
-JMax 0.1.34-rc.1 on Apple silicon and the WebAssembly notebook module under Node matched all 124 cases against the installed GNU Octave 11.3.0, Julia 1.13.5 and R 4.5.2 environments. The largest absolute difference against those references was 1.12 × 10⁻¹⁶ or less. Row and column vectors are treated as vectors. Matrix shape and entries are checked. MATLAB has a generated batch and is excluded from these scores until a native transcript is available. The comparison covers numeric outputs for selected data. Equivalent source expressions can use multiple operations in the reference language. It does not assess general language compatibility or toolbox coverage.
+JMax 0.1.34-rc.1 on Apple silicon and the WebAssembly notebook module under Node matched all 124 cases against the installed GNU Octave 11.3.0, Julia 1.13.5 and R 4.5.2 environments. The largest absolute difference against those references was 1.12 × 10⁻¹⁶ or less. Row and column vectors are treated as vectors. Matrix shape and entries are checked. A [separate native MATLAB R2026b run](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/session-rc15/studies) matched all 124 selected cases against Linux rc.15 and the archived WebAssembly kernel. The comparison covers numeric outputs for selected data. Equivalent source expressions can use multiple operations in the reference language. It does not assess general language compatibility or toolbox coverage.
 
 Separately, the two notebook kernels agreed with R survival on 32 synthetic cohorts, with 5 to 98 observations each. These check survival, restricted mean and standard error. Fifteen R pnorm comparisons from −30 to +8 had maximum relative error below 1.18 × 10⁻¹³. The comparison checks relative error for Gaussian tails so a zero cannot pass for a tiny probability.
 
@@ -51,7 +51,7 @@ Rscript --vanilla /tmp/reference/cohorts.R > reference.txt
 python3 verify_cohorts.py mac.json web.json reference.txt
 ```
 
-The published browser worker and WebAssembly bytes were retrieved from charlot-lang.dev. Replaying all 124 inputs through the deployed binding returned the same results as the candidate. This contributes evidence to X02. The overall acceptance count remains 102 of 120.
+The published browser worker and WebAssembly bytes were retrieved from charlot-lang.dev. Replaying all 124 inputs through the deployed binding returned the same results as the candidate. This contributes evidence to X02. See the [current acceptance count](https://openie-dev.github.io/jmax/reference/completion.html).
 
 The comparison files refer to these SHA-256 fingerprints.
 

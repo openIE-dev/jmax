@@ -1,0 +1,32 @@
+c0d598f562843a623c87ded09eee45a6903c6539648fbf5d462e8e7dc92fca5a  jmax
+c274035534ff63a1e546c9b5b136b1eed1868bc67539515e988b1c605a2de0ef  loader.mjs
+92740e94a06731ca2e7e929efdbe3e68f6bc17c43096b6d60d24c7b0d99664e0  survival.wasm
+installed 89 of 124 ['clamp', 'corr', 'cov', 'cross', 'dot', 'erf', 'erfc', 'eye', 'factorial', 'fir_filter', 'gamma', 'identity', 'lgamma', 'ln', 'ln_gamma', 'matmul', 'norm', 'ones', 'percentile', 'polyval', 'sma', 'tr', 'trace', 'transpose', 'variance', 'zeros', 'km_curve', 'km_survival', 'km_rmst', 'km_quantile', 'km_stderr', 'km_before', 'km_after', 'km_open', 'km_zero']
+native 124 of 124 []
+browser 124 of 124 []
+Octave 124 of 124 []
+Julia 124 of 124 []
+R 124 of 124 []
+Pending checks []
+installed 89 of 124 ['clamp', 'corr', 'cov', 'cross', 'dot', 'erf', 'erfc', 'eye', 'factorial', 'fir_filter', 'gamma', 'identity', 'lgamma', 'ln', 'ln_gamma', 'matmul', 'norm', 'ones', 'percentile', 'polyval', 'sma', 'tr', 'trace', 'transpose', 'variance', 'zeros', 'km_curve', 'km_survival', 'km_rmst', 'km_quantile', 'km_stderr', 'km_before', 'km_after', 'km_open', 'km_zero']
+native 124 of 124 []
+browser 124 of 124 []
+Octave 124 of 124 []
+Julia 124 of 124 []
+R 124 of 124 []
+Pending checks []
+native max absolute cohort error and relative tail error [0.0, 1.1746159600534156e-13]
+browser max absolute cohort error and relative tail error [0.0, 1.1746159600534156e-13]
+Rscript (R) version 4.5.2 (2025-10-31)
+julia version 1.11.9
+GNU Octave (x86_64-pc-linux-gnu) version 11.1.0
+installed 89 of 124 ['clamp', 'corr', 'cov', 'cross', 'dot', 'erf', 'erfc', 'eye', 'factorial', 'fir_filter', 'gamma', 'identity', 'lgamma', 'ln', 'ln_gamma', 'matmul', 'norm', 'ones', 'percentile', 'polyval', 'sma', 'tr', 'trace', 'transpose', 'variance', 'zeros', 'km_curve', 'km_survival', 'km_rmst', 'km_quantile', 'km_stderr', 'km_before', 'km_after', 'km_open', 'km_zero']
+native 124 of 124 []
+browser 124 of 124 []
+Octave 124 of 124 []
+Julia 124 of 124 []
+R 124 of 124 []
+Pending checks []
+native max absolute cohort error and relative tail error [5.329070518200751e-15, 1.1746159600534156e-13]
+browser max absolute cohort error and relative tail error [5.329070518200751e-15, 1.1746159600534156e-13]
+PASS survival-open

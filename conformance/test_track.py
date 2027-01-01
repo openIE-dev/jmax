@@ -14,11 +14,24 @@ class Coverage(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name)/'conformance'
         shutil.copytree(BASE, self.base)
-        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5", "release-rc6", "release-rc7", "release-rc8", "release-rc9", "release-rc10", "release-rc11", "release-rc12", "release-rc13", "browser-rc13", "release-rc14", "release-rc15", "replay-rc15"):
+        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5", "release-rc6", "release-rc7", "release-rc8", "release-rc9", "release-rc10", "release-rc11", "release-rc12", "release-rc13", "browser-rc13", "release-rc14", "release-rc15", "replay-rc15", "session-rc15"):
             study = Path("examples/conformance") / name
             shutil.copytree(BASE.parent/study, self.base.parent/study)
         self.results = self.base/'results.json'
         self.version = json.loads((self.base/'baseline.json').read_text())["version"]
+
+    def test_reject_changed_session_receipt_or_driver(self):
+        import session_replay
+        from track import digest, load
+        session_replay.check(self.base, load, digest)
+        for f in (self.base/"evidence/session-rc15/studies/simulink.csv",
+                  self.base/"evidence/session-rc15/studies/rf.csv",
+                  self.base.parent/"examples/conformance/session-rc15/rf.py"):
+            original = f.read_bytes()
+            f.write_bytes(original + b"x")
+            with self.assertRaisesRegex(ValueError, "Session replay"):
+                session_replay.check(self.base, load, digest)
+            f.write_bytes(original)
 
     def test_reject_changed_field_receipt_or_driver(self):
         import field_replay
@@ -673,7 +686,7 @@ class Coverage(unittest.TestCase):
         baseline = score(self.base)[2]
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         self.assertEqual([r["id"] for r,b in zip(rows, baseline, strict=True)
-                          if int(r["credit"]) != b["credit"]], ["A03", "A05", "B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "Q02", "S05", "T03", "T04", "T05", "U04", "U05", "V05", "W04", "X01", "X04"])
+                          if int(r["credit"]) != b["credit"]], ["A03", "A05", "B04", "B05", "C05", "E02", "E03", "E04", "E05", "F04", "F05", "G02", "G05", "H03", "H04", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "O04", "Q02", "R02", "S05", "T03", "T04", "T05", "U04", "U05", "V05", "W04", "X01", "X04"])
         assignment = next(r for r in rows if r["id"] == "B05")
         self.assertEqual(assignment["note"], "Verified on 0.1.31.")
         self.assertIn("mutation-native.json", assignment["evidence"])
@@ -687,7 +700,7 @@ class Coverage(unittest.TestCase):
     def test_partial_release_cannot_double_count(self):
         rows = list(csv.DictReader(io.StringIO(render(self.base)["completion.csv"])))
         verified = {r["id"] for r in score(self.base)[2] if r["credit"]}
-        verified.update(("A03", "A05", "C05", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "Q02", "S05", "T03", "T04", "T05", "U04", "U05", "V05", "W04", "X01", "X04"))
+        verified.update(("A03", "A05", "C05", "I04", "J02", "J03", "J04", "J05", "K02", "K03", "K05", "L05", "M03", "M04", "M05", "O04", "Q02", "R02", "S05", "T03", "T04", "T05", "U04", "U05", "V05", "W04", "X01", "X04"))
         for version in ("0.1.17", "0.1.18", "0.1.19", "0.1.20", "0.1.21", "0.1.22", "0.1.23", "0.1.24", "0.1.25", "0.1.26", "0.1.27", "0.1.28", "0.1.29", "0.1.30", "0.1.31"):
             partial = score(self.base, self.base / "partial" / version)[2]
             verified.update(r["id"] for r in partial if r["credit"])
@@ -1320,6 +1333,8 @@ class Coverage(unittest.TestCase):
         self.assertIn("Build review and recovery | 105/120 | 87.5% | [U04](#track-u), [X04](#track-x) | — |", "\n".join(lines))
 
         self.assertIn("Offline installers | 106/120 | 88.3% | [V05](#track-v) | — |", "\n".join(lines))
+
+        self.assertIn("RF and feedback references | 108/120 | 90% | [O04](#track-o), [R02](#track-r) | — |", "\n".join(lines))
 
     def test_cpu_replay_requires_both_builders_and_offline_sources(self):
         from release_replay import check, ID

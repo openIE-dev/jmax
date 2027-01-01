@@ -4,9 +4,9 @@
 
 > **Recheck 0.1.33 results that used `clamp`.** The notebook and browser kernel ignored the upper bound in `clamp(8,1,4)` and returned 1. The corrected builds return 4. [Inspect the compatibility inventory](./inventory.html) for syntax, examples, numerical differences and exclusions across interfaces.
 
-[Compare 115 numerical examples in GNU Octave, R, Julia and JMax](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/science-v1). The latest native research builds and Studio kernel match all 115 inputs. The original release matched 89. The [receiver notebook](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/science-v1/receiver.jmnb) combines calibration, filtering, energy and statistics. Native MATLAB, Simulink and Mathematica comparisons remain open.
+[Compare 115 numerical examples in GNU Octave, R, Julia and JMax](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/science-v1). The latest native research builds and Studio kernel match all 115 inputs. The original release matched 89. The [receiver notebook](https://github.com/openIE-dev/jmax/blob/main/examples/conformance/science-v1/receiver.jmnb) combines calibration, filtering, energy and statistics. [MATLAB and Simulink results](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/session-rc15) cover the recovery, RF and two-rate feedback studies. A licensed Wolfram comparison remains open.
 
-[Migrate a radio study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) from selected MATLAB, Octave, Julia, R and Wolfram inputs. The Rust companion reports unsupported syntax before execution. [View the two-platform results](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/migrate-0.1.0). Native MATLAB and Mathematica comparisons remain open.
+[Migrate a radio study](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/migration) from selected MATLAB, Octave, Julia, R and Wolfram inputs. The Rust companion reports unsupported syntax before execution. [View the two-platform results](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/migrate-0.1.0). This migration check covers syntax. Reference results for the numerical studies are separate.
 
 [Format JMax code](https://openie-dev.github.io/jmax/reference/cli.html#format-a-source-file) in Studio or with `jmax fmt`. [Replay the 56 modules](https://github.com/openIE-dev/jmax/tree/v0.1.33/examples/conformance/development/format).
 
@@ -498,8 +498,8 @@ If you previously used JMax 0.1.6 to invert a matrix, repeat the calculation. A 
 |---|---|---|
 | GNU Octave | Compare higher-rank indexing, broadcasting and sparse or complex systems | Open |
 | R | Extend the receiver model study to random slopes, multiple predictors and competing risks | Open |
-| MATLAB | Compare an instrument file through complex transforms, matching and bandwidth reporting | Open |
-| MathWorks Simulink | Reproduce a feedback model with multiple sample rates and timed events | Open |
+| MATLAB | Compare an instrument file through complex transforms, matching and bandwidth reporting | Verified on the synthetic one-port study |
+| MathWorks Simulink | Reproduce a feedback model with multiple sample rates and timed events | Verified on the two-rate loop |
 | Mathematica | Check domains, conditional roots, exclusions and assumptions | Open |
 | Julia | Replay a package project with a user-defined numeric type and benchmark allocations | Open |
 
@@ -687,7 +687,7 @@ The engine orders blocks by their dependencies. Integrators supply state at each
 
 Select **New** → **Charge regulator**. The net power changes when the store crosses 3 J or 1 J. Open **Events** and select **Events CSV** for every old and new value, with both scope readings after the change. The first cut happens at 5/6 s between uniform samples. Change the step count to 1 to see the same ten events across just two output points.
 
-Select **Two clock loop** to follow a command through holds with different periods. The command changes at 0.37 s, the first clock captures it at 0.64 s and the controller reacts at 0.8 s. At coincident clock ticks the holds sample a common snapshot after source steps and before hold updates. Relays then settle. The [models, exports and analytic comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/hybrid) include instructions for repeating the run. The separate Simulink comparison is pending.
+Select **Two clock loop** to follow a command through holds with different periods. The command changes at 0.37 s, the first clock captures it at 0.64 s and the controller reacts at 0.8 s. At coincident clock ticks the holds sample a common snapshot after source steps and before hold updates. Relays then settle. The [models, exports and analytic comparisons](https://github.com/openIE-dev/jmax/tree/main/examples/hybrid) include instructions for repeating the run. The [Simulink 26.2 replay](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/session-rc15) agreed at 241 grid points and 22 events, with maximum error 4.22e−15.
 
 At each bracketed relay crossing, the solver bisects the interval up to 56 times and restarts from the crossing. A tangency or multiple crossings with the same endpoint sign can go undetected. Reduce the step size and compare results. The run stops if it cannot settle within 32 relay rounds or exceeds 8,192 events or 65,536 crossing probes.
 

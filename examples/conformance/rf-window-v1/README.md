@@ -7,7 +7,7 @@ python3 -B compare.py --jmax "$JMAX"
 python3 -B -m unittest test_compare
 ```
 
-[Recorded JMax sweep](result.json). The MATLAB collector has not run. In licensed MATLAB with RF Toolbox run `rf_reference('reference.csv')`, retain the version sidecar and compare via `python3 compare.py --jmax "$JMAX" --matlab reference.csv`. The comparison allows 0.001 Hz for interpolated crossings and widths and 1e−10 for resistance and reflection magnitude. These are numerical tolerances on identical inputs.
+[Recorded JMax sweep](result.json). [MATLAB RF Toolbox 26.2 results](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/session-rc15/studies) match the exported response at all three trim values. In licensed MATLAB with RF Toolbox run `rf_reference('reference.csv')`, retain the version sidecar and compare via `python3 compare.py --jmax "$JMAX" --matlab reference.csv`. The comparison allows 0.001 Hz for interpolated crossings and widths and 1e−10 for resistance and reflection magnitude. These are numerical tolerances on identical inputs.
 
 ## Calibrated data
 

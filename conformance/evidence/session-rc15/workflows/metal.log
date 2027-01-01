@@ -1,0 +1,7 @@
+cpu 719 {'backend': 'cpu', 'adapter': 'aarch64', 'device_type': 'Cpu', 'api': 'Rust', 'precision': 'f64', 'batches': 35} {'fields': 300, 'maximum_error': 8.881784197001252e-16, 'tolerance': 1e-09, 'finite_differences': 21, 'finite_error': 9.286878124153963e-12}
+cpu 20261215 {'backend': 'cpu', 'adapter': 'aarch64', 'device_type': 'Cpu', 'api': 'Rust', 'precision': 'f64', 'batches': 35} {'fields': 300, 'maximum_error': 8.881784197001252e-16, 'tolerance': 1e-09, 'finite_differences': 21, 'finite_error': 6.900549576194237e-12}
+metal 719 {'backend': 'gpu', 'adapter': 'Apple M3 Ultra', 'device_type': 'IntegratedGpu', 'api': 'Metal', 'precision': 'f32 + f64 reduction', 'batches': 35} {'fields': 300, 'maximum_error': 1.3863002035208183e-07, 'tolerance': 1e-05, 'finite_differences': 21, 'finite_error': 4.3186059173194735e-09}
+metal 20261215 {'backend': 'gpu', 'adapter': 'Apple M3 Ultra', 'device_type': 'IntegratedGpu', 'api': 'Metal', 'precision': 'f32 + f64 reduction', 'batches': 35} {'fields': 300, 'maximum_error': 1.1493267737527901e-07, 'tolerance': 1e-05, 'finite_differences': 21, 'finite_error': 5.248333321758447e-09}
+PASS binary metal 4cd24ca7510d15baf991cd3ccd47bdbdf518baf7a1b1d5024c652585ca98b468
+PASS archived report metal
+PASS device metal exact True

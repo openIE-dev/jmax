@@ -33,12 +33,12 @@ npx playwright install chromium
 node replay.mjs
 ```
 
-### Independent Simulink comparison pending
+### Independent Simulink comparison
 
-[simulink_reference.m](simulink_reference.m) is an **unrun** collector for a licensed MATLAB and Simulink session. It builds a temporary model using [Step](https://www.mathworks.com/help/simulink/slref/step.html), two [Zero-Order Hold](https://www.mathworks.com/help/simulink/slref/zeroorderhold.html) blocks and [To Workspace](https://www.mathworks.com/help/simulink/slref/toworkspace.html) logs. Run `simulink_reference('simulink.csv')` in MATLAB from this directory, then use the following command.
+[simulink_reference.m](simulink_reference.m) is the tested R2026b collector for a licensed MATLAB and Simulink session. It builds a temporary model using [Step](https://www.mathworks.com/help/simulink/slref/step.html), two [Zero-Order Hold](https://www.mathworks.com/help/simulink/slref/zeroorderhold.html) blocks and [To Workspace](https://www.mathworks.com/help/simulink/slref/toworkspace.html) logs. Run `simulink_reference('simulink.csv')` in MATLAB from this directory, then use the following command.
 
 ```sh
 python3 check.py sampled sampled.csv sampled-events.csv --simulink simulink.csv
 ```
 
-Retain the original 241-point CSV, version sidecar, collector revision and console output. The checker requires a finite 10 ms grid and compares both scopes at every JMax sample and event time to absolute tolerance 1e−8. Analytic agreement alone earns no R02 credit.
+Retain the original 241-point CSV, version sidecar, collector revision and console output. The checker requires a finite 10 ms grid and compares both scopes at every JMax sample and event time to absolute tolerance 1e−8. [The independent run](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/session-rc15/studies) matched all 241 grid points and 22 event values within 4.22e−15.

@@ -1,0 +1,4 @@
+MATLAB 26.2.0.3491903 (R2026b) Update 4
+Simulink 26.2
+MACA64
+ode4, single task, 10 ms, 0 to 2.4 s

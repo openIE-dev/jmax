@@ -1,0 +1,3 @@
+
+# Preserve the raw R transcript, including the separator written before each newline.
+session-rc15/studies/reference.txt -text whitespace=-blank-at-eol

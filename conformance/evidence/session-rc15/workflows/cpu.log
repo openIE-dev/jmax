@@ -1,0 +1,5 @@
+cpu 719 {'backend': 'cpu', 'adapter': 'x86_64', 'device_type': 'Cpu', 'api': 'Rust', 'precision': 'f64', 'batches': 35} {'fields': 300, 'maximum_error': 8.881784197001252e-16, 'tolerance': 1e-09, 'finite_differences': 21, 'finite_error': 9.286878991515701e-12}
+cpu 20261215 {'backend': 'cpu', 'adapter': 'x86_64', 'device_type': 'Cpu', 'api': 'Rust', 'precision': 'f64', 'batches': 35} {'fields': 300, 'maximum_error': 8.881784197001252e-16, 'tolerance': 1e-09, 'finite_differences': 21, 'finite_error': 6.900549576194237e-12}
+PASS binary cpu 47a923fc0abf2a9736001b7c6616b9b8f8b17b4921eff1b34770b8eca15b5604
+PASS archived report cpu
+PASS device cpu exact True

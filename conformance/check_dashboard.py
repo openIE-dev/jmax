@@ -331,6 +331,12 @@ with sync_playwright() as tool:
     assert article.locator(".proof a").evaluate_all("(a)=>a.map(el=>el.href)")==row["evidence"].split()
     check()
   search=page.get_by_role("searchbox", name="Find a workflow")
+  for key in ("O04","R02"):
+   search.fill(key)
+   article=page.locator('#'+key)
+   assert article.is_visible()
+   assert article.locator('.state').inner_text().lower()=='verified · 100%'
+   assert article.get_by_role("link",name="Reference studies and shared sessions",exact=True).get_attribute('href').endswith('/session-rc15/README.md')
   for key in ("U02","U03","W05","X03"):
    search.fill(key)
    search.press("Enter")
