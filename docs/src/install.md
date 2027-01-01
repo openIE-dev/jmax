@@ -10,6 +10,12 @@ The [signed recovery download](https://github.com/openIE-dev/jmax/releases/tag/r
 
 From the extracted folder, run `python3 -B activate.py status` to check the selected binary or `python3 -B activate.py rollback` to restore 0.1.33 without a network connection. This changes only the preview slot. [Compare the tested platforms and interfaces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md).
 
+## Linux range preview
+
+For repeated numeric sweeps on Linux x86-64, [download 0.1.34-rc.16](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.16). It uses a separate folder and leaves the stable and rc.15 installations alone. Follow the signature and installation instructions on the release page. Use its own installer to run calculations. The earlier shared launcher is pinned to rc.15.
+
+[Review the measured results](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/latency-rc16). Four of 72 latency checks exceeded the budget on the busier host. For Apple silicon or a shared version across platforms, use the release below.
+
 ## Native preview 0.1.34-rc.15
 
 [Check the acceptance tracker](./reference/completion.md) before choosing a version. For short jobs, start directly with the verified installer. For longer interactive jobs, see [shared Linux sessions](#shared-linux-sessions).

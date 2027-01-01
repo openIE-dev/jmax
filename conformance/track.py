@@ -1697,6 +1697,17 @@ def render(base=BASE):
                 row["evidence"] += " "+record_url
             if row["id"]=="X02":
                 row["note"] += " Both kernels matched 124 cases against MATLAB R2026b, Julia, Octave and R. Broader reference coverage remains open."
+        import range_replay
+        date = max(date, range_replay.check(base,load,digest))
+        for row in rows:
+            if row["id"] in ("X03","W05","U02","U03"):
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/latency-rc16/README.md"
+                row["note"] += " " + {
+                    "X03":"Linux rc.16 passed 68 of 72 windows. The rc.15 control passed 67 and the shorter scheduling slice passed 67. All four remaining default misses were on the second host.",
+                    "W05":"The four pending workflows have a collection tool. Synthetic checks and archived results earn no new replay credit.",
+                    "U02":"Linux rc.16 preserved all four measured work thresholds and the numeric bits for 144 cases across three paths.",
+                    "U03":"The Linux lab installer uses a separate slot. Both hosts passed the file access, refusal and recovery checks.",
+                }[row["id"]]
         partial.append((session_replay.ID,[r.copy() for r in rows],2))
         for row in rows:
             if row["credit"]:
@@ -1735,6 +1746,8 @@ def render(base=BASE):
         "The [native preview 15 report](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc15/README.md) "
         "covers isolated execution, performance and documentation. The [archived inventory](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/session-rc15/catalog.csv) "
         "has evidence for 434 of 438 blocks (99.1%). The four remaining blocks belong to W05. This count is separate from acceptance credit.", "",
+        "The [Linux range preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.16) passed "
+        "68 of 72 latency checks. [Inspect the timings and four outstanding workflows](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/latency-rc16).", "",
         *remaining_work(rows),
         *history(base, (meta["version"], baseline), partial), "",
         "[Run the radio study](https://charlot-lang.dev/notebook/?example=window) · "
@@ -1774,6 +1787,7 @@ def render(base=BASE):
                        f"site-{build}.log": "Deployed files"})
 
     labels.update(study_labels)
+    labels[f"{REPO}/blob/main/conformance/evidence/latency-rc16/README.md"] = "Linux range results"
     labels[f"{REPO}/blob/main/conformance/evidence/session-rc15/README.md"] = "Reference studies and shared sessions"
     labels[f"{REPO}/blob/main/conformance/evidence/replay-rc15/README.md"] = "Linux startup and workflow replay"
 

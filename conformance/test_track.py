@@ -14,11 +14,24 @@ class Coverage(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name)/'conformance'
         shutil.copytree(BASE, self.base)
-        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5", "release-rc6", "release-rc7", "release-rc8", "release-rc9", "release-rc10", "release-rc11", "release-rc12", "release-rc13", "browser-rc13", "release-rc14", "release-rc15", "replay-rc15", "session-rc15"):
+        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5", "release-rc6", "release-rc7", "release-rc8", "release-rc9", "release-rc10", "release-rc11", "release-rc12", "release-rc13", "browser-rc13", "release-rc14", "release-rc15", "replay-rc15", "session-rc15", "latency-rc16"):
             study = Path("examples/conformance") / name
             shutil.copytree(BASE.parent/study, self.base.parent/study)
         self.results = self.base/'results.json'
         self.version = json.loads((self.base/'baseline.json').read_text())["version"]
+
+    def test_reject_changed_range_telemetry_or_driver(self):
+        import range_replay
+        from track import digest, load
+        range_replay.check(self.base, load, digest)
+        for f in (self.base/"evidence/latency-rc16/linux2/range.json",
+                  self.base/"evidence/latency-rc16/linux/control.score.json",
+                  self.base.parent/"examples/conformance/latency-rc16/score.py"):
+            data=f.read_bytes()
+            f.write_bytes(data+b"x")
+            with self.assertRaisesRegex(ValueError,"Range replay"):
+                range_replay.check(self.base, load, digest)
+            f.write_bytes(data)
 
     def test_reject_changed_session_receipt_or_driver(self):
         import session_replay

@@ -1,0 +1,40 @@
+{
+  "tested": "2027-01-01",
+  "files": {
+    "README.md": "63c0b46a991d59a25b31a78eae9af49adcae593b90e9c5c41636cefb6d3aa8ea",
+    "SHA256SUMS": "9402c296d8b07fe227e55661722afabedf29fee4213edbd217f8ee1a1d6f5430",
+    "SHA256SUMS.sig": "41c8313d1137fd25f38451a068f33effb5f333cddfac7133a16f5f0899008f3d",
+    "linux/acceptance.log": "a78754557703089050b21a235e6301f587942795c0544c9d68e8bae9df1408e0",
+    "linux/control.json": "3a33172e1d8574275c4aade5ecfe984c48910b6195501ef796cc5c8359a0afc6",
+    "linux/control.score.json": "5e292f775f82c4bd8a8a2ba500dea640c8a1c3be6854b47afdadbd1032ddc044",
+    "linux/install.log": "1ecd4bf917c068a2cc851fa5754ea5e01fc5d50be605369188c18034a2b57f0f",
+    "linux/range.json": "03d2b71d297456625a2d850ad569ec5bdcdaf73729ff2363787b448e894525dd",
+    "linux/range.score.json": "23428d1e8f625dbea39fb39199296597f179ca7434b26c5f76d23f4e1956b4fc",
+    "linux/short.json": "bb06f28d74c9455c6868f2569a3527175a553d4122a944575c907d5243013f05",
+    "linux/short.score.json": "ed24c523dd4eafe406a1935af84cef85bc89e9b5950fe7bfd35a78f2d9105f25",
+    "linux2/acceptance.log": "a78754557703089050b21a235e6301f587942795c0544c9d68e8bae9df1408e0",
+    "linux2/control.json": "c34579179d33e62f7f4275650b55703dec77ef257939def5e118e731e6f58cbd",
+    "linux2/control.score.json": "0068d276099443e7d0f1b5b104f8ff20348052de9028b7d408bd670684fa7cb6",
+    "linux2/install.log": "1ecd4bf917c068a2cc851fa5754ea5e01fc5d50be605369188c18034a2b57f0f",
+    "linux2/range.json": "9575ae6f7cb9a665249888d511a60b08610398b051b980d3903fca2f2bbb8248",
+    "linux2/range.score.json": "3c49a12209f1eaa8ff9b47a3fa511e4366bf4b04301e2e3910a14a00255b6d72",
+    "linux2/short.json": "374b3dbd905ab5e77dad0f9b9d80d71ef07157349290726b9b63e2f8a37dd66d",
+    "linux2/short.score.json": "1c53b7060585e57551038b291b90fc8066102726164fe903bc97942d5f548a7c",
+    "workflows.log": "d820b47cff359ae1d76648ebcceedbdd31e23a42db0d5936b000b3a0356d08a2",
+    "workspace.log": "bf3cef3e69e1bd3319cc82a34c3d813c09f80132e4500b6354809ef85acd9bd5"
+  },
+  "sources": {
+    "README.md": "470490e18b8f1dfc5344c6fb18974761bdbdea3627999ddd96f55ce2d9603430",
+    "accept.py": "12317a3abc6ca9b67026c55d2dad4337e31d684256ce038f0cfba5250795071b",
+    "equivalence.py": "89eca9cf0ebcd72c681696334b9462e182371840f00ad1b4769f5770d08cb7de",
+    "guard.py": "770dff43a5eb7d04b2cdd177a1641e2b6f8b24b6f32d02a18941184c0201583a",
+    "pack.py": "35a864176affa58634d32d5fb341a581b494b43e9a58196a2d956c4cefae0ba8",
+    "score.py": "1dbcf239cf1aaebfb8ac90fb97fda99facc871c69462c7fef024d360a8f7397f",
+    "sessions.py": "eff86de11400657981fb0729ae520b328941e474143b7b10b9aa1e112d3ced2d",
+    "slice.py": "18f3c8fb93dd3a36f94e40968a55dbcba98e0ed73207f74e5a740c8a23f9633e",
+    "test_workflow.py": "4e0372373741ae567be0fb51c2b51cdae5b0de3378f63cea429a8760d223d3c3",
+    "verify.sh": "69e5edd3b7e901ed0e076eed6bd36b22f42678b4690922f6494b0ffb6c747eac",
+    "windows.ps1": "5e4d39c5f52fccf61120c0d893442b54d147f463940ff98d373a4e1ed78b815d",
+    "workflow.py": "426fb414b5396d53cc4fc430b8528784d55f07bc8e5119a1a6f36c57b3d222a6"
+  }
+}
