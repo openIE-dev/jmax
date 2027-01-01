@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-f529999e.js";
+            window.path_to_searchindex_js = "searchindex-9e5785d2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a6c50a8c.js"></script>
@@ -186,6 +186,14 @@
 <h2 id="install-once-and-recover-offline"><a class="header" href="#install-once-and-recover-offline">Install once and recover offline</a></h2>
 <p>The <a href="https://github.com/openIE-dev/jmax/releases/tag/recovery-0.1.34-rc.5">signed recovery download</a> includes the CPU preview and the previous stable executable. Choose Linux x86-64 or Apple silicon. Follow the signature check on the download page before extracting. Python 3.11 or newer is required. The Apple binaries have ad hoc signatures and lack notarization.</p>
 <p>From the extracted folder, run <code>python3 -B activate.py status</code> to check the selected binary or <code>python3 -B activate.py rollback</code> to restore 0.1.33 without a network connection. This changes only the preview slot. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md">Compare the tested platforms and interfaces</a>.</p>
+<h2 id="linux-streaming-preview"><a class="header" href="#linux-streaming-preview">Linux streaming preview</a></h2>
+<p><a href="https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.19">Download 0.1.34-rc.19 for Linux x86-64</a> for work-limited JSON sessions. An earlier preview could print a valid-looking answer and then run out of work while checking for the end of input. This build reserves that cost before accepting a request. If work runs out, earlier completed frames can remain visible in a stream. Check the process exit status as well as the replies.</p>
+<p>Verify the signed checksums using the instructions on the release page before running the installer. The new preview installs in its own folder. To keep your existing installation, use these commands from the verified download directory.</p>
+<pre><code>python3 -I install.py install jmax-0.1.34-rc.19-x86_64-unknown-linux-gnu.tar
+python3 -I install.py run --stream -- session --json
+</code></pre>
+<p>Enter <code>{"op":"replace","source":"6*7"}</code> and press Enter. Expect 42. Press Ctrl+D on an empty line to finish.</p>
+<p><a href="./reference/latency.html">Explore the rc.18 timing comparison</a> to see how two levels of CPU competition affected each window. These timings apply to the separate experiment below.</p>
 <h2 id="linux-square-preview"><a class="header" href="#linux-square-preview">Linux square preview</a></h2>
 <p><a href="https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.18">Download 0.1.34-rc.18 for Linux x86-64</a> for the new range evaluator. Verify the installer using the release instructions. This preview has its own folder and leaves earlier installations in place.</p>
 <p>Start with <a href="./downloads/ready18.py">ready18.py</a> and <a href="./downloads/ready18.py.sig">its signature</a> in the verified release directory. Linux can move the session between CPUs as the machine gets busy.</p>
@@ -193,6 +201,7 @@
 python3 -I ready18.py --stream -- session --json
 </code></pre>
 <p>Enter <code>{"op":"replace","source":"sum((k*1.25-640.625)^2 for k in 1..=1024)"}</code> and press Enter. Expect 139810000. Press Ctrl+D on an empty line to exit.</p>
+<p>For the experimental Linux session scheduler, substitute <a href="./downloads/fair18.py">fair18.py</a> and <a href="./downloads/fair18.py.sig">its signature</a> in both commands. For interactive JSON sessions it requests a 100 microsecond scheduling interval on supported Linux hosts. It keeps your CPU set and priority. Linux may still delay replies when the machine is busy. <a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/fair-rc18">Compare every measured window</a> before choosing a launcher.</p>
 <p>For optional CPU selection during verification, substitute <a href="./downloads/start18.py">start18.py</a> and <a href="./downloads/start18.py.sig">its signature</a> in both commands. It samples CPU use, checks the executable on a less busy core when possible and restores your original CPU set before the session starts. <a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/startup-rc18">Review the results under contention</a>. No launcher guarantees latency on an overloaded machine.</p>
 <p>To reproduce the earlier fixed CPU study, use <a href="./downloads/placed18.py">placed18.py</a> and <a href="./downloads/placed18.py.sig">its signature</a>. <a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/square-rc18">Compare the earlier runs</a>. Use trusted projects while broader isolation testing continues.</p>
 <p>For the full scientific examples through MCP, select the notebook tool. Grant only the individual notebook for this run. The calculator tool handles a smaller set of expressions.</p>
