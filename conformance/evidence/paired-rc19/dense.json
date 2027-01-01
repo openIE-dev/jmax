@@ -1,0 +1,50 @@
+{
+  "trace(matmul(ones(48,48),ones(48,48)))": {
+    "before": 448259,
+    "after": 448259,
+    "charge": 0,
+    "reply": "03a7df495c75201673834f9478f8903288b3fa202bcf9f3cddadeea9f92eab37"
+  },
+  "trace(matmul(ones(49,50),ones(50,49)))": {
+    "before": 3688,
+    "after": 123738,
+    "charge": 120050,
+    "reply": "7da19f4acd327ece96586d476ea497ee5c579761dd65d1c4f762c20d74e9d5f3"
+  },
+  "trace(inv(eye(8)))": {
+    "before": 820,
+    "after": 1844,
+    "charge": 1024,
+    "reply": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8"
+  },
+  "trace(chol(eye(9)))": {
+    "before": 838,
+    "after": 1567,
+    "charge": 729,
+    "reply": "2e6d31a5983a91251bfae5aefa1c0a19d8ba3cf601d0e8a706b4cfa9661a6b8a"
+  },
+  "solve(eye(3),[1,2,3])": {
+    "before": 950,
+    "after": 986,
+    "charge": 36,
+    "reply": "dec77ed30e020b3b73f7db3c14e3cc20b6227b74d017f852f5a0710859aa2bee"
+  },
+  "eig(eye(5))": {
+    "before": 676,
+    "after": 926,
+    "charge": 250,
+    "reply": "742dd108ea587ae2b495feedbaa01465d00550ea1489a7d97bb40035bb65d42e"
+  },
+  "qr(ones(7,3))": {
+    "before": 777,
+    "after": 987,
+    "charge": 210,
+    "reply": "9887d1bcf2fd6eab34c975896047a65fb56a2de425cd711942adb971640f54df"
+  },
+  "svd(eye(4))": {
+    "before": 658,
+    "after": 786,
+    "charge": 128,
+    "reply": "f8410286537409b680abea7748099318a4227575faee3f7890f83f7ce47e3a88"
+  }
+}

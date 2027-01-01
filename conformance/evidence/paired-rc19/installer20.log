@@ -1,0 +1,6 @@
+install.py: OK
+jmax-0.1.34-rc.20-x86_64-unknown-linux-gnu.tar: OK
+{"entries": 100, "refused": 200, "recovery": 42, "protocols": 4, "changed": true, "address_cases": 10}
+I64(42)
+jmax 0.1.33
+I64(56)
