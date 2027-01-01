@@ -10,6 +10,40 @@ The [signed recovery download](https://github.com/openIE-dev/jmax/releases/tag/r
 
 From the extracted folder, run `python3 -B activate.py status` to check the selected binary or `python3 -B activate.py rollback` to restore 0.1.33 without a network connection. This changes only the preview slot. [Compare the tested platforms and interfaces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md).
 
+## Linux range sums
+
+[Download the signed rc.21 preview for Linux x86-64](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.21) for everything in rc.20 plus a specialized calculation for literal cubes in eligible floating-point sums. A constant exponent of three uses two multiplications. This can change the last few bits. Variable exponents keep their original evaluation.
+
+Verify the signed release first. For the optional same-CPU client, keep [client21.py](./downloads/client21.py) and [its signature](./downloads/client21.py.sig) in the same private directory as the verified rc.21 installer. The client checks that exact installer before starting.
+
+    python3 -I install.py install jmax-0.1.34-rc.21-x86_64-unknown-linux-gnu.tar
+    ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s client21.py.sig < client21.py
+    printf 'sum((i*0.5)^3 for i in 1..=3)\n' | python3 -I client21.py
+
+Expect 4.5 in the JSON reply. Stop on any error. Keep the matching installer and client together. Each release has its own directory. See [the CPU comparisons](./reference/latency.html) for both tested scheduling options.
+
+## Linux matrix work limits
+
+[Download the signed 0.1.34-rc.20 preview for Linux x86-64](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.20) to run dense calculations with an explicit work budget. Follow the release verification steps first. This build uses its own folder and leaves your stable installation in place.
+
+    python3 -I install.py install jmax-0.1.34-rc.20-x86_64-unknown-linux-gnu.tar
+    python3 -I install.py run --work 123738 -- eval 'trace(matmul(ones(49,50),ones(50,49)))'
+
+The example returns 2450. With one fewer unit the runner rejects the calculation and returns no answer. The matrix product costs 120,050 units. The rest covers constructing the matrices and evaluating the expression. Existing scripts with a tight budget may need a larger allowance.
+
+A work limit does not predict elapsed time or total memory. Use trusted projects. The [scheduling comparison](./reference/latency.html) shows both experiments and their default controls. This installer keeps normal CPU scheduling.
+
+### Try one expression per line
+
+For a dedicated Linux session, save [client20.py](./downloads/client20.py) and [its signature](./downloads/client20.py.sig) beside the verified rc.20 installer in a private folder. Check allowed_signers against the trusted copy linked in the release notes first. Stop if signature verification fails.
+
+    ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s client20.py.sig < client20.py
+    printf '6*7\n5+7\n' | python3 -I client20.py
+
+Expect two JSON replies with numerical results 42 and 12. The client tries to keep the calling thread and its isolated worker on one allowed CPU, then restores the thread’s CPU set. If counters or placement are unavailable it uses normal scheduling. It accepts expressions only, with no file or tool grants. The optional `--work` budget covers the whole session.
+
+Check the exit status before using results. If a diagnostic is withheld, the session can end without a reply. Correct the input and start a new session. Earlier replies may already have been printed.
+
 ## Linux streaming preview
 
 [Download 0.1.34-rc.19 for Linux x86-64](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.19) for work-limited JSON sessions. An earlier preview could print a valid-looking answer and then run out of work while checking for the end of input. This build reserves that cost before accepting a request. If work runs out, earlier completed frames can remain visible in a stream. Check the process exit status as well as the replies.

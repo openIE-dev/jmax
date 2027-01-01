@@ -1206,7 +1206,7 @@ def history(base, current, partial=()):
     return output
 
 
-def remaining_work(rows):
+def remaining_work(rows, pending_blocks=()):
     """Keep the work queue tied to the same evidence credits as the dashboard."""
     pending = {r["id"]: r for r in rows if not r["credit"]}
     lines = ["## Remaining work", "",
@@ -1216,7 +1216,7 @@ def remaining_work(rows):
         ("Execution and replay", [
             ("U02", "Measure input, recursion, memory, work and output at the exact limit and one step over it. Cover implicit work, foreign memory, browser workers and recovery after a refusal."),
             ("U03", "Replay a project with and without each file or tool grant. Verify redaction, offline operation and project separation in direct, isolated, embedded, browser and assistant paths."),
-            ("W05", "Resolve Windows installation, CUDA replay, Wolfram comparison and calibrated traces. Reconcile future edits with the frozen inventory and run complete workflows on clean systems with pinned inputs, versions and output."),
+            ("W05", "Resolve Windows installation, licensed Wolfram and calibrated traces." + (" Rerun CUDA on the SM 110 host." if "cuda" in pending_blocks else "") + " Reconcile future edits with the frozen inventory and run complete workflows on clean systems with pinned inputs, versions and output."),
             ("X03", "Reproduce the entire candidate on an independent host. Repeat cold and warm timings under contention with identical-binary controls. Include selection time, accessibility, reference parity and prior regressions."),
         ]),
         ("Reference studies and measurements", [
@@ -1261,6 +1261,7 @@ def render(base=BASE):
     partial = []
     coverage = ""
     timing = ""
+    queue = load(base / "evidence/paired-rc19/reviewed.json")
     date = meta["tested"]
     if meta["version"] == "0.1.16":
         from matrix_reference import check_study
@@ -1675,7 +1676,7 @@ def render(base=BASE):
         updates = {
             "U02": "Preview 15 bounds combined batch output across both pipes. Isolated Linux processes have an address ceiling by default unless a Lean toolchain is granted. All three hosts passed the launcher boundaries and recovery checks. Implicit solver work, external allocations and browser coverage remain open.",
             "U03": "The isolated runner restricts descriptors and core dumps on both platforms. Three hosts exercised all 99 commands and the REPL, with 200 input and privacy refusals and ten address-limit cases per host. Direct and embedded permissions and the full browser matrix remain open.",
-            "W05": "434 of 438 archived blocks have evidence. Clean Homebrew installation, the ecosystem diagram, numerical study and multirate replay passed. Four remain, plus end-to-end checks of the current guides.",
+            "W05": "At rc.15, 434 of 438 archived blocks had evidence. Clean Homebrew installation, the ecosystem diagram, numerical study and multirate replay passed.",
             "X03": "Under rotating contention the shared launcher started faster than the pinned selector in all eight comparisons. Seven of 72 p95 comparisons missed the 1.30 ratio. Repeat sustained tests and independent release checks."
         }
         for row in rows:
@@ -1705,7 +1706,7 @@ def render(base=BASE):
                 row["evidence"] += f" {REPO}/blob/main/conformance/evidence/latency-rc16/README.md"
                 row["note"] += " " + {
                     "X03":"Linux rc.16 passed 68 of 72 windows. The rc.15 control passed 67 and the shorter scheduling slice passed 67. All four remaining default misses were on the second host.",
-                    "W05":"The four pending workflows have a collection tool. Synthetic checks and archived results earn no new replay credit.",
+                    "W05":"At rc.16 a collection tool covered four pending workflows. Synthetic checks and archived results earn no new replay credit.",
                     "U02":"Linux rc.16 preserved all four measured work thresholds and the numeric bits for 144 cases across three paths.",
                     "U03":"The Linux lab installer uses a separate slot. Both hosts passed the file access, refusal and recovery checks.",
                 }[row["id"]]
@@ -1716,7 +1717,7 @@ def render(base=BASE):
             "U02": "Each Linux host passed 124 notebooks with exact input and output budgets, refusal at one byte less and successful replay.",
             "U03": "The isolated rc.16 launcher withheld every ungranted notebook on both hosts. All 124 files stayed byte-identical through replay.",
             "X02": "Both Linux hosts matched all 124 isolated rc.16 notebook outputs against retained MATLAB, Julia, R and Octave references. This covers only the fixed numerical study.",
-            "W05": "Offline receipt checks now recompute RF residuals, validate the native reports and check versioned artifacts. Four original observations are pending.",
+            "W05": "Offline receipt checks now recompute RF residuals, validate the native reports and check versioned artifacts. Four original observations were pending at rc.16.",
         }
         for row in rows:
             if row["id"] in changes:
@@ -1729,7 +1730,7 @@ def render(base=BASE):
             "U02": "All 124 Linux notebook cases passed with five simultaneous budgets. Both hosts matched exact work, depth and live Rust heap thresholds. Each individual one-unit deficit was refused twice.",
             "U03": "Both signed rc.17 launchers passed the 100-entry checks. All 124 notebooks were denied without a grant and replayed successfully after the file was granted.",
             "X02": "Two rc.17 Linux hosts matched 124 notebook controls against four retained references. Three paths preserved 144 numeric answers and 83 session frames relative to rc.16.",
-            "W05": "The four outstanding blocks match current documents by content. The receipt checker requires a separate source and provenance review.",
+            "W05": "At rc.17 the four outstanding blocks matched by content. The receipt checker requires a separate source and provenance review.",
         }
         for row in rows:
             if row["id"] in changes:
@@ -1742,7 +1743,7 @@ def render(base=BASE):
             "U02": "Two Linux hosts reproduced 124 five-budget notebook thresholds and five assistant work, depth and heap boundaries. Browser and foreign allocation coverage remains open.",
             "U03": "The assistant notebook tool passed 124 explicit read and tool grants, independent refusals and streaming recovery on each Linux host.",
             "X02": "All 72 square groups matched independently summed products. The assistant notebook matched all 124 responses. Its smaller calculator accepted 99 of 124 inputs.",
-            "W05": "The four pending workflow hashes still match current documentation. Control reruns cannot establish fresh hardware or licensed observations.",
+            "W05": "The four pending hashes matched the documents at rc.18. Control reruns cannot establish fresh hardware or licensed observations.",
         }
         for row in rows:
             if row["id"] in changes:
@@ -1755,7 +1756,7 @@ def render(base=BASE):
             "U02": "Both Linux hosts matched the assistant notebook limits on 124 projects. Batch and streaming checks on one host covered 1,240 one-unit deficits with recovery. Browser workers passed exact input boundaries.",
             "U03": "Offline Studio and Notebook workers refused sensitive input, recovered and cleared project bindings at two viewport widths.",
             "X02": "The two public browser workers matched 124 native cases each at 390 and 1280 pixels. These are cross-path checks within JMax.",
-            "W05": "The rc.18 replay passed 141 commands in fresh directories with Lean 4.36.0. The four external workflows still require new observations.",
+            "W05": "The rc.18 replay passed 141 commands in fresh directories with Lean 4.36.0. Four external workflows needed new observations at that point.",
         }
         for row in rows:
             if row["id"] in changes:
@@ -1763,14 +1764,7 @@ def render(base=BASE):
                 row["note"] += " " + changes[row["id"]]
         import fair_replay
         date = max(date,fair_replay.check(base,load,digest))
-        levels = load(base/"evidence"/fair_replay.ID/"totals.json")["panels"]
-        def scores(key):
-            return ", ".join(str(levels[key][k]["passed"]) for k in ("original","confirm","fresh"))
-        timing = (f"The 100 μs Linux scheduler request scored {scores('tier0')} of 216 with two moving peers "
-                  f"and {scores('tier2')} of 216 with eight more fixed peers. Input sets are original, alternate and all new, in order.")
         changes = {
-            "X03": timing,
-            "W05": "The four published commands still match their frozen source. Replaying the available controls did not supply the missing observations.",
             "U02": "The rc.19 EOF fix passed 24 work-limit cases and 1,240 one-unit reductions across 124 native JSON cases. The scheduler launcher passed 100 entries and 200 refusals. Offline Notebook and Studio workers recovered from four full-slot refusals and 40 input refusals.",
             "U03": "Two simultaneous assistant projects used the same filename with different contents. Each held its original snapshot until explicitly reopened. All 24 unapproved reads were denied and recovered.",
             "X02": "Julia 1.13.5, Octave 11.3.0 and R 4.6.2 each supplied 29,700 unique inputs across four interactive tasks. Each JMax reply was compared against all three.",
@@ -1782,6 +1776,37 @@ def render(base=BASE):
         for row in rows:
             if row["id"] in changes:
                 row["evidence"] += f" {REPO}/blob/main/conformance/evidence/fair-rc18/README.md"
+                row["note"] += " " + changes[row["id"]]
+        import paired_replay
+        date=max(date,paired_replay.check(base,load,digest))
+        current=base/"evidence"/paired_replay.ID
+        results=load(current/"totals.json")
+        levels=results["panels"]
+        def scores(key):
+            return ", ".join(str(levels[key][k]["passed"]) for k in ("original","confirm","fresh"))
+        def summary(key):
+            rows=levels[key].values()
+            return (f"{sum(r['passed'] for r in rows)}/648 ({scores(key)} out of 216). "
+                    f"{sum(r['same_misses'] for r in rows)} repeated and "
+                    f"{sum(r['other_misses'] for r in rows)} new misses.")
+        timing = (f"Linux rc.21 client and worker on one CPU. Two moving peers scored {summary('tier0')} "
+                  f"With eight more fixed peers the score was {summary('tier2')} "
+                  "Both comparisons use the same window identities from the rc.20 placement study.")
+        changes = {
+            "X03": timing,
+            "W05": (f"Covered {queue['covered']} of 438 archived blocks. "
+                    + ("Fresh Metal and CUDA results were checked alongside the CPU replay. " if "cuda" in queue["reports"]
+                       else "The fresh Metal report matched exactly. CUDA is pending. ")
+                    + "Windows execution, licensed Wolfram and calibrated RF evidence are pending."),
+            "U02": "Linux rc.20 and rc.21 agreed on eight matrix work boundaries, 24 stream checks and 1,240 one-unit refusals covering 124 JSON cases. Full implicit work and allocation limits remain open.",
+            "U03": "Each of the rc.20 and rc.21 installers passed 100 entries and 200 refusals. Two same-name projects passed 24 denied reads and 24 permitted replays. These Linux checks cover only the isolated runner.",
+            "X02": "The rc.20 and rc.21 reports agree on 124 answers under exact budgets. All 496 comparisons against the saved MATLAB, Julia, R and Octave exports passed. Other workloads remain open.",
+            "H05": "Each of the rc.20 and rc.21 studies replayed 38 integrals and rejected 12 unsupported inputs and nine altered records. The licensed comparison remains open.",
+            "O05": "The rc.20 and rc.21 synthetic RF checks cover model behavior only. Independent calibrated readings remain pending.",
+        }
+        for row in rows:
+            if row["id"] in changes:
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/paired-rc19/README.md"
                 row["note"] += " " + changes[row["id"]]
         partial.append((session_replay.ID,[r.copy() for r in rows],2))
         for row in rows:
@@ -1820,13 +1845,14 @@ def render(base=BASE):
         coverage, "",
         "The [native preview 15 report](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/release-rc15/README.md) "
         "covers isolated execution, performance and documentation. The [archived inventory](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/session-rc15/catalog.csv) "
-        "has evidence for 434 of 438 blocks (99.1%). The four remaining blocks belong to W05. This count is separate from acceptance credit.", "",
+        f"has evidence for {queue['covered']} of 438 blocks ({100*queue['covered']/438:.1f}%). "
+        f"The {len(queue['pending'])} outstanding blocks belong to W05. This count is separate from acceptance credit.", "",
         "[Linux square preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.18) · "
         "[Linux and assistant evidence](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/square-rc18). "
         "With Linux scheduling, rc.18 passed 216/216 original, 216/216 alternate and 216/216 all-new latency comparisons. The assistant notebook tool matched 124 responses on each host.", "",
         "[Startup and browser measurements](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/startup-rc18) · Startup-only placement passed the three previously missed windows. The full studies scored 209/216 original, 211/216 alternate and 196/216 all-new. Other misses remain under heavy load.", "",
         "[Linux latency by window](./latency.html) · " + timing, "",
-        *remaining_work(rows),
+        *remaining_work(rows,queue["pending"]),
         *history(base, (meta["version"], baseline), partial), "",
         "[Run the radio study](https://charlot-lang.dev/notebook/?example=window) · "
         "[Replay proof notebooks](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/development/certified) · "
@@ -1865,6 +1891,7 @@ def render(base=BASE):
                        f"site-{build}.log": "Deployed files"})
 
     labels.update(study_labels)
+    labels[f"{REPO}/blob/main/conformance/evidence/paired-rc19/README.md"] = "Matrix work limits, paired scheduling and reference results"
     labels[f"{REPO}/blob/main/conformance/evidence/fair-rc18/README.md"] = "CPU contention, project and numerical checks"
     labels[f"{REPO}/blob/main/conformance/evidence/startup-rc18/README.md"] = "Startup, browser and assistant checks"
     labels[f"{REPO}/blob/main/conformance/evidence/square-rc18/README.md"] = "Linux latency and assistant notebook grants"
@@ -1919,9 +1946,9 @@ def render(base=BASE):
                          ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     template = (base / "dashboard.html").read_text()
     require(template.count("__DATA__") == 1, "Missing dashboard data marker")
-    latency = (base.parent / "examples/conformance/fair-rc18/windows.html").read_text()
+    latency = (base.parent / "examples/conformance/paired-rc19/windows.html").read_text()
     require(latency.count("__DATA__") == 1, "Missing latency data marker")
-    panels = load(base/"evidence/fair-rc18/totals.json")["panels"]
+    panels = {k:v for k,v in load(base/"evidence/paired-rc19/totals.json").items() if k in ("panels","local20","experiment")}
     timing_data = json.dumps(panels, separators=(",", ":")).replace("<", r"\u003c")
     return {"completion.md":"\n".join(out)+"\n", "completion.csv":buf.getvalue(),
             "dashboard.html":template.replace("__DATA__",payload),

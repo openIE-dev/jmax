@@ -14,11 +14,25 @@ class Coverage(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name)/'conformance'
         shutil.copytree(BASE, self.base)
-        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5", "release-rc6", "release-rc7", "release-rc8", "release-rc9", "release-rc10", "release-rc11", "release-rc12", "release-rc13", "browser-rc13", "release-rc14", "release-rc15", "replay-rc15", "session-rc15", "latency-rc16", "pressure-rc16", "session-rc17", "square-rc18", "startup-rc18", "fair-rc18"):
+        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5", "release-rc6", "release-rc7", "release-rc8", "release-rc9", "release-rc10", "release-rc11", "release-rc12", "release-rc13", "browser-rc13", "release-rc14", "release-rc15", "replay-rc15", "session-rc15", "latency-rc16", "pressure-rc16", "session-rc17", "square-rc18", "startup-rc18", "fair-rc18", "paired-rc19"):
             study = Path("examples/conformance") / name
             shutil.copytree(BASE.parent/study, self.base.parent/study)
         self.results = self.base/'results.json'
         self.version = json.loads((self.base/'baseline.json').read_text())["version"]
+
+    def test_reject_changed_paired_packets(self):
+        import paired_replay
+        from track import digest, load
+        paired_replay.check(self.base,load,digest)
+        for item in ("linux/tier2/fresh2.json.gz","local20/linux2/tier0/confirm1.json.gz",
+                     "local21/linux2/tier2/fresh0.json.gz","history.csv","cuda/receipt.json",
+                     "cuda/result.json","dense.json","reviewed.json","totals.json"):
+            p=self.base/"evidence/paired-rc19"/item
+            old=p.read_bytes()
+            p.write_bytes(old+b"x")
+            with self.assertRaisesRegex(ValueError,"Paired session"):
+                paired_replay.check(self.base,load,digest)
+            p.write_bytes(old)
 
     def test_reject_changed_fair_packets(self):
         import fair_replay
