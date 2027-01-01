@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a760db82.js";
+            window.path_to_searchindex_js = "searchindex-be071393.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a6c50a8c.js"></script>
@@ -186,6 +186,15 @@
 <h2 id="install-once-and-recover-offline"><a class="header" href="#install-once-and-recover-offline">Install once and recover offline</a></h2>
 <p>The <a href="https://github.com/openIE-dev/jmax/releases/tag/recovery-0.1.34-rc.5">signed recovery download</a> includes the CPU preview and the previous stable executable. Choose Linux x86-64 or Apple silicon. Follow the signature check on the download page before extracting. Python 3.11 or newer is required. The Apple binaries have ad hoc signatures and lack notarization.</p>
 <p>From the extracted folder, run <code>python3 -B activate.py status</code> to check the selected binary or <code>python3 -B activate.py rollback</code> to restore 0.1.33 without a network connection. This changes only the preview slot. <a href="https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md">Compare the tested platforms and interfaces</a>.</p>
+<h2 id="linux-session-preview"><a class="header" href="#linux-session-preview">Linux session preview</a></h2>
+<p>Use <a href="https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.17">0.1.34-rc.17 for Linux x86-64</a> when exploring a calculation and returning to earlier settings. Follow the release page to verify and install the preview. It has a separate installation folder. Stable and previous previews stay in place.</p>
+<p>Download <a href="./downloads/placed17.py">placed17.py</a> and <a href="./downloads/placed17.py.sig">its signature</a> beside the trusted allowed_signers file. Verify before starting the session.</p>
+<pre><code>ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s placed17.py.sig &lt; placed17.py
+python3 -I placed17.py --stream -- session --json
+</code></pre>
+<p>Enter <code>{"op":"replace","source":"sum(k*0.125 for k in 1..=2048)"}</code> on a line. The result is 262272. Try 0.25 and then return to 0.125. The session remembers up to 64 successful numeric range sums. The same work limits apply each time. Use <code>{"op":"fresh"}</code> to recompute, <code>{"op":"reset"}</code> to clear the session, or Ctrl+D to finish.</p>
+<p>The launcher samples CPU load twice at session startup and uses a single available core when possible. This adds startup time. To leave scheduling to Linux, substitute <a href="./downloads/ready17.py">ready17.py</a> and <a href="./downloads/ready17.py.sig">its signature</a> in both commands.</p>
+<p><a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/session-rc17">Compare repeated edits and new calculations</a>. Results are specific to these Linux hosts and workloads. Use trusted projects while isolation coverage is under review.</p>
 <h2 id="linux-range-preview"><a class="header" href="#linux-range-preview">Linux range preview</a></h2>
 <p>For repeated numeric sweeps on Linux x86-64, <a href="https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.16">download 0.1.34-rc.16</a>. It uses a separate folder and leaves the stable and rc.15 installations alone. Follow the signature and installation instructions on the release page. Use its own installer to run calculations. The earlier shared launcher is pinned to rc.15.</p>
 <p>For repeated calculations, download <a href="./downloads/ready.py">ready.py</a> and <a href="./downloads/ready.py.sig">its signature</a> into the verified rc.16 release folder. Use the same trusted allowed_signers file you used for installation.</p>
