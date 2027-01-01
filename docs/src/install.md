@@ -10,6 +10,21 @@ The [signed recovery download](https://github.com/openIE-dev/jmax/releases/tag/r
 
 From the extracted folder, run `python3 -B activate.py status` to check the selected binary or `python3 -B activate.py rollback` to restore 0.1.33 without a network connection. This changes only the preview slot. [Compare the tested platforms and interfaces](https://github.com/openIE-dev/jmax/blob/main/conformance/evidence/delivery-rc5/README.md).
 
+## Linux session preview
+
+Use [0.1.34-rc.17 for Linux x86-64](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.17) when exploring a calculation and returning to earlier settings. Follow the release page to verify and install the preview. It has a separate installation folder. Stable and previous previews stay in place.
+
+Download [placed17.py](./downloads/placed17.py) and [its signature](./downloads/placed17.py.sig) beside the trusted allowed_signers file. Verify before starting the session.
+
+    ssh-keygen -Y verify -I jmax-build -n jmax-build -f allowed_signers -s placed17.py.sig < placed17.py
+    python3 -I placed17.py --stream -- session --json
+
+Enter `{"op":"replace","source":"sum(k*0.125 for k in 1..=2048)"}` on a line. The result is 262272. Try 0.25 and then return to 0.125. The session remembers up to 64 successful numeric range sums. The same work limits apply each time. Use `{"op":"fresh"}` to recompute, `{"op":"reset"}` to clear the session, or Ctrl+D to finish.
+
+The launcher samples CPU load twice at session startup and uses a single available core when possible. This adds startup time. To leave scheduling to Linux, substitute [ready17.py](./downloads/ready17.py) and [its signature](./downloads/ready17.py.sig) in both commands.
+
+[Compare repeated edits and new calculations](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/session-rc17). Results are specific to these Linux hosts and workloads. Use trusted projects while isolation coverage is under review.
+
 ## Linux range preview
 
 For repeated numeric sweeps on Linux x86-64, [download 0.1.34-rc.16](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.16). It uses a separate folder and leaves the stable and rc.15 installations alone. Follow the signature and installation instructions on the release page. Use its own installer to run calculations. The earlier shared launcher is pinned to rc.15.

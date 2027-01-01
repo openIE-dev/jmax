@@ -1,0 +1,3 @@
+PASS ready {"entries": 100, "refused": 200, "recovery": 42, "protocols": 4, "changed": true, "address_cases": 10}
+JMax 0.1.34-rc.17 active at TEMP/.local/share/jmax-session-lab/jmax
+{"figures":[],"nodes":12,"ok":true,"result":{"numeric":262272.0,"truncated":false,"type":"f64","value":"262272.0"},"session":{"bindings":[],"bytes":0,"reused":0},"variables":[]}
