@@ -1,0 +1,507 @@
+{
+  "binary": "399865a016402999be772e33621df6004f0781f8c3d9a97e83119934dddf263d",
+  "denied": 2,
+  "recovered": 42,
+  "cases": {
+    "advect": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "animate": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "anova": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "bench": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "biquad": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "bvp": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "chart": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "cheb": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "convert": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "dataset": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "det": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "df": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "dsolve": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "eig": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "eigs": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "eigvals": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "einsum": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "emit": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "energy": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "eval": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "expm": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "export": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "fft": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "fit": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "fmt": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "fno": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "forecast": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "friedman": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "fsolve": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "geneig": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "glm": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "grad": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "heat": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "heat3d": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "hessian": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "infer": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "ingest": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "interp": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "inverse": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "inverse-design": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "kalman": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "lbm": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "learn": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "levene": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "linalg": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "linsolve": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "lm": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "logm": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "lowrank": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "lp": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "lsq": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "lusolve": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "mcp": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "minimize": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "modal": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "modal3d": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "network": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "nmf": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "notebook": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "ode": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "pinv": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "plot": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "project": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "qp": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "quad": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "quad2": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "quad3": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "query": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "rank": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "reason": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "repl": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "replay-integral": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "root": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "rrqr": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "run": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "sample": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "scalar": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "sde": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "session": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "solve-system": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "spectrogram": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "splom": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "sqrtm": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "stats": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "stokes": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "stokes3d": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "stress": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "stress3d": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "svd": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "thermo": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "topopt": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "topopt3d": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "touchstone": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "transcode": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "transient": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "ttest": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "unsteady": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "verify": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "wavelet": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    },
+    "wilcoxon": {
+      "WORK_LIMIT": 78,
+      "DEPTH_LIMIT": 79,
+      "HEAP_BYTES": 80
+    }
+  }
+}

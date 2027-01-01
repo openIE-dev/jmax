@@ -1216,7 +1216,7 @@ def remaining_work(rows, pending_blocks=()):
         ("Execution and replay", [
             ("U02", "Measure input, recursion, memory, work and output at the exact limit and one step over it. Cover implicit work, foreign memory, browser workers and recovery after a refusal."),
             ("U03", "Replay a project with and without each file or tool grant. Verify redaction, offline operation and project separation in direct, isolated, embedded, browser and assistant paths."),
-            ("W05", "Resolve Windows installation, licensed Wolfram and calibrated traces." + (" Rerun CUDA on the SM 110 host." if "cuda" in pending_blocks else "") + " Reconcile future edits with the frozen inventory and run complete workflows on clean systems with pinned inputs, versions and output."),
+            ("W05", "Resolve licensed Wolfram and calibrated RF traces." + (" Rerun CUDA on the SM 110 host." if "cuda" in pending_blocks else "") + " Reconcile future edits with the frozen inventory and run complete workflows on clean systems with pinned inputs, versions and output."),
             ("X03", "Reproduce the entire candidate on an independent host. Repeat cold and warm timings under contention with identical-binary controls. Include selection time, accessibility, reference parity and prior regressions."),
         ]),
         ("Reference studies and measurements", [
@@ -1261,7 +1261,7 @@ def render(base=BASE):
     partial = []
     coverage = ""
     timing = ""
-    queue = load(base / "evidence/paired-rc19/reviewed.json")
+    queue = load(base / "evidence/worker-rc21/reviewed.json")
     date = meta["tested"]
     if meta["version"] == "0.1.16":
         from matrix_reference import check_study
@@ -1797,7 +1797,7 @@ def render(base=BASE):
             "W05": (f"Covered {queue['covered']} of 438 archived blocks. "
                     + ("Fresh Metal and CUDA results were checked alongside the CPU replay. " if "cuda" in queue["reports"]
                        else "The fresh Metal report matched exactly. CUDA is pending. ")
-                    + "Windows execution, licensed Wolfram and calibrated RF evidence are pending."),
+                    + "The Windows ZIP ran on Windows x64. Licensed Wolfram and calibrated RF evidence are pending."),
             "U02": "Linux rc.20 and rc.21 agreed on eight matrix work boundaries, 24 stream checks and 1,240 one-unit refusals covering 124 JSON cases. Full implicit work and allocation limits remain open.",
             "U03": "Each of the rc.20 and rc.21 installers passed 100 entries and 200 refusals. Two same-name projects passed 24 denied reads and 24 permitted replays. These Linux checks cover only the isolated runner.",
             "X02": "The rc.20 and rc.21 reports agree on 124 answers under exact budgets. All 496 comparisons against the saved MATLAB, Julia, R and Octave exports passed. Other workloads remain open.",
@@ -1808,6 +1808,25 @@ def render(base=BASE):
             if row["id"] in changes:
                 row["evidence"] += f" {REPO}/blob/main/conformance/evidence/paired-rc19/README.md"
                 row["note"] += " " + changes[row["id"]]
+        import worker_replay
+        date = max(date, worker_replay.check(base,load,digest))
+        latest = base/"evidence"/worker_replay.ID
+        levels = load(latest/"totals.json")["worker"]
+        count = sum("minima" in r for r in load(latest/"arm64/native.json")["cases"].values())
+        update = {
+            "X03": (f"With only the worker requesting shorter slices, two moving peers scored {summary('tier0')} "
+                    f"With eight more fixed peers the score was {summary('tier2')} "
+                    "Both use the prior rc.21 default misses as the baseline."),
+            "W05": "The Windows archive and executable matched their published digests. This test covers the portable version command.",
+            "U02": f"On Linux ARM64, {count}/100 direct examples passed two cycles of work, depth and heap boundary tests after ordering symbolic traversal.",
+            "U03": "The ARM64 host refused namespace setup. Isolation failed closed and remains unqualified there.",
+            "V03": "The Windows x64 portable replay does not qualify a signed installer.",
+            "X02": "Native rc.22 reference comparisons use the retained exports. They cover 124 expressions per platform."
+        }
+        for row in rows:
+            if row["id"] in update:
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/worker-rc21/README.md"
+                row["note"] += " " + update[row["id"]]
         partial.append((session_replay.ID,[r.copy() for r in rows],2))
         for row in rows:
             if row["credit"]:
@@ -1891,6 +1910,7 @@ def render(base=BASE):
                        f"site-{build}.log": "Deployed files"})
 
     labels.update(study_labels)
+    labels[f"{REPO}/blob/main/conformance/evidence/worker-rc21/README.md"] = "Windows replay, ARM64 limits and Linux contention"
     labels[f"{REPO}/blob/main/conformance/evidence/paired-rc19/README.md"] = "Matrix work limits, paired scheduling and reference results"
     labels[f"{REPO}/blob/main/conformance/evidence/fair-rc18/README.md"] = "CPU contention, project and numerical checks"
     labels[f"{REPO}/blob/main/conformance/evidence/startup-rc18/README.md"] = "Startup, browser and assistant checks"
@@ -1946,9 +1966,10 @@ def render(base=BASE):
                          ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     template = (base / "dashboard.html").read_text()
     require(template.count("__DATA__") == 1, "Missing dashboard data marker")
-    latency = (base.parent / "examples/conformance/paired-rc19/windows.html").read_text()
+    latency = (base.parent / "examples/conformance/worker-rc21/windows.html").read_text()
     require(latency.count("__DATA__") == 1, "Missing latency data marker")
     panels = {k:v for k,v in load(base/"evidence/paired-rc19/totals.json").items() if k in ("panels","local20","experiment")}
+    panels["worker"] = load(base/"evidence/worker-rc21/totals.json")["worker"]
     timing_data = json.dumps(panels, separators=(",", ":")).replace("<", r"\u003c")
     return {"completion.md":"\n".join(out)+"\n", "completion.csv":buf.getvalue(),
             "dashboard.html":template.replace("__DATA__",payload),

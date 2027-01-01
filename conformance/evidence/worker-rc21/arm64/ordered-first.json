@@ -1,0 +1,1221 @@
+{
+  "sha256": "fbe06836a3304120e99975c2de78f446928e98a797a5ab58bc4d5d2123d943d6",
+  "cases": {
+    "advect": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 427,
+      "minima": {
+        "work": 115371,
+        "depth": 7,
+        "heap-bytes": 705781
+      }
+    },
+    "animate": {
+      "files": [
+        "x",
+        "y"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 61,
+      "minima": {
+        "work": 389,
+        "depth": 6,
+        "heap-bytes": 708883
+      }
+    },
+    "anova": {
+      "files": [
+        "a",
+        "b"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 171,
+      "minima": {
+        "work": 128,
+        "depth": 5,
+        "heap-bytes": 703003
+      }
+    },
+    "bench": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 244,
+      "minima": {
+        "work": 419081,
+        "depth": 7,
+        "heap-bytes": 1551902
+      }
+    },
+    "biquad": {
+      "files": [
+        "a"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 211,
+      "minima": {
+        "work": 50,
+        "depth": 5,
+        "heap-bytes": 705440
+      }
+    },
+    "bvp": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 444,
+      "minima": {
+        "work": 14028,
+        "depth": 22,
+        "heap-bytes": 710394
+      }
+    },
+    "chart": {
+      "files": [
+        "x"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 39,
+      "minima": {
+        "work": 128,
+        "depth": 6,
+        "heap-bytes": 707216
+      }
+    },
+    "cheb": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 100,
+      "minima": {
+        "work": 10876,
+        "depth": 32,
+        "heap-bytes": 711196
+      }
+    },
+    "convert": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 38,
+      "minima": {
+        "work": 56,
+        "depth": 6,
+        "heap-bytes": 707569
+      }
+    },
+    "dataset": {
+      "files": [
+        "receiver.json"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 28,
+      "minima": {
+        "work": 142,
+        "depth": 14,
+        "heap-bytes": 706369
+      }
+    },
+    "det": {
+      "files": [
+        "m"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 10,
+      "minima": {
+        "work": 46,
+        "depth": 6,
+        "heap-bytes": 702947
+      }
+    },
+    "df": {
+      "files": [
+        "sales.csv"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 111,
+      "minima": {
+        "work": 125,
+        "depth": 5,
+        "heap-bytes": 707629
+      }
+    },
+    "dsolve": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 46,
+      "minima": {
+        "work": 1435,
+        "depth": 21,
+        "heap-bytes": 704689
+      }
+    },
+    "eig": {
+      "files": [
+        "m"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 70,
+      "minima": {
+        "work": 66,
+        "depth": 6,
+        "heap-bytes": 702947
+      }
+    },
+    "eigs": {
+      "files": [
+        "matrix.dat"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 203,
+      "minima": {
+        "work": 38953,
+        "depth": 7,
+        "heap-bytes": 706400
+      }
+    },
+    "eigvals": {
+      "files": [
+        "A.dat"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 122,
+      "minima": {
+        "work": 199,
+        "depth": 6,
+        "heap-bytes": 703612
+      }
+    },
+    "einsum": {
+      "files": [
+        "A.dat",
+        "B.dat"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 134,
+      "minima": {
+        "work": 465,
+        "depth": 7,
+        "heap-bytes": 703956
+      }
+    },
+    "emit": {
+      "files": [
+        "kernel.jmax",
+        "model.onnx"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 42,
+      "minima": {
+        "work": 400,
+        "depth": 21,
+        "heap-bytes": 705321
+      }
+    },
+    "energy": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 322,
+      "minima": {
+        "work": 1919144,
+        "depth": 7,
+        "heap-bytes": 1953823
+      }
+    },
+    "eval": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 2,
+      "minima": {
+        "work": 900,
+        "depth": 42,
+        "heap-bytes": 4508
+      }
+    },
+    "expm": {
+      "files": [
+        "A.dat"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 172,
+      "minima": {
+        "work": 1446,
+        "depth": 6,
+        "heap-bytes": 703859
+      }
+    },
+    "export": {
+      "files": [
+        "kernel.jmax"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 33,
+      "minima": {
+        "work": 389,
+        "depth": 21,
+        "heap-bytes": 707693
+      }
+    },
+    "fft": {
+      "files": [
+        "a"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 269,
+      "minima": {
+        "work": 202,
+        "depth": 8,
+        "heap-bytes": 702947
+      }
+    },
+    "fit": {
+      "files": [
+        "fit.csv"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 110,
+      "minima": {
+        "work": 11375,
+        "depth": 32,
+        "heap-bytes": 705909
+      }
+    },
+    "fmt": {
+      "files": [
+        "calibration.jm"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 20,
+      "minima": {
+        "work": 1005,
+        "depth": 17,
+        "heap-bytes": 707076
+      }
+    },
+    "fno": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 176,
+      "minima": {
+        "work": 39073,
+        "depth": 10,
+        "heap-bytes": 705480
+      }
+    },
+    "forecast": {
+      "files": [
+        "series.dat"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 315,
+      "minima": {
+        "work": 1053,
+        "depth": 6,
+        "heap-bytes": 708365
+      }
+    },
+    "friedman": {
+      "files": [
+        "t"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 131,
+      "minima": {
+        "work": 947,
+        "depth": 7,
+        "heap-bytes": 702965
+      }
+    },
+    "fsolve": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 156,
+      "minima": {
+        "work": 1517,
+        "depth": 32,
+        "heap-bytes": 706420
+      }
+    },
+    "geneig": {
+      "files": [
+        "K.dat",
+        "M.dat"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 127,
+      "minima": {
+        "work": 584,
+        "depth": 6,
+        "heap-bytes": 703858
+      }
+    },
+    "glm": {
+      "files": [
+        "glm-example.json"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 1113,
+      "minima": {
+        "work": 1641,
+        "depth": 6,
+        "heap-bytes": 702992
+      }
+    },
+    "grad": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 90,
+      "minima": {
+        "work": 858,
+        "depth": 32,
+        "heap-bytes": 703917
+      }
+    },
+    "heat": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 255,
+      "minima": {
+        "work": 47547,
+        "depth": 8,
+        "heap-bytes": 709852
+      }
+    },
+    "heat3d": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 271,
+      "minima": {
+        "work": 26707,
+        "depth": 8,
+        "heap-bytes": 713131
+      }
+    },
+    "hessian": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 99,
+      "minima": {
+        "work": 964,
+        "depth": 32,
+        "heap-bytes": 703917
+      }
+    },
+    "infer": {
+      "files": [
+        "deployment.json"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 4345,
+      "minima": {
+        "work": 38630,
+        "depth": 14,
+        "heap-bytes": 703638
+      }
+    },
+    "ingest": {
+      "files": [
+        "model.onnx"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 31,
+      "minima": {
+        "work": 49,
+        "depth": 8,
+        "heap-bytes": 707658
+      }
+    },
+    "interp": {
+      "files": [
+        "data.dat"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 110,
+      "minima": {
+        "work": 2720,
+        "depth": 7,
+        "heap-bytes": 708836
+      }
+    },
+    "inverse": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 370,
+      "minima": {
+        "work": 170168,
+        "depth": 7,
+        "heap-bytes": 706531
+      }
+    },
+    "inverse-design": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 414,
+      "minima": {
+        "work": 3293913,
+        "depth": 10,
+        "heap-bytes": 707737
+      }
+    },
+    "kalman": {
+      "files": [
+        "track.dat"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 642,
+      "minima": {
+        "work": 34355,
+        "depth": 6,
+        "heap-bytes": 707719
+      }
+    },
+    "lbm": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 162,
+      "minima": {
+        "work": 193710,
+        "depth": 9,
+        "heap-bytes": 712872
+      }
+    },
+    "learn": {
+      "files": [
+        "ridge.json"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 5099,
+      "minima": {
+        "work": 8144,
+        "depth": 8,
+        "heap-bytes": 702986
+      }
+    },
+    "levene": {
+      "files": [
+        "a",
+        "b"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 127,
+      "minima": {
+        "work": 110,
+        "depth": 6,
+        "heap-bytes": 703005
+      }
+    },
+    "linalg": {
+      "files": [
+        "lin"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 203,
+      "minima": {
+        "work": 41,
+        "depth": 6,
+        "heap-bytes": 702967
+      }
+    },
+    "linsolve": {
+      "files": [
+        "m",
+        "rhs"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 44,
+      "minima": {
+        "work": 55,
+        "depth": 6,
+        "heap-bytes": 703844
+      }
+    },
+    "lm": {
+      "files": [
+        "lm-example.json"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 1161,
+      "minima": {
+        "work": 3450,
+        "depth": 7,
+        "heap-bytes": 702987
+      }
+    },
+    "logm": {
+      "files": [
+        "A.dat"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 189,
+      "minima": {
+        "work": 11593,
+        "depth": 8,
+        "heap-bytes": 702969
+      }
+    },
+    "lowrank": {
+      "files": [
+        "counts.dat"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 1060,
+      "minima": {
+        "work": 8382,
+        "depth": 6,
+        "heap-bytes": 705292
+      }
+    },
+    "lp": {
+      "files": [
+        "lp.txt"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 104,
+      "minima": {
+        "work": 97,
+        "depth": 4,
+        "heap-bytes": 702960
+      }
+    },
+    "lsq": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 198,
+      "minima": {
+        "work": 3210,
+        "depth": 21,
+        "heap-bytes": 706430
+      }
+    },
+    "lusolve": {
+      "files": [
+        "A.dat",
+        "b.vec"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 176,
+      "minima": {
+        "work": 215,
+        "depth": 6,
+        "heap-bytes": 705493
+      }
+    },
+    "mcp": {
+      "files": [],
+      "stdin": 25,
+      "exit": 0,
+      "bytes": 37,
+      "minima": {
+        "work": 9,
+        "depth": 3,
+        "heap-bytes": 702260
+      }
+    },
+    "minimize": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 142,
+      "minima": {
+        "work": 15096,
+        "depth": 34,
+        "heap-bytes": 707254
+      }
+    },
+    "modal": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 348,
+      "minima": {
+        "work": 2713368,
+        "depth": 9,
+        "heap-bytes": 710776
+      }
+    },
+    "modal3d": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 416,
+      "minima": {
+        "work": 26217466,
+        "depth": 9,
+        "heap-bytes": 1292960
+      }
+    },
+    "network": {
+      "files": [
+        "input-719.json"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 5646,
+      "minima": {
+        "work": 528518,
+        "depth": 11,
+        "heap-bytes": 707368
+      }
+    },
+    "nmf": {
+      "files": [
+        "counts.dat"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 839,
+      "minima": {
+        "work": 5294073,
+        "depth": 6,
+        "heap-bytes": 703866
+      }
+    },
+    "notebook": {
+      "files": [
+        "study.jmnb"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 1769,
+      "minima": {
+        "work": 6272,
+        "depth": 42,
+        "heap-bytes": 49727
+      }
+    },
+    "ode": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 282,
+      "minima": {
+        "work": 6224,
+        "depth": 44,
+        "heap-bytes": 710949
+      }
+    },
+    "pinv": {
+      "files": [
+        "m"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 128,
+      "minima": {
+        "work": 115,
+        "depth": 6,
+        "heap-bytes": 702957
+      }
+    },
+    "plot": {
+      "files": [
+        "signal.jmax"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 37,
+      "minima": {
+        "work": 11868,
+        "depth": 45,
+        "heap-bytes": 704946
+      }
+    },
+    "project": {
+      "files": [
+        "t"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 99,
+      "minima": {
+        "work": 1238,
+        "depth": 6,
+        "heap-bytes": 709436
+      }
+    },
+    "qp": {
+      "files": [
+        "qp.txt"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 78,
+      "minima": {
+        "work": 95,
+        "depth": 5,
+        "heap-bytes": 703597
+      }
+    },
+    "quad": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 132,
+      "minima": {
+        "work": 1763,
+        "depth": 35,
+        "heap-bytes": 709122
+      }
+    },
+    "quad2": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 78,
+      "minima": {
+        "work": 111502,
+        "depth": 46,
+        "heap-bytes": 707671
+      }
+    },
+    "quad3": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 76,
+      "minima": {
+        "work": 25346,
+        "depth": 21,
+        "heap-bytes": 708243
+      }
+    },
+    "query": {
+      "files": [
+        "power.csv",
+        "power.schema.json"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 34,
+      "minima": {
+        "work": 453,
+        "depth": 13,
+        "heap-bytes": 707885
+      }
+    },
+    "rank": {
+      "files": [
+        "m"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 17,
+      "minima": {
+        "work": 63,
+        "depth": 6,
+        "heap-bytes": 702957
+      }
+    },
+    "reason": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 725,
+      "minima": {
+        "work": 1691,
+        "depth": 32,
+        "heap-bytes": 703679
+      }
+    },
+    "repl": {
+      "files": [],
+      "stdin": 4,
+      "exit": 0,
+      "bytes": 100,
+      "minima": {
+        "work": 1065,
+        "depth": 22,
+        "heap-bytes": 700690
+      }
+    },
+    "replay-integral": {
+      "files": [
+        "integral.json"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 142,
+      "minima": {
+        "work": 421,
+        "depth": 13,
+        "heap-bytes": 704081
+      }
+    },
+    "root": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 25,
+      "minima": {
+        "work": 880,
+        "depth": 32,
+        "heap-bytes": 704965
+      }
+    },
+    "rrqr": {
+      "files": [
+        "A.dat"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 203,
+      "minima": {
+        "work": 244,
+        "depth": 5,
+        "heap-bytes": 703581
+      }
+    },
+    "run": {
+      "files": [
+        "hello.jmax"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 6,
+      "minima": {
+        "work": 432,
+        "depth": 21,
+        "heap-bytes": 4086
+      }
+    },
+    "sample": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 104,
+      "minima": {
+        "work": 50,
+        "depth": 6,
+        "heap-bytes": 706069
+      }
+    },
+    "scalar": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 33,
+      "minima": {
+        "work": 370,
+        "depth": 32,
+        "heap-bytes": 707606
+      }
+    },
+    "sde": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 155,
+      "minima": {
+        "work": 534005,
+        "depth": 21,
+        "heap-bytes": 712218
+      }
+    },
+    "session": {
+      "files": [],
+      "stdin": 32,
+      "exit": 0,
+      "bytes": 165,
+      "minima": {
+        "work": 317,
+        "depth": 20,
+        "heap-bytes": 15450
+      }
+    },
+    "solve-system": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 148,
+      "minima": {
+        "work": 1623,
+        "depth": 23,
+        "heap-bytes": 703959
+      }
+    },
+    "spectrogram": {
+      "files": [
+        "signal.dat"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 5167,
+      "minima": {
+        "work": 58213,
+        "depth": 9,
+        "heap-bytes": 705553
+      }
+    },
+    "splom": {
+      "files": [
+        "t"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 116,
+      "minima": {
+        "work": 1241,
+        "depth": 6,
+        "heap-bytes": 706786
+      }
+    },
+    "sqrtm": {
+      "files": [
+        "A.dat"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 191,
+      "minima": {
+        "work": 1631,
+        "depth": 7,
+        "heap-bytes": 702971
+      }
+    },
+    "stats": {
+      "files": [
+        "a"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 98,
+      "minima": {
+        "work": 64,
+        "depth": 6,
+        "heap-bytes": 702959
+      }
+    },
+    "stokes": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 279,
+      "minima": {
+        "work": 828410,
+        "depth": 8,
+        "heap-bytes": 770144
+      }
+    },
+    "stokes3d": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 310,
+      "minima": {
+        "work": 588268,
+        "depth": 8,
+        "heap-bytes": 711199
+      }
+    },
+    "stress": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 283,
+      "minima": {
+        "work": 220711,
+        "depth": 8,
+        "heap-bytes": 709209
+      }
+    },
+    "stress3d": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 301,
+      "minima": {
+        "work": 868101,
+        "depth": 8,
+        "heap-bytes": 729642
+      }
+    },
+    "svd": {
+      "files": [
+        "m"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 76,
+      "minima": {
+        "work": 66,
+        "depth": 5,
+        "heap-bytes": 702947
+      }
+    },
+    "thermo": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 225,
+      "minima": {
+        "work": 55675,
+        "depth": 7,
+        "heap-bytes": 709105
+      }
+    },
+    "topopt": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 323,
+      "minima": {
+        "work": 934616,
+        "depth": 8,
+        "heap-bytes": 709719
+      }
+    },
+    "topopt3d": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 324,
+      "minima": {
+        "work": 1323335,
+        "depth": 8,
+        "heap-bytes": 1043706
+      }
+    },
+    "touchstone": {
+      "files": [
+        "filter.s2p"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 1917,
+      "minima": {
+        "work": 136,
+        "depth": 7,
+        "heap-bytes": 707363
+      }
+    },
+    "transcode": {
+      "files": [
+        "selected.csv",
+        "selected.schema.json"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 28,
+      "minima": {
+        "work": 160,
+        "depth": 12,
+        "heap-bytes": 703914
+      }
+    },
+    "transient": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 336,
+      "minima": {
+        "work": 9346,
+        "depth": 8,
+        "heap-bytes": 708892
+      }
+    },
+    "ttest": {
+      "files": [
+        "a",
+        "b"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 163,
+      "minima": {
+        "work": 144,
+        "depth": 6,
+        "heap-bytes": 703832
+      }
+    },
+    "unsteady": {
+      "files": [],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 464,
+      "minima": {
+        "work": 1531206,
+        "depth": 8,
+        "heap-bytes": 706001
+      }
+    },
+    "verify": {
+      "error": "('verify', 'work', 'expected rejection', {'work': 4291, 'depth': 33, 'heap-bytes': 703668})"
+    },
+    "wavelet": {
+      "files": [
+        "signal.dat"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 241,
+      "minima": {
+        "work": 12768,
+        "depth": 5,
+        "heap-bytes": 705946
+      }
+    },
+    "wilcoxon": {
+      "files": [
+        "a",
+        "b"
+      ],
+      "stdin": 0,
+      "exit": 0,
+      "bytes": 114,
+      "minima": {
+        "work": 70,
+        "depth": 5,
+        "heap-bytes": 703838
+      }
+    }
+  }
+}

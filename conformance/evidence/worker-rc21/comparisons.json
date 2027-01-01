@@ -1,0 +1,212 @@
+{
+  "windows/native-report.json": {
+    "Julia": {
+      "passed": 89,
+      "failures": {
+        "clamp": "outside tolerance",
+        "corr": "no numeric answer",
+        "cov": "no numeric answer",
+        "cross": "no numeric answer",
+        "dot": "no numeric answer",
+        "erf": "no numeric answer",
+        "erfc": "no numeric answer",
+        "eye": "no numeric answer",
+        "factorial": "no numeric answer",
+        "fir_filter": "no numeric answer",
+        "gamma": "no numeric answer",
+        "identity": "no numeric answer",
+        "km_after": "no numeric answer",
+        "km_before": "no numeric answer",
+        "km_curve": "no numeric answer",
+        "km_open": "no numeric answer",
+        "km_quantile": "no numeric answer",
+        "km_rmst": "no numeric answer",
+        "km_stderr": "no numeric answer",
+        "km_survival": "no numeric answer",
+        "km_zero": "no numeric answer",
+        "lgamma": "no numeric answer",
+        "ln": "no numeric answer",
+        "ln_gamma": "no numeric answer",
+        "matmul": "no numeric answer",
+        "norm": "no numeric answer",
+        "ones": "no numeric answer",
+        "percentile": "no numeric answer",
+        "polyval": "no numeric answer",
+        "sma": "no numeric answer",
+        "tr": "no numeric answer",
+        "trace": "no numeric answer",
+        "transpose": "no numeric answer",
+        "variance": "no numeric answer",
+        "zeros": "no numeric answer"
+      },
+      "reference": "998244edd52d03f89e6ada6c709db637f31fd39f0789f35e5c4519be25574b11"
+    },
+    "R": {
+      "passed": 89,
+      "failures": {
+        "clamp": "outside tolerance",
+        "corr": "no numeric answer",
+        "cov": "no numeric answer",
+        "cross": "no numeric answer",
+        "dot": "no numeric answer",
+        "erf": "no numeric answer",
+        "erfc": "no numeric answer",
+        "eye": "no numeric answer",
+        "factorial": "no numeric answer",
+        "fir_filter": "no numeric answer",
+        "gamma": "no numeric answer",
+        "identity": "no numeric answer",
+        "km_after": "no numeric answer",
+        "km_before": "no numeric answer",
+        "km_curve": "no numeric answer",
+        "km_open": "no numeric answer",
+        "km_quantile": "no numeric answer",
+        "km_rmst": "no numeric answer",
+        "km_stderr": "no numeric answer",
+        "km_survival": "no numeric answer",
+        "km_zero": "no numeric answer",
+        "lgamma": "no numeric answer",
+        "ln": "no numeric answer",
+        "ln_gamma": "no numeric answer",
+        "matmul": "no numeric answer",
+        "norm": "no numeric answer",
+        "ones": "no numeric answer",
+        "percentile": "no numeric answer",
+        "polyval": "no numeric answer",
+        "sma": "no numeric answer",
+        "tr": "no numeric answer",
+        "trace": "no numeric answer",
+        "transpose": "no numeric answer",
+        "variance": "no numeric answer",
+        "zeros": "no numeric answer"
+      },
+      "reference": "3fba377e14b5fc648dde758d22a480a48dc755751451035adde7a9d7c151bd99"
+    },
+    "Octave": {
+      "passed": 89,
+      "failures": {
+        "clamp": "outside tolerance",
+        "corr": "no numeric answer",
+        "cov": "no numeric answer",
+        "cross": "no numeric answer",
+        "dot": "no numeric answer",
+        "erf": "no numeric answer",
+        "erfc": "no numeric answer",
+        "eye": "no numeric answer",
+        "factorial": "no numeric answer",
+        "fir_filter": "no numeric answer",
+        "gamma": "no numeric answer",
+        "identity": "no numeric answer",
+        "km_after": "no numeric answer",
+        "km_before": "no numeric answer",
+        "km_curve": "no numeric answer",
+        "km_open": "no numeric answer",
+        "km_quantile": "no numeric answer",
+        "km_rmst": "no numeric answer",
+        "km_stderr": "no numeric answer",
+        "km_survival": "no numeric answer",
+        "km_zero": "no numeric answer",
+        "lgamma": "no numeric answer",
+        "ln": "no numeric answer",
+        "ln_gamma": "no numeric answer",
+        "matmul": "no numeric answer",
+        "norm": "no numeric answer",
+        "ones": "no numeric answer",
+        "percentile": "no numeric answer",
+        "polyval": "no numeric answer",
+        "sma": "no numeric answer",
+        "tr": "no numeric answer",
+        "trace": "no numeric answer",
+        "transpose": "no numeric answer",
+        "variance": "no numeric answer",
+        "zeros": "no numeric answer"
+      },
+      "reference": "3051b853803979afdc8302097b3430816646040ce66bcadc2953d2ea08987d69"
+    },
+    "MATLAB": {
+      "passed": 89,
+      "failures": {
+        "clamp": "outside tolerance",
+        "corr": "no numeric answer",
+        "cov": "no numeric answer",
+        "cross": "no numeric answer",
+        "dot": "no numeric answer",
+        "erf": "no numeric answer",
+        "erfc": "no numeric answer",
+        "eye": "no numeric answer",
+        "factorial": "no numeric answer",
+        "fir_filter": "no numeric answer",
+        "gamma": "no numeric answer",
+        "identity": "no numeric answer",
+        "km_after": "no numeric answer",
+        "km_before": "no numeric answer",
+        "km_curve": "no numeric answer",
+        "km_open": "no numeric answer",
+        "km_quantile": "no numeric answer",
+        "km_rmst": "no numeric answer",
+        "km_stderr": "no numeric answer",
+        "km_survival": "no numeric answer",
+        "km_zero": "no numeric answer",
+        "lgamma": "no numeric answer",
+        "ln": "no numeric answer",
+        "ln_gamma": "no numeric answer",
+        "matmul": "no numeric answer",
+        "norm": "no numeric answer",
+        "ones": "no numeric answer",
+        "percentile": "no numeric answer",
+        "polyval": "no numeric answer",
+        "sma": "no numeric answer",
+        "tr": "no numeric answer",
+        "trace": "no numeric answer",
+        "transpose": "no numeric answer",
+        "variance": "no numeric answer",
+        "zeros": "no numeric answer"
+      },
+      "reference": "d1ee4dd6bda673680a08d1f030324c0981107edda65e36b62191f2d031b2c763"
+    }
+  },
+  "arm64/native-report.json": {
+    "Julia": {
+      "passed": 124,
+      "failures": {},
+      "reference": "998244edd52d03f89e6ada6c709db637f31fd39f0789f35e5c4519be25574b11"
+    },
+    "R": {
+      "passed": 124,
+      "failures": {},
+      "reference": "3fba377e14b5fc648dde758d22a480a48dc755751451035adde7a9d7c151bd99"
+    },
+    "Octave": {
+      "passed": 124,
+      "failures": {},
+      "reference": "3051b853803979afdc8302097b3430816646040ce66bcadc2953d2ea08987d69"
+    },
+    "MATLAB": {
+      "passed": 124,
+      "failures": {},
+      "reference": "d1ee4dd6bda673680a08d1f030324c0981107edda65e36b62191f2d031b2c763"
+    }
+  },
+  "windows/rc22.json": {
+    "Julia": {
+      "passed": 124,
+      "failures": {},
+      "reference": "998244edd52d03f89e6ada6c709db637f31fd39f0789f35e5c4519be25574b11"
+    },
+    "R": {
+      "passed": 124,
+      "failures": {},
+      "reference": "3fba377e14b5fc648dde758d22a480a48dc755751451035adde7a9d7c151bd99"
+    },
+    "Octave": {
+      "passed": 124,
+      "failures": {},
+      "reference": "3051b853803979afdc8302097b3430816646040ce66bcadc2953d2ea08987d69"
+    },
+    "MATLAB": {
+      "passed": 124,
+      "failures": {},
+      "reference": "d1ee4dd6bda673680a08d1f030324c0981107edda65e36b62191f2d031b2c763"
+    }
+  }
+}

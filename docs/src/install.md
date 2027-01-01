@@ -335,3 +335,13 @@ or [check an energy receipt](./reference/simulation.md#measuring-energy).
 ## Running a cavity simulation on a shared machine
 
 Run `jmax stokes --n 48 --reynolds 200 --out cavity-re200.svg` for the [finite-Reynolds example](./reference/simulation.md). The rc.13 sparse matrix multiply defaults to one worker. To compare parallel performance, prefix the command with `RAYON_NUM_THREADS=4`. Both settings produced identical figures in our checks. The work limit now includes sparse dot products, so a very tight budget from a previous version may stop the calculation earlier.
+
+## Windows portable preview 0.1.34-rc.22
+
+[Open the Windows x64 preview release](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.22). This build is for trusted local calculations. It has a project-signed checksum and no Windows Authenticode signature. Leave your security settings in place. If Windows blocks the preview, use [Studio](https://charlot-lang.dev/studio/).
+
+Download the ZIP, SHA256SUMS and SHA256SUMS.sig together. Verify the checksum file with the JMax release key you already trust. In PowerShell, compare `Get-FileHash -Algorithm SHA256 .\jmax-0.1.34-rc.22-x86_64-pc-windows-msvc.zip` with the signed value. Stop if the signature or digest fails.
+
+Extract the archive into its own folder. In that folder, run `.\jmax.exe eval "6*7"` and expect `I64(42)`. This portable build leaves your installed version in place. To remove it, close the program and delete the extracted folder.
+
+Windows rejects `--isolate`. The work, depth and heap controls limit the direct process but do not sandbox untrusted programs. [Review native measurements and the Linux latency comparison](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/worker-rc21).

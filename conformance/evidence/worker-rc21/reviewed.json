@@ -1,0 +1,68 @@
+{
+  "total": 438,
+  "covered": 436,
+  "pending": [
+    "rf",
+    "wolfram"
+  ],
+  "reports": {
+    "cpu": {
+      "sha256": "a0f6666b1d21c1a13ae8aa4191d7b43b6ae392f92982a6f9e1c6c821553d1371",
+      "source": "session-rc15"
+    },
+    "metal": {
+      "sha256": "1d2334904191620cb0169d925426da75af0fe368fc538dd04f6961f469b844d0",
+      "source": "paired-rc19"
+    },
+    "cuda": {
+      "sha256": "94b6e45c8c0ae9e5bdddfdaaebf9b2cb4bfa7e18747f3e526387d62d455611fe",
+      "utc": "2027-01-01T20:20:42.834475+00:00",
+      "exact": true,
+      "source": "paired-rc19"
+    },
+    "windows": {
+      "sha256": "8dabfabb68c0691eb9ca469e1c753798121f93015448be90372e6213538d6778",
+      "utc": "2027-01-01T21:53:46.355690+00:00",
+      "exact": true,
+      "source": "worker-rc21"
+    }
+  },
+  "workflows": {
+    "windows": {
+      "document": "docs/src/install.md",
+      "archived": 11,
+      "sha256": "5bd40272ae93d55eb6e865464a01e394173d0046cd34b31ae7de8c320cdfd979",
+      "lines": [
+        307
+      ],
+      "status": "replayed"
+    },
+    "cuda": {
+      "document": "examples/conformance/development/accelerators/README.md",
+      "archived": 3,
+      "sha256": "927a7854ee73c4199fff1c7e7b5af19017a49349cc2be2e320e0d31a994a58a9",
+      "lines": [
+        31
+      ],
+      "status": "replayed"
+    },
+    "wolfram": {
+      "document": "examples/conformance/development/conditional/README.md",
+      "archived": 2,
+      "sha256": "1546a8d070b58339460defe49295fde93a3b7541c5fd435bbcfe720cf9fd2641",
+      "lines": [
+        37
+      ],
+      "status": "pending"
+    },
+    "rf": {
+      "document": "examples/conformance/rf-window-v1/README.md",
+      "archived": 2,
+      "sha256": "6f4485ac503672257e9d8c81bc9e81ab3749a37a3552c77a52596bfbf94ec021",
+      "lines": [
+        16
+      ],
+      "status": "pending"
+    }
+  }
+}

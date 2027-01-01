@@ -1,0 +1,10 @@
+{
+  "workflow": "windows",
+  "system": "Windows",
+  "architecture": "AMD64",
+  "utc": "2027-01-01T21:53:46.355690+00:00",
+  "inputs": [],
+  "file": "result.json",
+  "sha256": "8dabfabb68c0691eb9ca469e1c753798121f93015448be90372e6213538d6778",
+  "status": "requires independent review"
+}
