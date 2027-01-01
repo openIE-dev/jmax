@@ -1,0 +1,2381 @@
+{
+  "answers": {
+    "abs": 0.4,
+    "accuracy": 1.0,
+    "acos": 1.1592794807274085,
+    "asin": 0.41151684606748806,
+    "atan2": 1.5707963267948966,
+    "blackman": [
+      -1.3877787807814457e-17,
+      0.9999999999999999,
+      -1.3877787807814457e-17
+    ],
+    "ceil": 1.0,
+    "chol": [
+      [
+        2.0,
+        0.0
+      ],
+      [
+        0.0,
+        3.0
+      ]
+    ],
+    "cholesky": [
+      [
+        2.0,
+        0.0
+      ],
+      [
+        0.0,
+        3.0
+      ]
+    ],
+    "clamp": 4.0,
+    "cond": 2.25,
+    "convolve": [
+      1.0,
+      1.0,
+      1.0,
+      -3.0
+    ],
+    "copy": [
+      3.0,
+      1.0,
+      2.0
+    ],
+    "corr": 1.0,
+    "correlation": 1.0,
+    "cos": 0.9210609940028851,
+    "cov": 1.0,
+    "covariance": 1.0,
+    "cross": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "cumsum": [
+      3.0,
+      4.0,
+      6.0
+    ],
+    "det": 36.0,
+    "diff": [
+      -2.0,
+      1.0
+    ],
+    "dot": 8.0,
+    "erf": 0.9953222650189527,
+    "erfc": 0.0046777349810472645,
+    "exp": 1.4918246976412703,
+    "eye": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "factorial": 2.0,
+    "fft": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fir_filter": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "flatten": [
+      1.0,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "floor": 0.0,
+    "gamma": 1.0,
+    "gelu": 0.0,
+    "hamming": [
+      0.08000000000000002,
+      1.0,
+      0.08000000000000002
+    ],
+    "hann": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "identity": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "imag": 4.0,
+    "inv": [
+      [
+        0.25,
+        0.0
+      ],
+      [
+        0.0,
+        0.1111111111111111
+      ]
+    ],
+    "inverse": [
+      [
+        0.25,
+        0.0
+      ],
+      [
+        0.0,
+        0.1111111111111111
+      ]
+    ],
+    "km_after": 3.0,
+    "km_before": 1.0,
+    "km_curve": [
+      [
+        2.0,
+        4.0,
+        1.0,
+        1.0,
+        0.75
+      ],
+      [
+        4.0,
+        2.0,
+        1.0,
+        0.0,
+        0.375
+      ],
+      [
+        6.0,
+        1.0,
+        0.0,
+        1.0,
+        0.375
+      ]
+    ],
+    "km_open": 1.0,
+    "km_quantile": 4.0,
+    "km_rmst": 4.25,
+    "km_stderr": 0.28641098093474004,
+    "km_survival": 0.375,
+    "km_zero": 0.3333333333333333,
+    "len": 3,
+    "lgamma": 0.0,
+    "linspace": [
+      0.0,
+      1.0,
+      2.0
+    ],
+    "ln": 0.6931471805599453,
+    "ln_gamma": 0.0,
+    "log": -0.916290731874155,
+    "log10": -0.3979400086720376,
+    "log2": -1.3219280948873622,
+    "mask": [
+      1.0,
+      3.0
+    ],
+    "matmul": [
+      [
+        16.0,
+        0.0
+      ],
+      [
+        0.0,
+        81.0
+      ]
+    ],
+    "max": 3.0,
+    "max_drawdown": 0.5,
+    "mean": 2.0,
+    "median": 2.0,
+    "min": 1.0,
+    "mse_loss": 1.0,
+    "ndims": 2,
+    "norm": 5.0,
+    "normal_cdf": 0.5,
+    "normal_pdf": 0.3989422804014327,
+    "npv": 6.0,
+    "ones": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "pearson": 1.0,
+    "percentile": 2.0,
+    "phase": 0.9272952180016122,
+    "pinv": [
+      [
+        0.25,
+        0.0
+      ],
+      [
+        0.0,
+        0.1111111111111111
+      ]
+    ],
+    "polyval": 9.0,
+    "pow": 8,
+    "prod": 6.0,
+    "rank": 2,
+    "real": 3.0,
+    "relu": 0.0,
+    "round": 0.0,
+    "shape": [
+      2,
+      2
+    ],
+    "sigmoid": 0.5,
+    "sin": 0.3894183423086505,
+    "size": 3,
+    "sma": [
+      1.5,
+      2.5
+    ],
+    "smith_gamma": [
+      0.0,
+      0.0
+    ],
+    "smith_sphere": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "softmax": [
+      0.5,
+      0.5
+    ],
+    "solve": [
+      2.0,
+      3.0
+    ],
+    "sort": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "spmv": [
+      6.0,
+      20.0
+    ],
+    "spsolve": [
+      3.0,
+      5.0
+    ],
+    "sqrt": 0.6324555320336759,
+    "std": 1.0,
+    "sum": 6.0,
+    "svd": [
+      9.0,
+      4.0
+    ],
+    "swish": 0.0,
+    "syntax/assert": 4,
+    "syntax/compound": 9,
+    "syntax/comprehension": [
+      1,
+      4,
+      9
+    ],
+    "syntax/conditional": 3,
+    "syntax/fn": 9.0,
+    "syntax/for": 10,
+    "syntax/index": 9,
+    "syntax/let": 7,
+    "syntax/matrix multiply": [
+      [
+        1.0,
+        2.0
+      ],
+      [
+        3.0,
+        4.0
+      ]
+    ],
+    "syntax/plot value": 6.0,
+    "syntax/power": 8.0,
+    "syntax/power alias": 8.0,
+    "syntax/reduction": 14.0,
+    "syntax/slice": [
+      4,
+      8
+    ],
+    "syntax/transpose operator": [
+      [
+        1.0,
+        3.0
+      ],
+      [
+        2.0,
+        4.0
+      ]
+    ],
+    "tan": 0.4227932187381618,
+    "tanh_act": 0.0,
+    "to_matrix": [
+      [
+        1.0,
+        3.0
+      ],
+      [
+        2.0,
+        4.0
+      ]
+    ],
+    "tr": 13.0,
+    "trace": 13.0,
+    "transpose": [
+      [
+        4.0,
+        0.0
+      ],
+      [
+        0.0,
+        9.0
+      ]
+    ],
+    "unique": [
+      1.0,
+      2.0
+    ],
+    "var": 1.0,
+    "variance": 1.0,
+    "zeros": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "retained": {
+    "Julia": {
+      "version": "1.11.9",
+      "source": "998244edd52d03f89e6ada6c709db637f31fd39f0789f35e5c4519be25574b11",
+      "results": {
+        "abs": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "accuracy": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "acos": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "asin": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "atan2": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "blackman": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ceil": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "chol": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cholesky": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "clamp": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cond": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "convolve": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "copy": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "corr": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "correlation": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cos": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cov": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "covariance": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cross": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cumsum": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "det": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "diff": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "dot": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "erf": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "erfc": {
+          "error": 1.734723475976807e-18,
+          "atol": 1e-12
+        },
+        "exp": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "eye": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "factorial": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "fft": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "fir_filter": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "flatten": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "floor": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "gamma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "gelu": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "hamming": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "hann": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "identity": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "imag": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "inv": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "inverse": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_after": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_before": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_curve": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_open": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_quantile": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_rmst": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_stderr": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_survival": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_zero": {
+          "error": 5.551115123125783e-17,
+          "atol": 1e-12
+        },
+        "len": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "lgamma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "linspace": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ln": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ln_gamma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "log": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "log10": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "log2": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "mask": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "matmul": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "max": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "max_drawdown": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "mean": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "median": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "min": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "mse_loss": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ndims": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "norm": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "normal_cdf": {
+          "error": 0.0,
+          "atol": 1e-09
+        },
+        "normal_pdf": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "npv": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ones": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "pearson": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "percentile": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "phase": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "pinv": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "polyval": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "pow": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "prod": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "rank": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "real": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "relu": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "round": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "shape": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sigmoid": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sin": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "size": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "smith_gamma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "smith_sphere": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "softmax": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "solve": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sort": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "spmv": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "spsolve": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sqrt": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "std": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sum": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "svd": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "swish": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/assert": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/compound": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/comprehension": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/conditional": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/fn": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/for": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/index": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/let": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/matrix multiply": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/plot value": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/power": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/power alias": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/reduction": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/slice": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/transpose operator": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "tan": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "tanh_act": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "to_matrix": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "tr": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "trace": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "transpose": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "unique": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "var": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "variance": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "zeros": {
+          "error": 0.0,
+          "atol": 1e-12
+        }
+      }
+    },
+    "R": {
+      "version": "R version 4.5.2 (2025-10-31)",
+      "source": "3fba377e14b5fc648dde758d22a480a48dc755751451035adde7a9d7c151bd99",
+      "results": {
+        "abs": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "accuracy": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "acos": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "asin": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "atan2": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "blackman": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ceil": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "chol": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cholesky": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "clamp": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cond": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "convolve": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "copy": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "corr": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "correlation": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cos": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cov": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "covariance": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cross": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cumsum": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "det": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "diff": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "dot": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "erf": {
+          "error": 1.1102230246251565e-16,
+          "atol": 1e-12
+        },
+        "erfc": {
+          "error": 8.673617379884035e-19,
+          "atol": 1e-12
+        },
+        "exp": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "eye": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "factorial": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "fft": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "fir_filter": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "flatten": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "floor": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "gamma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "gelu": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "hamming": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "hann": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "identity": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "imag": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "inv": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "inverse": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_after": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_before": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_curve": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_open": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_quantile": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_rmst": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_stderr": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_survival": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_zero": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "len": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "lgamma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "linspace": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ln": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ln_gamma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "log": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "log10": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "log2": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "mask": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "matmul": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "max": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "max_drawdown": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "mean": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "median": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "min": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "mse_loss": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ndims": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "norm": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "normal_cdf": {
+          "error": 0.0,
+          "atol": 1e-09
+        },
+        "normal_pdf": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "npv": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ones": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "pearson": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "percentile": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "phase": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "pinv": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "polyval": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "pow": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "prod": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "rank": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "real": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "relu": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "round": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "shape": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sigmoid": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sin": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "size": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "smith_gamma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "smith_sphere": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "softmax": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "solve": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sort": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "spmv": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "spsolve": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sqrt": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "std": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sum": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "svd": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "swish": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/assert": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/compound": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/comprehension": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/conditional": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/fn": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/for": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/index": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/let": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/matrix multiply": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/plot value": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/power": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/power alias": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/reduction": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/slice": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/transpose operator": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "tan": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "tanh_act": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "to_matrix": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "tr": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "trace": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "transpose": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "unique": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "var": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "variance": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "zeros": {
+          "error": 0.0,
+          "atol": 1e-12
+        }
+      }
+    },
+    "Octave": {
+      "version": "11.1.0",
+      "source": "3051b853803979afdc8302097b3430816646040ce66bcadc2953d2ea08987d69",
+      "results": {
+        "abs": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "accuracy": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "acos": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "asin": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "atan2": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "blackman": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ceil": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "chol": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cholesky": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "clamp": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cond": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "convolve": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "copy": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "corr": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "correlation": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cos": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cov": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "covariance": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cross": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cumsum": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "det": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "diff": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "dot": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "erf": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "erfc": {
+          "error": 1.734723475976807e-18,
+          "atol": 1e-12
+        },
+        "exp": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "eye": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "factorial": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "fft": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "fir_filter": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "flatten": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "floor": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "gamma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "gelu": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "hamming": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "hann": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "identity": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "imag": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "inv": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "inverse": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_after": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_before": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_curve": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_open": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_quantile": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_rmst": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_stderr": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_survival": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_zero": {
+          "error": 5.551115123125783e-17,
+          "atol": 1e-12
+        },
+        "len": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "lgamma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "linspace": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ln": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ln_gamma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "log": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "log10": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "log2": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "mask": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "matmul": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "max": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "max_drawdown": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "mean": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "median": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "min": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "mse_loss": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ndims": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "norm": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "normal_cdf": {
+          "error": 0.0,
+          "atol": 1e-09
+        },
+        "normal_pdf": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "npv": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ones": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "pearson": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "percentile": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "phase": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "pinv": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "polyval": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "pow": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "prod": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "rank": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "real": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "relu": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "round": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "shape": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sigmoid": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sin": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "size": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "smith_gamma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "smith_sphere": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "softmax": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "solve": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sort": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "spmv": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "spsolve": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sqrt": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "std": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sum": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "svd": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "swish": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/assert": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/compound": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/comprehension": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/conditional": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/fn": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/for": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/index": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/let": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/matrix multiply": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/plot value": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/power": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/power alias": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/reduction": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/slice": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/transpose operator": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "tan": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "tanh_act": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "to_matrix": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "tr": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "trace": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "transpose": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "unique": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "var": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "variance": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "zeros": {
+          "error": 0.0,
+          "atol": 1e-12
+        }
+      }
+    },
+    "MATLAB": {
+      "version": "26.2.0.3491903 (R2026b) Update 4",
+      "source": "d1ee4dd6bda673680a08d1f030324c0981107edda65e36b62191f2d031b2c763",
+      "results": {
+        "abs": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "accuracy": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "acos": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "asin": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "atan2": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "blackman": {
+          "error": 1.3877787807814457e-17,
+          "atol": 1e-12
+        },
+        "ceil": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "chol": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cholesky": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "clamp": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cond": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "convolve": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "copy": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "corr": {
+          "error": 1.1102230246251565e-16,
+          "atol": 1e-12
+        },
+        "correlation": {
+          "error": 1.1102230246251565e-16,
+          "atol": 1e-12
+        },
+        "cos": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cov": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "covariance": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cross": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "cumsum": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "det": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "diff": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "dot": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "erf": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "erfc": {
+          "error": 1.734723475976807e-18,
+          "atol": 1e-12
+        },
+        "exp": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "eye": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "factorial": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "fft": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "fir_filter": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "flatten": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "floor": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "gamma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "gelu": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "hamming": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "hann": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "identity": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "imag": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "inv": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "inverse": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_after": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_before": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_curve": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_open": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_quantile": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_rmst": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_stderr": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_survival": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "km_zero": {
+          "error": 5.551115123125783e-17,
+          "atol": 1e-12
+        },
+        "len": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "lgamma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "linspace": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ln": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ln_gamma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "log": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "log10": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "log2": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "mask": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "matmul": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "max": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "max_drawdown": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "mean": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "median": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "min": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "mse_loss": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ndims": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "norm": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "normal_cdf": {
+          "error": 0.0,
+          "atol": 1e-09
+        },
+        "normal_pdf": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "npv": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "ones": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "pearson": {
+          "error": 1.1102230246251565e-16,
+          "atol": 1e-12
+        },
+        "percentile": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "phase": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "pinv": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "polyval": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "pow": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "prod": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "rank": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "real": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "relu": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "round": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "shape": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sigmoid": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sin": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "size": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "smith_gamma": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "smith_sphere": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "softmax": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "solve": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sort": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "spmv": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "spsolve": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sqrt": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "std": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "sum": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "svd": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "swish": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/assert": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/compound": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/comprehension": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/conditional": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/fn": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/for": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/index": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/let": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/matrix multiply": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/plot value": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/power": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/power alias": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/reduction": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/slice": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "syntax/transpose operator": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "tan": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "tanh_act": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "to_matrix": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "tr": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "trace": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "transpose": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "unique": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "var": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "variance": {
+          "error": 0.0,
+          "atol": 1e-12
+        },
+        "zeros": {
+          "error": 0.0,
+          "atol": 1e-12
+        }
+      }
+    }
+  }
+}

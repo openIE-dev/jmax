@@ -13,3 +13,7 @@ The [124 JSON cases](json-limits.json) combine five budgets in batch and streami
 ## Scope
 
 These are CLI admission costs. They do not establish deterministic limits for all implicit work, all external memory, browser evaluation or every embedding. The [symbolic](pulse58.json) and [RF](rf58.json) controls use existing test inputs. They cannot replace a licensed system comparison or calibrated measurements. See [test output](controls.log). The preview leaves operating system scheduling at its default and makes no latency guarantee.
+
+## Literal cube regression
+
+The [rc.21 Linux preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.21) adds an ordered product for literal cubes in eligible floating-point sums. [110 range checks](cubes.json) passed, with four rounded differences within tolerance. Both machines reproduced the binary. The initial workspace test still expected a literal three to call generic power. The dedicated cube test now checks three and the generic control checks four. Only the test fixture changed in the rerun. The executable hash stayed identical. The [workspace rerun](workspace21.log) passed 3,163 tests, with two ignored. The [rollback](installer21.log) and [budget controls](boundaries21.log) passed.
