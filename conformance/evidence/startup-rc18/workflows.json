@@ -1,0 +1,38 @@
+{
+  "windows": {
+    "document": "docs/src/install.md",
+    "archived": 11,
+    "sha256": "5bd40272ae93d55eb6e865464a01e394173d0046cd34b31ae7de8c320cdfd979",
+    "lines": [
+      258
+    ],
+    "status": "pending"
+  },
+  "cuda": {
+    "document": "examples/conformance/development/accelerators/README.md",
+    "archived": 3,
+    "sha256": "927a7854ee73c4199fff1c7e7b5af19017a49349cc2be2e320e0d31a994a58a9",
+    "lines": [
+      31
+    ],
+    "status": "pending"
+  },
+  "wolfram": {
+    "document": "examples/conformance/development/conditional/README.md",
+    "archived": 2,
+    "sha256": "1546a8d070b58339460defe49295fde93a3b7541c5fd435bbcfe720cf9fd2641",
+    "lines": [
+      37
+    ],
+    "status": "pending"
+  },
+  "rf": {
+    "document": "examples/conformance/rf-window-v1/README.md",
+    "archived": 2,
+    "sha256": "6f4485ac503672257e9d8c81bc9e81ab3749a37a3552c77a52596bfbf94ec021",
+    "lines": [
+      16
+    ],
+    "status": "pending"
+  }
+}

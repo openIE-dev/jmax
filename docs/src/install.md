@@ -21,7 +21,9 @@ Start with [ready18.py](./downloads/ready18.py) and [its signature](./downloads/
 
 Enter `{"op":"replace","source":"sum((k*1.25-640.625)^2 for k in 1..=1024)"}` and press Enter. Expect 139810000. Press Ctrl+D on an empty line to exit.
 
-For startup CPU selection, substitute [placed18.py](./downloads/placed18.py) and [its signature](./downloads/placed18.py.sig) in both commands. [Compare both policies under load](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/square-rc18). Use trusted projects while broader isolation testing continues.
+For optional CPU selection during verification, substitute [start18.py](./downloads/start18.py) and [its signature](./downloads/start18.py.sig) in both commands. It samples CPU use, checks the executable on a less busy core when possible and restores your original CPU set before the session starts. [Review the results under contention](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/startup-rc18). No launcher guarantees latency on an overloaded machine.
+
+To reproduce the earlier fixed CPU study, use [placed18.py](./downloads/placed18.py) and [its signature](./downloads/placed18.py.sig). [Compare the earlier runs](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/square-rc18). Use trusted projects while broader isolation testing continues.
 
 For the full scientific examples through MCP, select the notebook tool. Grant only the individual notebook for this run. The calculator tool handles a smaller set of expressions.
 

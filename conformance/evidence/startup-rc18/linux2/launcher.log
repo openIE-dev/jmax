@@ -1,0 +1,9 @@
+JMax 0.1.34-rc.18 active at TEMP/.local/share/jmax-square-lab/jmax
+.......Selected for verification 2 of 12, restored 12 of 12
+.
+----------------------------------------------------------------------
+Ran 8 tests in 2.215s
+
+OK
+PASS ready {"entries": 100, "refused": 200, "recovery": 42, "protocols": 4, "changed": true, "address_cases": 10}
+{"figures":[],"nodes":16,"ok":true,"result":{"numeric":139810000.0,"truncated":false,"type":"f64","value":"139810000.0"},"session":{"bindings":[],"bytes":0,"reused":0},"variables":[]}

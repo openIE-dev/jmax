@@ -14,11 +14,23 @@ class Coverage(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name)/'conformance'
         shutil.copytree(BASE, self.base)
-        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5", "release-rc6", "release-rc7", "release-rc8", "release-rc9", "release-rc10", "release-rc11", "release-rc12", "release-rc13", "browser-rc13", "release-rc14", "release-rc15", "replay-rc15", "session-rc15", "latency-rc16", "pressure-rc16", "session-rc17", "square-rc18"):
+        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5", "release-rc6", "release-rc7", "release-rc8", "release-rc9", "release-rc10", "release-rc11", "release-rc12", "release-rc13", "browser-rc13", "release-rc14", "release-rc15", "replay-rc15", "session-rc15", "latency-rc16", "pressure-rc16", "session-rc17", "square-rc18", "startup-rc18"):
             study = Path("examples/conformance") / name
             shutil.copytree(BASE.parent/study, self.base.parent/study)
         self.results = self.base/'results.json'
         self.version = json.loads((self.base/'baseline.json').read_text())["version"]
+
+    def test_reject_changed_startup_packets(self):
+        import startup_replay
+        from track import digest, load
+        startup_replay.check(self.base,load,digest)
+        for item in ("linux/fresh2.json.gz","linux2/assistant-budgets.json","worker-results.json"):
+            p=self.base/"evidence/startup-rc18"/item
+            old=p.read_bytes()
+            p.write_bytes(old+b"x")
+            with self.assertRaisesRegex(ValueError,"Startup session"):
+                startup_replay.check(self.base,load,digest)
+            p.write_bytes(old)
 
     def test_reject_changed_square_packets(self):
         import square_replay

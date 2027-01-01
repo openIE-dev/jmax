@@ -1747,6 +1747,19 @@ def render(base=BASE):
             if row["id"] in changes:
                 row["evidence"] += f" {REPO}/blob/main/conformance/evidence/square-rc18/README.md"
                 row["note"] += " " + changes[row["id"]]
+        import startup_replay
+        date = max(date,startup_replay.check(base,load,digest))
+        changes = {
+            "X03": "Startup-only placement passed the three previously missed windows. The full studies scored 209/216 original, 211/216 alternate and 196/216 all-new. Other misses remain under heavy load.",
+            "U02": "Both Linux hosts matched the assistant notebook limits on 124 projects. Batch and streaming checks on one host covered 1,240 one-unit deficits with recovery. Browser workers passed exact input boundaries.",
+            "U03": "Offline Studio and Notebook workers refused sensitive input, recovered and cleared project bindings at two viewport widths.",
+            "X02": "The two public browser workers matched 124 native cases each at 390 and 1280 pixels. These are cross-path checks within JMax.",
+            "W05": "The rc.18 replay passed 141 commands in fresh directories with Lean 4.36.0. The four external workflows still require new observations.",
+        }
+        for row in rows:
+            if row["id"] in changes:
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/startup-rc18/README.md"
+                row["note"] += " " + changes[row["id"]]
         partial.append((session_replay.ID,[r.copy() for r in rows],2))
         for row in rows:
             if row["credit"]:
@@ -1788,6 +1801,7 @@ def render(base=BASE):
         "[Linux square preview](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.18) · "
         "[Linux and assistant evidence](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/square-rc18). "
         "With Linux scheduling, rc.18 passed 216/216 original, 216/216 alternate and 216/216 all-new latency comparisons. The assistant notebook tool matched 124 responses on each host.", "",
+        "[Startup and browser measurements](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/startup-rc18) · Startup-only placement passed the three previously missed windows. The full studies scored 209/216 original, 211/216 alternate and 196/216 all-new. Other misses remain under heavy load.", "",
         *remaining_work(rows),
         *history(base, (meta["version"], baseline), partial), "",
         "[Run the radio study](https://charlot-lang.dev/notebook/?example=window) · "
@@ -1827,6 +1841,7 @@ def render(base=BASE):
                        f"site-{build}.log": "Deployed files"})
 
     labels.update(study_labels)
+    labels[f"{REPO}/blob/main/conformance/evidence/startup-rc18/README.md"] = "Startup, browser and assistant checks"
     labels[f"{REPO}/blob/main/conformance/evidence/square-rc18/README.md"] = "Linux latency and assistant notebook grants"
     labels[f"{REPO}/blob/main/conformance/evidence/session-rc17/README.md"] = "Session latency and combined limits"
     labels[f"{REPO}/blob/main/conformance/evidence/pressure-rc16/README.md"] = "Sustained latency and notebook limits"
