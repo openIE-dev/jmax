@@ -1,0 +1,90 @@
+{
+  "arm64/native-report.json": {
+    "Julia": {
+      "passed": 124,
+      "failures": {},
+      "reference": "998244edd52d03f89e6ada6c709db637f31fd39f0789f35e5c4519be25574b11"
+    },
+    "R": {
+      "passed": 124,
+      "failures": {},
+      "reference": "3fba377e14b5fc648dde758d22a480a48dc755751451035adde7a9d7c151bd99"
+    },
+    "Octave": {
+      "passed": 124,
+      "failures": {},
+      "reference": "3051b853803979afdc8302097b3430816646040ce66bcadc2953d2ea08987d69"
+    },
+    "MATLAB": {
+      "passed": 124,
+      "failures": {},
+      "reference": "d1ee4dd6bda673680a08d1f030324c0981107edda65e36b62191f2d031b2c763"
+    }
+  },
+  "linux/native-report.json": {
+    "Julia": {
+      "passed": 124,
+      "failures": {},
+      "reference": "998244edd52d03f89e6ada6c709db637f31fd39f0789f35e5c4519be25574b11"
+    },
+    "R": {
+      "passed": 124,
+      "failures": {},
+      "reference": "3fba377e14b5fc648dde758d22a480a48dc755751451035adde7a9d7c151bd99"
+    },
+    "Octave": {
+      "passed": 124,
+      "failures": {},
+      "reference": "3051b853803979afdc8302097b3430816646040ce66bcadc2953d2ea08987d69"
+    },
+    "MATLAB": {
+      "passed": 124,
+      "failures": {},
+      "reference": "d1ee4dd6bda673680a08d1f030324c0981107edda65e36b62191f2d031b2c763"
+    }
+  },
+  "linux2/native-report.json": {
+    "Julia": {
+      "passed": 124,
+      "failures": {},
+      "reference": "998244edd52d03f89e6ada6c709db637f31fd39f0789f35e5c4519be25574b11"
+    },
+    "R": {
+      "passed": 124,
+      "failures": {},
+      "reference": "3fba377e14b5fc648dde758d22a480a48dc755751451035adde7a9d7c151bd99"
+    },
+    "Octave": {
+      "passed": 124,
+      "failures": {},
+      "reference": "3051b853803979afdc8302097b3430816646040ce66bcadc2953d2ea08987d69"
+    },
+    "MATLAB": {
+      "passed": 124,
+      "failures": {},
+      "reference": "d1ee4dd6bda673680a08d1f030324c0981107edda65e36b62191f2d031b2c763"
+    }
+  },
+  "status24/native-report.json": {
+    "Julia": {
+      "passed": 124,
+      "failures": {},
+      "reference": "998244edd52d03f89e6ada6c709db637f31fd39f0789f35e5c4519be25574b11"
+    },
+    "R": {
+      "passed": 124,
+      "failures": {},
+      "reference": "3fba377e14b5fc648dde758d22a480a48dc755751451035adde7a9d7c151bd99"
+    },
+    "Octave": {
+      "passed": 124,
+      "failures": {},
+      "reference": "3051b853803979afdc8302097b3430816646040ce66bcadc2953d2ea08987d69"
+    },
+    "MATLAB": {
+      "passed": 124,
+      "failures": {},
+      "reference": "d1ee4dd6bda673680a08d1f030324c0981107edda65e36b62191f2d031b2c763"
+    }
+  }
+}

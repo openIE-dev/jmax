@@ -1,0 +1,34 @@
+[
+  {
+    "archive": "618658d76823c9e48810fb9c635b7e4bfd6f522d926a2d7d1ca12af99404cea1",
+    "binary": "9aaf70b4a7ef9a20b3c27e9b4802834089293e273521f9992e26dc41dea0c85c",
+    "components": 425,
+    "inventory": "8804b5b6c5f7546777ceddebad8bc8547fadafa88d86593eb5f444734ba20416",
+    "format": "aarch64-apple-darwin",
+    "verified": "project signature and archive only"
+  },
+  {
+    "archive": "f35b6d3a9f6f7c9f6db0d77fd5f2a1b07c46c1058233c7c55820e057e0865283",
+    "binary": "442be820bd77426b377ef5f1517e7315fe0cfc0148316c611669c2a5dfcaf67b",
+    "components": 425,
+    "inventory": "cbf5c942f1495796498d9b53ce4c2c979059aecf4cd7cf6f45a6d6b74f87c8b3",
+    "format": "x86_64-pc-windows-msvc",
+    "verified": "project signature and archive only"
+  },
+  {
+    "archive": "6c84cd52c803f1b0dd866c827b7c98d438d57e515f5860adb03b8ef98432b22d",
+    "binary": "1cf3b9bedf5dc80d83857a050609bf6d4283eb18fe0b71298928672e607ef318",
+    "components": 425,
+    "inventory": "e00d88551b959caed64b881b2e2e2e5242ea380a16a99d1581f2b6f367998521",
+    "format": "x86_64-unknown-linux-gnu",
+    "verified": "project signature and archive only"
+  },
+  {
+    "archive": "9b03f2b93b80ee9ae1df9fdbf365f83651dcb40a578179a4842ed25f572bc3b3",
+    "binary": "b619d411b2e327363b935af25c8e1bb3feb81766519d52f3b5e7d9bf0a0aba17",
+    "components": 425,
+    "inventory": "b5387ad393aabc912939fb822277f1f5531f01cbee34479769a3f6bb9ab781d3",
+    "format": "x86_64-unknown-linux-gnu",
+    "verified": "project signature and archive only"
+  }
+]

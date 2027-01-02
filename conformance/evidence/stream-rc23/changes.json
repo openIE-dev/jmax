@@ -1,0 +1,1128 @@
+{
+  "summary": {
+    "tier0": {
+      "passed": 633,
+      "cleared": 15,
+      "repeated": 3,
+      "new": 12,
+      "tasks": {
+        "harvest": {
+          "passed": 157,
+          "worst": 12.534559829517871,
+          "median_before": 0.6692337342065102,
+          "median_after": 0.5716489249111909,
+          "engine_cpu_ratio": 0.7714648473622634
+        },
+        "projection": {
+          "passed": 154,
+          "worst": 2.7162697608841855,
+          "median_before": 0.3492123301848601,
+          "median_after": 0.2665820390371715,
+          "engine_cpu_ratio": 0.7520411612502582
+        },
+        "delivery": {
+          "passed": 160,
+          "worst": 2.748923665203229,
+          "median_before": 0.22924097303070182,
+          "median_after": 0.17017035740657388,
+          "engine_cpu_ratio": 0.7731338889026703
+        },
+        "variance": {
+          "passed": 162,
+          "worst": 1.1348812370009667,
+          "median_before": 0.13907933134803102,
+          "median_after": 0.1002911443776748,
+          "engine_cpu_ratio": 0.7926031125386714
+        }
+      }
+    },
+    "tier2": {
+      "passed": 646,
+      "cleared": 10,
+      "repeated": 0,
+      "new": 2,
+      "tasks": {
+        "harvest": {
+          "passed": 160,
+          "worst": 2.7425109692859992,
+          "median_before": 0.5698894464239967,
+          "median_after": 0.2482118745327277,
+          "engine_cpu_ratio": 0.8094421462667285
+        },
+        "projection": {
+          "passed": 162,
+          "worst": 1.027464247247445,
+          "median_before": 0.18014818688825282,
+          "median_after": 0.13933216569108167,
+          "engine_cpu_ratio": 0.901441912727345
+        },
+        "delivery": {
+          "passed": 162,
+          "worst": 0.6653090334058909,
+          "median_before": 0.12141863718155592,
+          "median_after": 0.10283239169435457,
+          "engine_cpu_ratio": 0.9033498991614876
+        },
+        "variance": {
+          "passed": 162,
+          "worst": 0.8835703091320153,
+          "median_before": 0.09578277106106789,
+          "median_after": 0.07651757746679136,
+          "engine_cpu_ratio": 0.9477781609073
+        }
+      }
+    }
+  },
+  "changes": [
+    {
+      "location": [
+        "tier0",
+        "confirm",
+        "linux",
+        2,
+        "harvest",
+        3
+      ],
+      "state": "cleared",
+      "before": 2.4255608588174935,
+      "after": 0.5181161343148925,
+      "worker_ns": {
+        "tail": 68339,
+        "cpu": 1046302,
+        "queue": 2021159,
+        "client": 352523
+      },
+      "control_ns": {
+        "tail": 121219,
+        "cpu": 2284785,
+        "queue": 1659371,
+        "client": 568305
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "confirm",
+        "linux",
+        2,
+        "projection",
+        1
+      ],
+      "state": "cleared",
+      "before": 7.055297186932849,
+      "after": 0.8478986990496415,
+      "worker_ns": {
+        "tail": 1210816,
+        "cpu": 4420513,
+        "queue": 7651512,
+        "client": 1923880
+      },
+      "control_ns": {
+        "tail": 1990378,
+        "cpu": 5717271,
+        "queue": 20634797,
+        "client": 14606906
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "confirm",
+        "linux2",
+        2,
+        "projection",
+        1
+      ],
+      "state": "new",
+      "before": 0.8231529184012009,
+      "after": 2.7162697608841855,
+      "worker_ns": {
+        "tail": 1080149,
+        "cpu": 4760420,
+        "queue": 7307960,
+        "client": 1701977
+      },
+      "control_ns": {
+        "tail": 352867,
+        "cpu": 5725846,
+        "queue": 4706833,
+        "client": 1143124
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux",
+        1,
+        "delivery",
+        7
+      ],
+      "state": "cleared",
+      "before": 2.095652377338088,
+      "after": 0.44102361443590893,
+      "worker_ns": {
+        "tail": 167215,
+        "cpu": 2992376,
+        "queue": 1501866,
+        "client": 555829
+      },
+      "control_ns": {
+        "tail": 426425,
+        "cpu": 7111349,
+        "queue": 7660447,
+        "client": 1869313
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux",
+        1,
+        "harvest",
+        4
+      ],
+      "state": "cleared",
+      "before": 3.4950679954499924,
+      "after": 0.779544898458527,
+      "worker_ns": {
+        "tail": 92525,
+        "cpu": 1650208,
+        "queue": 2331829,
+        "client": 1056836
+      },
+      "control_ns": {
+        "tail": 124094,
+        "cpu": 2235623,
+        "queue": 1520045,
+        "client": 626481
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux",
+        1,
+        "projection",
+        7
+      ],
+      "state": "new",
+      "before": 0.5299716652635088,
+      "after": 1.5676488013297434,
+      "worker_ns": {
+        "tail": 734096,
+        "cpu": 4306210,
+        "queue": 5021516,
+        "client": 1308357
+      },
+      "control_ns": {
+        "tail": 301529,
+        "cpu": 5535689,
+        "queue": 5531011,
+        "client": 1747251
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux",
+        1,
+        "projection",
+        9
+      ],
+      "state": "new",
+      "before": 0.795581879302065,
+      "after": 2.6178199383111216,
+      "worker_ns": {
+        "tail": 988947,
+        "cpu": 4331548,
+        "queue": 6601414,
+        "client": 2361859
+      },
+      "control_ns": {
+        "tail": 333990,
+        "cpu": 5607687,
+        "queue": 6047509,
+        "client": 1490080
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux",
+        2,
+        "harvest",
+        1
+      ],
+      "state": "new",
+      "before": 1.0001612681200558,
+      "after": 12.534559829517871,
+      "worker_ns": {
+        "tail": 1990889,
+        "cpu": 1766587,
+        "queue": 19624501,
+        "client": 2087147
+      },
+      "control_ns": {
+        "tail": 158609,
+        "cpu": 2337313,
+        "queue": 3085316,
+        "client": 519535
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux",
+        2,
+        "harvest",
+        6
+      ],
+      "state": "new",
+      "before": 0.9352431162066884,
+      "after": 6.50628643972932,
+      "worker_ns": {
+        "tail": 1983695,
+        "cpu": 1721784,
+        "queue": 18727056,
+        "client": 1364928
+      },
+      "control_ns": {
+        "tail": 140645,
+        "cpu": 2280058,
+        "queue": 2396271,
+        "client": 720507
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux",
+        2,
+        "harvest",
+        8
+      ],
+      "state": "new",
+      "before": 0.8793719258418464,
+      "after": 3.099387160909355,
+      "worker_ns": {
+        "tail": 724819,
+        "cpu": 1680780,
+        "queue": 5683727,
+        "client": 1475985
+      },
+      "control_ns": {
+        "tail": 217059,
+        "cpu": 2278473,
+        "queue": 4772877,
+        "client": 700309
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux",
+        2,
+        "projection",
+        1
+      ],
+      "state": "cleared",
+      "before": 2.0035418118571866,
+      "after": 1.0294951535052947,
+      "worker_ns": {
+        "tail": 1989878,
+        "cpu": 4421414,
+        "queue": 18945906,
+        "client": 2386003
+      },
+      "control_ns": {
+        "tail": 1991650,
+        "cpu": 5815272,
+        "queue": 7735003,
+        "client": 754924
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux",
+        2,
+        "projection",
+        4
+      ],
+      "state": "cleared",
+      "before": 2.4696136295919358,
+      "after": 0.7380052300457108,
+      "worker_ns": {
+        "tail": 230805,
+        "cpu": 4327482,
+        "queue": 1948792,
+        "client": 743491
+      },
+      "control_ns": {
+        "tail": 306919,
+        "cpu": 5620339,
+        "queue": 5558804,
+        "client": 1672230
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux",
+        2,
+        "projection",
+        7
+      ],
+      "state": "cleared",
+      "before": 4.371061986109027,
+      "after": 0.6103881427609968,
+      "worker_ns": {
+        "tail": 1127409,
+        "cpu": 4339807,
+        "queue": 6788541,
+        "client": 1770480
+      },
+      "control_ns": {
+        "tail": 1991020,
+        "cpu": 5733280,
+        "queue": 19596121,
+        "client": 1800110
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux",
+        3,
+        "delivery",
+        4
+      ],
+      "state": "repeated",
+      "before": 2.002440390522765,
+      "after": 2.748923665203229,
+      "worker_ns": {
+        "tail": 1984827,
+        "cpu": 3140558,
+        "queue": 19023952,
+        "client": 1837666
+      },
+      "control_ns": {
+        "tail": 423660,
+        "cpu": 7216955,
+        "queue": 7332373,
+        "client": 1417384
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux",
+        3,
+        "delivery",
+        6
+      ],
+      "state": "new",
+      "before": 0.47148442279244107,
+      "after": 1.4122879573209999,
+      "worker_ns": {
+        "tail": 894859,
+        "cpu": 3034386,
+        "queue": 5148293,
+        "client": 919671
+      },
+      "control_ns": {
+        "tail": 387322,
+        "cpu": 7117560,
+        "queue": 5458561,
+        "client": 2163165
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux",
+        3,
+        "harvest",
+        1
+      ],
+      "state": "cleared",
+      "before": 2.0025855236790373,
+      "after": 0.9984307758746228,
+      "worker_ns": {
+        "tail": 128693,
+        "cpu": 1711323,
+        "queue": 2970177,
+        "client": 1350955
+      },
+      "control_ns": {
+        "tail": 164470,
+        "cpu": 2316990,
+        "queue": 3336043,
+        "client": 963594
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux",
+        3,
+        "harvest",
+        7
+      ],
+      "state": "cleared",
+      "before": 2.0018524248281184,
+      "after": 0.7902869571081738,
+      "worker_ns": {
+        "tail": 105660,
+        "cpu": 1676852,
+        "queue": 2502166,
+        "client": 557676
+      },
+      "control_ns": {
+        "tail": 123573,
+        "cpu": 2270204,
+        "queue": 1480383,
+        "client": 911485
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux",
+        3,
+        "harvest",
+        8
+      ],
+      "state": "cleared",
+      "before": 2.1214696246223506,
+      "after": 0.6916383284510449,
+      "worker_ns": {
+        "tail": 92955,
+        "cpu": 1656042,
+        "queue": 1170160,
+        "client": 493098
+      },
+      "control_ns": {
+        "tail": 147579,
+        "cpu": 2289669,
+        "queue": 2325142,
+        "client": 622857
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux",
+        3,
+        "projection",
+        5
+      ],
+      "state": "new",
+      "before": 0.49940683137550884,
+      "after": 2.005707018825081,
+      "worker_ns": {
+        "tail": 1961433,
+        "cpu": 4331883,
+        "queue": 16458949,
+        "client": 4125662
+      },
+      "control_ns": {
+        "tail": 299655,
+        "cpu": 5621501,
+        "queue": 5762999,
+        "client": 733843
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux2",
+        1,
+        "projection",
+        2
+      ],
+      "state": "new",
+      "before": 0.787927626577467,
+      "after": 1.4421623249389046,
+      "worker_ns": {
+        "tail": 998857,
+        "cpu": 4806315,
+        "queue": 8890485,
+        "client": 2550900
+      },
+      "control_ns": {
+        "tail": 839255,
+        "cpu": 5967972,
+        "queue": 3552074,
+        "client": 2169228
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux2",
+        2,
+        "harvest",
+        1
+      ],
+      "state": "cleared",
+      "before": 1.5614683892864576,
+      "after": 1.00331998102868,
+      "worker_ns": {
+        "tail": 432326,
+        "cpu": 2034285,
+        "queue": 2942692,
+        "client": 1453155
+      },
+      "control_ns": {
+        "tail": 287332,
+        "cpu": 3036732,
+        "queue": 3885999,
+        "client": 2367210
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux2",
+        2,
+        "harvest",
+        6
+      ],
+      "state": "new",
+      "before": 0.1531347024372778,
+      "after": 2.7889810717112375,
+      "worker_ns": {
+        "tail": 756057,
+        "cpu": 2174985,
+        "queue": 3564363,
+        "client": 1097517
+      },
+      "control_ns": {
+        "tail": 153751,
+        "cpu": 2560120,
+        "queue": 2593347,
+        "client": 997845
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux2",
+        2,
+        "projection",
+        1
+      ],
+      "state": "repeated",
+      "before": 3.93073374863284,
+      "after": 1.5598561744024593,
+      "worker_ns": {
+        "tail": 1261592,
+        "cpu": 5322771,
+        "queue": 3991932,
+        "client": 1622284
+      },
+      "control_ns": {
+        "tail": 318892,
+        "cpu": 5795950,
+        "queue": 2781082,
+        "client": 2390451
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "fresh",
+        "linux2",
+        3,
+        "projection",
+        4
+      ],
+      "state": "new",
+      "before": 0.32660096333262173,
+      "after": 1.667648751846088,
+      "worker_ns": {
+        "tail": 1000199,
+        "cpu": 4555284,
+        "queue": 7437016,
+        "client": 2813957
+      },
+      "control_ns": {
+        "tail": 998546,
+        "cpu": 5738139,
+        "queue": 7107297,
+        "client": 1259721
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "original",
+        "linux",
+        1,
+        "harvest",
+        3
+      ],
+      "state": "new",
+      "before": 0.6395649922320041,
+      "after": 1.4981027826356785,
+      "worker_ns": {
+        "tail": 474766,
+        "cpu": 1077027,
+        "queue": 3422638,
+        "client": 765693
+      },
+      "control_ns": {
+        "tail": 146547,
+        "cpu": 2286461,
+        "queue": 1939068,
+        "client": 1478768
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "original",
+        "linux",
+        1,
+        "harvest",
+        4
+      ],
+      "state": "cleared",
+      "before": 8.92982973205113,
+      "after": 0.4868714233044259,
+      "worker_ns": {
+        "tail": 66095,
+        "cpu": 1067144,
+        "queue": 1429034,
+        "client": 787484
+      },
+      "control_ns": {
+        "tail": 1130965,
+        "cpu": 2293228,
+        "queue": 8588159,
+        "client": 1128871
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "original",
+        "linux",
+        1,
+        "projection",
+        1
+      ],
+      "state": "repeated",
+      "before": 4.386508402428272,
+      "after": 1.397647340989435,
+      "worker_ns": {
+        "tail": 1989396,
+        "cpu": 4568681,
+        "queue": 10468234,
+        "client": 3139102
+      },
+      "control_ns": {
+        "tail": 672069,
+        "cpu": 5679911,
+        "queue": 7047651,
+        "client": 2992558
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "original",
+        "linux",
+        3,
+        "harvest",
+        4
+      ],
+      "state": "cleared",
+      "before": 1.3139867259769038,
+      "after": 0.5178156996587031,
+      "worker_ns": {
+        "tail": 481710,
+        "cpu": 1100966,
+        "queue": 2361831,
+        "client": 921123
+      },
+      "control_ns": {
+        "tail": 147979,
+        "cpu": 2351302,
+        "queue": 1857875,
+        "client": 1156995
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "original",
+        "linux2",
+        1,
+        "harvest",
+        1
+      ],
+      "state": "cleared",
+      "before": 2.7259093095581686,
+      "after": 0.8992708325363244,
+      "worker_ns": {
+        "tail": 143781,
+        "cpu": 1933307,
+        "queue": 2014397,
+        "client": 871202
+      },
+      "control_ns": {
+        "tail": 794089,
+        "cpu": 2634689,
+        "queue": 3723440,
+        "client": 1142504
+      }
+    },
+    {
+      "location": [
+        "tier0",
+        "original",
+        "linux2",
+        1,
+        "projection",
+        1
+      ],
+      "state": "cleared",
+      "before": 1.6040587516943865,
+      "after": 0.4108414042492623,
+      "worker_ns": {
+        "tail": 560699,
+        "cpu": 4456299,
+        "queue": 6381642,
+        "client": 3830182
+      },
+      "control_ns": {
+        "tail": 3940030,
+        "cpu": 10391710,
+        "queue": 9411337,
+        "client": 1682895
+      }
+    },
+    {
+      "location": [
+        "tier2",
+        "confirm",
+        "linux",
+        2,
+        "harvest",
+        2
+      ],
+      "state": "cleared",
+      "before": 1.973554722626081,
+      "after": 0.4381211554981471,
+      "worker_ns": {
+        "tail": 80462,
+        "cpu": 1018349,
+        "queue": 2018577,
+        "client": 1154510
+      },
+      "control_ns": {
+        "tail": 957097,
+        "cpu": 2339309,
+        "queue": 4255484,
+        "client": 2888838
+      }
+    },
+    {
+      "location": [
+        "tier2",
+        "confirm",
+        "linux",
+        2,
+        "harvest",
+        5
+      ],
+      "state": "cleared",
+      "before": 3.9349015586258242,
+      "after": 0.17444132570268606,
+      "worker_ns": {
+        "tail": 83618,
+        "cpu": 1039386,
+        "queue": 1750117,
+        "client": 928429
+      },
+      "control_ns": {
+        "tail": 2764359,
+        "cpu": 2321775,
+        "queue": 6137956,
+        "client": 4873544
+      }
+    },
+    {
+      "location": [
+        "tier2",
+        "confirm",
+        "linux",
+        3,
+        "harvest",
+        1
+      ],
+      "state": "cleared",
+      "before": 2.258219815088353,
+      "after": 0.1301470236569636,
+      "worker_ns": {
+        "tail": 131358,
+        "cpu": 1730392,
+        "queue": 3265678,
+        "client": 1580077
+      },
+      "control_ns": {
+        "tail": 3103190,
+        "cpu": 2428255,
+        "queue": 6434911,
+        "client": 642382
+      }
+    },
+    {
+      "location": [
+        "tier2",
+        "confirm",
+        "linux2",
+        2,
+        "harvest",
+        6
+      ],
+      "state": "cleared",
+      "before": 2.2357270109974365,
+      "after": 0.17116954834206327,
+      "worker_ns": {
+        "tail": 241085,
+        "cpu": 1221832,
+        "queue": 2627558,
+        "client": 4922222
+      },
+      "control_ns": {
+        "tail": 3056582,
+        "cpu": 2824389,
+        "queue": 6245570,
+        "client": 4508665
+      }
+    },
+    {
+      "location": [
+        "tier2",
+        "fresh",
+        "linux",
+        3,
+        "harvest",
+        7
+      ],
+      "state": "cleared",
+      "before": 2.9230323945229877,
+      "after": 0.04015648173657223,
+      "worker_ns": {
+        "tail": 117021,
+        "cpu": 1701284,
+        "queue": 2901036,
+        "client": 4954242
+      },
+      "control_ns": {
+        "tail": 3120242,
+        "cpu": 2459817,
+        "queue": 7440400,
+        "client": 3446940
+      }
+    },
+    {
+      "location": [
+        "tier2",
+        "fresh",
+        "linux2",
+        1,
+        "harvest",
+        6
+      ],
+      "state": "cleared",
+      "before": 2.139225113122172,
+      "after": 0.196979950540923,
+      "worker_ns": {
+        "tail": 341555,
+        "cpu": 1904919,
+        "queue": 3522490,
+        "client": 3543999
+      },
+      "control_ns": {
+        "tail": 3112217,
+        "cpu": 2676297,
+        "queue": 6656320,
+        "client": 3853926
+      }
+    },
+    {
+      "location": [
+        "tier2",
+        "fresh",
+        "linux2",
+        2,
+        "harvest",
+        1
+      ],
+      "state": "cleared",
+      "before": 1.358482879987857,
+      "after": 0.3992367911711739,
+      "worker_ns": {
+        "tail": 2034452,
+        "cpu": 2548066,
+        "queue": 11406634,
+        "client": 9893862
+      },
+      "control_ns": {
+        "tail": 9949218,
+        "cpu": 5367907,
+        "queue": 30521438,
+        "client": 6554984
+      }
+    },
+    {
+      "location": [
+        "tier2",
+        "fresh",
+        "linux2",
+        3,
+        "harvest",
+        6
+      ],
+      "state": "new",
+      "before": 0.30465336491510153,
+      "after": 1.358299907949524,
+      "worker_ns": {
+        "tail": 958790,
+        "cpu": 2038742,
+        "queue": 6349007,
+        "client": 6120637
+      },
+      "control_ns": {
+        "tail": 2243887,
+        "cpu": 2662019,
+        "queue": 3729439,
+        "client": 6856950
+      }
+    },
+    {
+      "location": [
+        "tier2",
+        "original",
+        "linux",
+        2,
+        "harvest",
+        1
+      ],
+      "state": "cleared",
+      "before": 2.40526874988142,
+      "after": 0.7734112057018412,
+      "worker_ns": {
+        "tail": 135256,
+        "cpu": 1719822,
+        "queue": 3223693,
+        "client": 2105292
+      },
+      "control_ns": {
+        "tail": 159381,
+        "cpu": 2347921,
+        "queue": 4450315,
+        "client": 2903886
+      }
+    },
+    {
+      "location": [
+        "tier2",
+        "original",
+        "linux",
+        3,
+        "harvest",
+        1
+      ],
+      "state": "cleared",
+      "before": 1.7646032722543668,
+      "after": 0.5723749513535732,
+      "worker_ns": {
+        "tail": 99017,
+        "cpu": 1727334,
+        "queue": 2466008,
+        "client": 1563014
+      },
+      "control_ns": {
+        "tail": 228691,
+        "cpu": 2349115,
+        "queue": 3151650,
+        "client": 21919
+      }
+    },
+    {
+      "location": [
+        "tier2",
+        "original",
+        "linux",
+        3,
+        "harvest",
+        2
+      ],
+      "state": "cleared",
+      "before": 3.6542904353840835,
+      "after": 0.474748075461724,
+      "worker_ns": {
+        "tail": 77216,
+        "cpu": 1016644,
+        "queue": 1717817,
+        "client": 1757366
+      },
+      "control_ns": {
+        "tail": 151335,
+        "cpu": 2290785,
+        "queue": 2965744,
+        "client": 974716
+      }
+    },
+    {
+      "location": [
+        "tier2",
+        "original",
+        "linux2",
+        1,
+        "harvest",
+        1
+      ],
+      "state": "new",
+      "before": 0.42283006862981287,
+      "after": 2.7425109692859992,
+      "worker_ns": {
+        "tail": 937009,
+        "cpu": 1921871,
+        "queue": 4015265,
+        "client": 6813789
+      },
+      "control_ns": {
+        "tail": 3501201,
+        "cpu": 2757061,
+        "queue": 5880143,
+        "client": 3564772
+      }
+    }
+  ]
+}

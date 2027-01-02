@@ -64,3 +64,7 @@ python3 -B "$rf/sweep.py" "$rf/fixture.s1p" --jmax ./bin/jmax \
 Read `common_observed_hz` for intervals that meet the target at 14.5, 15 and 15.5 ohms. Omit both resistance flags to inspect the original load. A null bandwidth means the sweep ended before a crossing. Extend the sweep where needed and sample more closely around narrow features. A series resistor can improve matching while wasting power.
 
 [Inspect the recorded results](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/qualification-rc5) · [See remaining acceptance work](./reference/dashboard.html)
+
+## Check study records privately
+
+For the statistical report and marker-design studies, keep original notebooks, consent and observations outside the repository. The [moderator guide](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/sessions-v1) separates the exercises from the scoring controls. Use the [local observer tool](https://github.com/openIE-dev/jmax/tree/main/examples/conformance/stream-rc23#private-study-notes) to check timestamps and file hashes and summarize active time without including participant codes or notes. A moderator still reviews the work and the explanation.

@@ -1827,6 +1827,30 @@ def render(base=BASE):
             if row["id"] in update:
                 row["evidence"] += f" {REPO}/blob/main/conformance/evidence/worker-rc21/README.md"
                 row["note"] += " " + update[row["id"]]
+        import scan_replay
+        date = max(date, scan_replay.check(base,load,digest))
+        latest = base/"evidence"/scan_replay.ID
+        levels = load(latest/"totals.json")["worker"]
+        update = {
+            "X03": (f"Linux rc.23 with two moving peers scored {summary('tier0')} "
+                    f"With eight additional fixed peers it scored {summary('tier2')} "
+                    "Both comparisons track every prior rc.21 worker miss."),
+            "U02": "The two rc.23 Linux x86-64 hosts each checked 124 cases at five exact limits and 1,240 one-unit refusals. ARM64 retested work, depth and heap on 100 commands. Linux rc.24 exercised 600 deficits across 100 isolated examples.",
+            "U03": "Linux rc.24 corrected 36 false success statuses. All 56 examples with file grants failed with empty stdout when access was withheld.",
+            "V02": "The macOS arm64 preview passed the signed archive, executable format and component inventory checks. Apple qualification is pending.",
+            "V03": "The Windows x64 preview passed the signed archive and executable format checks. Its project signature does not establish Authenticode trust.",
+            "W02": "The rc.23 statistical control reproduced seven values from the raw readings. Participant evidence remains open.",
+            "W03": "The rc.23 design control reproduced eleven reference values. Independent engineer observation remains open.",
+            "W05": "Both Linux hosts replayed installation, rollback and reinstallation. Two external workflows still need records.",
+            "H05": "Three Linux runs replayed 38 exact results each. The licensed comparison is pending.",
+            "O05": "The simulated RF sweep matched the retained MATLAB export at three resistance values. Calibrated observations are pending.",
+            "X02": "Three rc.23 Linux runs and the corrected rc.24 build each passed 496 comparisons with retained exports. Both x86-64 hosts also ran the same cases at the measured limits.",
+            "X05": "The rc.23 evidence manifest binds the measurement packets, native comparisons and release archive inventory. Independent review remains open."
+        }
+        for row in rows:
+            if row["id"] in update:
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/stream-rc23/README.md"
+                row["note"] += " " + update[row["id"]]
         partial.append((session_replay.ID,[r.copy() for r in rows],2))
         for row in rows:
             if row["credit"]:
@@ -1910,6 +1934,7 @@ def render(base=BASE):
                        f"site-{build}.log": "Deployed files"})
 
     labels.update(study_labels)
+    labels[f"{REPO}/blob/main/conformance/evidence/stream-rc23/README.md"] = "Linux rc.23 latency, budgets and native replay"
     labels[f"{REPO}/blob/main/conformance/evidence/worker-rc21/README.md"] = "Windows replay, ARM64 limits and Linux contention"
     labels[f"{REPO}/blob/main/conformance/evidence/paired-rc19/README.md"] = "Matrix work limits, paired scheduling and reference results"
     labels[f"{REPO}/blob/main/conformance/evidence/fair-rc18/README.md"] = "CPU contention, project and numerical checks"
@@ -1966,10 +1991,11 @@ def render(base=BASE):
                          ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     template = (base / "dashboard.html").read_text()
     require(template.count("__DATA__") == 1, "Missing dashboard data marker")
-    latency = (base.parent / "examples/conformance/worker-rc21/windows.html").read_text()
+    latency = (base.parent / "examples/conformance/stream-rc23/windows.html").read_text()
     require(latency.count("__DATA__") == 1, "Missing latency data marker")
     panels = {k:v for k,v in load(base/"evidence/paired-rc19/totals.json").items() if k in ("panels","local20","experiment")}
     panels["worker"] = load(base/"evidence/worker-rc21/totals.json")["worker"]
+    panels["stream"] = load(base/"evidence/stream-rc23/totals.json")["worker"]
     timing_data = json.dumps(panels, separators=(",", ":")).replace("<", r"\u003c")
     return {"completion.md":"\n".join(out)+"\n", "completion.csv":buf.getvalue(),
             "dashboard.html":template.replace("__DATA__",payload),
