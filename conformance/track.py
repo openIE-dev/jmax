@@ -1856,11 +1856,11 @@ def render(base=BASE):
         current = load(base/"evidence"/status_replay.ID/"windows.json")["summary"]
         def status(level):
             values=current[level]
-            return ("{passed}/648 passed, {repeated} prior misses repeated, {new} new misses, "
+            return ("{passed}/648 passed, {cleared} earlier misses cleared, {repeated} repeated, {new} new misses, "
                     "{pending} pending").format(**values)
         update={
             "X03": f"Linux rc.24 with two moving peers, {status('tier0')}. With eight additional fixed peers, {status('tier2')}.",
-            "X02": "Both rc.24 Linux builds and the four browser runs passed 2,976 comparisons across 124 cases and four retained reference exports.",
+            "X02": "Three native rc.24 builds and four browser runs passed 3,472 comparisons across 124 cases and four retained reference exports.",
             "U02": "Eight ARM64 refusals and recoveries passed on each of CLI, MCP and session. Notebook and Studio accepted the input limit, refused sensitive and oversize inputs and recovered at both widths. Studio also checked the eight-item sweep limit.",
             "U03": "ARM64 verified 14 permission refusals, scoped export and recovery with synthetic data. Each web worker cleared a prior binding in a fresh evaluation at 390 and 1280 pixels. This is a scoped check of worker state.",
             "H05": "The rc.24 ARM64 and x86-64 records matched on all 38 symbolic outputs.",
@@ -1868,6 +1868,7 @@ def render(base=BASE):
             "W02": "Seven numerical controls passed on rc.24 ARM64. Participant evidence is outstanding.",
             "W03": "Eleven design values passed on rc.24 ARM64. Independent replay by an engineer is outstanding.",
             "W05": "The rc.24 controls and four browser runs do not replace the two remaining external records.",
+            "V03": "A Windows AMD64 rc.24 build matched all 124 Linux answers, passed 300 budget refusals and declined unsupported isolation. Signed installer validation remains open.",
             "X05": "The rc.24 record separates measured, missing and displaced latency results."
         }
         for row in rows:

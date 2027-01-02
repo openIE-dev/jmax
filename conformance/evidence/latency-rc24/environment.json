@@ -1,0 +1,28 @@
+{
+  "linux": {
+    "start": "2027-01-02T01:09:12Z",
+    "end": "2027-01-02T01:50:59Z",
+    "seconds": 2507.0,
+    "cpu_alone": "no",
+    "cpu": {
+      "others_median_cores": 14.46,
+      "others_most_cores": 15.27,
+      "run_mean_cores": 1.54,
+      "of_cores": 16,
+      "readings": 237
+    }
+  },
+  "linux2": {
+    "start": "2027-01-02T00:54:40Z",
+    "end": "2027-01-02T01:41:09Z",
+    "seconds": 2789.8,
+    "cpu_alone": "no",
+    "cpu": {
+      "others_median_cores": 29.72,
+      "others_most_cores": 31.57,
+      "run_mean_cores": 2.21,
+      "of_cores": 32,
+      "readings": 259
+    }
+  }
+}

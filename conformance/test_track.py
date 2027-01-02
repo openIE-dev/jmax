@@ -52,7 +52,8 @@ class Coverage(unittest.TestCase):
         import status_replay
         from track import digest, load
         status_replay.check(self.base,load,digest)
-        for item in ("windows.json","reference-grid.json","worker-results.json","arm64/native-report.json",
+        for item in ("windows.json","environment.json","windows/native-report.json","windows/windows-limits.json",
+                     "reference-grid.json","worker-results.json","arm64/native-report.json",
                      "arm64/limits.json","arm64/integrals.json","arm64/rf.json","arm64/marker.json","arm64/science.json"):
             path=self.base/"evidence/latency-rc24"/item
             original=path.read_bytes()

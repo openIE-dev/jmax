@@ -21,4 +21,8 @@ The continuity check compares the 124 answers on both native Linux builds with f
 
 Use `python3 -B examples/conformance/latency-rc24/limits_native.py /path/to/jmax` with the pinned ARM64 binary. It runs the existing offline permission checks, exercises eight refusals followed by a valid computation on each native path, verifies the UTF-8 byte limit for two file consumers, and confirms an oversized append leaves the previous session intact.
 
-Run `python3 -B examples/conformance/latency-rc24/reference_grid.py` to reconstruct all 2,976 absolute errors against the four saved product exports. The two native runs and four worker runs share 124 cases. Each comparison uses the original shape and per-case tolerance. The four exports retain their original versions.
+Run `python3 -B examples/conformance/latency-rc24/reference_grid.py` to reconstruct all 3,472 absolute errors against the four saved product exports. The three native runs and four worker runs share 124 cases. Each comparison uses the original shape and per-case tolerance. The four exports retain their original versions.
+
+## Windows preview
+
+The Windows AMD64 evidence is a local build with Rust 1.100.0 and protoc 35.1. The retained numerical report and command-limit record identify its SHA-256. To repeat those checks, place the pinned executable, [cases.json](../survival-v1/cases.json), [controls.json](../../../conformance/evidence/inventory-v1/controls.json) and [entry_cases.json](../release-rc13/entry_cases.json) in a clean directory. Run `check_windows.py jmax.exe` with Python, followed by [windows_limits.py](../worker-rc21/windows_limits.py) with the executable and its pinned SHA-256. The test checks the explicit refusal of unsupported isolation on Windows. It does not establish Windows sandbox support or installer trust.

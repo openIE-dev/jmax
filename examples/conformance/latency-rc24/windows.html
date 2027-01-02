@@ -63,6 +63,7 @@ button:disabled{opacity:.6;cursor:default}
 <main>
 <section id="review" aria-labelledby="reviewTitle">
 <h2 id="reviewTitle">rc.24 · Recheck the 17 earlier misses</h2>
+<p id="currentResult" role="status"></p>
 <p>Compare each worker result with the same rc.23 window. Both use the pinned rc.15 control. A pass requires at least six of eleven paired observations at or below 1.30×.</p>
 <div id="loads"></div>
 <div class="actions">
@@ -335,5 +336,10 @@ el('rank').onclick=()=>{start=0;ranked=!ranked;el('rank').setAttribute('aria-pre
 el('back').onclick=()=>{start-=10;populate()}
 el('more').onclick=()=>{start+=10;populate()}
 populate()
+const sumKey=key=>Object.values(follow.summary).reduce((n,x)=>n+x[key],0)
+const remaining=sumKey('pending')
+el('currentResult').textContent=remaining
+ ? (1296-remaining).toLocaleString('en-US')+' of 1,296 windows measured. '+remaining+' are pending.'
+ : (sumKey('new')+sumKey('repeated'))+' misses across 1,296 windows. The worker cleared '+sumKey('cleared')+' earlier misses, repeated '+sumKey('repeated')+' and missed '+sumKey('new')+' new locations. Choose “New misses” to see where the regressions appeared.'
 </script>
 </html>

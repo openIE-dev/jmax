@@ -4,7 +4,7 @@ from statistics import median
 import subprocess
 
 ID = "latency-rc24"
-PIN = "635235cd71e24015aaed729289274dc6d243a674d8a813ba44c4517af771eb17"
+PIN = "4fa22bbf76dbfdc917c49d7ae62f11b01396fd46f7ff6bc3b0374732dd97bf44"
 
 
 def check(base, load, digest):
@@ -77,6 +77,15 @@ def check(base, load, digest):
             require(all(changes[level][k]==counts[k] for k in ("passed","cleared","repeated","new")),
                     "transition summary")
             require(sum(g["passed"] for g in panels[level].values())==counts["passed"],"study groups")
+    environment=load(path/"environment.json")
+    completed={host for host in ("linux","linux2")
+               if all("ratio" in r for r in data["records"] if r["location"][2]==host)}
+    require(set(environment)==completed,"finished host records")
+    for host,entry in environment.items():
+        cpu=entry["cpu"]
+        require(cpu["of_cores"]=={"linux":16,"linux2":32}[host] and cpu["readings"]>0
+                and 0<=cpu["others_median_cores"]<=cpu["others_most_cores"]<=cpu["of_cores"]
+                and entry["end"]>entry["start"] and entry["seconds"]>0,"contention observations")
     arm=load(path/"arm64/native-report.json")
     require(arm["binary"]==load(old/"status24/arm64-native.json")["sha256"] and
             arm["answers"]==load(old/"status24/native-report.json")["answers"],"numeric controls")
@@ -96,6 +105,15 @@ def check(base, load, digest):
     require(limits["cases"]==["negative","fractional","length","product","compute","result","nesting","operators"]
             and limits["recovered"]==dict(cli=8,mcp=8,session=8) and limits["source_bytes"]==1500001
             and limits["session_preserved"] is True,"limits and recovery")
+    win=load(path/"windows/native-report.json")
+    limits=load(path/"windows/windows-limits.json")
+    require(win["system"]=="Windows" and win["machine"]=="amd64" and win["version"]=="0.1.34-rc.24"
+            and win["binary"]=="edf5b9c30a7801bc4bce7839e351ef498cab731238d10232fba600ca39b6e9ea"
+            and win["answers"]==arm["answers"],"Windows numerical replay")
+    cases=load(source.parent/"release-rc13/entry_cases.json")
+    require(limits["binary"]==win["binary"] and limits["denied"]==2 and limits["recovered"]==42
+            and len(cases)==100 and limits["cases"]=={key:dict(WORK_LIMIT=78,DEPTH_LIMIT=79,HEAP_BYTES=80)
+                                                       for key in cases},"Windows refusals")
     grid=load(path/"reference-grid.json")
     require(set(grid)=={"matlab","octave","julia","r"},"four retained exports")
     for engine, comparison in grid.items():
@@ -103,7 +121,7 @@ def check(base, load, digest):
         require(comparison["sha256"]==digest(raw) and comparison["version"]==raw.read_text().splitlines()[0],
                 "reference version")
         differences=comparison["absolute_errors"]
-        require(set(differences)=={"linux-arm64","linux-x86-64","notebook-390","notebook-1280","studio-390","studio-1280"}
+        require(set(differences)=={"windows-x86-64","linux-arm64","linux-x86-64","notebook-390","notebook-1280","studio-390","studio-1280"}
                 and all(row.keys()==arm["answers"].keys() and all(type(x) in (float,int) and math.isfinite(x)
                        and x>=0 for x in row.values()) for row in differences.values()),"reference coverage")
     runs=load(path/"worker-results.json")["runs"]
