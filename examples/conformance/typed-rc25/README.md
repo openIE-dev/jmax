@@ -21,7 +21,7 @@ The continuity check compares the 124 answers on both native Linux builds with f
 
 Use `python3 -B examples/conformance/typed-rc25/limits_native.py /path/to/jmax` with the pinned ARM64 binary. It runs the existing offline permission checks, exercises eight refusals followed by a valid computation on each native path, verifies the UTF-8 byte limit for two file consumers, and confirms an oversized append leaves the previous session intact.
 
-Run `python3 -B examples/conformance/typed-rc25/reference_grid.py` to reconstruct all 3,472 absolute errors against the four saved product exports. The three native runs and four worker runs share 124 cases. Each comparison uses the original shape and per-case tolerance. The four exports retain their original versions.
+Run `python3 -B examples/conformance/typed-rc25/reference_grid.py` to reconstruct all 3,968 absolute errors against the four saved product exports. The four native runs and four worker runs share 124 cases. Each comparison uses the original shape and per-case tolerance. The four exports retain their original versions.
 
 ## Windows preview
 
@@ -49,3 +49,11 @@ The local application restarted during data collection. The entire first host ti
 ## Incomplete expressions
 
 The isolated rc.25 transport withholds the parser diagnostic for `1+` because its wording resembles a credential assignment. The history test checks this refusal and recovery separately on both transports. It uses an unresolved variable to exercise a failed edit within each continuing transcript. Keep content filtering enabled.
+
+## Apple builds
+
+The ad hoc ARM64 rc.25 executable was built with Rust 1.100.0 and libprotoc 37.1. Its SHA-256 is `92414383655fbd5a4ce5e866625730a4b1e24caad5dc19501b766e2bb61d27e8`. The Intel build has SHA-256 `889cd34036f302da000908852da198c873e91b4c055e3ef61919092f745e96a1`. We verified the Mach-O architecture and local signature of each. Only the ARM64 build ran the numerical and isolation checks. The macOS resource tests omit the Linux-only address-space flag. Work, heap, depth, input and output are checked on both systems.
+
+## Additional host slots
+
+On Framework 2 the original fixed-load study completed. During the next study, the 1,500-second peer timer expired before all 33 rounds finished. The runner detected the stopped peer and wrote no score. For subsequent studies use one slot per study and the 3,600-second load-generator lifetime in continuous.py. The harness terminates those processes at the end of each study and verifies that all remain active until the last reply. Keep the slot lifetime independent of individual reply deadlines.

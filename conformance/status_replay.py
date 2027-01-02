@@ -136,7 +136,10 @@ def validate_study(base, load, digest, study_id, pin, label, prior, miss_counts,
         require(comparison["sha256"]==digest(raw) and comparison["version"]==raw.read_text().splitlines()[0],
                 "reference version")
         differences=comparison["absolute_errors"]
-        require(set(differences)=={"windows-x86-64","linux-arm64","linux-x86-64","notebook-390","notebook-1280","studio-390","studio-1280"}
+        platforms={"windows-x86-64","linux-arm64","linux-x86-64","notebook-390","notebook-1280","studio-390","studio-1280"}
+        if pins is not None:
+            platforms.add("mac-arm64")
+        require(set(differences)==platforms
                 and all(row.keys()==arm["answers"].keys() and all(type(x) in (float,int) and math.isfinite(x)
                        and x>=0 for x in row.values()) for row in differences.values()),"reference coverage")
     runs=load(path/"worker-results.json")["runs"]

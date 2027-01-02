@@ -1884,8 +1884,8 @@ def render(base=BASE):
                     "{pending} pending").format(**values)
         update={
             "X03": f"Linux rc.25 with two moving peers, {status('tier0')}. With eight additional fixed peers, {status('tier2')}.",
-            "X02": "Three native rc.25 builds and four browser runs passed 3,472 comparisons across 124 cases and four retained reference exports.",
-            "V02": "The Linux rc.25 preview has a signed checksum list. Apple distribution remains unverified.",
+            "X02": "Four native rc.25 builds and four browser runs passed 3,968 comparisons across 124 cases and four retained reference exports.",
+            "V02": "The ad hoc Apple Silicon rc.25 build passed 124 numerical and 38 symbolic checks, isolation and budget tests. The Intel build passed architecture and ad hoc signature checks only. Intel execution and trusted Apple distribution remain open.",
             "U02": "Tested work, depth and heap limits for 100 command examples on each of ARM64 and isolated x86-64. Notebook and Studio repeated eight error and recovery checks twice at each width. Eight ARM64 refusals and recoveries passed on each of CLI, MCP and session. Notebook and Studio accepted the input limit, refused sensitive and oversize inputs and recovered at both widths. Studio also checked the eight-item sweep limit.",
             "U03": "Linux tested file withholding for 56 commands. ARM64 verified 14 permission refusals, scoped export and recovery with synthetic data. Each web worker cleared a prior binding in a fresh evaluation at 390 and 1280 pixels. This is a scoped check of worker state.",
             "H05": "The rc.25 ARM64 and x86-64 records matched on all 38 symbolic outputs.",

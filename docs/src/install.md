@@ -359,7 +359,7 @@ Verify the signed checksum file with an already trusted JMax release key, then v
     python3 -I install.py install jmax-0.1.34-rc.25-x86_64-unknown-linux-gnu.tar
     python3 -I install.py run -- eval '6*7'
 
-The answer should be `I64(42)`. For a long-running notebook session, you can try [the optional worker launcher](./downloads/worker25.py) after verifying [its signature](./downloads/worker25.py.sig). It requests short scheduling slices only for the worker and keeps the calling application on its existing schedule. Linux may decline the request. See [how rc.25 performed under CPU contention](./reference/latency.html). Each result compares the same task, host, cycle and window with the pinned control.
+The answer should be `I64(42)`. If an incomplete expression such as `1+` ends the session with a privacy warning, correct the expression and start a new session. For a long-running notebook session, you can try [the optional worker launcher](./downloads/worker25.py) after verifying [its signature](./downloads/worker25.py.sig). It requests short scheduling slices only for the worker and keeps the calling application on its existing schedule. Linux may decline the request. See [how rc.25 performed under CPU contention](./reference/latency.html). Each result compares the same task, host, cycle and window with the pinned control.
 
     ssh-keygen -Y verify -f allowed_signers -I jmax-build -n jmax-build -s worker25.py.sig < worker25.py
     printf '%s\n' '{"op":"replace","source":"6*7"}' | python3 -I worker25.py run --stream -- session --json

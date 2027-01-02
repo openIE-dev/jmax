@@ -1,0 +1,33 @@
+{
+  "cases": [
+    "negative",
+    "fractional",
+    "length",
+    "product",
+    "compute",
+    "result",
+    "nesting",
+    "operators"
+  ],
+  "grant_test": "7b6864ce6808ffcac8d10ee478c742cbb90dde02acabbc50d767c4c210fc9129",
+  "grants": {
+    "default_denied": 6,
+    "export_json": true,
+    "native": "92414383655fbd5a4ce5e866625730a4b1e24caad5dc19501b766e2bb61d27e8",
+    "private_markers": 3,
+    "recovery": true,
+    "scoped_denied": 5,
+    "startup_denied": 3,
+    "tools": [
+      "export",
+      "stats"
+    ]
+  },
+  "recovered": {
+    "cli": 8,
+    "mcp": 8,
+    "session": 8
+  },
+  "session_preserved": true,
+  "source_bytes": 1500001
+}

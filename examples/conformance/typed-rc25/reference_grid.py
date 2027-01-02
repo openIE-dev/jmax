@@ -19,6 +19,7 @@ def report():
     sources={}
     for name,path in [('windows-x86-64',study/'windows/native-report.json'),
                       ('linux-arm64',study/'arm64/native-report.json'),
+                      ('mac-arm64',study/'mac-arm64/native-report.json'),
                       ('linux-x86-64',base/'typed-rc25/linux/native-report.json')]:
         raw=read(path)['answers']
         if raw.keys()!=cases.keys():
@@ -34,7 +35,7 @@ def report():
         if name in sources or row['records'].keys()!=cases.keys():
             raise ValueError(name)
         sources[name]=row['records']
-    if set(sources)!={'windows-x86-64','linux-arm64','linux-x86-64','notebook-390','notebook-1280','studio-390','studio-1280'}:
+    if set(sources)!={'windows-x86-64','mac-arm64','linux-arm64','linux-x86-64','notebook-390','notebook-1280','studio-390','studio-1280'}:
         raise ValueError('Coverage')
     engines={}
     for engine in ['julia','matlab','octave','r']:
@@ -64,4 +65,4 @@ if __name__=='__main__':
     elif result!=read(study/'reference-grid.json'):
         raise ValueError('Reference grid changed')
     else:
-        print('PASS 7 observed runs x 4 reference exports x 124 numerical cases')
+        print('PASS 8 observed runs x 4 reference exports x 124 numerical cases')

@@ -1,0 +1,3226 @@
+{
+  "abs": {
+    "limits": {
+      "input-bytes": 37,
+      "output-bytes": 167,
+      "work": 363,
+      "depth": 32,
+      "heap-bytes": 15582
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "ddd65c7a556a43f5533cf0cc8bb7115ec9992d689f5abf16744881e83b13f430"
+  },
+  "accuracy": {
+    "limits": {
+      "input-bytes": 50,
+      "output-bytes": 167,
+      "work": 868,
+      "depth": 43,
+      "heap-bytes": 17154
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "5e10f4ba4dee2a4e667a88fa4eff39990c5a1804320ea046b12719af0c682f53"
+  },
+  "acos": {
+    "limits": {
+      "input-bytes": 38,
+      "output-bytes": 197,
+      "work": 362,
+      "depth": 32,
+      "heap-bytes": 15424
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "17d967c540fee6bdca181d3e76b3d001d61c180ad79ca2e97fca4461115948f0"
+  },
+  "asin": {
+    "limits": {
+      "input-bytes": 38,
+      "output-bytes": 199,
+      "work": 362,
+      "depth": 32,
+      "heap-bytes": 15426
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "934524a6121b36546ecd593f06bdc52b4b315e2360dd045285898c2be4b01754"
+  },
+  "atan2": {
+    "limits": {
+      "input-bytes": 39,
+      "output-bytes": 197,
+      "work": 464,
+      "depth": 32,
+      "heap-bytes": 15556
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "04a5df5ef3af771e3ed65e9352435bf91d64e472a3fa729c355752f5d3a9e664"
+  },
+  "blackman": {
+    "limits": {
+      "input-bytes": 40,
+      "output-bytes": 325,
+      "work": 384,
+      "depth": 32,
+      "heap-bytes": 15883
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "e87a67e4fadbbbab82f7633a27e2143561749d3356aaef2685241f4df2ca35c3"
+  },
+  "ceil": {
+    "limits": {
+      "input-bytes": 38,
+      "output-bytes": 167,
+      "work": 362,
+      "depth": 32,
+      "heap-bytes": 15394
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "dfc5d68c6fea21b0a4d38cfeef4a15092c911e9a18f6980630c356a164c00883"
+  },
+  "chol": {
+    "limits": {
+      "input-bytes": 56,
+      "output-bytes": 206,
+      "work": 918,
+      "depth": 43,
+      "heap-bytes": 20110
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "34a0925df3207faf0439e77eea41ff4f8175920f44a0d2a834468793190032d0"
+  },
+  "cholesky": {
+    "limits": {
+      "input-bytes": 60,
+      "output-bytes": 206,
+      "work": 926,
+      "depth": 43,
+      "heap-bytes": 20122
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "34a0925df3207faf0439e77eea41ff4f8175920f44a0d2a834468793190032d0"
+  },
+  "clamp": {
+    "limits": {
+      "input-bytes": 41,
+      "output-bytes": 167,
+      "work": 559,
+      "depth": 32,
+      "heap-bytes": 16411
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "a4865574eee409efe27af31387e2c23e946846dbd3a399863ec9f985534221c0"
+  },
+  "cond": {
+    "limits": {
+      "input-bytes": 56,
+      "output-bytes": 169,
+      "work": 898,
+      "depth": 43,
+      "heap-bytes": 19491
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "ae5f83fb12562bc322ec6caeadedfe933670bbb8bdd2d11441310eee5bc14667"
+  },
+  "convolve": {
+    "limits": {
+      "input-bytes": 53,
+      "output-bytes": 201,
+      "work": 1029,
+      "depth": 44,
+      "heap-bytes": 20059
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "0bdc6268f39b419d9f8b697879f260301dbdd6f2f50de2c64f40fb4d177a4798"
+  },
+  "copy": {
+    "limits": {
+      "input-bytes": 48,
+      "output-bytes": 189,
+      "work": 642,
+      "depth": 43,
+      "heap-bytes": 17422
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "a0509ba6ba090278b2253cb0a1da35c0561956debea6d80d9b3646b1582656b8"
+  },
+  "corr": {
+    "limits": {
+      "input-bytes": 62,
+      "output-bytes": 168,
+      "work": 1113,
+      "depth": 43,
+      "heap-bytes": 19212
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "afd72c6e06f16db1362577d3ed87d75580e274d58c9ede928a80b0977ca9fe51"
+  },
+  "correlation": {
+    "limits": {
+      "input-bytes": 69,
+      "output-bytes": 168,
+      "work": 1127,
+      "depth": 43,
+      "heap-bytes": 19233
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "afd72c6e06f16db1362577d3ed87d75580e274d58c9ede928a80b0977ca9fe51"
+  },
+  "cos": {
+    "limits": {
+      "input-bytes": 37,
+      "output-bytes": 197,
+      "work": 363,
+      "depth": 32,
+      "heap-bytes": 15612
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "82faa85ea9d0a1a83fe3fe5b11d29dd256a400a8243f106429de1c0871dc8a22"
+  },
+  "cov": {
+    "limits": {
+      "input-bytes": 61,
+      "output-bytes": 168,
+      "work": 1103,
+      "depth": 43,
+      "heap-bytes": 19209
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "afd72c6e06f16db1362577d3ed87d75580e274d58c9ede928a80b0977ca9fe51"
+  },
+  "covariance": {
+    "limits": {
+      "input-bytes": 68,
+      "output-bytes": 168,
+      "work": 1117,
+      "depth": 43,
+      "heap-bytes": 19230
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "afd72c6e06f16db1362577d3ed87d75580e274d58c9ede928a80b0977ca9fe51"
+  },
+  "cross": {
+    "limits": {
+      "input-bytes": 51,
+      "output-bytes": 190,
+      "work": 1073,
+      "depth": 43,
+      "heap-bytes": 19570
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "27bc85d8d09c4e625773e2720aa60bfc855d4e0059ed9205d677e7396c2144d8"
+  },
+  "cumsum": {
+    "limits": {
+      "input-bytes": 50,
+      "output-bytes": 189,
+      "work": 678,
+      "depth": 43,
+      "heap-bytes": 17533
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "76ee8a1c09daaa2719f8eee3d71b18aac629ce94ab1f40af40afc7555e08cb7a"
+  },
+  "det": {
+    "limits": {
+      "input-bytes": 55,
+      "output-bytes": 169,
+      "work": 875,
+      "depth": 43,
+      "heap-bytes": 19475
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "2fc31128dd62ee9cfc8565bd7b3cd9b1589810a94afa2f3840a86efb2f50a6b8"
+  },
+  "diff": {
+    "limits": {
+      "input-bytes": 48,
+      "output-bytes": 182,
+      "work": 671,
+      "depth": 43,
+      "heap-bytes": 17421
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "f1458f58147fb33f1f369a66d53ca2f17a513c1db5717170e2fb6a968201c321"
+  },
+  "dot": {
+    "limits": {
+      "input-bytes": 45,
+      "output-bytes": 167,
+      "work": 854,
+      "depth": 43,
+      "heap-bytes": 17701
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "9d93130660a0166f76eea9ecbdb5f9510249dbd3315fbb33249a573a28da56ee"
+  },
+  "erf": {
+    "limits": {
+      "input-bytes": 35,
+      "output-bytes": 197,
+      "work": 372,
+      "depth": 32,
+      "heap-bytes": 15439
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "0017c227ee6962e1ffefc99bf6265707b464649aff30d4f1deba6e60a4206146"
+  },
+  "erfc": {
+    "limits": {
+      "input-bytes": 36,
+      "output-bytes": 203,
+      "work": 374,
+      "depth": 32,
+      "heap-bytes": 15448
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "3364722bd7a9c0cf3438f84e8c0480ad1e258a28ec2606fec0c6a19ad925beec"
+  },
+  "exp": {
+    "limits": {
+      "input-bytes": 37,
+      "output-bytes": 197,
+      "work": 363,
+      "depth": 32,
+      "heap-bytes": 15612
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "38abb3db3c71ff7169f0ec0404e8d50f3c9c4d2158832a274038f5351c561dc6"
+  },
+  "eye": {
+    "limits": {
+      "input-bytes": 35,
+      "output-bytes": 206,
+      "work": 384,
+      "depth": 32,
+      "heap-bytes": 16026
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "76ec3ccd4a8eb6efad2919d2fd67cd9fadf8f466b15b19ebeca65600468b816e"
+  },
+  "factorial": {
+    "limits": {
+      "input-bytes": 41,
+      "output-bytes": 167,
+      "work": 375,
+      "depth": 32,
+      "heap-bytes": 15427
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "a83ac2420db166ca4bd6f6a5601c4a25049b113a7ac85b9b1fd86ef58ba71b03"
+  },
+  "fft": {
+    "limits": {
+      "input-bytes": 51,
+      "output-bytes": 198,
+      "work": 797,
+      "depth": 43,
+      "heap-bytes": 17699
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "616a595128d44f653befd8d72c08ce68041dfa67d95d2c6ce0111862a0c01db2"
+  },
+  "fir_filter": {
+    "limits": {
+      "input-bytes": 64,
+      "output-bytes": 189,
+      "work": 1013,
+      "depth": 43,
+      "heap-bytes": 19665
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "f217c0e8cbb07cca15c98f43ae23a0f7a19f6e8f57306dc2e48c3819b086cafe"
+  },
+  "flatten": {
+    "limits": {
+      "input-bytes": 62,
+      "output-bytes": 199,
+      "work": 1263,
+      "depth": 54,
+      "heap-bytes": 20462
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "86e60d596b8e543227be823ad794cd415063bb4fb12cc713ca7c562168ab6d1d"
+  },
+  "floor": {
+    "limits": {
+      "input-bytes": 39,
+      "output-bytes": 167,
+      "work": 364,
+      "depth": 32,
+      "heap-bytes": 15398
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "0f4f5c7b9de81bf1e932811274e52c559bc4f4fc134eae6a0f0129f9b3c1f393"
+  },
+  "gamma": {
+    "limits": {
+      "input-bytes": 37,
+      "output-bytes": 167,
+      "work": 377,
+      "depth": 32,
+      "heap-bytes": 15415
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "dfc5d68c6fea21b0a4d38cfeef4a15092c911e9a18f6980630c356a164c00883"
+  },
+  "gelu": {
+    "limits": {
+      "input-bytes": 38,
+      "output-bytes": 167,
+      "work": 363,
+      "depth": 32,
+      "heap-bytes": 15397
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "0f4f5c7b9de81bf1e932811274e52c559bc4f4fc134eae6a0f0129f9b3c1f393"
+  },
+  "hamming": {
+    "limits": {
+      "input-bytes": 39,
+      "output-bytes": 253,
+      "work": 382,
+      "depth": 32,
+      "heap-bytes": 15781
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "da6994920d996e6582fec41c48edf5fe9faf56b6c7a9f6e824db512a0c4f3a34"
+  },
+  "hann": {
+    "limits": {
+      "input-bytes": 36,
+      "output-bytes": 189,
+      "work": 376,
+      "depth": 32,
+      "heap-bytes": 15705
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "fe4efed858d78874cf3eb06fdd8568dbed7bd4b71fa2e608f8c1e8f19d704734"
+  },
+  "identity": {
+    "limits": {
+      "input-bytes": 40,
+      "output-bytes": 206,
+      "work": 394,
+      "depth": 32,
+      "heap-bytes": 16041
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "76ec3ccd4a8eb6efad2919d2fd67cd9fadf8f466b15b19ebeca65600468b816e"
+  },
+  "imag": {
+    "limits": {
+      "input-bytes": 51,
+      "output-bytes": 167,
+      "work": 618,
+      "depth": 43,
+      "heap-bytes": 17298
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "a4865574eee409efe27af31387e2c23e946846dbd3a399863ec9f985534221c0"
+  },
+  "inv": {
+    "limits": {
+      "input-bytes": 55,
+      "output-bytes": 238,
+      "work": 925,
+      "depth": 43,
+      "heap-bytes": 20122
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "5acd3097ed74cbd72432895af31675c3dd4f52eb2bf55ab31e174c3b8764e798"
+  },
+  "inverse": {
+    "limits": {
+      "input-bytes": 59,
+      "output-bytes": 238,
+      "work": 933,
+      "depth": 43,
+      "heap-bytes": 20134
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "5acd3097ed74cbd72432895af31675c3dd4f52eb2bf55ab31e174c3b8764e798"
+  },
+  "km_after": {
+    "limits": {
+      "input-bytes": 51,
+      "output-bytes": 167,
+      "work": 979,
+      "depth": 43,
+      "heap-bytes": 19321
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "f2103a557eebfdf09963ce0d8d24c8571528e192f0cfc689a7f4b2b619764522"
+  },
+  "km_before": {
+    "limits": {
+      "input-bytes": 63,
+      "output-bytes": 168,
+      "work": 1368,
+      "depth": 43,
+      "heap-bytes": 19811
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "853c324bb509a2c1f143d3d7bcd12317ff02a1174608387dbef9ab9728d1fad3"
+  },
+  "km_curve": {
+    "limits": {
+      "input-bytes": 58,
+      "output-bytes": 320,
+      "work": 1334,
+      "depth": 43,
+      "heap-bytes": 21553
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "9d490fe27de5e4c063744d6dc7e01c84d63b4264e8b9597fc7d0c210600ec333"
+  },
+  "km_open": {
+    "limits": {
+      "input-bytes": 55,
+      "output-bytes": 167,
+      "work": 987,
+      "depth": 43,
+      "heap-bytes": 19205
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "b0b741869f5925582f3afa5d44f9bfd30b5fadd4c770d542cee04edaf1705d89"
+  },
+  "km_quantile": {
+    "limits": {
+      "input-bytes": 65,
+      "output-bytes": 168,
+      "work": 1371,
+      "depth": 43,
+      "heap-bytes": 20399
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "6414b2993c82dd1878c4c30553e8707f23d4f877e7489f56b6e779b7b3b3c444"
+  },
+  "km_rmst": {
+    "limits": {
+      "input-bytes": 59,
+      "output-bytes": 170,
+      "work": 1360,
+      "depth": 43,
+      "heap-bytes": 19799
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "1917b11713cf659ba51421fca689d354b6f4ff170c2a402befffbb06411baa64"
+  },
+  "km_stderr": {
+    "limits": {
+      "input-bytes": 61,
+      "output-bytes": 200,
+      "work": 1365,
+      "depth": 43,
+      "heap-bytes": 19805
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "c00a7dc6d212d0619b9f90ee24da468fd04efd857cba946279e266aa82ce2d53"
+  },
+  "km_survival": {
+    "limits": {
+      "input-bytes": 63,
+      "output-bytes": 172,
+      "work": 1368,
+      "depth": 43,
+      "heap-bytes": 19811
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "5441e1a48c7669b2bada3170fcc16d9faef84519cd3e2db9c4c5f9665d5249e3"
+  },
+  "km_zero": {
+    "limits": {
+      "input-bytes": 59,
+      "output-bytes": 198,
+      "work": 1177,
+      "depth": 43,
+      "heap-bytes": 19435
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "1653952ea3c24a4b963b7d97a3f843aecb5fad9917fd5b2e8c283b889f63a5f1"
+  },
+  "len": {
+    "limits": {
+      "input-bytes": 47,
+      "output-bytes": 163,
+      "work": 656,
+      "depth": 43,
+      "heap-bytes": 17202
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "6f2a849d740d8704177317beb636a1820cf0fd829b355b73070868efae70fa39"
+  },
+  "lgamma": {
+    "limits": {
+      "input-bytes": 38,
+      "output-bytes": 167,
+      "work": 378,
+      "depth": 32,
+      "heap-bytes": 15418
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "0f4f5c7b9de81bf1e932811274e52c559bc4f4fc134eae6a0f0129f9b3c1f393"
+  },
+  "linspace": {
+    "limits": {
+      "input-bytes": 44,
+      "output-bytes": 189,
+      "work": 578,
+      "depth": 32,
+      "heap-bytes": 17146
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "bce9a227f4cbc9a4c6f8c62ca65d07aa4aa86bf6178f6678ff4ee3d232c64d45"
+  },
+  "ln": {
+    "limits": {
+      "input-bytes": 34,
+      "output-bytes": 197,
+      "work": 361,
+      "depth": 32,
+      "heap-bytes": 15436
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "2d167c714952a76c47f569387785867e411ab67439ebebef21186b4d893da489"
+  },
+  "ln_gamma": {
+    "limits": {
+      "input-bytes": 40,
+      "output-bytes": 167,
+      "work": 382,
+      "depth": 32,
+      "heap-bytes": 15424
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "0f4f5c7b9de81bf1e932811274e52c559bc4f4fc134eae6a0f0129f9b3c1f393"
+  },
+  "log": {
+    "limits": {
+      "input-bytes": 37,
+      "output-bytes": 197,
+      "work": 363,
+      "depth": 32,
+      "heap-bytes": 15612
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "fd5d3917e6489ebc49c331bc66e39dc80e550ec75a31916a80d5460ae47e6c15"
+  },
+  "log10": {
+    "limits": {
+      "input-bytes": 39,
+      "output-bytes": 199,
+      "work": 364,
+      "depth": 32,
+      "heap-bytes": 15430
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "d2614269e54967d488c2a2bef9617db166badd6ade82cb5c57412b98cd8484e8"
+  },
+  "log2": {
+    "limits": {
+      "input-bytes": 38,
+      "output-bytes": 199,
+      "work": 362,
+      "depth": 32,
+      "heap-bytes": 15426
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "57324bb726ac7490439b19b26833d34bb3bdd50da019af63ea0a190a00d4e379"
+  },
+  "mask": {
+    "limits": {
+      "input-bytes": 59,
+      "output-bytes": 181,
+      "work": 1260,
+      "depth": 54,
+      "heap-bytes": 20261
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "b258484b230ce1be146f3f7beda777ec018a56c1beaef9dff6a0b2c6f91f69dc"
+  },
+  "matmul": {
+    "limits": {
+      "input-bytes": 80,
+      "output-bytes": 211,
+      "work": 1536,
+      "depth": 43,
+      "heap-bytes": 23293
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "d252a54477c0e759ecd6f3fd115a162623405e9b1175a0bc27216f857342bebe"
+  },
+  "max": {
+    "limits": {
+      "input-bytes": 47,
+      "output-bytes": 167,
+      "work": 666,
+      "depth": 43,
+      "heap-bytes": 17398
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "bb4b99a7b7e59ad517b79e40174fad52ee808ae865893b81feb8ea1a6656b506"
+  },
+  "max_drawdown": {
+    "limits": {
+      "input-bytes": 58,
+      "output-bytes": 167,
+      "work": 686,
+      "depth": 43,
+      "heap-bytes": 16890
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "a2b6604623e1adeeb42d60988f7598825a31a424983b5617721d1ffb980f6a92"
+  },
+  "mean": {
+    "limits": {
+      "input-bytes": 48,
+      "output-bytes": 167,
+      "work": 673,
+      "depth": 43,
+      "heap-bytes": 17402
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "9a4387aee8703a0f4bbf06b3dfdde6129d4ce5c19ac9c728cd33b92ba2c41556"
+  },
+  "median": {
+    "limits": {
+      "input-bytes": 50,
+      "output-bytes": 167,
+      "work": 665,
+      "depth": 43,
+      "heap-bytes": 17218
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "9a4387aee8703a0f4bbf06b3dfdde6129d4ce5c19ac9c728cd33b92ba2c41556"
+  },
+  "min": {
+    "limits": {
+      "input-bytes": 47,
+      "output-bytes": 167,
+      "work": 666,
+      "depth": 43,
+      "heap-bytes": 17398
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "f8cd7523b96f58ab76fe527a413110f5a081de5ed4bb441632de9e4eadd4cae7"
+  },
+  "mse_loss": {
+    "limits": {
+      "input-bytes": 58,
+      "output-bytes": 167,
+      "work": 884,
+      "depth": 43,
+      "heap-bytes": 17718
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "5e10f4ba4dee2a4e667a88fa4eff39990c5a1804320ea046b12719af0c682f53"
+  },
+  "ndims": {
+    "limits": {
+      "input-bytes": 60,
+      "output-bytes": 164,
+      "work": 1241,
+      "depth": 54,
+      "heap-bytes": 20453
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "fd4abfc197f25f9a829ae95a59c6f73cfa47ea021a2ab808cd06af6636754e21"
+  },
+  "norm": {
+    "limits": {
+      "input-bytes": 40,
+      "output-bytes": 167,
+      "work": 558,
+      "depth": 43,
+      "heap-bytes": 16760
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "bc61c9d2a850bfea07385d8ab6dc51d52d97ad29c988c41a73f2c670ebc958e8"
+  },
+  "normal_cdf": {
+    "limits": {
+      "input-bytes": 44,
+      "output-bytes": 167,
+      "work": 380,
+      "depth": 32,
+      "heap-bytes": 15418
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "58b1016580df451982da04a6b0413516b4c68233628e2f4740b3f8e09b1fb863"
+  },
+  "normal_pdf": {
+    "limits": {
+      "input-bytes": 44,
+      "output-bytes": 197,
+      "work": 375,
+      "depth": 32,
+      "heap-bytes": 15448
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "b70a9bdccdffbaf0d3e902253dd05ef89dd49cefeaa10e6070036a9631f77eb8"
+  },
+  "npv": {
+    "limits": {
+      "input-bytes": 51,
+      "output-bytes": 167,
+      "work": 769,
+      "depth": 43,
+      "heap-bytes": 17342
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "37c93792785a953c6bc02fede7d41e3559a945d941bdddadbc179a335284da3c"
+  },
+  "ones": {
+    "limits": {
+      "input-bytes": 38,
+      "output-bytes": 206,
+      "work": 486,
+      "depth": 32,
+      "heap-bytes": 16033
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "508d7e456eb1247f8e82e22cfce350ff2e70750bd3d6732543f15992df3c6d9a"
+  },
+  "pearson": {
+    "limits": {
+      "input-bytes": 65,
+      "output-bytes": 168,
+      "work": 1119,
+      "depth": 43,
+      "heap-bytes": 19221
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "afd72c6e06f16db1362577d3ed87d75580e274d58c9ede928a80b0977ca9fe51"
+  },
+  "percentile": {
+    "limits": {
+      "input-bytes": 52,
+      "output-bytes": 167,
+      "work": 775,
+      "depth": 43,
+      "heap-bytes": 17374
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "a938a9ddccab75ce92c52f5e7e27c2d1d4323b32be89e11356ea607a69ac521b"
+  },
+  "phase": {
+    "limits": {
+      "input-bytes": 52,
+      "output-bytes": 197,
+      "work": 620,
+      "depth": 43,
+      "heap-bytes": 17331
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "0f356444db80e1b3f63acae14a5a6096eacb286e782b78d51eda1a075fbb30df"
+  },
+  "pinv": {
+    "limits": {
+      "input-bytes": 56,
+      "output-bytes": 238,
+      "work": 940,
+      "depth": 43,
+      "heap-bytes": 20122
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "5acd3097ed74cbd72432895af31675c3dd4f52eb2bf55ab31e174c3b8764e798"
+  },
+  "polyval": {
+    "limits": {
+      "input-bytes": 47,
+      "output-bytes": 167,
+      "work": 765,
+      "depth": 43,
+      "heap-bytes": 16877
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "c7d72cae435b18995b239ffe4eb609a72ad44d8be7479b2c066345f470dc2d61"
+  },
+  "pow": {
+    "limits": {
+      "input-bytes": 37,
+      "output-bytes": 163,
+      "work": 509,
+      "depth": 32,
+      "heap-bytes": 16479
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "036fb61a7c31ab0b4fa2c43cadbd71295f9d7a5983ca4f84224500aaa25cc97c"
+  },
+  "prod": {
+    "limits": {
+      "input-bytes": 48,
+      "output-bytes": 167,
+      "work": 647,
+      "depth": 42,
+      "heap-bytes": 17210
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "b9ae7448b9f93a23c531583c2d47445f5a84f250f4e24a98093a26d8d62d79c7"
+  },
+  "rank": {
+    "limits": {
+      "input-bytes": 56,
+      "output-bytes": 163,
+      "work": 894,
+      "depth": 43,
+      "heap-bytes": 19466
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "4773872a916135b3d05396c1576293d38428ca21e2b0798b4054a3cb85f0554c"
+  },
+  "real": {
+    "limits": {
+      "input-bytes": 51,
+      "output-bytes": 167,
+      "work": 618,
+      "depth": 43,
+      "heap-bytes": 17298
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "2e36e0dee760de35b846719b4cc0df2ad894a308913fdc791e71f1beb61afccd"
+  },
+  "relu": {
+    "limits": {
+      "input-bytes": 38,
+      "output-bytes": 167,
+      "work": 363,
+      "depth": 32,
+      "heap-bytes": 15397
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "0f4f5c7b9de81bf1e932811274e52c559bc4f4fc134eae6a0f0129f9b3c1f393"
+  },
+  "round": {
+    "limits": {
+      "input-bytes": 39,
+      "output-bytes": 167,
+      "work": 364,
+      "depth": 32,
+      "heap-bytes": 15398
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "0f4f5c7b9de81bf1e932811274e52c559bc4f4fc134eae6a0f0129f9b3c1f393"
+  },
+  "shape": {
+    "limits": {
+      "input-bytes": 60,
+      "output-bytes": 173,
+      "work": 1251,
+      "depth": 54,
+      "heap-bytes": 20456
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "ec459c52150c4ff2beec213da7e492cb240e68b07456616a2055b3e54db40fea"
+  },
+  "sigmoid": {
+    "limits": {
+      "input-bytes": 41,
+      "output-bytes": 167,
+      "work": 369,
+      "depth": 32,
+      "heap-bytes": 15409
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "58b1016580df451982da04a6b0413516b4c68233628e2f4740b3f8e09b1fb863"
+  },
+  "sin": {
+    "limits": {
+      "input-bytes": 37,
+      "output-bytes": 197,
+      "work": 363,
+      "depth": 32,
+      "heap-bytes": 15612
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "eab307782a0241e2de500f2e820224932ae9e745f04b55a18d879b98316a0c75"
+  },
+  "size": {
+    "limits": {
+      "input-bytes": 48,
+      "output-bytes": 163,
+      "work": 658,
+      "depth": 43,
+      "heap-bytes": 17206
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "6f2a849d740d8704177317beb636a1820cf0fd829b355b73070868efae70fa39"
+  },
+  "sma": {
+    "limits": {
+      "input-bytes": 49,
+      "output-bytes": 180,
+      "work": 787,
+      "depth": 43,
+      "heap-bytes": 17570
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "197384e7dbc78e1a70292f6affeaa41beaf44ed6f1fd3cd2300d09cbf09c2a53"
+  },
+  "smith_gamma": {
+    "limits": {
+      "input-bytes": 57,
+      "output-bytes": 180,
+      "work": 697,
+      "depth": 43,
+      "heap-bytes": 17515
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "6d1bb997005ab5a4afa5ec47288355cff2636c5d7735deac875bb361e96fd2a9"
+  },
+  "smith_sphere": {
+    "limits": {
+      "input-bytes": 52,
+      "output-bytes": 189,
+      "work": 605,
+      "depth": 43,
+      "heap-bytes": 17161
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "4be89f18f7bc23eda3ce3c5f940aafb225c7d03754de3e081479b97baf3315c0"
+  },
+  "softmax": {
+    "limits": {
+      "input-bytes": 47,
+      "output-bytes": 180,
+      "work": 581,
+      "depth": 43,
+      "heap-bytes": 16843
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "b9f19305f3fc5978043275a80381e54e9bd3b95a645fbfc2d573139ec3dc6f43"
+  },
+  "solve": {
+    "limits": {
+      "input-bytes": 68,
+      "output-bytes": 181,
+      "work": 1214,
+      "depth": 43,
+      "heap-bytes": 21176
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "4a6764d965d15fb7dcf3e6f1332f2c02acfc19ab94028cf46b0fbf0f43701415"
+  },
+  "sort": {
+    "limits": {
+      "input-bytes": 48,
+      "output-bytes": 189,
+      "work": 674,
+      "depth": 43,
+      "heap-bytes": 17525
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "7420f04019dfb2bdf29a04ef95526eff03f0f289b5514360bf1ba0817b209328"
+  },
+  "spmv": {
+    "limits": {
+      "input-bytes": 78,
+      "output-bytes": 183,
+      "work": 1896,
+      "depth": 54,
+      "heap-bytes": 27700
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "3239c53eedcccea4fee9d53cc54ad63dca35f5965a1d4349c3429eaef9f15b48"
+  },
+  "spsolve": {
+    "limits": {
+      "input-bytes": 91,
+      "output-bytes": 181,
+      "work": 2199,
+      "depth": 54,
+      "heap-bytes": 29801
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "e35c7e5e35e780a1bdd079489be5dc87b92a7a79934f11df61793031838685e5"
+  },
+  "sqrt": {
+    "limits": {
+      "input-bytes": 38,
+      "output-bytes": 197,
+      "work": 365,
+      "depth": 32,
+      "heap-bytes": 15616
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "3c9bbc8b0dadf722ff7604c3a65bf98bdf1d930c110fc7d55c52e531c249db3f"
+  },
+  "std": {
+    "limits": {
+      "input-bytes": 47,
+      "output-bytes": 167,
+      "work": 662,
+      "depth": 43,
+      "heap-bytes": 17206
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "f8cd7523b96f58ab76fe527a413110f5a081de5ed4bb441632de9e4eadd4cae7"
+  },
+  "sum": {
+    "limits": {
+      "input-bytes": 47,
+      "output-bytes": 167,
+      "work": 652,
+      "depth": 42,
+      "heap-bytes": 17398
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "b9ae7448b9f93a23c531583c2d47445f5a84f250f4e24a98093a26d8d62d79c7"
+  },
+  "svd": {
+    "limits": {
+      "input-bytes": 55,
+      "output-bytes": 180,
+      "work": 902,
+      "depth": 43,
+      "heap-bytes": 19674
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "d657a1e02fb69312babab8f069a219395d72d038c0e7f16b8d09f7d8e033f29a"
+  },
+  "swish": {
+    "limits": {
+      "input-bytes": 39,
+      "output-bytes": 167,
+      "work": 365,
+      "depth": 32,
+      "heap-bytes": 15401
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "0f4f5c7b9de81bf1e932811274e52c559bc4f4fc134eae6a0f0129f9b3c1f393"
+  },
+  "syntax/assert": {
+    "limits": {
+      "input-bytes": 58,
+      "output-bytes": 163,
+      "work": 583,
+      "depth": 22,
+      "heap-bytes": 16945
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "ba4e2fbff05006442455904df0e2b14c5e2437ed52accc708be46cac51c6e774"
+  },
+  "syntax/compound": {
+    "limits": {
+      "input-bytes": 53,
+      "output-bytes": 299,
+      "work": 640,
+      "depth": 21,
+      "heap-bytes": 17366
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "4535545739b08772169100ee1ee16701712b3f97b4701845f09af8f987c8a4e9"
+  },
+  "syntax/comprehension": {
+    "limits": {
+      "input-bytes": 48,
+      "output-bytes": 178,
+      "work": 794,
+      "depth": 34,
+      "heap-bytes": 18392
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "7f8ceb7f52f86933ef1357d3f39cb2a2df1b9786fef73e9fcc10223e7e1d9979"
+  },
+  "syntax/conditional": {
+    "limits": {
+      "input-bytes": 115,
+      "output-bytes": 164,
+      "work": 1305,
+      "depth": 32,
+      "heap-bytes": 20829
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "f107535ddfe702ef99102a7bd9e9f96314114b2ad93ed48e732af7a1e816eb52"
+  },
+  "syntax/fn": {
+    "limits": {
+      "input-bytes": 70,
+      "output-bytes": 167,
+      "work": 852,
+      "depth": 32,
+      "heap-bytes": 18551
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "c7d72cae435b18995b239ffe4eb609a72ad44d8be7479b2c066345f470dc2d61"
+  },
+  "syntax/for": {
+    "limits": {
+      "input-bytes": 83,
+      "output-bytes": 312,
+      "work": 1265,
+      "depth": 24,
+      "heap-bytes": 22778
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "c4294344ff45a2a5ac0385664f0a2b1ea3aca6ad1475d66b00252fe14ae3d82e"
+  },
+  "syntax/index": {
+    "limits": {
+      "input-bytes": 39,
+      "output-bytes": 163,
+      "work": 651,
+      "depth": 31,
+      "heap-bytes": 17524
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "b72505f1bc161fd1bd8eb05eb6580c9268c8aadcc955b255d0e950182f18b889"
+  },
+  "syntax/let": {
+    "limits": {
+      "input-bytes": 45,
+      "output-bytes": 299,
+      "work": 508,
+      "depth": 21,
+      "heap-bytes": 17349
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "e3e8216058a50fa2931b17e90d0162be221eed789da6dfeccf049e970d330d7a"
+  },
+  "syntax/matrix multiply": {
+    "limits": {
+      "input-bytes": 58,
+      "output-bytes": 207,
+      "work": 1368,
+      "depth": 31,
+      "heap-bytes": 24331
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "1123c2522bd138db4b07aa154b0a09dc94313665b6575160e3a47e0d54e68661"
+  },
+  "syntax/plot value": {
+    "limits": {
+      "input-bytes": 65,
+      "output-bytes": 359,
+      "work": 1024,
+      "depth": 32,
+      "heap-bytes": 23023
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "5fe8ed0738c172060d785e4e05eeffabdce69e9ffdab9a7c0ec622586277d3e7"
+  },
+  "syntax/power": {
+    "limits": {
+      "input-bytes": 32,
+      "output-bytes": 167,
+      "work": 310,
+      "depth": 22,
+      "heap-bytes": 15481
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "da2809bcff80249a1edeb8f9862e852a90868265e54936b777d70c69cda7c7a8"
+  },
+  "syntax/power alias": {
+    "limits": {
+      "input-bytes": 33,
+      "output-bytes": 167,
+      "work": 316,
+      "depth": 22,
+      "heap-bytes": 15483
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "da2809bcff80249a1edeb8f9862e852a90868265e54936b777d70c69cda7c7a8"
+  },
+  "syntax/reduction": {
+    "limits": {
+      "input-bytes": 53,
+      "output-bytes": 170,
+      "work": 887,
+      "depth": 45,
+      "heap-bytes": 18428
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "39552f60fc8a24775e150ef604f09068e00e5a8c58ef869897a164cfd5a98579"
+  },
+  "syntax/slice": {
+    "limits": {
+      "input-bytes": 40,
+      "output-bytes": 172,
+      "work": 686,
+      "depth": 31,
+      "heap-bytes": 17547
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "1d0ff7ecbfc5681523e9ffd97358734935647eebe95b17cf20ed40adbe9af230"
+  },
+  "syntax/transpose operator": {
+    "limits": {
+      "input-bytes": 43,
+      "output-bytes": 206,
+      "work": 781,
+      "depth": 31,
+      "heap-bytes": 19905
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "4675d04cee633200383cd424022813fd036af5e3f62bde89876bedff7ada1707"
+  },
+  "tan": {
+    "limits": {
+      "input-bytes": 37,
+      "output-bytes": 197,
+      "work": 363,
+      "depth": 32,
+      "heap-bytes": 15612
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "c26f676be03c26b5f5a7b9337ece27eca51c2ca9cb02ae3476bcb13debdc8440"
+  },
+  "tanh_act": {
+    "limits": {
+      "input-bytes": 42,
+      "output-bytes": 167,
+      "work": 371,
+      "depth": 32,
+      "heap-bytes": 15413
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "0f4f5c7b9de81bf1e932811274e52c559bc4f4fc134eae6a0f0129f9b3c1f393"
+  },
+  "to_matrix": {
+    "limits": {
+      "input-bytes": 64,
+      "output-bytes": 207,
+      "work": 1280,
+      "depth": 54,
+      "heap-bytes": 20612
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "1918d08b0ae5bd27ae66023db2662b4622526cc3ec0ad4918a990b94533378b7"
+  },
+  "tr": {
+    "limits": {
+      "input-bytes": 54,
+      "output-bytes": 169,
+      "work": 871,
+      "depth": 43,
+      "heap-bytes": 19483
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "ed8a93d748a075f1bbc54981bb1f9bdfd121da8bbf97b9f65f8b83d311788aa4"
+  },
+  "trace": {
+    "limits": {
+      "input-bytes": 57,
+      "output-bytes": 169,
+      "work": 877,
+      "depth": 43,
+      "heap-bytes": 19492
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "ed8a93d748a075f1bbc54981bb1f9bdfd121da8bbf97b9f65f8b83d311788aa4"
+  },
+  "transpose": {
+    "limits": {
+      "input-bytes": 61,
+      "output-bytes": 206,
+      "work": 919,
+      "depth": 43,
+      "heap-bytes": 20123
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "c48351fb26d2bfe0b9e6428e76b200f4c7b3717fd0376f9e60e3b83a2794143d"
+  },
+  "unique": {
+    "limits": {
+      "input-bytes": 44,
+      "output-bytes": 180,
+      "work": 665,
+      "depth": 43,
+      "heap-bytes": 17123
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "6eed7f2a85f0aaf7745926e7d7da4abc39081570ac82b35b7e581f3debb132c8"
+  },
+  "var": {
+    "limits": {
+      "input-bytes": 47,
+      "output-bytes": 167,
+      "work": 662,
+      "depth": 43,
+      "heap-bytes": 17206
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "f8cd7523b96f58ab76fe527a413110f5a081de5ed4bb441632de9e4eadd4cae7"
+  },
+  "variance": {
+    "limits": {
+      "input-bytes": 52,
+      "output-bytes": 167,
+      "work": 709,
+      "depth": 43,
+      "heap-bytes": 17244
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "f8cd7523b96f58ab76fe527a413110f5a081de5ed4bb441632de9e4eadd4cae7"
+  },
+  "zeros": {
+    "limits": {
+      "input-bytes": 39,
+      "output-bytes": 206,
+      "work": 488,
+      "depth": 32,
+      "heap-bytes": 16036
+    },
+    "refusals": {
+      "batch": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ],
+      "stream": [
+        "input-bytes",
+        "output-bytes",
+        "work",
+        "depth",
+        "heap-bytes"
+      ]
+    },
+    "reply": "58767bb79ed8aacde96ac7ec6737c635f4d495271008d7166a9a72927c362943"
+  }
+}

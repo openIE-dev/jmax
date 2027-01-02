@@ -68,7 +68,9 @@ class Coverage(unittest.TestCase):
         import requests_replay
         from track import digest, load
         requests_replay.check(self.base,load,digest)
-        for item in ("linux/history.json","linux/isolated.json","linux/json-limits.json","linux/grants.json",
+        for item in ("mac-arm64/native-report.json","mac-arm64/integrals.json","mac-arm64/limits.json",
+                     "mac-arm64/history.json","mac-arm64/grants.json","mac-arm64/json-limits.json",
+                     "linux/history.json","linux/isolated.json","linux/json-limits.json","linux/grants.json",
                      "linux2/native-report.json","arm64/direct.json","windows.json","environment.json","windows/native-report.json","windows/windows-limits.json",
                      "reference-grid.json","worker-results.json","arm64/native-report.json",
                      "arm64/limits.json","arm64/integrals.json","arm64/rf.json","arm64/marker.json","arm64/science.json"):

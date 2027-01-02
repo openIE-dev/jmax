@@ -10,6 +10,140 @@
       "run_mean_cores": 2.01,
       "of_cores": 16,
       "readings": 43
+    },
+    "scored": [
+      "tier0"
+    ],
+    "interrupted": {
+      "start": "2027-01-02T02:11:47Z",
+      "end": "2027-01-02T02:27:00Z",
+      "seconds": 912.4,
+      "cpu_alone": "no",
+      "cpu": {
+        "others_median_cores": 12.97,
+        "others_most_cores": 14.15,
+        "run_mean_cores": 2.96,
+        "of_cores": 16,
+        "readings": 90
+      },
+      "scored": [
+        "tier2"
+      ],
+      "unfinished_rounds": 26
     }
+  },
+  "linux2": {
+    "start": "2027-01-02T02:28:57Z",
+    "end": "2027-01-02T03:11:04Z",
+    "seconds": 2527.4,
+    "cpu_alone": "no",
+    "cpu": {
+      "others_median_cores": 30.11,
+      "others_most_cores": 31.42,
+      "run_mean_cores": 1.77,
+      "of_cores": 32,
+      "readings": 195
+    },
+    "scored": [
+      "tier2 original"
+    ],
+    "interrupted": {
+      "start": "2027-01-02T02:24:12Z",
+      "end": "2027-01-02T02:27:03Z",
+      "seconds": 171.7,
+      "cpu_alone": "no",
+      "cpu": {
+        "others_median_cores": 29.43,
+        "others_most_cores": 29.81,
+        "run_mean_cores": 2.63,
+        "of_cores": 32,
+        "readings": 16
+      },
+      "scored": [],
+      "unfinished_rounds": 8
+    },
+    "unfinished_rounds": 31,
+    "additional": [
+      {
+        "start": "2027-01-02T03:17:03Z",
+        "end": "2027-01-02T03:33:12Z",
+        "seconds": 968.8,
+        "cpu_alone": "no",
+        "cpu": {
+          "others_median_cores": 29.86,
+          "others_most_cores": 31.32,
+          "run_mean_cores": 2.1,
+          "of_cores": 32,
+          "readings": 87
+        },
+        "scored": [
+          "tier2 confirm"
+        ]
+      },
+      {
+        "start": "2027-01-02T03:33:38Z",
+        "end": "2027-01-02T03:47:18Z",
+        "seconds": 819.8,
+        "cpu_alone": "no",
+        "cpu": {
+          "others_median_cores": 29.53,
+          "others_most_cores": 30.81,
+          "run_mean_cores": 2.4,
+          "of_cores": 32,
+          "readings": 74
+        },
+        "scored": [
+          "tier2 fresh"
+        ]
+      },
+      {
+        "start": "2027-01-02T03:47:46Z",
+        "end": "2027-01-02T03:52:09Z",
+        "seconds": 263.1,
+        "cpu_alone": "no",
+        "cpu": {
+          "others_median_cores": 30.49,
+          "others_most_cores": 30.83,
+          "run_mean_cores": 1.42,
+          "of_cores": 32,
+          "readings": 25
+        },
+        "scored": [
+          "tier0 original"
+        ]
+      },
+      {
+        "start": "2027-01-02T03:52:36Z",
+        "end": "2027-01-02T03:56:13Z",
+        "seconds": 216.6,
+        "cpu_alone": "no",
+        "cpu": {
+          "others_median_cores": 30.18,
+          "others_most_cores": 30.75,
+          "run_mean_cores": 1.67,
+          "of_cores": 32,
+          "readings": 21
+        },
+        "scored": [
+          "tier0 confirm"
+        ]
+      },
+      {
+        "start": "2027-01-02T03:58:25Z",
+        "end": "2027-01-02T04:01:29Z",
+        "seconds": 184.0,
+        "cpu_alone": "no",
+        "cpu": {
+          "others_median_cores": 29.66,
+          "others_most_cores": 30.14,
+          "run_mean_cores": 2.06,
+          "of_cores": 32,
+          "readings": 18
+        },
+        "scored": [
+          "tier0 fresh"
+        ]
+      }
+    ]
   }
 }

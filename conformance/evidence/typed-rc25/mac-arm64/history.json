@@ -1,0 +1,72 @@
+{
+  "binary": "92414383655fbd5a4ce5e866625730a4b1e24caad5dc19501b766e2bb61d27e8",
+  "cases": {
+    "range": {
+      "frames": 12,
+      "input": "9fe5f124089fd363111a9eaef507016ece58044a78b1dceb2910ee287a5f946b",
+      "limits": {
+        "batch": {
+          "depth": 35,
+          "heap-bytes": 23205,
+          "input-bytes": 333,
+          "output-bytes": 2037,
+          "work": 5381
+        },
+        "stream": {
+          "depth": 35,
+          "heap-bytes": 23205,
+          "input-bytes": 333,
+          "output-bytes": 2037,
+          "work": 5381
+        }
+      },
+      "response": "d431e202c1daadd07ee577d1730eded990b3e62eb8e1d5cf520a2c92069f00bf"
+    },
+    "scalar": {
+      "frames": 12,
+      "input": "71fa524f5f6d77b5832b0cf7b4fc0e8d99dd776450b16b2a24cf8e5f9cf4906f",
+      "limits": {
+        "batch": {
+          "depth": 21,
+          "heap-bytes": 21494,
+          "input-bytes": 314,
+          "output-bytes": 1951,
+          "work": 3267
+        },
+        "stream": {
+          "depth": 21,
+          "heap-bytes": 21494,
+          "input-bytes": 314,
+          "output-bytes": 1951,
+          "work": 3267
+        }
+      },
+      "response": "f33b58b9548ac51bf519e3b7b6eafaf0b2cb518fa55b1f2346d7eb4ed680afcc"
+    },
+    "vector": {
+      "frames": 12,
+      "input": "95968a405112ce9f4639fe45881971a293dccf7e801d19028c7a3a10bb384ed9",
+      "limits": {
+        "batch": {
+          "depth": 43,
+          "heap-bytes": 23482,
+          "input-bytes": 323,
+          "output-bytes": 2009,
+          "work": 4888
+        },
+        "stream": {
+          "depth": 43,
+          "heap-bytes": 23482,
+          "input-bytes": 323,
+          "output-bytes": 2009,
+          "work": 4888
+        }
+      },
+      "response": "ca8cc970f721ccafde34b3b952880ad460dceba75626e6adbb5e41d73aa7130d"
+    }
+  },
+  "withheld": [
+    "batch",
+    "stream"
+  ]
+}

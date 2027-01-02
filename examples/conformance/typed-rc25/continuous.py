@@ -138,11 +138,11 @@ with tempfile.TemporaryDirectory() as home:
     try:
         os.sched_setaffinity(0,set(cores))
         for _ in range(2):
-            peers.append(sp.Popen([*python,'-c','import time\nend=time.monotonic()+1500\nwhile time.monotonic()<end: pass']))
+            peers.append(sp.Popen([*python,'-c','import time\nend=time.monotonic()+3600\nwhile time.monotonic()<end: pass']))
         start_load=counters()
         for cpu in cores:
             for _ in range(pressure):
-                p=sp.Popen([*python,'-c','import time\nend=time.monotonic()+1500\nwhile time.monotonic()<end: pass'])
+                p=sp.Popen([*python,'-c','import time\nend=time.monotonic()+3600\nwhile time.monotonic()<end: pass'])
                 fixed.append(p)
                 os.sched_setaffinity(p.pid,{cpu})
         for r in range(3*SPEC['rounds']):
