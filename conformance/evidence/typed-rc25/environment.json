@@ -1,0 +1,15 @@
+{
+  "linux": {
+    "start": "2027-01-02T02:28:52Z",
+    "end": "2027-01-02T02:36:06Z",
+    "seconds": 434.8,
+    "cpu_alone": "no",
+    "cpu": {
+      "others_median_cores": 13.94,
+      "others_most_cores": 13.99,
+      "run_mean_cores": 2.01,
+      "of_cores": 16,
+      "readings": 43
+    }
+  }
+}

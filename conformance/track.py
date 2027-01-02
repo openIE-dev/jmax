@@ -1875,6 +1875,31 @@ def render(base=BASE):
             if row["id"] in update:
                 row["evidence"] += f" {REPO}/blob/main/conformance/evidence/latency-rc24/README.md"
                 row["note"] += " " + update[row["id"]]
+        import requests_replay
+        date = max(date, requests_replay.check(base,load,digest))
+        current = load(base/"evidence"/requests_replay.ID/"windows.json")["summary"]
+        def status(level):
+            values=current[level]
+            return ("{passed}/648 passed, {cleared} earlier misses cleared, {repeated} repeated, {new} new misses, "
+                    "{pending} pending").format(**values)
+        update={
+            "X03": f"Linux rc.25 with two moving peers, {status('tier0')}. With eight additional fixed peers, {status('tier2')}.",
+            "X02": "Three native rc.25 builds and four browser runs passed 3,472 comparisons across 124 cases and four retained reference exports.",
+            "V02": "The Linux rc.25 preview has a signed checksum list. Apple distribution remains unverified.",
+            "U02": "Tested work, depth and heap limits for 100 command examples on each of ARM64 and isolated x86-64. Notebook and Studio repeated eight error and recovery checks twice at each width. Eight ARM64 refusals and recoveries passed on each of CLI, MCP and session. Notebook and Studio accepted the input limit, refused sensitive and oversize inputs and recovered at both widths. Studio also checked the eight-item sweep limit.",
+            "U03": "Linux tested file withholding for 56 commands. ARM64 verified 14 permission refusals, scoped export and recovery with synthetic data. Each web worker cleared a prior binding in a fresh evaluation at 390 and 1280 pixels. This is a scoped check of worker state.",
+            "H05": "The rc.25 ARM64 and x86-64 records matched on all 38 symbolic outputs.",
+            "O05": "The rc.25 ARM64 simulated sweep matched the retained MATLAB export. Field evidence remains pending.",
+            "W02": "Seven numerical controls passed on rc.25 ARM64. Participant evidence is outstanding.",
+            "W03": "Eleven design values passed on rc.25 ARM64. Independent replay by an engineer is outstanding.",
+            "W05": "The rc.25 controls and four browser runs do not replace the two remaining external records.",
+            "V03": "A Windows AMD64 rc.25 build matched all 124 Linux answers, passed 300 budget refusals and declined unsupported isolation. Signed installer validation remains open.",
+            "X05": "The rc.25 record separates measured, missing and displaced latency results."
+        }
+        for row in rows:
+            if row["id"] in update:
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/typed-rc25/README.md"
+                row["note"] += " " + update[row["id"]]
         partial.append((session_replay.ID,[r.copy() for r in rows],2))
         for row in rows:
             if row["credit"]:
@@ -1958,6 +1983,7 @@ def render(base=BASE):
                        f"site-{build}.log": "Deployed files"})
 
     labels.update(study_labels)
+    labels[f"{REPO}/blob/main/conformance/evidence/typed-rc25/README.md"] = "Linux rc.25 paired windows and session limits"
     labels[f"{REPO}/blob/main/conformance/evidence/latency-rc24/README.md"] = "Linux rc.24 window changes and live worker checks"
     labels[f"{REPO}/blob/main/conformance/evidence/stream-rc23/README.md"] = "Linux rc.23 latency, budgets and native replay"
     labels[f"{REPO}/blob/main/conformance/evidence/worker-rc21/README.md"] = "Windows replay, ARM64 limits and Linux contention"
@@ -2016,17 +2042,18 @@ def render(base=BASE):
                          ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     template = (base / "dashboard.html").read_text()
     require(template.count("__DATA__") == 1, "Missing dashboard data marker")
-    latency = (base.parent / "examples/conformance/latency-rc24/windows.html").read_text()
+    latency = (base.parent / "examples/conformance/typed-rc25/windows.html").read_text()
     require(latency.count("__DATA__") == 1, "Missing latency data marker")
     panels = {k:v for k,v in load(base/"evidence/paired-rc19/totals.json").items() if k in ("panels","local20","experiment")}
     panels["worker"] = load(base/"evidence/worker-rc21/totals.json")["worker"]
     panels["stream"] = load(base/"evidence/stream-rc23/totals.json")["worker"]
-    folder=base/"evidence/latency-rc24"
+    panels["status"]=load(base/"evidence/latency-rc24/totals.json")["worker"]
+    folder=base/"evidence/typed-rc25"
     status=load(folder/"windows.json")
     complete=not any(result["pending"] for result in status["summary"].values())
     if complete:
-        panels["status"]=load(folder/"totals.json")["worker"]
-    option='<option value="status">rc.24 · published worker</option>' if complete else ''
+        panels["typed"]=load(folder/"totals.json")["worker"]
+    option='<option value="typed">rc.25 · typed reports</option>' if complete else ''
     followup=json.dumps(status, separators=(",",":")).replace("<",r"\u003c")
     latency=latency.replace("__OPTION__",option).replace("__FOLLOWUP__",followup)
     timing_data = json.dumps(panels, separators=(",", ":")).replace("<", r"\u003c")

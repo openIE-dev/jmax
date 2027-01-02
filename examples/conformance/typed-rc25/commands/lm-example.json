@@ -1,0 +1,11 @@
+{
+  "formula": "watts ~ light * mount",
+  "factors": {"mount":["post","wall"]},
+  "data": {
+    "light": [200,400,600,800,200,400,600,800,null],
+    "mount": ["post","post","post","post","wall","wall","wall","wall","post"],
+    "watts": [2.2,4.1,6.4,8.0,1.6,3.0,4.1,6.0,3.0]
+  },
+  "newdata": {"light":[500,500],"mount":["post","wall"]},
+  "level": 0.95
+}

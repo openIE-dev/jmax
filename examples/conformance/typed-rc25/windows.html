@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JMax · Linux latency by window</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f9;color:#102941;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102941;color:white;padding:1.6rem 0}
+main,header div{width:min(66rem,92%);margin:auto}
+main{padding:1.5rem 0 4rem}
+h1{font-size:clamp(1.8rem,5vw,2.7rem);margin:.6rem 0 0;line-height:1.2;letter-spacing:-.03em}
+h2{font-size:1.1rem;margin:1.4rem 0 .4rem}
+p{max-width:76ch;margin:.5rem 0 1rem}
+a{color:#005a71;text-underline-offset:.2em}header a{color:#83e8ef}
+form,.counts{display:flex;gap:.9rem;flex-wrap:wrap}
+label{display:grid;gap:.25rem;font-weight:600;flex:1 1 auto;font-size:.9rem}
+select,button{font:inherit;cursor:pointer;color:inherit;border-radius:.35rem;border:1px solid #688699;background:white;padding:.58rem}
+button{background:#00697d;color:white;font-weight:600;padding:.6rem 1rem}
+:focus-visible{outline:3px solid #b85300;outline-offset:2px}
+.counts{margin:1.3rem 0;border-block:1px solid #bdced8;padding:1rem 0}
+.counts span{flex:1 1 8rem;color:#405669;font-size:.92rem}
+b{display:block;font-size:1.6rem;color:#102941}
+#map{display:grid;grid-template-columns:6.5rem repeat(9,1fr);gap:.25rem;margin-bottom:1.1rem}
+#map span{text-align:center;font-weight:600;font-size:.84rem;align-self:center}
+#map button{font-size:.83rem;padding:.45rem .1rem;border-color:transparent}
+#map button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #102941}
+.pass{color:#045567;background:#d2e9ee}
+.gain{color:#fff;background:#00697d}
+.miss{color:#472a00;background:#ffca71}
+.again{color:white;background:#953517}
+table{width:100%;border-collapse:collapse;margin:.6rem 0 1rem}
+td,th{text-align:right;padding:.4rem;border-bottom:1px solid #bdced8}
+tr>:first-child{text-align:left}
+#detail{padding:.8rem 1rem;background:#fff;border-left:4px solid #00697d}
+small{display:block;color:#435d72}
+@media(max-width:42rem){#map{grid-template-columns:repeat(9,minmax(0,1fr));gap:.18rem}#map .row{grid-column:1/-1;text-align:left;margin-top:.4rem}#map button{padding:.6rem 0;font-size:.78rem}.spacer{display:none}select{width:100%}}
+.actions{display:flex;gap:.8rem;flex-wrap:wrap;align-items:end;margin:1rem 0}
+.actions label{flex:0 1 auto}
+.actions button[aria-pressed=true]{background:#102941}
+button:disabled{opacity:.6;cursor:default}
+#review{padding-bottom:2rem;border-bottom:1px solid #9fb2c4}
+#review h2{margin-top:0;font-size:1.4rem}
+#review h3{margin-bottom:0;font-size:1rem}
+#review .counts{margin:.4rem 0 1rem;gap:.4rem}
+#review .counts span{flex:1 1 5.5rem}
+#pairs td:first-child button{background:none;border:0;padding:0;color:#07576d;text-align:left;text-decoration:underline}
+#pairs,#timing,#rounds{table-layout:fixed;width:100%}
+#roundDetail{background:white;border:1px solid #a4bac6;padding:1rem;margin-top:1rem;border-radius:.6rem}
+#roundDetail th,#roundDetail td{overflow-wrap:anywhere}
+#roundDetail .over{color:#96380b;font-weight:700}
+#roundDetail .within{color:#046348}
+#roundDetail button{margin-top:1rem}
+#pairs button:focus-visible,#roundDetail :focus-visible{outline:3px solid #d59428}
+@media(max-width:42rem){#roundDetail{padding:.65rem}#roundDetail table{font-size:.8rem}#roundDetail th,#roundDetail td{padding:.35rem .1rem}}
+#pairs th:first-child{width:46%}
+#pairs td,#pairs th{overflow-wrap:anywhere}
+@media(max-width:42rem){#pairs{font-size:.81rem}#pairs td,#pairs th{padding:.4rem .13rem}#pairs th:first-child{width:37%}#review b{font-size:1.2rem}.actions label{width:100%}}
+</style>
+<header><div><a href="dashboard.html#X03">JMax / Acceptance / X03</a>
+<h1>Linux latency by window</h1>
+<p>Did the same windows improve? Compare each window against its pinned control. Lower is faster. The ceiling is 1.30×.</p></div></header>
+<main>
+<section id="review" aria-labelledby="reviewTitle">
+<h2 id="reviewTitle">rc.25 · Recheck the 31 earlier misses</h2>
+<p id="currentResult" role="status"></p>
+<p>Compare each worker result with the same rc.24 window. Both use the pinned rc.15 control. A pass requires at least six of eleven paired observations at or below 1.30×.</p>
+<div id="loads"></div>
+<div class="actions">
+<label>Show windows<select id="outcome">
+<option value="prior">All 31 earlier misses</option>
+<option value="new">New misses</option>
+<option value="both">Repeated misses</option>
+<option value="cleared">Cleared misses</option>
+<option value="all">All windows</option>
+</select></label>
+<label>Load<select id="loadFilter">
+<option value="">Both loads</option>
+<option value="tier0">Two moving peers</option>
+<option value="tier2">Moving + eight fixed</option>
+</select></label>
+<button id="rank" type="button" aria-pressed="false">Worst ratio first</button>
+</div>
+<p id="selection" role="status"></p>
+<table id="pairs"><thead><tr><th scope="col">Window</th><th scope="col">rc.24</th><th scope="col">rc.25</th><th scope="col">Pairs met</th></tr></thead><tbody></tbody></table>
+<div class="actions">
+<button id="back" type="button">Previous</button><button id="more" type="button">Next</button>
+<a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/typed-rc25">Signed measurements</a>
+</div>
+<article id="roundDetail" hidden aria-labelledby="focusName">
+<h3 id="focusName" tabindex="-1"></h3>
+<p id="focusSummary"></p>
+<table id="timing"><thead><tr><th scope="col">Median</th><th scope="col">Control</th><th scope="col">Worker</th><th scope="col">Default</th></tr></thead><tbody></tbody></table>
+<p>Reply time is the 95th percentile within a round. CPU and queue times cover the full set of 21 measured edits. The pass decision uses the median of the ratios below, so dividing the two median reply times may give a different result.</p>
+<table id="rounds"><thead><tr><th scope="col">Round</th><th scope="col">Control</th><th scope="col">Worker</th><th scope="col">Ratio</th></tr></thead><tbody></tbody></table>
+<button type="button" id="return">Return to selected window</button>
+</article>
+</section>
+<h2 id="fullStudy">Explore complete studies</h2>
+
+<form>
+<label>Scheduling study<select id="variant">__OPTION__<option value="status">rc.24 · published worker</option><option value="stream">rc.23 · single scan</option><option value="worker">rc.21 · worker only</option><option value="panels">rc.21 · same CPU</option><option value="local20">rc.20 · same CPU</option><option value="experiment">rc.19 · short slices</option></select></label>
+<label>CPU competition<select id="level"><option value="tier2">Moving + eight fixed peers</option><option value="tier0">Two moving peers</option></select></label>
+<label>Input set<select id="study"><option value="original">Original</option><option value="confirm">Alternate</option><option value="fresh">All new</option></select></label>
+<label>Host<select id="host"><option value="linux2">Framework 2</option><option value="linux">32 GB replacement</option></select></label>
+<label>Cycle<select id="cycle"><option>1</option><option>2</option><option>3</option></select></label>
+</form>
+<div class="counts" aria-live="polite" id="totals"></div>
+<small>Counts cover all three input sets and cycles for the selected CPU load. Each comparison uses the same host, load, input set, cycle, task and window. Single scan compares against all 28 rc.21 worker misses. Worker only compares against the 21 previous default misses. Same CPU compares against rc.20. Both earlier studies compare misses with the rc.18 scheduler study.</small>
+<p id="policy"></p><div id="repeat" hidden><h2>Same build with default scheduling</h2>
+<p id="repeatText"></p>
+<p>Use the toggle to inspect every default result. Each comparison keeps the same inputs and pinned control.</p>
+<button type="button" id="switch" aria-pressed="false">Show default results</button></div>
+<h2>Selected cycle</h2>
+<p>Choose a window for the measured ratio. Each row follows one task through nine consecutive windows.</p>
+<div id="map"></div>
+<p id="detail" role="status"></p>
+<table><thead><tr><th>Median time (ms)</th><th>Pinned</th><th>Selected</th><th>Default</th></tr></thead><tbody id="times"></tbody></table>
+<small>Tail time is per reply. CPU and queue totals cover the 21 measured replies per window. The engine includes the broker. Ratios use paired sessions, so dividing medians can give a different answer.</small>
+<br>
+<button type="button" id="next">Next miss in this load</button>
+<p id="panel"></p>
+<h2>Reading the comparison</h2>
+<p>✓ passed · ↑ previously missed and now passed · × missed elsewhere · ! missed again. Both loads include two moving competitors. The heavier run adds two fixed competitors on each of four CPUs. Background use varied throughout. A passed window under a different load cannot establish a permanent fix.</p>
+<p>Each ratio is the median of eleven pairs of 95th percentile reply times, comparing the selected scheduler with the pinned rc.15 control. Each session uses four initial replies and 21 timed replies per window. Decisions use full precision. No retries replace slow windows.</p>
+<a href="https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/typed-rc25">Raw measurements and method</a>
+<noscript>Use the raw measurements link or enable JavaScript to explore the windows.</noscript></main>
+<script type="application/json" id="followup">__FOLLOWUP__</script>
+<script type="application/json" id="measurements">__DATA__</script>
+<script>
+'use strict'
+const el=k=>document.getElementById(k)
+const studies=JSON.parse(el('measurements').textContent)
+const tasks=['harvest','projection','delivery','variance']
+let chosen=null, normal=false
+const defaults=JSON.parse(JSON.stringify({worker:studies.worker,stream:studies.stream,status:studies.status,typed:studies.typed}))
+for (const repeated of Object.values(defaults))
+for (const level of Object.values(repeated)) for (const g of Object.values(level)) {
+ for (const r of g.windows) {
+  r.ratio=r.plain_ratio
+  r.passed=r.ratio<=1.30
+  r.vs_plain=1/r.vs_plain
+  ;[r.times.shared,r.times.plain]=[r.times.plain,r.times.shared]
+ }
+ g.passed=g.windows.filter(r=>r.passed).length
+ for(const h of Object.keys(g.hosts)) g.hosts[h]=g.windows.filter(r=>r.window[0]===h&&r.passed).length
+}
+el('switch').onclick=()=>{normal=!normal;chosen=null;render()}
+function details(r,text){
+ el('detail').textContent=text+' · '+r.vs_plain.toFixed(3)+(normal?'× the same build with the worker option':'× the same build with default scheduling')
+ const body=el('times')
+ body.replaceChildren()
+ for(const [key,name] of [['tail','Reply p95'],['cpu','Engine CPU'],['queue','Engine wait'],['client','Client wait']]){
+  const tr=body.insertRow()
+  tr.insertCell().textContent=name
+  for(const mode of ['pinned','shared','plain'])tr.insertCell().textContent=(r.times[mode][key]/1e6).toFixed(4)
+ }
+}
+function render(){
+ const variant=el('variant').value
+ el('policy').textContent=variant==='typed'
+   ? 'The rc.25 worker passes structured results directly to the notebook. Compare it with the same build under default scheduling. Earlier misses are from the rc.24 worker.'
+   : variant==='status'
+   ? 'The published rc.24 worker requests a shorter scheduling slice. Compare with the same build under default scheduling. The earlier misses are from the rc.23 worker.'
+   : variant==='stream'
+   ? 'The new screening pass checks the same rules in one scan. Only the isolated worker requests shorter time slices. Compare both settings against the same pinned control.'
+   : variant==='worker'
+   ? 'Only the isolated process group requests 100 μs scheduling. The caller keeps its normal time slice. Both use all four allowed CPUs.'
+   : variant!=='experiment'
+   ? 'A dedicated client and worker share one CPU chosen at startup. The default column uses the same executable with normal scheduling.'
+   : 'Experimental 100 μs slices for both client and worker. The default column uses the same rc.19 executable. This experiment ran under shared host load.'
+ const isWorker=Object.hasOwn(defaults,variant)
+ const repeated=defaults[variant]||defaults.worker
+ if (!isWorker)normal=false
+ el('repeat').hidden=!isWorker
+ const level=el('level').value
+ const compare=Object.values(repeated[level]).flatMap(g=>g.windows)
+ const missed=compare.filter(r=>!r.passed)
+ const again=missed.filter(r=>r.previous).length
+ el('repeatText').textContent=(648-missed.length)+' / 648 default passes · '+again+' repeated misses · '+(missed.length-again)+' new misses.'
+ el('switch').textContent=normal?'Show worker results':'Show default results'
+ el('switch').setAttribute('aria-pressed',String(normal))
+ el('times').closest('table').querySelector('th:nth-child(3)').textContent=normal?'Default':'Selected'
+ el('times').closest('table').querySelector('th:nth-child(4)').textContent=normal?'Worker':'Default'
+ const groups=normal?repeated[level]:studies[variant][level], study=el('study').value, host=el('host').value, cycle=+el('cycle').value
+ const all=Object.values(groups).flatMap(g=>g.windows), count=(pass,old)=>all.filter(r=>r.passed===pass && r.previous===old).length
+ el('totals').replaceChildren()
+ for(const [title,value] of [[normal?'Default passes':'Passed',(count(true,true)+count(true,false))+' / '+all.length],['Previous misses cleared',count(true,true)],['Missed again',count(false,true)],['Other misses',count(false,false)]]){
+  const span=document.createElement('span'),n=document.createElement('b')
+  n.textContent=value;span.append(n,title);el('totals').append(span)
+ }
+ const map=el('map'), group=groups[study]
+ const rows=group.windows.filter(({window:[h,c]})=>h===host && c===cycle)
+ const current=rows.includes(chosen)?chosen:rows.find(r=>!r.passed)||rows.find(r=>r.previous)||rows[0]
+ chosen=current
+ el('panel').textContent='For this input set, '+group.passed+' of 216 windows passed across both hosts. '+group.hosts[host]+' of 108 passed on this host.'
+ map.replaceChildren()
+ function label(s,c){const node=document.createElement('span');node.className=c;node.textContent=s;map.append(node)}
+ label('','spacer')
+ for(let i=1;i<=9;i++)label(i,'')
+ for(const task of tasks){
+  label(task,'row')
+  for(const r of rows.filter(row=>row.window[2]===task)){
+   const [symbol,cls,outcome]=r.passed?(r.previous?['↑','gain','passed after a miss']:['✓','pass','passed']):(r.previous?['!','again','missed again']:['×','miss','other miss'])
+   const b=document.createElement('button'), text=task+' · window '+r.window[3]+' · '+r.ratio.toFixed(6)+'× · '+outcome
+   b.type='button';b.className=cls;b.textContent=symbol;b.title=text;b.setAttribute('aria-label',text)
+   b.setAttribute('aria-pressed',String(current===r))
+   b.onclick=()=>{chosen=r;map.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false');b.setAttribute('aria-pressed','true');details(r,text)}
+   map.append(b)
+   if(current===r)details(r,text)
+  }
+ }
+ const misses=all.filter(r=>!r.passed)
+ el('next').disabled=!misses.length
+ el('next').onclick=()=>{
+  chosen=misses[(misses.indexOf(chosen)+1)%misses.length]
+  el('study').value=Object.keys(groups).find(k=>groups[k].windows.includes(chosen))
+  el('host').value=chosen.window[0];el('cycle').value=chosen.window[1];render()
+ }
+}
+document.querySelector('form').onchange=render
+render()
+const follow=JSON.parse(el('followup').textContent)
+const hostNames={linux:'32 GB',linux2:'Framework 2'}
+const peerNames={tier0:'2 moving',tier2:'2 moving + 8 fixed'}
+const ratio=x=>x==null?'Pending':x.toFixed(3)+'×'
+const cell=(tr,text)=>{
+ const td=tr.insertCell()
+ td.textContent=text
+ return td
+}
+for(const level of ['tier0','tier2']){
+ const result=follow.summary[level]
+ const name=document.createElement('h3')
+ name.textContent=peerNames[level]+' peers'
+ const summary=document.createElement('div')
+ summary.className='counts'
+ for(const [k,caption] of [['passed','Passed'],['cleared','Cleared'],['repeated','Repeated'],['new','New misses'],['pending','Pending']]){
+  const s=document.createElement('span'),n=document.createElement('b')
+  n.textContent=k==='passed'?result[k]+' / 648':result[k]
+  s.append(n,caption)
+  summary.append(s)
+ }
+ el('loads').append(name,summary)
+}
+let start=0,ranked=false
+let previousButton
+const ms=ns=>(ns/1e6).toFixed(3)+' ms'
+function explain(r,button){
+ previousButton=button
+ const [load,study,host,cycle,task,w]=r.location
+ const name=el('focusName')
+ name.textContent=[task,'window '+w,peerNames[load]+' peers',hostNames[host],study,'cycle '+cycle].join(' · ')
+ el('focusSummary').textContent=ratio(r.ratio)+' median · '+r.votes+' of 11 rounds within 1.30× · '+ratio(r.vs_plain)+' against default scheduling'
+ const table=el('timing').tBodies[0]
+ table.replaceChildren()
+ for(const [key,label] of [['tail','Reply p95'],['cpu','Engine CPU'],['queue','Engine queue'],['client','Caller queue']]){
+  const row=table.insertRow()
+  cell(row,label)
+  for(const mode of ['pinned','shared','plain'])cell(row,ms(r.times[mode][key]))
+ }
+ const body=el('rounds').tBodies[0]
+ body.replaceChildren()
+ r.pairs.forEach(([a,b],i)=>{
+  const row=body.insertRow()
+  for(const value of [i+1,ms(a),ms(b),ratio(b/a)])cell(row,value)
+  row.lastChild.className=b/a>1.30?'over':'within'
+  row.lastChild.append(document.createElement('small'))
+  row.lastChild.lastChild.textContent=b/a>1.30?'Over':'Met'
+ })
+ el('roundDetail').hidden=false
+ name.focus()
+}
+el('return').onclick=()=>{el('roundDetail').hidden=true;previousButton.focus()}
+function populate(){
+ el('roundDetail').hidden=true
+ const wanted=el('outcome').value
+ const level=el('loadFilter').value
+ const filtered=follow.records.filter(r=>{
+  if(level&&level!==r.location[0])return false
+  const prior=r.before>1.30
+  switch(wanted){
+   case 'prior':return prior
+   case 'new':return !prior&&r.ratio>1.30
+   case 'both':return prior&&r.ratio>1.30
+   case 'cleared':return prior&&r.ratio<=1.30
+   default:return true
+  }
+ })
+ if(ranked)filtered.sort((a,b)=>(b.ratio??-1)-(a.ratio??-1))
+ const end=Math.min(start+10,filtered.length)
+ el('selection').textContent=filtered.length?(start+1)+'–'+end+' of '+filtered.length+' windows':'No matching windows'
+ el('back').disabled=start===0
+ el('more').disabled=end===filtered.length
+ const body=el('pairs').tBodies[0]
+ body.replaceChildren()
+ for(const r of filtered.slice(start,end)){
+  const [load,study,host,cycle,task,w]=r.location
+  const tr=body.insertRow()
+  const title=task+' · window '+w
+  const col=cell(tr,title)
+  const note=document.createElement('small')
+  note.textContent=peerNames[load]+' · '+hostNames[host]+' · '+study+' · cycle '+cycle
+  if(r.pairs){
+   const inspect=document.createElement('button')
+   inspect.type='button'
+   inspect.textContent=title
+   inspect.onclick=()=>explain(r,inspect)
+   inspect.setAttribute('aria-controls','roundDetail')
+   col.replaceChildren(inspect)
+  }
+  if(studies.typed){
+   const jump=document.createElement('button')
+   jump.type='button'
+   jump.textContent='Locate in map'
+   jump.onclick=()=>{
+    normal=false
+    for(const [key,value] of Object.entries({variant:'typed',level:load,study,host,cycle}))el(key).value=value
+    chosen=studies.typed[load][study].windows.find(row=>row.window.join('|')===r.location.slice(2).join('|'))
+    render()
+    el('map').querySelector('[aria-pressed=true]').focus()
+   }
+   col.append(note,jump)
+  }
+  if(!studies.typed)col.append(note)
+  cell(tr,ratio(r.before))
+  const measured=cell(tr,ratio(r.ratio))
+  if(r.ratio!=null){
+   const status=document.createElement('small')
+   status.textContent=r.ratio>1.30?(r.before>1.30?'Repeated':'New miss'):(r.before>1.30?'Cleared':'Pass')
+   measured.append(status)
+  }
+  cell(tr,r.votes==null?'—':r.votes+'/11')
+ }
+}
+for(const key of ['outcome','loadFilter'])el(key).onchange=()=>{start=0;populate()}
+el('rank').onclick=()=>{start=0;ranked=!ranked;el('rank').setAttribute('aria-pressed',String(ranked));populate()}
+el('back').onclick=()=>{start-=10;populate()}
+el('more').onclick=()=>{start+=10;populate()}
+populate()
+const sumKey=key=>Object.values(follow.summary).reduce((n,x)=>n+x[key],0)
+const remaining=sumKey('pending')
+el('currentResult').textContent=remaining
+ ? (1296-remaining).toLocaleString('en-US')+' of 1,296 windows measured. '+remaining+' are pending.'
+ : (sumKey('new')+sumKey('repeated'))+' misses across 1,296 windows. The worker cleared '+sumKey('cleared')+' earlier misses, repeated '+sumKey('repeated')+' and missed '+sumKey('new')+' new locations. Choose “New misses” to see where the regressions appeared.'
+</script>
+</html>

@@ -1,5 +1,7 @@
 # Install JMax
 
+[Try rc.25 for Linux x86-64](#linux-notebook-preview) for isolated notebook sessions. Stable 0.1.33 remains available.
+
 [Restore a signed project](./reference/projects.md) using the examples matched to stable 0.1.33 or preview 0.1.34-rc.5.
 
 [Run the offline study kit](./qualification.md) to try 14 worked suites and analyze your own one-port RF data before installing JMax.
@@ -346,20 +348,20 @@ Extract the archive into its own folder. In that folder, run `.\jmax.exe eval "6
 
 Windows rejects `--isolate`. The work, depth and heap controls limit the direct process but do not sandbox untrusted programs. [Review native measurements and the Linux latency comparison](https://github.com/openIE-dev/jmax/tree/main/conformance/evidence/worker-rc21).
 
-## Linux streaming preview
+## Linux notebook preview
 
-[Download rc.24 for Linux x86-64](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.24) for the updated notebook checks and corrected command failures. On the earlier rc.23 build, some commands reported missing files on standard error while returning a success status. Use rc.24 for scripts. The preview installs in its own directory under `~/.local/share/jmax-status-lab`. Your stable executable stays in place. It requires Linux namespace support and Bubblewrap.
+[Download rc.25 for Linux x86-64](https://github.com/openIE-dev/jmax/releases/tag/notebook-0.1.34-rc.25) to try faster notebook edits. The engine now passes a structured result directly to the session and reuses prior entries when you edit a calculation. The preview installs in its own directory under `~/.local/share/jmax-typed-lab`. Your stable executable stays in place. It requires Linux namespace support and Bubblewrap.
 
 Verify the signed checksum file with an already trusted JMax release key, then verify both downloads against the checksums. Run the following commands from the download directory.
 
     ssh-keygen -Y verify -f allowed_signers -I jmax-build -n jmax-build -s SHA256SUMS.sig < SHA256SUMS
     sha256sum -c SHA256SUMS
-    python3 -I install.py install jmax-0.1.34-rc.24-x86_64-unknown-linux-gnu.tar
+    python3 -I install.py install jmax-0.1.34-rc.25-x86_64-unknown-linux-gnu.tar
     python3 -I install.py run -- eval '6*7'
 
-The answer should be `I64(42)`. For a long-running notebook session, you can try [the optional worker launcher](./downloads/worker24.py) after verifying [its signature](./downloads/worker24.py.sig). It requests short scheduling slices only for the worker and keeps the calling application on its existing schedule. Linux may decline the request. The [published latency study](./reference/latency.html) used rc.23. It cannot establish latency for rc.24.
+The answer should be `I64(42)`. For a long-running notebook session, you can try [the optional worker launcher](./downloads/worker25.py) after verifying [its signature](./downloads/worker25.py.sig). It requests short scheduling slices only for the worker and keeps the calling application on its existing schedule. Linux may decline the request. See [how rc.25 performed under CPU contention](./reference/latency.html). Each result compares the same task, host, cycle and window with the pinned control.
 
-    ssh-keygen -Y verify -f allowed_signers -I jmax-build -n jmax-build -s worker24.py.sig < worker24.py
-    printf '%s\n' '{"op":"replace","source":"6*7"}' | python3 -I worker24.py run --stream -- session --json
+    ssh-keygen -Y verify -f allowed_signers -I jmax-build -n jmax-build -s worker25.py.sig < worker25.py
+    printf '%s\n' '{"op":"replace","source":"6*7"}' | python3 -I worker25.py run --stream -- session --json
 
 To switch this preview back to the stable executable, use `python3 -I install.py rollback jmax-0.1.33-x86_64-unknown-linux-gnu.tar.gz` with the verified stable archive. To resume the preview, repeat the install step.

@@ -1,0 +1,871 @@
+{
+  "system": "Windows",
+  "machine": "amd64",
+  "version": "0.1.34-rc.25",
+  "binary": "86b8d814108cc128de6dfd898555b94a8dff7093684a576e79ef4eb197b39ed2",
+  "answers": {
+    "abs": {
+      "input": "13a5626b89a41ab1de53f5147847968ad9d98a5140e21f5b1ac698d921b6a669",
+      "ok": true,
+      "value": 0.4
+    },
+    "accuracy": {
+      "input": "0c1f1eceade3fe54deea9fe283fea8d97351a89cffec6b64689e95d6934db444",
+      "ok": true,
+      "value": 1.0
+    },
+    "acos": {
+      "input": "c9de4987df7e0dd4138df504f44159e1e89b4e91d000fc077bd9ee01b640abb1",
+      "ok": true,
+      "value": 1.1592794807274085
+    },
+    "asin": {
+      "input": "6db71e8ccf3edf7de22a7b914087a9e58702f77b82cba454c10bb8823b09a630",
+      "ok": true,
+      "value": 0.41151684606748806
+    },
+    "atan2": {
+      "input": "810acebc26855819662f45b75e726ce65cc067a565653a615e1bf5325e5bad07",
+      "ok": true,
+      "value": 1.5707963267948966
+    },
+    "blackman": {
+      "input": "6c36bf10a9cc25a4e430d73e513cd4a6db6b6959c3a26d96981baa6784a1c225",
+      "ok": true,
+      "value": [
+        -1.3877787807814457e-17,
+        0.9999999999999999,
+        -1.3877787807814457e-17
+      ]
+    },
+    "ceil": {
+      "input": "df803279c655bf0a10bb5e810f405b78b67dcd18b108927cedae095ab823e5c7",
+      "ok": true,
+      "value": 1.0
+    },
+    "chol": {
+      "input": "6d6c17bae904c39eec0a915aa99254bb237378c971bee1cfb5ed67cddc418a46",
+      "ok": true,
+      "value": [
+        [
+          2.0,
+          0.0
+        ],
+        [
+          0.0,
+          3.0
+        ]
+      ]
+    },
+    "cholesky": {
+      "input": "1708aaba775e3bfdeffc26c21b5d6ec589f26592fd334b5e8c910b5c9e6db61c",
+      "ok": true,
+      "value": [
+        [
+          2.0,
+          0.0
+        ],
+        [
+          0.0,
+          3.0
+        ]
+      ]
+    },
+    "clamp": {
+      "input": "4bb0aa63cf14c24a259e409e6f2d257165c5f5ff28c6ef6d63c760a6e9606ccd",
+      "ok": true,
+      "value": 4.0
+    },
+    "cond": {
+      "input": "be38c84143e3a528a31f0076a65aed7012898dbc904ac2c53f4eeab4d0634f9d",
+      "ok": true,
+      "value": 2.25
+    },
+    "convolve": {
+      "input": "f24dbde30ae11c99e7698c627c1388d1dfbb1a644cc15a1e7fbb71e6377ba3c1",
+      "ok": true,
+      "value": [
+        1.0,
+        1.0,
+        1.0,
+        -3.0
+      ]
+    },
+    "copy": {
+      "input": "a8c1d1acced408c7fea1e11e38c652009e909618b19b2fead8b7b110d75ed0af",
+      "ok": true,
+      "value": [
+        3.0,
+        1.0,
+        2.0
+      ]
+    },
+    "corr": {
+      "input": "c00f9bd9b2371faa3721f9de1da5aba94735cfe9319ebf55b7ed50419b541c4b",
+      "ok": true,
+      "value": 1.0
+    },
+    "correlation": {
+      "input": "a7c9441ec40d46f00445e34493f97c5949e160b7cbeb9bb074b3d11b7ea28e93",
+      "ok": true,
+      "value": 1.0
+    },
+    "cos": {
+      "input": "af484c1fdd16f9b71240025699274b6f1d20569bba69f171bef4b35dfa9a1e3c",
+      "ok": true,
+      "value": 0.9210609940028851
+    },
+    "cov": {
+      "input": "0579d7a201bcc5338d03816a6df29eb1b4de498f7242cc4caff17afc0ec1fac8",
+      "ok": true,
+      "value": 1.0
+    },
+    "covariance": {
+      "input": "e631d6be6b6bee20703b50606fba7352e632b3147f3881a09275d67e2cc5522b",
+      "ok": true,
+      "value": 1.0
+    },
+    "cross": {
+      "input": "e23499d05a7df8a1ed627863dbfe7dc00ef4ed17cc401e673d2aeb3fd59dd71d",
+      "ok": true,
+      "value": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "cumsum": {
+      "input": "dfba2c21e4d28e183ff3db0b86a31d451fe9d4d9d0729ece4614edf1560a213c",
+      "ok": true,
+      "value": [
+        3.0,
+        4.0,
+        6.0
+      ]
+    },
+    "det": {
+      "input": "7bc11c3d8e8f7857b10690c06a9eecc26a65776b3238f6b06c5c3d98b7dbbddd",
+      "ok": true,
+      "value": 36.0
+    },
+    "diff": {
+      "input": "6fd39ee2a7faca33c78f10e0f3d17f7aac58511773d8c5bc07bbc76c3d53f337",
+      "ok": true,
+      "value": [
+        -2.0,
+        1.0
+      ]
+    },
+    "dot": {
+      "input": "be54229b55704f5cc1948c762fb461de583b941b2346e5a1e0eac23953253c28",
+      "ok": true,
+      "value": 8.0
+    },
+    "erf": {
+      "input": "810b8f1f57dc7b008bda2c9d181a77f8472fa5ec861d2fa950731f8a2af7e5d1",
+      "ok": true,
+      "value": 0.9953222650189527
+    },
+    "erfc": {
+      "input": "f2d0f4f79164c04cf25aa045f3103abf9c2552e0b8a6278d3ad2bc025e679174",
+      "ok": true,
+      "value": 0.0046777349810472645
+    },
+    "exp": {
+      "input": "e563064d0117bca8fc8eb9571e8bc9cf5833a606e52770850dbf00ca2555d251",
+      "ok": true,
+      "value": 1.4918246976412703
+    },
+    "eye": {
+      "input": "f5333d3873d6be9a9d96464382964f9da4ed038d0508bf0e312971d5d924e648",
+      "ok": true,
+      "value": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "factorial": {
+      "input": "1b6affb9c48d930862c699e2a4e675a9bbf309df7016af5692030aa941c9d794",
+      "ok": true,
+      "value": 2.0
+    },
+    "fft": {
+      "input": "22abdaf485b9d9187d7ad79c27bcbada8fa2209299559283eb2605b1486ce2ce",
+      "ok": true,
+      "value": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "fir_filter": {
+      "input": "9520625689c75407969aef10b226d9d43ff417143a7ea2e7cdb8b6e0a01d83a7",
+      "ok": true,
+      "value": [
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    "flatten": {
+      "input": "f5dcb16e5f388068bad394834beb87881ac75203d74c93317696e0e93283a2c4",
+      "ok": true,
+      "value": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    "floor": {
+      "input": "7c41f407ca38e9b5126b51b482518ce44ade5db05d7dc50a9193e4efe7bf2a77",
+      "ok": true,
+      "value": 0.0
+    },
+    "gamma": {
+      "input": "68d12f6fea86c517696bd0c7643915417ac80542e95631a264f98f770698d706",
+      "ok": true,
+      "value": 1.0
+    },
+    "gelu": {
+      "input": "c16fb64b9d45e07eef2ad35232995a6a82d085db9140872bf9ee240042468f1a",
+      "ok": true,
+      "value": 0.0
+    },
+    "hamming": {
+      "input": "1392105df89db7104e01ae4d30da155e13b9318a5226da565dacd77bb7577070",
+      "ok": true,
+      "value": [
+        0.08000000000000002,
+        1.0,
+        0.08000000000000002
+      ]
+    },
+    "hann": {
+      "input": "44fdd2baff4f198dd334f980d0f28e62b0e2139a7c03ee601e09a9218ef81438",
+      "ok": true,
+      "value": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "identity": {
+      "input": "cbeb2caeff3f501c2ea3fc0d32812ad2912ab17e3a5cf1c5bada1c853f67872a",
+      "ok": true,
+      "value": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "imag": {
+      "input": "c2a46ee475a585dc627595d33b68c8e9077d2f6fcd926b7926499c869bbaa6ae",
+      "ok": true,
+      "value": 4.0
+    },
+    "inv": {
+      "input": "027e828923a7d426b473d1cea3d4e059facd8dd742e5a13be46e5f70d991f55b",
+      "ok": true,
+      "value": [
+        [
+          0.25,
+          0.0
+        ],
+        [
+          0.0,
+          0.1111111111111111
+        ]
+      ]
+    },
+    "inverse": {
+      "input": "3721bc677889c6263e4304a6ef5f11afc2d9f99364282a39cdae807206c12f6c",
+      "ok": true,
+      "value": [
+        [
+          0.25,
+          0.0
+        ],
+        [
+          0.0,
+          0.1111111111111111
+        ]
+      ]
+    },
+    "km_after": {
+      "input": "5fe86d24e33e66ca5fd77f6ca8b2f5dafbe023f8607c1746a735783721cabbd4",
+      "ok": true,
+      "value": 3.0
+    },
+    "km_before": {
+      "input": "28f2d2281c58027f468560c2cfcb4f08e857e11d47b6951e12747413dc42edf9",
+      "ok": true,
+      "value": 1.0
+    },
+    "km_curve": {
+      "input": "63c1143af074bd015a37d404ed507066576a53a1a35bde397dbbfd0d3a7ba58c",
+      "ok": true,
+      "value": [
+        [
+          2.0,
+          4.0,
+          1.0,
+          1.0,
+          0.75
+        ],
+        [
+          4.0,
+          2.0,
+          1.0,
+          0.0,
+          0.375
+        ],
+        [
+          6.0,
+          1.0,
+          0.0,
+          1.0,
+          0.375
+        ]
+      ]
+    },
+    "km_open": {
+      "input": "3b270b85813748f8790fd8b86c1e6e8819700af9a495b0ab191f5f4ab350757d",
+      "ok": true,
+      "value": 1.0
+    },
+    "km_quantile": {
+      "input": "2739a52f3b2cf1ce75c3c369551ca76b530786e88f6bb42274bd0db99ecd4ac2",
+      "ok": true,
+      "value": 4.0
+    },
+    "km_rmst": {
+      "input": "33dde063aa7f5b2797074933e9d462f36556f9a62610fb378fae28b088fea1b5",
+      "ok": true,
+      "value": 4.25
+    },
+    "km_stderr": {
+      "input": "5b8c602bda33717c776745e3a68a4aba66a884de3878eb61fae96849b0c4fbad",
+      "ok": true,
+      "value": 0.28641098093474004
+    },
+    "km_survival": {
+      "input": "718ec585c3fb4569fd62da8df812db5e2088aeda107e4312a1693bdd81059f22",
+      "ok": true,
+      "value": 0.375
+    },
+    "km_zero": {
+      "input": "16b166365eeddff48a7e097db571c55a5879a6f1106148b521a45057bc0c049f",
+      "ok": true,
+      "value": 0.3333333333333333
+    },
+    "len": {
+      "input": "617c7749bb2783c7b4d1624bbd228388700c9b1899c7f817eb1d27a49bc2bad3",
+      "ok": true,
+      "value": 3
+    },
+    "lgamma": {
+      "input": "a42554e5ff9ea0671eafa2bb162ce70d66ac9b0ebb3995803b5da130cc7e0d3c",
+      "ok": true,
+      "value": 0.0
+    },
+    "linspace": {
+      "input": "d852a04810863128909b8b48001d2ee3c707a0b0505fb885becf2223b9d70634",
+      "ok": true,
+      "value": [
+        0.0,
+        1.0,
+        2.0
+      ]
+    },
+    "ln": {
+      "input": "0beff1d89a511b89ad92f7cca82cac492bc9813f034afaf09d6d07b6710d3b9c",
+      "ok": true,
+      "value": 0.6931471805599453
+    },
+    "ln_gamma": {
+      "input": "bf974c6b13c62eb9a3745cc5a3ef6918584120ed0ede854604a27a5ac997db10",
+      "ok": true,
+      "value": 0.0
+    },
+    "log": {
+      "input": "fd387cc0322ae7c8689691b3e07795feb8964629c828763c42942cae5f7bd775",
+      "ok": true,
+      "value": -0.916290731874155
+    },
+    "log10": {
+      "input": "3954145d3a50812b2b1209dd4ad46bdaae691f560c6799e49ad9c9527d514516",
+      "ok": true,
+      "value": -0.3979400086720376
+    },
+    "log2": {
+      "input": "7c02aa5e9bac339e22e98aa7d8befa9bf08966aa5733da796c4cc076b8bea81e",
+      "ok": true,
+      "value": -1.3219280948873622
+    },
+    "mask": {
+      "input": "1339da89646d0aba8f4de490086fdfefea2e343ea293549cf5aee7b87391e5c1",
+      "ok": true,
+      "value": [
+        1.0,
+        3.0
+      ]
+    },
+    "matmul": {
+      "input": "473cd80b4521df86251d3f289ebcb9fd9914e42aa3fa897fb8b5134b05199192",
+      "ok": true,
+      "value": [
+        [
+          16.0,
+          0.0
+        ],
+        [
+          0.0,
+          81.0
+        ]
+      ]
+    },
+    "max": {
+      "input": "9ffc383a925b3a06bf66e422b28ed8675f0f9e57a41db4360ffa62121aa25d1e",
+      "ok": true,
+      "value": 3.0
+    },
+    "max_drawdown": {
+      "input": "b582fbc36b22c1e4fb5683dbf6b5cf6bcd4350eed443dc7b2e986c0e5249be1f",
+      "ok": true,
+      "value": 0.5
+    },
+    "mean": {
+      "input": "79f399d1787029f4e2bce5d8bd3ca18ef49947ec7163161ab4c9e790baaf755a",
+      "ok": true,
+      "value": 2.0
+    },
+    "median": {
+      "input": "0edee51ef35175b8c607f0309be01875e84f4c1ae9dc7c09f78b1d0dacddf83b",
+      "ok": true,
+      "value": 2.0
+    },
+    "min": {
+      "input": "1a689557be173f48aa60d2e0cbe8ac6d81727cc96d6978f6ae28dd178fc79982",
+      "ok": true,
+      "value": 1.0
+    },
+    "mse_loss": {
+      "input": "8465a6ca26bffd7270451ff8a0340d8e09e66f5957377f3a17fd4e934cd4e51e",
+      "ok": true,
+      "value": 1.0
+    },
+    "ndims": {
+      "input": "857e272057d04f6af9e69ac40dfc6e6123f20dd32cbd045a3744c3c01875d1d7",
+      "ok": true,
+      "value": 2
+    },
+    "norm": {
+      "input": "4b37627de93a09c5309ae420020db53fa303e145e037a0354db91968dc50f315",
+      "ok": true,
+      "value": 5.0
+    },
+    "normal_cdf": {
+      "input": "1bddafcc74e9c96e02144bb4ab7338e7595a6a21c2b3a4727197a83d417ebdfb",
+      "ok": true,
+      "value": 0.5
+    },
+    "normal_pdf": {
+      "input": "e663fc196c239040a38821f1f32107f82a558cabcd2c88fb1be58542b4c47ad9",
+      "ok": true,
+      "value": 0.3989422804014327
+    },
+    "npv": {
+      "input": "3840972c14f4bc1830d62dc7e15ef243bee5ed216b141a4638e22b742412fcb3",
+      "ok": true,
+      "value": 6.0
+    },
+    "ones": {
+      "input": "a7c55fbb36e7421be22fb52b7a849cb8fd8a1a452cbdf9ce7c4f86fa1e50cb3e",
+      "ok": true,
+      "value": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "pearson": {
+      "input": "9c84a2908a67372cefeb35f9f2329b46d740f532152229548d8badb00bb3aca4",
+      "ok": true,
+      "value": 1.0
+    },
+    "percentile": {
+      "input": "67bafa6aec02f68bdb6f36818f377e6178bfb4ba087b83df955304498d808a72",
+      "ok": true,
+      "value": 2.0
+    },
+    "phase": {
+      "input": "d69d47d21888b61fca9d7a3a2d05a1466a68c5b8a96c5f62c2fb351c5e2a1822",
+      "ok": true,
+      "value": 0.9272952180016122
+    },
+    "pinv": {
+      "input": "783f74c2c78e524083db5af078c3e2593980856f90121135602386a7118f507c",
+      "ok": true,
+      "value": [
+        [
+          0.25,
+          0.0
+        ],
+        [
+          0.0,
+          0.1111111111111111
+        ]
+      ]
+    },
+    "polyval": {
+      "input": "34e3bcf36240e2dcb22d43d4318cc47181c3d8131becca67de755e73e826e308",
+      "ok": true,
+      "value": 9.0
+    },
+    "pow": {
+      "input": "615660a0b052abe40d1311405b7657b2103d4d5467f9ee5dbc5bb96e9e25e2c2",
+      "ok": true,
+      "value": 8
+    },
+    "prod": {
+      "input": "5e584826a9a6b24487d23349e474e4fe3ea97c9a911cad53304ea15849ae88a6",
+      "ok": true,
+      "value": 6.0
+    },
+    "rank": {
+      "input": "851f467dbed9698d0a26cb550f8784091bd6a3eb84482da9a932fa83aeb93a9f",
+      "ok": true,
+      "value": 2
+    },
+    "real": {
+      "input": "2d1c5d9ec2c2147ac09821eab099113c15ddf9fa6025871443d782b40043cfe9",
+      "ok": true,
+      "value": 3.0
+    },
+    "relu": {
+      "input": "424807ec35dc2a5ec34b9a6115ca50295834d523c8d9135d6d75eb45c9ec7317",
+      "ok": true,
+      "value": 0.0
+    },
+    "round": {
+      "input": "827c9ffd1e0b9e4139b4b42812d103613ed6984740f0e08822eac9067f92f7d8",
+      "ok": true,
+      "value": 0.0
+    },
+    "shape": {
+      "input": "54bf0cac79f68e8338eda7cdb8471c5b3d9d4e29258223bcd2a9b50aec468065",
+      "ok": true,
+      "value": [
+        2,
+        2
+      ]
+    },
+    "sigmoid": {
+      "input": "9f58a399e0d0a15f265ba75117eeb21211e067e18000e0dba475635db2b61061",
+      "ok": true,
+      "value": 0.5
+    },
+    "sin": {
+      "input": "e88acd0eaef5da1a081688faf7e774853ebe5ced7e2d35ddf3c5e1013a0f9771",
+      "ok": true,
+      "value": 0.3894183423086505
+    },
+    "size": {
+      "input": "dc9bb750107ff5620d66a4608909938785dfe990cdeae17ee48832ce1f6f064f",
+      "ok": true,
+      "value": 3
+    },
+    "sma": {
+      "input": "39cf007171b516c9a3f4503f516afd711cd57dbafd61729f836bb83330301cd6",
+      "ok": true,
+      "value": [
+        1.5,
+        2.5
+      ]
+    },
+    "smith_gamma": {
+      "input": "f3e6ac2d388966822bd0d2acb68c42c0ec0d49e57f7c6c1a8cac7d263db37a1e",
+      "ok": true,
+      "value": [
+        0.0,
+        0.0
+      ]
+    },
+    "smith_sphere": {
+      "input": "76b731e5b61a30e8424ff1a473c17b202284a912f769ee1c6fbc7502908bba35",
+      "ok": true,
+      "value": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "softmax": {
+      "input": "8818ca94e3d8f116152f9f0083d7bc2d558246d366061c599c004ca719959b28",
+      "ok": true,
+      "value": [
+        0.5,
+        0.5
+      ]
+    },
+    "solve": {
+      "input": "b39050f05d1a40d7f0d5d7d1bae2b95b3587a1d8584a36d2b8a6d1c42fe831b0",
+      "ok": true,
+      "value": [
+        2.0,
+        3.0
+      ]
+    },
+    "sort": {
+      "input": "6df20ede296fb810adb3c12cf66fca025994da6f401064e0cb3695134c8c03a7",
+      "ok": true,
+      "value": [
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    "spmv": {
+      "input": "8ee2b73d64f1a57e716e88c9a8f06ce920796ae06300ec7aa9604fd4d2f6c1bd",
+      "ok": true,
+      "value": [
+        6.0,
+        20.0
+      ]
+    },
+    "spsolve": {
+      "input": "b9aef2bf85e609822bb41b713f4aa8f61ef161e0b25031ba6a267ea8c44b1e9c",
+      "ok": true,
+      "value": [
+        3.0,
+        5.0
+      ]
+    },
+    "sqrt": {
+      "input": "3dca898e297bf9a01956f4342c93b65b00ea10998cc47a4fcd038212793b6b24",
+      "ok": true,
+      "value": 0.6324555320336759
+    },
+    "std": {
+      "input": "bae5ea05fa04cf7556a052bba4f9781e3f80ea2b82d41f985646bc566585e268",
+      "ok": true,
+      "value": 1.0
+    },
+    "sum": {
+      "input": "69f0011c8253944c98048ca4019153b9846432d4a2dba480dd4344c1ce1fb455",
+      "ok": true,
+      "value": 6.0
+    },
+    "svd": {
+      "input": "d96a66039957c0b4104c57c32f0dbc5a3f6b08872fbbb8f5c485a908bc71ab73",
+      "ok": true,
+      "value": [
+        9.0,
+        4.0
+      ]
+    },
+    "swish": {
+      "input": "cd3fa116a507ebe7ef52008aaaf53e6018f57c937cad6ba620615f8c98986c64",
+      "ok": true,
+      "value": 0.0
+    },
+    "syntax/assert": {
+      "input": "b5a5105b99e8a1ee1e4328c00539dcfeb4c8b2de864982f9f26fd509e821c9fa",
+      "ok": true,
+      "value": 4
+    },
+    "syntax/compound": {
+      "input": "548af98802612d1aa3f398cdd5eee4ac83a6fedc0948e64c00ee66af16966288",
+      "ok": true,
+      "value": 9
+    },
+    "syntax/comprehension": {
+      "input": "3cf8346175e0a3514fbf22ea7eaea82e8bbd6d062cc335587c96bca77726f7ac",
+      "ok": true,
+      "value": [
+        1,
+        4,
+        9
+      ]
+    },
+    "syntax/conditional": {
+      "input": "0f54fd40550f6b851006cad03325c6ca08b1ac3f79e0b16020af665a438c2535",
+      "ok": true,
+      "value": 3
+    },
+    "syntax/fn": {
+      "input": "01a60e92c8a41e08aa43a59c8e18c31f33e28adcfd26777962fab7354bd3aeef",
+      "ok": true,
+      "value": 9.0
+    },
+    "syntax/for": {
+      "input": "70ae9567de9138b16b02481fcbdfbef0f7388cdc6eb9fcdc9b988079e5a9ec4c",
+      "ok": true,
+      "value": 10
+    },
+    "syntax/index": {
+      "input": "c833127b3f88ef6f29952fe162cb011c10a57398958421710be2a46bcc6cd251",
+      "ok": true,
+      "value": 9
+    },
+    "syntax/let": {
+      "input": "23997563333785e7f8aec676e7f79ad6307b793bc81b978bddf81f674b271891",
+      "ok": true,
+      "value": 7
+    },
+    "syntax/matrix multiply": {
+      "input": "4dff622d79db9371d4188a3f0f782f74b7fd2aa75dd81b2120ab37d4ee9c3cdf",
+      "ok": true,
+      "value": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          3.0,
+          4.0
+        ]
+      ]
+    },
+    "syntax/plot value": {
+      "input": "207a34cde4b9ef570529c901afe89d032877157254878b1b2c3f18147b59e896",
+      "ok": true,
+      "value": 6.0
+    },
+    "syntax/power": {
+      "input": "d8cdc5d39c15cdfe3819bd0ab54a7d517f852911ecd73429b0ef3a6fc8a69ac1",
+      "ok": true,
+      "value": 8.0
+    },
+    "syntax/power alias": {
+      "input": "bccbf3662f73afe737721205254c2c068380a45bcf8fc373c21bd3e97125ae12",
+      "ok": true,
+      "value": 8.0
+    },
+    "syntax/reduction": {
+      "input": "98df66ea9290e232e706283f2e983ec95fb7d01bacfb4f40e7c8ed9de0b0e6b5",
+      "ok": true,
+      "value": 14.0
+    },
+    "syntax/slice": {
+      "input": "e2ad6f28c841bc3de604dda1932734f89f54a6acbb25572496473f601b9ab1a8",
+      "ok": true,
+      "value": [
+        4,
+        8
+      ]
+    },
+    "syntax/transpose operator": {
+      "input": "b433835cdcaaff82249f3f3c3bffaaeddf77c521165ecd88baadac8035505382",
+      "ok": true,
+      "value": [
+        [
+          1.0,
+          3.0
+        ],
+        [
+          2.0,
+          4.0
+        ]
+      ]
+    },
+    "tan": {
+      "input": "4d61eee5963d7139805c0c4ce6dbe68bea1e38ea6721029d0ec28eb42c088a13",
+      "ok": true,
+      "value": 0.4227932187381618
+    },
+    "tanh_act": {
+      "input": "dc626141763760a4dbd5e544b8f9891b33ea3e0518c53983ded4a3d3be072ecc",
+      "ok": true,
+      "value": 0.0
+    },
+    "to_matrix": {
+      "input": "54262ec53fd68350ffee9ca580fedae543ae2f66c50b72c5c93e2d8d14689e4e",
+      "ok": true,
+      "value": [
+        [
+          1.0,
+          3.0
+        ],
+        [
+          2.0,
+          4.0
+        ]
+      ]
+    },
+    "tr": {
+      "input": "e44c313e4cfb31a4936a140c40adeb14e1607c1ffd933e35f3c468a9cd471327",
+      "ok": true,
+      "value": 13.0
+    },
+    "trace": {
+      "input": "ab58169a7885c4149ec30f91de5fc1713b57151b80d007c725681a9faf8c2540",
+      "ok": true,
+      "value": 13.0
+    },
+    "transpose": {
+      "input": "f921c3db0839e5e8b345742308cd68159e9f740bd6d7640ecda9a6155ee918e6",
+      "ok": true,
+      "value": [
+        [
+          4.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.0
+        ]
+      ]
+    },
+    "unique": {
+      "input": "e2e2a9ed9cd00177fd11f8292a503e546b1c908b0a6ca09c86c2e987fd26825b",
+      "ok": true,
+      "value": [
+        1.0,
+        2.0
+      ]
+    },
+    "var": {
+      "input": "5570c6a3f40571a6a691a81f3b6928f2eb93c551a7fb8ac862a9f359a479651c",
+      "ok": true,
+      "value": 1.0
+    },
+    "variance": {
+      "input": "b4f090d306b30de4a172ce84f74aba0d188e3c72c3da801243ca3361f3a61588",
+      "ok": true,
+      "value": 1.0
+    },
+    "zeros": {
+      "input": "c7ec4cf43ba9de514997a5f3e6ca0bc10c47e7c511c593f4da4760c59be71d94",
+      "ok": true,
+      "value": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  }
+}

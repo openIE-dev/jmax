@@ -8,13 +8,17 @@ PIN = "4fa22bbf76dbfdc917c49d7ae62f11b01396fd46f7ff6bc3b0374732dd97bf44"
 
 
 def check(base, load, digest):
+    return validate_study(base, load, digest, ID, PIN, "Status", "stream-rc23", (15, 2))
+
+
+def validate_study(base, load, digest, study_id, pin, label, prior, miss_counts, pins=None):
     def require(result, name):
         if not result:
-            raise ValueError("Status study " + name)
-    path = base/"evidence"/ID
-    source = base.parent/"examples/conformance"/ID
+            raise ValueError(label + " study " + name)
+    path = base/"evidence"/study_id
+    source = base.parent/"examples/conformance"/study_id
     manifest = path/"manifest.json"
-    require(digest(manifest)==PIN, "manifest")
+    require(digest(manifest)==pin, "manifest")
     evidence = load(manifest)
     for folder, section in ((path, "files"), (source, "sources")):
         for name, expected in evidence[section].items():
@@ -24,11 +28,11 @@ def check(base, load, digest):
                              "-I","jmax-build","-n","jmax-build","-s",str(manifest)+".sig"],
                             input=manifest.read_bytes(),capture_output=True,timeout=10)
     require(verify.returncode==0,"signature")
-    old = path.parent/"stream-rc23"
+    old = path.parent/prior
     previous = load(old/"totals.json")["worker"]
     data = load(path/"windows.json")
     require(set(data["summary"])=={"tier0","tier2"} and len(data["records"])==1296,"coverage")
-    for level, misses in (("tier0",15),("tier2",2)):
+    for level, misses in zip(("tier0","tier2"), miss_counts):
         expected = {(level,key,*row["window"]):row["ratio"]
                     for key,panel in previous[level].items() for row in panel["windows"]}
         counts = dict(passed=0,default=0,cleared=0,repeated=0,new=0,pending=0,prior_pending=0)
@@ -86,17 +90,28 @@ def check(base, load, digest):
         require(cpu["of_cores"]=={"linux":16,"linux2":32}[host] and cpu["readings"]>0
                 and 0<=cpu["others_median_cores"]<=cpu["others_most_cores"]<=cpu["of_cores"]
                 and entry["end"]>entry["start"] and entry["seconds"]>0,"contention observations")
+    if study_id == ID:
+        arm_pin = load(old/"status24/arm64-native.json")["sha256"]
+        controls = old/"status24"
+        rf = old/"arm64/rf-study.json"
+        version = "0.1.34-rc.24"
+        win_pin = "edf5b9c30a7801bc4bce7839e351ef498cab731238d10232fba600ca39b6e9ea"
+    else:
+        arm_pin, win_pin = pins
+        controls = old/"arm64"
+        rf = controls/"rf.json"
+        version = "0.1.34-rc.25"
     arm=load(path/"arm64/native-report.json")
-    require(arm["binary"]==load(old/"status24/arm64-native.json")["sha256"] and
-            arm["answers"]==load(old/"status24/native-report.json")["answers"],"numeric controls")
-    require(load(path/"arm64/integrals.json")["results"]==load(old/"status24/integrals.json")["results"],
+    require(arm["binary"]==arm_pin and
+            arm["answers"]==load(controls/"native-report.json")["answers"],"numeric controls")
+    require(load(path/"arm64/integrals.json")["results"]==load(controls/"integrals.json")["results"],
             "integrals")
     for name,key,n in (("marker","reference",11),("science","expected",7)):
         test=load(path/f"arm64/{name}.json")
         require(test["engine"]==arm["binary"] and len(test["observed"])==len(test[key])==n
                 and all(math.isclose(x,y,abs_tol=1e-9,rel_tol=1e-9)
                         for x,y in zip(test["observed"],test[key])),"control "+name)
-    require(load(path/"arm64/rf.json")==load(old/"arm64/rf-study.json"),"RF simulation")
+    require(load(path/"arm64/rf.json")==load(rf),"RF simulation")
     limits=load(path/"arm64/limits.json")
     require(limits["grant_test"]==digest(source.parent/"isolation-v1/grants.py"),"grant suite")
     require(limits["grants"]==dict(default_denied=6,export_json=True,native=arm["binary"],
@@ -107,8 +122,8 @@ def check(base, load, digest):
             and limits["session_preserved"] is True,"limits and recovery")
     win=load(path/"windows/native-report.json")
     limits=load(path/"windows/windows-limits.json")
-    require(win["system"]=="Windows" and win["machine"]=="amd64" and win["version"]=="0.1.34-rc.24"
-            and win["binary"]=="edf5b9c30a7801bc4bce7839e351ef498cab731238d10232fba600ca39b6e9ea"
+    require(win["system"]=="Windows" and win["machine"]=="amd64" and win["version"]==version
+            and win["binary"]==win_pin
             and win["answers"]==arm["answers"],"Windows numerical replay")
     cases=load(source.parent/"release-rc13/entry_cases.json")
     require(limits["binary"]==win["binary"] and limits["denied"]==2 and limits["recovered"]==42
