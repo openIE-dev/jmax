@@ -1851,6 +1851,29 @@ def render(base=BASE):
             if row["id"] in update:
                 row["evidence"] += f" {REPO}/blob/main/conformance/evidence/stream-rc23/README.md"
                 row["note"] += " " + update[row["id"]]
+        import status_replay
+        date = max(date, status_replay.check(base,load,digest))
+        current = load(base/"evidence"/status_replay.ID/"windows.json")["summary"]
+        def status(level):
+            values=current[level]
+            return ("{passed}/648 passed, {repeated} prior misses repeated, {new} new misses, "
+                    "{pending} pending").format(**values)
+        update={
+            "X03": f"Linux rc.24 with two moving peers, {status('tier0')}. With eight additional fixed peers, {status('tier2')}.",
+            "X02": "Both rc.24 Linux builds and the four browser runs passed 2,976 comparisons across 124 cases and four retained reference exports.",
+            "U02": "Eight ARM64 refusals and recoveries passed on each of CLI, MCP and session. Notebook and Studio accepted the input limit, refused sensitive and oversize inputs and recovered at both widths. Studio also checked the eight-item sweep limit.",
+            "U03": "ARM64 verified 14 permission refusals, scoped export and recovery with synthetic data. Each web worker cleared a prior binding in a fresh evaluation at 390 and 1280 pixels. This is a scoped check of worker state.",
+            "H05": "The rc.24 ARM64 and x86-64 records matched on all 38 symbolic outputs.",
+            "O05": "The rc.24 ARM64 simulated sweep matched the retained MATLAB export. Field evidence remains pending.",
+            "W02": "Seven numerical controls passed on rc.24 ARM64. Participant evidence is outstanding.",
+            "W03": "Eleven design values passed on rc.24 ARM64. Independent replay by an engineer is outstanding.",
+            "W05": "The rc.24 controls and four browser runs do not replace the two remaining external records.",
+            "X05": "The rc.24 record separates measured, missing and displaced latency results."
+        }
+        for row in rows:
+            if row["id"] in update:
+                row["evidence"] += f" {REPO}/blob/main/conformance/evidence/latency-rc24/README.md"
+                row["note"] += " " + update[row["id"]]
         partial.append((session_replay.ID,[r.copy() for r in rows],2))
         for row in rows:
             if row["credit"]:
@@ -1934,6 +1957,7 @@ def render(base=BASE):
                        f"site-{build}.log": "Deployed files"})
 
     labels.update(study_labels)
+    labels[f"{REPO}/blob/main/conformance/evidence/latency-rc24/README.md"] = "Linux rc.24 window changes and live worker checks"
     labels[f"{REPO}/blob/main/conformance/evidence/stream-rc23/README.md"] = "Linux rc.23 latency, budgets and native replay"
     labels[f"{REPO}/blob/main/conformance/evidence/worker-rc21/README.md"] = "Windows replay, ARM64 limits and Linux contention"
     labels[f"{REPO}/blob/main/conformance/evidence/paired-rc19/README.md"] = "Matrix work limits, paired scheduling and reference results"
@@ -1991,11 +2015,19 @@ def render(base=BASE):
                          ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     template = (base / "dashboard.html").read_text()
     require(template.count("__DATA__") == 1, "Missing dashboard data marker")
-    latency = (base.parent / "examples/conformance/stream-rc23/windows.html").read_text()
+    latency = (base.parent / "examples/conformance/latency-rc24/windows.html").read_text()
     require(latency.count("__DATA__") == 1, "Missing latency data marker")
     panels = {k:v for k,v in load(base/"evidence/paired-rc19/totals.json").items() if k in ("panels","local20","experiment")}
     panels["worker"] = load(base/"evidence/worker-rc21/totals.json")["worker"]
     panels["stream"] = load(base/"evidence/stream-rc23/totals.json")["worker"]
+    folder=base/"evidence/latency-rc24"
+    status=load(folder/"windows.json")
+    complete=not any(result["pending"] for result in status["summary"].values())
+    if complete:
+        panels["status"]=load(folder/"totals.json")["worker"]
+    option='<option value="status">rc.24 · published worker</option>' if complete else ''
+    followup=json.dumps(status, separators=(",",":")).replace("<",r"\u003c")
+    latency=latency.replace("__OPTION__",option).replace("__FOLLOWUP__",followup)
     timing_data = json.dumps(panels, separators=(",", ":")).replace("<", r"\u003c")
     return {"completion.md":"\n".join(out)+"\n", "completion.csv":buf.getvalue(),
             "dashboard.html":template.replace("__DATA__",payload),

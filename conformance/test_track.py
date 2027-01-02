@@ -14,7 +14,7 @@ class Coverage(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name)/'conformance'
         shutil.copytree(BASE, self.base)
-        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5", "release-rc6", "release-rc7", "release-rc8", "release-rc9", "release-rc10", "release-rc11", "release-rc12", "release-rc13", "browser-rc13", "release-rc14", "release-rc15", "replay-rc15", "session-rc15", "latency-rc16", "pressure-rc16", "session-rc17", "square-rc18", "startup-rc18", "fair-rc18", "paired-rc19", "worker-rc21", "stream-rc23"):
+        for name in ("window-v1", "survival-v1", "browser-rc5", "delivery-rc5", "workflows-rc5", "release-rc6", "release-rc7", "release-rc8", "release-rc9", "release-rc10", "release-rc11", "release-rc12", "release-rc13", "browser-rc13", "release-rc14", "release-rc15", "replay-rc15", "session-rc15", "latency-rc16", "pressure-rc16", "session-rc17", "square-rc18", "startup-rc18", "fair-rc18", "paired-rc19", "worker-rc21", "stream-rc23", "isolation-v1", "latency-rc24"):
             study = Path("examples/conformance") / name
             shutil.copytree(BASE.parent/study, self.base.parent/study)
         self.results = self.base/'results.json'
@@ -47,6 +47,21 @@ class Coverage(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"Worker study"):
                 worker_replay.check(self.base,load,digest)
             p.write_bytes(original)
+
+    def test_status_records(self):
+        import status_replay
+        from track import digest, load
+        status_replay.check(self.base,load,digest)
+        for item in ("windows.json","reference-grid.json","worker-results.json","arm64/native-report.json",
+                     "arm64/limits.json","arm64/integrals.json","arm64/rf.json","arm64/marker.json","arm64/science.json"):
+            path=self.base/"evidence/latency-rc24"/item
+            original=path.read_bytes()
+            try:
+                path.write_bytes(original+b"x")
+                with self.assertRaisesRegex(ValueError,"Status study"):
+                    status_replay.check(self.base,load,digest)
+            finally:
+                path.write_bytes(original)
 
     def test_scan_records(self):
         import scan_replay

@@ -1,0 +1,40 @@
+{
+  "tested": "2027-01-01",
+  "files": {
+    "README.md": "c47729a3e615fc6d43ee3b341cbcf2c20dd2b166fb9ed3f9151a9a4ba5c4ff0a",
+    "arm64/integrals.json": "d2770f652495b455b27f6edd2142db16fa9246d2d1adf77794f1275985f10ea5",
+    "arm64/limits.json": "e9d3cb6cba5430976373e743d0869ec6d4ee5c3b3858a2c4f05d6c332a3d904e",
+    "arm64/marker.json": "8f9d56ac7274658c64d6901d70f25f007087a4c26d20efc70c27afcf18f5aca0",
+    "arm64/native-report.json": "68033b0ffe6c55e8245390a1ce222f17f753f46e4901c5e0cf96c725dd7311e0",
+    "arm64/rf.json": "d42415a5ad7406fa0a760da7117cfa77e37a4a4bc6dc86927c4063ec4fa9a890",
+    "arm64/science.json": "5ec3c3ece1e14aa83fe0fdb91831702cb1142da23e5567e38c6f9a2afe3e529f",
+    "linux2/tier2/original0.json.gz": "9444f584f0ea569b24a79cd2f2aa51051ccca523ac60c99a821353bdda0199d5",
+    "linux2/tier2/original0.score.json": "4b5a615c2fb95173c42dd9e2bff00a64ce0f5ddc01b8a3d1627faa44cd9342a0",
+    "linux2/tier2/original1.json.gz": "740aceaeaba05a7757d5736ddbe562a6cf7435cec07cc3e490141a31245b648d",
+    "linux2/tier2/original1.score.json": "27e72b1c8018494d38002263dfab4d7f2c407fccbe7709cc4aab6d7791edda42",
+    "linux2/tier2/original2.json.gz": "42151d17bdb8bc6b44605379a61c91398f1aa9d00ff4195c4324caf4a8a7ae8b",
+    "linux2/tier2/original2.score.json": "ae4090524966463d2f9355412f0b75ee515d155accbb9573b83f15222100a417",
+    "reference-grid.json": "0326b1168f8083f50b206116bf254cf668de6034bde1dba33163e5c638bad859",
+    "windows.json": "f378a686014ec343d3c2d70eb888fea37b3500eb721c18b563d605c71a2bc499",
+    "worker-results.json": "95e1af2520790a230dcb9963fd0fef0b7a70d2caf288e09b04e748a1fba27b63"
+  },
+  "sources": {
+    "README.md": "e989992f9a08374c32b9dc1049218ed91f36d7f24186dbc0818f505d2a7cfbd7",
+    "changes.py": "a1ba5cabc8fe6411118240e5c9ad4a6e261992b6a526dfad73cc12a05d10af53",
+    "compare_windows.py": "b5248e29f464d8b92aa5cf87c72ec78ee534ac582b2aa6c1124fddc63ceda13f",
+    "continuity.py": "80c6637879e1cf37e0650e389a4c4ada6762446f467ee26a8473e3589107dd7d",
+    "continuous.py": "4e30201296d474f7c262fa56dcf60c50c93dd076d13740bdc819f10d1eed7c10",
+    "controls.sh": "8fce3f551a526a8577aed0183d574d3b7b93d3ebb93d75759ee6483c1b013707",
+    "limits_native.py": "b274a9d037c41351961166c10b5888bf80ada7cf49c4b5dba1dd9788260f7dc3",
+    "live_workers.py": "43de88f37b07bd72aa32631b472cd3d15f0e10848bea0b62f4a1a7c99332907d",
+    "plain24.py": "a9a7fb5797050808e0248e350ca541a939d4913a70385cc48c38fb74d621f2fa",
+    "recheck.py": "b8a3987326e3e22ddfcf4628607bf5f05ad5ae32e7520fd862b576dbc341deec",
+    "reference_grid.py": "e83fb680a03fa99ac6b6de54c37e0d76fef4013223b0580a70b7d84881d70f9f",
+    "run.sh": "b2f887dd3c34254f168df73f77f72a219311d81c5dae87e0f3d768aaed514e14",
+    "score.py": "fa7f7b4a5f135bdf0e18f4f96b41b0cae7506a28a6f4c5058bdfa1d21ce5bed9",
+    "test_windows.py": "926b2954ac6a5b1e15a11e7b8908d6fc35551e2bc9da7335e433514ce247f3ad",
+    "vectors.py": "243c23f3b913410296e25a1b257d5ed0c80d5fece3caf9ee3b67125c544c2698",
+    "windows.html": "992043b3047f6e899475da538af234dfc6d7dfb2ffb3606c3c54a2bee18ef230",
+    "worker24.py": "49f428ab20e70bdee8277e247408d3ea367284440d44dbfaf183fbbb8bfca8f5"
+  }
+}
